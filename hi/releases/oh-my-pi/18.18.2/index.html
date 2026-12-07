@@ -1,0 +1,299 @@
+<!DOCTYPE html><html lang="hi" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>oh-my-pi v18.18.2 — STAGS NextStack</title><meta name="description" content="Added canReplayRemoteCompactionFrom() to determine whether a model can replay provider-native compaction produced by another model."><meta name="keywords" content="ओपन सोर्स release notes, रिलीज ट्रैकर, changelog एग्रीगेटर, ब्रेकिंग चेंजेस, डेप्रिकेशन ट्रैकर, काफ्का रिलीज, Spring Boot रिलीज, Kubernetes रिलीज"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/hi/releases/oh-my-pi/18.18.2/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/hi/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="oh-my-pi v18.18.2 — STAGS NextStack"><meta property="og:description" content="Added canReplayRemoteCompactionFrom() to determine whether a model can replay provider-native compaction produced by another model."><meta property="og:url" content="https://www.stags.cn/hi/releases/oh-my-pi/18.18.2/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="hi"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"hi","description":"STAGS बुनियादी ढांचे और AI परियोजनाओं से release note को अनुक्रमित करता है - परिवर्तन, बहिष्करण और माइग्रेशन को तोड़कर - एक अंग्रेजी-प्रथम फ़ीड में।","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/hi/releases/oh-my-pi/18.18.2/#article","headline":"oh-my-pi v18.18.2 release notes","datePublished":"2026-11-08","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/can1357/oh-my-pi"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">सामग्री पर जाएं</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/hi/" class="brand" aria-label="STAGS NextStack — ओपन-सोर्स रिलीज़ इंटेलिजेंस"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/hi/releases">विज्ञप्ति</a><a href="/hi/projects">परियोजनाओं</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/hi/releases" class="navmenu-item">विज्ञप्ति</a><a href="/hi/projects" class="navmenu-item">परियोजनाओं</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="खोज विज्ञप्ति"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Search</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="भाषा"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">HI</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="भाषा"> <p class="langmenu-head">भाषा</p> <a class="langmenu-item" href="/releases/oh-my-pi/18.18.2/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/releases" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/oh-my-pi/18.18.2/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/oh-my-pi/18.18.2/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/oh-my-pi/18.18.2/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/oh-my-pi/18.18.2/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/oh-my-pi/18.18.2/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/oh-my-pi/18.18.2/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/oh-my-pi/18.18.2/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/oh-my-pi/18.18.2/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/oh-my-pi/18.18.2/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/oh-my-pi/18.18.2/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/oh-my-pi/18.18.2/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/oh-my-pi/18.18.2/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/oh-my-pi/18.18.2/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/oh-my-pi/18.18.2/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/oh-my-pi/18.18.2/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/oh-my-pi/18.18.2/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/oh-my-pi/18.18.2/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/oh-my-pi/18.18.2/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/oh-my-pi/18.18.2/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/oh-my-pi/18.18.2/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/oh-my-pi/18.18.2/" hreflang="hi" lang="hi" aria-current="true" data-on="true"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/oh-my-pi/18.18.2/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/oh-my-pi/18.18.2/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/oh-my-pi/18.18.2/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/oh-my-pi/18.18.2/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/oh-my-pi/18.18.2/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/oh-my-pi/18.18.2/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/oh-my-pi/18.18.2/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/oh-my-pi/18.18.2/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/oh-my-pi/18.18.2/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/oh-my-pi/18.18.2/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/oh-my-pi/18.18.2/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/oh-my-pi/18.18.2/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/hi/">घर</a> <span class="sep">/</span> <a href="/hi/releases">विज्ञप्ति</a> <span class="sep">/</span> <a href="/hi/releases/oh-my-pi">oh-my-pi</a> </nav> <h1 class="detail-title"> <span class="p">oh-my-pi</span> v18.18.2 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">संपादकीय</span>  <span class="sep" aria-hidden="true"></span> <span>4347 शब्द · 20 मिनट पढ़ा</span>  <span class="by-mode mode-mirror">शब्दशः दर्पण</span> </div> <div class="detail-meta"> <span class="chip chip--patch">पैबंद</span> <span><span class="k">प्रकाशित</span>Nov 8, 2026</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/can1357/oh-my-pi" target="_blank" rel="noopener"> <span class="k">स्रोत</span>can1357/oh-my-pi </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/oh-my-pi/18.18.2/"> अंग्रेजी मूल </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/hi/releases/oh-my-pi/18.18.2/">लिंक की प्रतिलिपि करें</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">यह पृष्ठ मशीनी अनुवादित है। अंग्रेज़ी मूल पाठ ही प्रामाणिक है।</p>      <section data-strength="weak" class="prose analysis-body"><h1>ओह-माय-पीआई v18.18.2</h1>
+<h2>@ओह-माय-पी/पीआई-एजेंट-कोर</h2>
+<h3>जोड़ा गया</h3>
+<ul>
+<li>यह निर्धारित करने के लिए <code>canReplayRemoteCompactionFrom()</code> जोड़ा गया कि क्या कोई मॉडल किसी अन्य मॉडल द्वारा उत्पादित प्रदाता-मूल संघनन को दोबारा चला सकता है।</li>
+</ul>
+<h3>ठीक किया गया</h3>
+<ul>
+<li>फिक्स्ड GenAI संदेश-सामग्री कैप्चर को omp की अपनी <code>.env</code> फ़ाइलों में कॉन्फ़िगर किया गया है, इसलिए यह तब लागू होता रहता है जब वे मान प्रक्रिया वातावरण के माध्यम से उजागर नहीं होते हैं।</li>
+<li>दूरस्थ ओपनएआई कॉम्पैक्शन के लिए निश्चित कॉम्पैक्शन तैयारी जिसे सक्रिय मॉडल दोबारा नहीं चला सकता है, यह सुनिश्चित करता है कि सामग्री का विस्तार हो और कॉम्पैक्शन के लिए उपलब्ध रहे।</li>
+<li><code>/chat/completions</code> के लिए जेनेरिक रिमोट कॉम्पैक्शन अनुरोधों को ठीक किया गया ताकि गेटवे सत्र सही प्रति-अनुरोध मॉडल एट्रिब्यूशन बनाए रखें।</li>
+</ul>
+<h2>@ओह-माय-पी/पी-ऐ</h2>
+<h3>जोड़ा गया</h3>
+<ul>
+<li>कर्सर हैंडलर के लिए संपादन निष्पादन संदर्भ समर्थन जोड़ा गया, जिससे एकीकरण उन फ़्रेमों की पहचान करने की अनुमति देता है जो मूल फ़ाइल संपादन को अमल में लाते हैं और यह पता लगाते हैं कि सर्वर-साइड संपादन कब व्यवस्थित हो गए हैं।</li>
+<li>निर्यातित प्रतिक्रियाएं उपयोगिताओं को फिर से चलाती हैं ताकि कॉल करने वाले यह निर्धारित कर सकें कि संदर्भ का अनुमान लगाते या ट्रिम करते समय कौन से मोड़ मूल पेलोड आइटम के रूप में भेजे जाते हैं।</li>
+</ul>
+<h3>ठीक किया गया</h3>
+<ul>
+<li>समाप्त हो चुके क्रेडेंशियल की उपयोग-सीमा स्थिति और रीसेट समय के बजाय पुराने भाई-बहन क्रेडेंशियल के प्रमाणीकरण त्रुटि की रिपोर्ट करने वाले घुमाए गए क्रेडेंशियल पूल को ठीक किया गया।</li>
+<li>एकाधिक इनपुट छवियों के साथ ओपनएआई छवि संपादन को ठीक किया गया क्योंकि छवि पैरामीटर डुप्लिकेट किए गए थे।</li>
+<li>गलत डिवाइस यूआरएल हैंडलिंग के कारण विफल होने वाले xd:// डिवाइसों के कर्सर-प्रदाता रीड्स को ठीक किया गया।</li>
+<li>स्टीयर, रिमाइंडर, या नए प्रॉम्प्ट के बाद सोच-विचार या संशोधित-सोच ब्लॉकों वाले अस्वीकार किए गए मोड़ों के बाद फिक्स्ड एंथ्रोपिक सत्र अटक जाते हैं।</li>
+<li>प्रमाणीकरण गेटवे के माध्यम से दोबारा चलाने पर फिक्स्ड कोडेक्स रिस्पॉन्स टूल नेमस्पेस और डेवलपर द्वारा प्रदत्त अतिरिक्त टूल खोने का अनुरोध करता है।</li>
+<li>जेमिनी की विकृत प्रतिक्रियाओं को ठीक किया गया, जिन्हें हैंडल न किए गए स्टॉप कारणों और टोकन उपयोग में कमी के रूप में माना जा रहा है; अब उन्हें क्षणिक परिवहन त्रुटियों के रूप में संभाला जाता है।</li>
+<li>टीएलएस-इंटरसेप्टिंग प्रॉक्सी के साथ बेहतर कर्सर संगतता जो बाद के मोड़ों के लिए HTTP/1 पर वापस आकर HTTP/2 को ब्लॉक कर देती है।</li>
+</ul>
+<h2>@ओह-माय-पी/ब्राउज़र-रिले</h2>
+<h3>जोड़ा गया</h3>
+<ul>
+<li>ब्राउज़र एक्सटेंशन अब क्रोम की डाउनलोड अनुमति का अनुरोध करता है ताकि रिले टैब रिपोर्ट कर सकें कि डाउनलोड ओएमपी में कहां सहेजे गए थे।</li>
+</ul>
+<h2>@ओह-माय-पी/पीआई-कैटलॉग</h2>
+<h3>ठीक किया गया</h3>
+<ul>
+<li>मिस्ट्रल उपनाम आईडी के लिए निश्चित मॉडल कैटलॉग मूल्य निर्धारण और आउटपुट-सीमा मेटाडेटा, जिसमें मिस्ट्रल वाइब CLI डिफ़ॉल्ट मॉडल भी शामिल है, उनके उपनाम वाले मॉडल के मेटाडेटा को लागू करके।</li>
+<li>वर्तमान ग्रोक 4.20-0309 मूल्य निर्धारण का उपयोग करने के लिए अद्यतन xAI ग्रोक 4.20 बीटा और मल्टी-एजेंट उपनाम, जिसमें 200K टोकन से अधिक संकेतों के लिए उच्च दरें शामिल हैं।</li>
+</ul>
+<h2>@ओह-माय-पी/पीआई-कोडिंग-एजेंट</h2>
+<h3>परिवर्तन तोड़ना</h3>
+<ul>
+<li><code>logoutCredential()</code> अब मॉडल रजिस्ट्री और सत्र आईडी के बजाय <code>AgentSession</code> स्वीकार करता है। होस्ट को <code>AgentSession.setScopedModelsRefresher()</code> के साथ एक स्कोप्ड-मॉडल रिफ्रेशर स्थापित करना होगा; <code>InteractiveMode</code> और <code>InteractiveModeContext</code> अब <code>refreshScopedModelsAfterLogin</code> स्वीकार नहीं करते।</li>
+<li><code>SessionStorage.hasAssistantTurn()</code> को वैकल्पिक <code>scanLines(path, visit)</code> से बदल दिया गया है, जिसका उपयोग सत्र सूची छूटे हुए सहायक रिकॉर्ड और 4 KB हेड के पहले प्रॉम्प्ट दोनों को पुनर्प्राप्त करने के लिए करती है; <code>hasAssistantTurn()</code> लागू करने वाले कस्टम स्टोरेज को इसके बजाय <code>scanLines()</code> लागू करना होगा।</li>
+</ul>
+<h3>जोड़ा गया</h3>
+<ul>
+<li>शेल का <code>ls</code> बिल्टिन macOS/BSD <code>-O</code> को सपोर्ट करता है: एक लंबी सूची विकल्प को अस्वीकार करने के बजाय फ़ाइल-फ्लैग कॉलम (<code>hidden</code>, <code>compressed</code>, <code>uchg</code>, <code>restricted</code>, ...) प्राप्त करती है, इसलिए <code>ls -lO</code> काम करता है और झंडे फिर से दिखाई देते हैं।</li>
+<li>शेल <code>sd</code> को एक बिल्टिन के रूप में शिप करता है, इसलिए <code>sd FIND REPLACE [FILES]…</code> फाइंड-एंड-रिप्लेस (रेगेक्स या <code>-F</code> शाब्दिक, इन प्लेस या <code>-p</code> पूर्वावलोकन) बाइनरी इंस्टॉल किए बिना काम करता है।</li>
+<li><code>omp gc --strip</code> (या <code>gc.strip</code>) जोड़ा गया, जो उप-एजेंट और संग्रहीत प्रतिलेखों सहित <code>gc.stripAfterDays</code> (डिफ़ॉल्ट 30, <code>--strip-after-days</code>) के लिए सत्र निष्क्रिय से प्रदाता रीप्ले डेटा (सोच हस्ताक्षर, एन्क्रिप्टेड तर्क, कैश्ड मूल प्रतिक्रियाएं, अनुरोध नियंत्रण) को हटा देता है; छीने गए सत्र अभी भी किसी भी मॉडल पर फिर से शुरू होते हैं।</li>
+</ul>
+<h3>बदला गया</h3>
+<ul>
+<li><code>sloppy</code> संपादन उपकरण (<code>*** Find</code>/<code>*** Replace</code>) अब केवल उन ऑपरेशनों को अस्वीकार करता है जो मेल खाने में विफल होते हैं और फ़ाइलों सहित बाकी को लागू करते हैं; परिणाम फ़ाइल के विरुद्ध प्रत्येक अस्वीकृत ऑपरेशन को लिखित रूप में सूचीबद्ध करता है, और कॉल केवल तभी विफल होती है जब कोई फ़ाइल नहीं बदलती है। जो पेलोड पार्स नहीं करते फिर भी कुछ लागू नहीं करते।</li>
+<li>एक <code>bash</code> कॉल जो किसी अन्य को ओवरलैप करती है (समानांतर कॉल, या पृष्ठभूमि में चलने पर कॉल) अब सत्र शेल की एक प्रति में चलती है, इसलिए यह दूसरे कमांड से पहले सत्र के चर, फ़ंक्शन, विकल्प और कार्यशील निर्देशिका को देखती है; यह जो निर्धारित करता है वह अभी भी कायम नहीं रहता है।</li>
+<li><code>.</code>/<code>c</code> कंटिन्यू शॉर्टकट अब एक रनिंग टर्न को बाधित करता है और इसे जारी रखता है, मुख्य सत्र में और केंद्रित सबएजेंट दृश्यों में, &quot;एजेंट पहले से ही प्रोसेसिंग कर रहा है&quot; या कुछ भी नहीं करने में विफल होने के बजाय।</li>
+<li>अद्यतन सिस्टम ⁂ अनुभाग मार्कर और बेहतर कार्य पूर्णता मार्गदर्शन के साथ संकेत देता है, जिसमें आनुपातिक सत्यापन, कुशल फ़ाइल रीडिंग, बैचिंग स्वतंत्र संचालन और परिवर्तनों के सत्यापित होने के बाद रुकना शामिल है।</li>
+<li>नेस्टेड रिपॉजिटरी या सबमॉड्यूल के साथ रिपॉजिटरी के लिए मौजूदा बेसलाइन व्यवहार को संरक्षित करते हुए, ओवीएनएफएस-समर्थित चेकआउट के लिए तेजी से पृथक-सबएजेंट स्टार्टअप जोड़ा गया।</li>
+<li>बेहतर एक्सटेंशन और प्लगइन प्रबंधन: <code>/extensions</code> अब कॉन्फ़िगर किए गए एक्सटेंशन पैकेज और इंस्टॉल किए गए प्लगइन्स से एक्सटेंशन को सूचीबद्ध और टॉगल करता है, और मार्केटप्लेस स्रोत क्लाउड कोड के साथ लगातार सापेक्ष और नंगे-नाम पथों को हल करते हैं।</li>
+<li>स्कोप्ड मॉडल सूचियाँ अब लॉगआउट, मॉडल-कैटलॉग रिफ्रेश और आरपीसी लॉगिन या लॉगआउट के बाद ताज़ा हो जाती हैं, इसलिए उपलब्ध मॉडल प्रमाणीकरण और प्रदाता परिवर्तनों के साथ सिंक्रनाइज़ रहते हैं।</li>
+<li>LSP <code>code_actions</code> में स्रोत क्रियाएँ जोड़ी गईं, जिनमें शीर्षक या अनुक्रमणिका द्वारा अनुप्रयोग के साथ आयात व्यवस्थित करने जैसी क्रियाएँ शामिल हैं।</li>
+<li>ब्राउज़र स्वचालन अब अंतर्निहित स्थलों और संरचनात्मक भूमिकाओं के लिए रिले टैब और व्यापक <code>role/</code> चयनकर्ताओं से डाउनलोड का समर्थन करता है।</li>
+<li>बेहतर कौशल और सत्र वर्कफ़्लो: एक सत्र के दौरान बनाए या स्थापित किए गए कौशल तुरंत खोजे जाने योग्य हो जाते हैं, और उपयोगकर्ता द्वारा दिए गए कस्टम संदेश जो एक मोड़ शुरू करते हैं, उन्हें उचित संकेत सेटअप प्राप्त होता है।</li>
+<li>मान्य सुरक्षा निष्कर्ष अब सत्यापन स्थिति, टाइमस्टैम्प और सारांश जानकारी प्रदर्शित करते हैं।</li>
+<li>डुअल-मोड भाषा सर्वर पुल डायग्नोस्टिक्स के साथ-साथ पुश डायग्नोस्टिक्स को बनाए रखते हैं, संपादनों में बिल्ड और लिंट त्रुटियों को संरक्षित करते हैं।</li>
+<li>स्विच, फोर्क्स, शाखाएं, संदर्भ रीसेट, या नए सत्र ओवरलैप होने पर बेहतर सत्र नेविगेशन और विश्वसनीयता; अनुरोधों को संदेशों को फ़्रीज़ किए बिना या गलत रूट किए बिना क्रम में संसाधित किया जाता है।</li>
+<li>बेहतर eval और इंटरैक्टिव निष्पादन व्यवहार, जिसमें अतुल्यकालिक विफलताओं में JavaScript स्थिति और आउटपुट का संरक्षण, स्पष्ट स्टार्टअप और रनटाइम त्रुटियां, और कर्नेल या रनटाइम समाप्त होने पर बेहतर रिपोर्टिंग शामिल है।</li>
+<li>अभिभावक-से-उप-एजेंट संदेश अब लाइव और एजेंट हब ट्रांसक्रिप्ट में आईआरसी कार्ड के रूप में दिखाई देते हैं।</li>
+<li>रुके हुए एजेंट घुमाव मशीन को सुरक्षित सीमाओं पर सोने की अनुमति दे सकते हैं और फिर से शुरू होने पर नींद की रोकथाम बहाल कर सकते हैं।</li>
+<li>बेहतर JSON-मोड शटडाउन हैंडलिंग ताकि अंतिम टूल इवेंट और बफ़र किए गए आउटपुट संरक्षित रहें।</li>
+<li>पृथक उप-एजेंटों, फ़ाइल खोज, Linux/X11 पर ब्राउज़र मार्गदर्शन और लंबे समय से चलने वाले या रद्द करने योग्य संचालन के लिए बेहतर कार्य दक्षता और प्रतिक्रियाशीलता।</li>
+<li>व्हील-स्क्रॉलिंग व्यवहार का सटीक वर्णन करने के लिए <code>tui.mouse</code> सेटिंग दस्तावेज़ को अपडेट किया गया।</li>
+<li><code>~</code> से शुरू होने वाले <code>mnemopi.dbPath</code> मान अब होम निर्देशिका के सापेक्ष हल हो गए हैं।</li>
+<li>कोडेक्स प्रदाता को अक्षम करने से अब इसकी कॉन्फ़िगरेशन ओएमपी सेटिंग्स को ओवरराइड करने से रोकती है, और प्रदाताओं को उनकी अन्य सेटिंग्स लागू किए बिना अक्षम किया जा सकता है।</li>
+<li><code>omp gc</code> अब इंटरैक्टिव टर्मिनलों पर प्रत्येक धीमे चरण (लिस्टिंग और स्कैनिंग सत्र, ब्लॉब रेफरी के लिए स्कैनिंग ट्रांसक्रिप्ट, संग्रह) के लिए एक प्रगति बार दिखाता है।</li>
+<li><code>omp gc --strip</code> और <code>--compress</code> प्रत्येक सत्र के मेटाडेटा को पहले पढ़ने के बजाय तुरंत काम शुरू करते हैं, और <code>--strip</code> एक साथ कई सत्रों को प्रोसेस करता है, जिसमें ट्रांसक्रिप्ट की रनिंग टैली छीन ली जाती है।</li>
+<li><code>--apply</code> के बिना <code>omp gc</code> अब सामने से कहता है कि यह ड्राई रन है।</li>
+</ul>
+<h3>ठीक किया गया</h3>
+<ul>
+<li>सत्रों के लिए <code>(no messages)</code> दिखाने वाले <code>omp --resume</code> को ठीक किया गया है, जिसका पहला संकेत एक बड़ी मेमोरी रिकॉल, छवि-केवल संदेश, या <code>/skill:</code> उत्तर (<a href="https://github.com/can1357/oh-my-pi/issues/16495">#16495</a>) के बाद आता है।</li>
+<li>शेल विज़ुअलाइज़ेशन में, एक रनिंग कमांड की इनलाइन स्क्रिप्ट, हेरेडोक, या <code>sh -c</code>/<code>ssh</code> स्क्रिप्ट निष्क्रिय के रूप में लुप्त होने के बजाय कमांड के साथ बिना रुके रहती है।</li>
+<li>शेल विज़ुअलाइज़ेशन लॉन्चर (<code>uv run python -</code>, <code>timeout 60 python3 -c</code>, <code>env … bun -e</code>, <code>ssh host 'bash -s' &lt;&lt;EOF</code>, <code>ssh host &lt;&lt;EOF</code>, <code>docker run … bash -euc</code>) के पीछे हेरेडोक और इनलाइन स्क्रिप्ट को हाइलाइट करता है, इसकी <code>#!</code> लाइन या उसके द्वारा लिखी गई फ़ाइल (<code>cat &gt; &quot;$dir/lib.rs&quot;</code>) द्वारा हेरेडोक को नाम देता है, और Rust, गो, सी-फ़ैमिली और स्विफ्ट को हाइलाइट करता है। हेरडॉक्स.</li>
+<li>विंडोज़ पर, <code>nohup</code> बैकग्राउंड कमांड सहित बैश टूल द्वारा चलाए जाने वाले कमांड को अपना स्वयं का कंसोल मिलता है, इसलिए जो प्रोग्राम सीधे कंसोल (xperf और PowerShell प्रोग्रेस बार, पासवर्ड प्रॉम्प्ट) पर आते हैं, वे अब TUI को दूषित नहीं करते हैं (<a href="https://github.com/can1357/oh-my-pi/pull/18517">#18517</a> <a href="https://github.com/H4vC">@H4vC</a> द्वारा)।</li>
+<li>Reddit URL पढ़ना अब तब काम करता है जब Reddit अपने API को ब्लॉक कर देता है: पोस्ट, टिप्पणी थ्रेड, सबरेडिट और उपयोगकर्ता पृष्ठ Redlib दर्पण और फिर आर्कटिक शिफ्ट संग्रह पर वापस आ जाते हैं, और पूर्ण नेस्टेड टिप्पणी वृक्ष प्रस्तुत करते हैं।</li>
+<li>अप्रत्याशित एक्स खोज लागतों को रोकने में मदद के लिए प्रति अनुरोध दो होस्टेड-खोज टर्न तक सीमित xAI <code>web_search</code>।</li>
+<li>एक्सटेंशन ईवेंट डिलीवरी को निश्चित किया गया है ताकि प्रत्येक एक्सटेंशन को उत्सर्जन क्रम में ईवेंट प्राप्त हो, भले ही कोई अन्य एक्सटेंशन पहले की ईवेंट को संसाधित करने में धीमा हो।</li>
+<li><code>pi.sendUserMessage()</code> अब तब अस्वीकार कर देता है जब कोई संदेश टर्न शुरू होने से पहले छोड़ दिया जाता है, जिसमें उपलब्ध होने पर लागत-सीमा कारण भी शामिल होता है।</li>
+<li>omp-प्रबंधित <code>.env</code> फ़ाइलों से OpenTelemetry सेटिंग्स को चाइल्ड प्रोसेस या इन-प्रोसेस एक्सटेंशन में लीक होने से रोका।</li>
+<li>पर्यवेक्षित-सेवा प्रतीक्षा अब लॉग, मेटाडेटा और सत्र-स्वामी स्थिति प्रकाशित होने के बाद ही पूरी होती है।</li>
+<li>जब कोई अन्य प्रक्रिया अस्थायी रूप से <code>meta.json</code> पढ़ती है तो विंडोज़ डेमॉन मेटाडेटा हानि को ठीक किया जाता है।</li>
+<li>विफल फ़ॉलबैक श्रृंखला में प्रत्येक मॉडल असफल क्यों था, इसकी रिपोर्ट करने के लिए छवि निर्माण त्रुटियों में सुधार किया गया।</li>
+<li>रिमोट कॉम्पैक्शन के बाद निश्चित मॉडल स्विचिंग ताकि गंतव्य प्रदाता केवल प्लेसहोल्डर सारांश प्राप्त करने के बजाय आवश्यक वार्तालाप इतिहास को पुनर्प्राप्त कर सके।</li>
+<li>रिमोट एमसीपी HTTP और SSE कनेक्शन अब एजेंट वातावरण से <code>NODE_EXTRA_CA_CERTS</code> का सम्मान करते हैं, जिसमें स्टार्टअप के बाद लोड किए गए प्रमाणपत्र भी शामिल हैं।</li>
+<li>ऑटो-लर्न कैप्चर, कौशल अपडेट और अन्य सत्र परिवर्तनों में संरक्षित प्रदाता प्रॉम्प्ट-कैश का पुन: उपयोग, जिसके लिए पूर्ण सिस्टम प्रॉम्प्ट के पुनर्निर्माण की आवश्यकता नहीं होती है।</li>
+<li>उपकरण अनुमोदन के दौरान <code>/btw</code> इतिहास को बंद करने से अब अनुमोदन संकेत पर फोकस सही ढंग से वापस आ जाता है।</li>
+<li>यूआरएल रीड्स अब बॉट-सुरक्षा चुनौतियों को अधिक विश्वसनीय रूप से संभालता है, वैकल्पिक उपयोगकर्ता एजेंटों को आज़माता है, और सुरक्षा पृष्ठ को सामग्री के रूप में वापस करने के बजाय अवरुद्ध या विफल परिणामों की रिपोर्ट करता है।</li>
+<li>समय समाप्त या रद्द किए गए JSON रीड्स अब उनकी <code>jq</code> प्रोसेसिंग तुरंत बंद कर देते हैं।</li>
+<li>फिक्स्ड स्टैंडअलोन बायनेरिज़ लोडिंग एक्सटेंशन जो शीर्ष-स्तरीय <code>@oh-my-pi/pi-utils</code> उपपथ आयात करते हैं।</li>
+<li>HUD कार्य स्थिति अपडेट अब मिलान आउटपुट आने तक रुकने के बजाय बीते हुए समय को दर्शाते रहेंगे।</li>
+<li>जेनेरिक रिमोट कॉम्पैक्शन अब <code>before_provider_request</code> पेलोड हुक का समर्थन करता है।</li>
+<li>एसीपी प्रॉम्प्ट समाप्त होने या गलत तरीके से सत्र को व्यस्त छोड़ने के बाद पृष्ठभूमि पूर्णताएं अब छिपे हुए मोड़ शुरू नहीं करती हैं।</li>
+<li>बाहर निकलने की स्थिति के लिए निश्चित शेल व्यवहार और बैश शब्दार्थ से मेल खाने के लिए सबशेल में <code>EXIT</code> ट्रैप।</li>
+<li>प्रूनिंग, रिवाइंडिंग, ब्रांचिंग, ट्री नेविगेशन, या अन्य इतिहास परिवर्तनों के बाद सत्र फिर से शुरू करने पर संरक्षित प्रदाता प्रॉम्प्ट-कैश हिट।</li>
+<li>कर्सर मूल संपादन संचालन अब अलग-अलग पढ़ने/लिखने वाले कार्डों को गुमराह करने के बजाय, असफल संपादन सहित सटीक संपादन कार्ड और अंतर प्रदर्शित करते हैं।</li>
+<li><code>grep</code> और <code>glob</code> अब ओवीएनएफएस स्थिति या डेमॉन हैंडशेक रुकने पर टाइमआउट और रद्दीकरण का सम्मान करते हैं।</li>
+<li><code>--mode json</code> शटडाउन को ठीक किया गया ताकि उपकरण पूर्ण होने की घटनाएं और अंतिम JSON रिकॉर्ड खो न जाएं या छोटा न हो जाएं।</li>
+<li><code>cd /</code> से शुरू होने वाले कमांड अब इच्छानुसार फाइल सिस्टम रूट से निष्पादित होते हैं।</li>
+<li>ऑटो-रिपेयर संपादित करें अब पुन: प्रयास की लागत और सत्र लागत सीमा से अधिक होने से पहले रुकने की लागत को ध्यान में रखा जाता है।</li>
+<li>MCP प्रॉम्प्ट कमांड अब <code>key=value</code> तर्कों का पालन करने वाले स्थितीय तर्कों को सही ढंग से निर्दिष्ट करते हैं।</li>
+<li><code>/shake thinking</code> अब तर्कपूर्ण ब्लॉकों की रिपोर्ट करता है और उन्हें संरक्षित करता है जिन्हें प्रदाता गलत संदर्भ-घटाने के दावों से बचते हुए दोबारा चलाना जारी रखता है।</li>
+</ul>
+<h2>@ओह-माय-पी/पी-मनेमोपी</h2>
+<h3>ठीक किया गया</h3>
+<ul>
+<li>अमान्य कर दी गई कामकाजी यादों के लिए निश्चित रिकॉल रिटर्निंग एपिसोडिक सारांश।</li>
+</ul>
+<h2>@ओह-माय-पी/पी-नेटिव्स</h2>
+<h3>जोड़ा गया</h3>
+<ul>
+<li>मार्कडाउन में फेंसिड ज़िग कोड के लिए ज़िग सिंटैक्स हाइलाइटिंग जोड़ा गया।</li>
+<li><code>Shell.fork()</code> जोड़ा गया, एक नया शेल जिसका सत्र उड़ान में कमांड की प्रतीक्षा किए बिना, इसके अंतिम कमांड सीमा के रूप में इसके चर, फ़ंक्शन, उपनाम, विकल्प और कार्यशील निर्देशिका से शुरू होता है।</li>
+</ul>
+<h3>ठीक किया गया</h3>
+<ul>
+<li>अंतर्निहित jq फ़िल्टर अब आउटपुट उत्पन्न करने से पहले ही निरस्त या समय समाप्त होने पर विश्वसनीय रूप से बंद हो जाते हैं।</li>
+<li>ड्राइव और यूएनसी पथ सहित, मूल विंडोज शेल सत्रों में सीडी और पीडब्ल्यूडी के साथ निश्चित तार्किक निर्देशिका परिवर्तन।</li>
+<li>फिक्स्ड क्लोज्ड फाइल डिस्क्रिप्टर यूनिक्स पर बाहरी कमांड्स को पास कर दिए जाते हैं, इसलिए राइट्स अपेक्षा के अनुरूप विफल हो जाते हैं; विंडोज़ पर बंद मानक स्ट्रीम अब शून्य डिवाइस का उपयोग करती हैं।</li>
+<li>जब पासवर्ड फ़ील्ड सहित फ़ायरफ़ॉक्स या थंडरबर्ड फ़ील्ड वास्तव में अपडेट नहीं किए गए थे, तब लिनक्स पर सेटवैल्यू () की सफलता की रिपोर्टिंग को ठीक किया गया; विफलताएँ अब प्रभावित क्षेत्र की उचित रूप से पहचान करती हैं।</li>
+</ul>
+<h2>@ओह-माय-पी/ओएमपी-आँकड़े</h2>
+<h3>ठीक किया गया</h3>
+<ul>
+<li>कई उप-एजेंटों वाले सत्रों के लिए HTTP 431 लौटाने वाले ट्रेस डैशबोर्ड को ठीक किया गया।</li>
+</ul>
+<h2>@ओह-माय-पी/पी-टुई</h2>
+<h3>जोड़ा गया</h3>
+<ul>
+<li>एक मॉडल कैटलॉग रिफ्रेश कॉलबैक जोड़ा गया जो कैटलॉग को पुनः प्राप्त करने के बाद एप्लिकेशन को सक्रिय मॉडल स्कोप को अपडेट करने देता है।</li>
+<li>प्रश्न संवाद और कस्टम संपादकों में अधूरे उत्तरों को संरक्षित किया गया, जिससे उपयोगकर्ताओं को ड्राफ्ट को दोबारा खोलने पर उन्हें फिर से शुरू करने की अनुमति मिली।</li>
+</ul>
+<h3>बदला गया</h3>
+<ul>
+<li>नर्ड फ़ॉन्ट प्रतीक प्रीसेट में एकल आइकन दिखाकर /dev/null पर पुनर्निर्देशन के लिए सरलीकृत बैश पूर्वावलोकन।</li>
+</ul>
+<h3>ठीक किया गया</h3>
+<ul>
+<li>डुप्लिकेट की गई पंक्तियों और रिक्त स्क्रीन या स्टेटस लाइनों सहित सिंक्रनाइज़ आउटपुट के बिना टर्मिनलों में स्ट्रीमिंग और स्क्रॉलिंग डिस्प्ले समस्याओं को ठीक किया गया।</li>
+<li>सूची आइटम स्ट्रीम करते समय, बोल्ड टेक्स्ट और हेडिंग फ़ॉर्मेटिंग को संरक्षित करते हुए मार्कडाउन रेंडरिंग को ठीक किया गया।</li>
+<li>लंबे एम्बेडेड बैश तर्कों की निश्चित रैपिंग ताकि इंडेंटेशन और गटर संरेखित रहें।</li>
+<li>एप्लिकेशन शुरू होने के दौरान दर्ज किए गए प्रॉम्प्ट और एंटर प्रेस को ठीक किया गया ताकि वे एंटर को नई लाइन के रूप में छोड़ने के बजाय सामान्य रूप से सबमिट करें।</li>
+<li>पुनर्स्थापित ट्रांस्क्रिप्ट को ठीक किया गया ताकि उपनामित टूल कॉल लाइव टूल कॉल के समान रेंडरिंग का उपयोग करें।</li>
+<li>टैब के साथ डिबगर टूल कार्ड को ठीक किया गया और तर्कों में वर्णों को नियंत्रित किया गया ताकि उनकी प्रदर्शित चौड़ाई सटीक बनी रहे।</li>
+<li>नेस्टेड सामग्री में फिक्स्ड LaTeX स्टाइल, जिसमें बोल्ड और इटैलिक रीसेट, रेडिकल और वैकल्पिक-तर्क स्टाइल, कलर स्कोपिंग और शीर्षकों में इनलाइन गणित शामिल है।</li>
+<li>एएनएसआई टर्मिनलों में इनपुट की प्रतीक्षा करते समय सेटअप विज़ार्ड में अनावश्यक पुन: पेंटिंग को ठीक किया गया।</li>
+<li>Windows ConPTY ईवेंट हैंडलिंग को ठीक कर दिया गया है, इसलिए विलंबित टर्मिनल ईवेंट डेटा अब कंपोज़र में दिखाई नहीं देता है।</li>
+<li>रेक्स टर्मिनलों में ओएससी 8 हाइपरलिंक समर्थन को ठीक किया गया ताकि ट्रांसक्रिप्ट यूआरएल और फ़ाइल पथ कमांड-clickable हों।</li>
+</ul>
+<h2>@ओह-माय-पी/पीआई-यूटिल्स</h2>
+<h3>जोड़ा गया</h3>
+<ul>
+<li><code>$otelEnv</code> और <code>withOmpOtelEnv</code> सहित omp-प्रबंधित <code>.env</code> फ़ाइलों से OpenTelemetry कॉन्फ़िगरेशन को पढ़ने के लिए उपयोगिताएँ जोड़ी गईं।</li>
+<li>सिम्लिंक्ड रूट्स के माध्यम से पथों की जांच करने के लिए फ़ाइल सिस्टम पथ उपयोगिताओं को जोड़ा गया, जिसमें वे पथ भी शामिल हैं जो अभी तक मौजूद नहीं हैं, और निर्देशिका जांच में फ़ाइल सिस्टम त्रुटियों को वैकल्पिक रूप से प्रचारित करने के लिए।</li>
+</ul>
+<h3>ठीक किया गया</h3>
+<ul>
+<li>आराम से JSON पार्सिंग को ठीक किया गया ताकि <code>__proto__</code> को पार्स किए गए ऑब्जेक्ट के प्रोटोटाइप को संशोधित करने के बजाय एक नियमित स्वामित्व वाली संपत्ति के रूप में संरक्षित किया जा सके।</li>
+<li>फिक्स्ड SIGHUP हैंडलिंग इसलिए रुके हुए टर्मिनल सत्र <code>--resume</code> कमांड सहित पुनर्प्राप्ति संकेत प्रदर्शित करते हैं।</li>
+</ul>
+<h2>क्या बदला है</h2>
+<ul>
+<li>फिक्स (कोडिंग-एजेंट): https://github.com/can1357/oh-my-pi/pull/18270 में @matteoantoci द्वारा स्टार्टअप प्रॉम्प्ट चलने पर बूट पर काम करने की रिपोर्ट</li>
+<li>फिक्स (टुई): https://github.com/can1357/oh-my-pi/pull/18275 में @aleister1102 द्वारा नेस्टेड LaTeX शैलियों को संरक्षित करें</li>
+<li>फिक्स (eval): https://github.com/can1357/oh-my-pi/pull/18281 में @aleister1102 द्वारा eval परिणामों में पूर्ण सबएजेंट प्रगति को जारी रखना बंद करें</li>
+<li>करतब (मूल): https://github.com/can1357/oh-my-pi/pull/18319 में @hellopoisonx द्वारा ज़िग सिंटैक्स हाइलाइटिंग जोड़ें</li>
+<li>फिक्स (टीयूआई): https://github.com/can1357/oh-my-pi/pull/18333 में @roboomp द्वारा निष्क्रिय सेटअप दृश्य को फिर से रंगना बंद कर दिया गया</li>
+<li>फिक्स (एसीपी): https://github.com/can1357/oh-my-pi/pull/18342 में @mgarmash द्वारा छिपे हुए बदलावों के बिना देर से पृष्ठभूमि परिणामों को बनाए रखें</li>
+<li>फिक्स (eval): रिपोर्ट करें कि सेल का रनटाइम क्यों रुका, और @sjawhar द्वारा भेजे गए आउटपुट को https://github.com/can1357/oh-my-pi/pull/18373 में रखें</li>
+<li>परीक्षण (एआई, कोडिंग-एजेंट): https://github.com/can1357/oh-my-pi/pull/18376 में @sjawhar द्वारा लीक हुई दो परीक्षण फ़ाइलों की अस्थायी निर्देशिकाओं को हटा दें</li>
+<li>फिक्स (शेल): EXIT ट्रैप के अंदर एक घातक त्रुटि उस स्थिति के साथ बाहर निकलती है जिसके साथ शेल https://github.com/can1357/oh-my-pi/pull/18383 में @sjawhar द्वारा निकल रहा था।</li>
+<li>फिक्स (कोडिंग-एजेंट): https://github.com/can1357/oh-my-pi/pull/18400 में @roboomp द्वारा एमसीपी रोस्टर को नो-ऑप प्रॉम्प्ट के पुनर्निर्माण से बाहर रखा गया</li>
+<li>फिक्स (सत्र): ईवल-स्टेट स्नैपशॉट को जारी रखें, एक इतिहास पुनर्लेखन https://github.com/can1357/oh-my-pi/pull/18414 में @materemias द्वारा जोड़ा गया है</li>
+<li>फिक्स (शेल): एक फोर्कड सबशेल https://github.com/can1357/oh-my-pi/pull/18430 में @sjawhar द्वारा अपने फ़ंक्शन फ्रेम के ऊपर अपना EXIT ट्रैप चलाता है</li>
+<li>फिक्स (कर्सर): भूमि मूल StrReplace और https://github.com/can1357/oh-my-pi/pull/18435 में @KadirBerkpolat1 द्वारा इसके अंतर के साथ एक संपादन कार्ड के रूप में लिखें</li>
+<li>फिक्स (mnemopi): जब उनके स्रोत को https://github.com/can1357/oh-my-pi/pull/18437 में @jasonharrison द्वारा अमान्य कर दिया जाता है तो सारांश को अमान्य कर दें</li>
+<li>फिक्स (ओवीएनएफएस): https://github.com/can1357/oh-my-pi/pull/18448 में @eggpeat द्वारा खोज और हैंडशेक के दौरान खोज की समय सीमा लागू करें</li>
+<li>फिक्स (कोडिंग-एजेंट): https://github.com/can1357/oh-my-pi/pull/18451 में @roboomp द्वारा प्रिंट-मोड सिग्नल निकास पर टूल एंड और स्टडआउट टेल को रखा गया</li>
+<li>फिक्स (बैश): https://github.com/can1357/oh-my-pi/pull/18456 में @eggpeat द्वारा अग्रणी सीडी फहराते समय फाइल सिस्टम रूट को सुरक्षित रखें</li>
+<li>पूर्ण (कार्य): https://github.com/can1357/oh-my-pi/pull/18457 में @गेब्रियल-हिस द्वारा प्रति-रन बेसलाइन के बिना ओवीएनएफएस-पृथक उप-एजेंट प्रारंभ करें</li>
+<li>ठीक करें (संपादित करें): https://github.com/can1357/oh-my-pi/pull/18459 में @eggpeat द्वारा प्रत्येक मरम्मत पुनः प्रयास पर लागत सीमा की जाँच करें</li>
+<li>फिक्स (बर्तन): https://github.com/can1357/oh-my-pi/pull/18460 में @yuzu-octopus द्वारा SIGHUP पर पुनर्प्राप्ति संकेत प्रिंट करें</li>
+<li>फिक्स (कैटलॉग): https://github.com/can1357/oh-my-pi/pull/18462 में @yuzu-octopus द्वारा 0309 जेनरेशन कार्ड पर मूल्य ग्रोक-4.20 बीटा-नवीनतम उपनाम</li>
+<li>फिक्स (टुई): माउस कैप्चर का दावा करना बंद करें, https://github.com/can1357/oh-my-pi/pull/18463 में @yuzu-octopus द्वारा Shift + व्हील स्क्रॉलिंग जारी रहती है</li>
+<li>फिक्स (टुई): https://github.com/can1357/oh-my-pi/pull/18465 में @NetVar1337 द्वारा इसके टर्मिनेटर तक रिलेड Win32 OSC/DCS/APC स्ट्रिंग को दबाए रखें</li>
+<li>करतब (टुई): https://github.com/can1357/oh-my-pi/pull/18467 में @yuzu-octopus द्वारा Rex में सक्षम OSC 8 हाइपरलिंक</li>
+<li>फिक्स (एमसीपी): https://github.com/can1357/oh-my-pi/pull/18473 में @tatus9 द्वारा प्रॉम्प्ट के घोषित तर्कों पर स्थितीय टोकन मैप करें</li>
+<li>फिक्स (कोडिंग-एजेंट): https://github.com/can1357/oh-my-pi/pull/18477 में @roboomp द्वारा दोबारा चलाए गए सोच के लिए शेक क्रेडिट को सही किया गया</li>
+<li>ठीक करें (हिलाएँ): यह सोचकर श्रेय देना और पुनः लिखना बंद करें कि मूल प्रतिक्रियाएँ https://github.com/can1357/oh-my-pi/pull/18478 में @Krontx द्वारा तार पर चलती रहती हैं।</li>
+<li>फिक्स (एक्सटेंशन): https://github.com/can1357/oh-my-pi/pull/17681 में @roboomp द्वारा उत्सर्जन क्रम में प्रत्येक एक्सटेंशन के लिए उत्सर्जित इवेंट वितरित किए गए</li>
+<li>फिक्स (कोडिंग-एजेंट): https://github.com/can1357/oh-my-pi/pull/17682 में @roboomp द्वारा गिराए गए एक्सटेंशन उपयोगकर्ता संकेतों की सूचना दी गई</li>
+<li>फिक्स (लॉन्च): https://github.com/can1357/oh-my-pi/pull/17690 में @roboomp द्वारा डेमॉन निकास प्रकाशन की प्रतीक्षा की गई</li>
+<li>फिक्स (लॉन्च): https://github.com/can1357/oh-my-pi/pull/17691 में @roboomp द्वारा पुनः प्रयास किया गया क्षणिक विंडोज़ डेमॉन मेटाडेटा नाम</li>
+<li>फिक्स (एआई): https://github.com/can1357/oh-my-pi/pull/17693 में @roboomp द्वारा पुराने सिबलिंग 401 के बाद कोटा रीसेट को सुरक्षित रखें</li>
+<li>फिक्स (परीक्षण): https://github.com/can1357/oh-my-pi/pull/17694 में @roboomp द्वारा इंटरैक्टिव होस्ट और टेक्स्ट भविष्यवाणी स्थिति को अलग करें</li>
+<li>फिक्स (एआई): https://github.com/can1357/oh-my-pi/pull/17703 में @Lynricsy द्वारा छवि के रूप में एकाधिक OpenAI छवि संपादन इनपुट भेजें</li>
+<li>फिक्स (एलएसपी): सूचीबद्ध और लागू स्रोत कोड क्रियाएं जैसे https://github.com/can1357/oh-my-pi/pull/17720 में @roboomp द्वारा आयात व्यवस्थित करें</li>
+<li>फिक्स (कोडिंग-एजेंट): https://github.com/can1357/oh-my-pi/pull/17738 में @roboomp द्वारा /एक्सटेंशन में सूचीबद्ध कॉन्फ़िगर और प्लगइन एक्सटेंशन मॉड्यूल</li>
+<li>फिक्स (कर्सर): https://github.com/can1357/oh-my-pi/pull/17743 में @वाइजहेड द्वारा xd:// डिवाइस यूआरएल पर :raw को बाध्य न करें</li>
+<li>फिक्स (एजेंट, कोडिंग-एजेंट): https://github.com/can1357/oh-my-pi/pull/17747 में @will-bogusz द्वारा मॉडल स्विच के बाद OpenAI रिमोट कॉम्पैक्शन के पीछे का इतिहास पढ़ें</li>
+<li>फिक्स (एआई): जब उपयोगकर्ता संदेश https://github.com/can1357/oh-my-pi/pull/17791 में @aramalipoor द्वारा इसका अनुसरण करते हैं तो अस्वीकृत नवीनतम मोड़ को ठीक करें</li>
+<li>कोर(निक्स): https://github.com/can1357/oh-my-pi/pull/17798 में @kevinpita द्वारा अस्वीकृत stdenv.isLinux को छोड़ने के लिए बम्प निक्स-बन</li>
+<li>फिक्स (एमसीपी): https://github.com/can1357/oh-my-pi/pull/17807 में @roboomp द्वारा HTTP ट्रांसपोर्ट पर सम्मानित एजेंट सीए बंडल</li>
+<li>फिक्स (टीयूआई): https://github.com/can1357/oh-my-pi/pull/17823 में @roboomp द्वारा स्टार्टअप के दौरान टाइप या लिखे गए सबमिट किए गए संकेत</li>
+<li>फिक्स (बर्तन): https://github.com/can1357/oh-my-pi/pull/17829 में @xiong-wei1 द्वारा आरामदायक JSON पार्सिंग में <strong>proto</strong> को अपनी संपत्ति के रूप में रखें</li>
+<li>फिक्स (कोडिंग-एजेंट): https://github.com/can1357/oh-my-pi/pull/17834 में @STRML द्वारा ऑटो-लर्न कैप्चर टर्न में प्राथमिक प्रदाता-संदर्भ परिवर्तन चलाएं</li>
+<li>फिक्स (कोडिंग-एजेंट): https://github.com/can1357/oh-my-pi/pull/17838 में @STRML द्वारा सिस्टम प्रॉम्प्ट के पुनर्निर्माण के बजाय ट्रांसक्रिप्ट में एक कौशल ऑटो-लर्न लिखने की घोषणा करें</li>
+<li>फिक्स (टीयूआई): https://github.com/can1357/oh-my-pi/pull/17846 में @roboomp द्वारा बीटीडब्ल्यू इतिहास के बाद अनुमोदन फोकस बहाल किया गया</li>
+<li>फिक्स (एआई): कोडेक्स नेमस्पेस्ड टूल को https://github.com/can1357/oh-my-pi/pull/17863 में @codyw912 द्वारा ऑथ गेटवे के माध्यम से रखें</li>
+<li>फिक्स (ब्राउज़र): रिले टैब के डाउनलोड की रिपोर्ट करें जहां क्रोम ने उन्हें https://github.com/can1357/oh-my-pi/pull/17893 में @will-bogusz द्वारा सहेजा था</li>
+<li>फिक्स (कोडिंग-एजेंट): https://github.com/can1357/oh-my-pi/pull/17895 में @will-bogusz द्वारा भूमिका/चयनकर्ताओं के साथ नामित अनुभाग और अन्य अंतर्निहित भूमिकाएं ढूंढें</li>
+<li>फिक्स (आईएसओ): बाउंडेड आरकॉपी गिट कॉल ताकि आइसोलेशन सेटअप https://github.com/can1357/oh-my-pi/pull/17902 में @roboomp द्वारा हैंग न हो सके</li>
+<li>फिक्स (कोडिंग-एजेंट): स्टॉप यूआरएल https://github.com/can1357/oh-my-pi/pull/17904 में @will-bogusz द्वारा सामग्री के रूप में लौटने वाले बॉट ब्लॉक पृष्ठों को पढ़ता है</li>
+<li>फिक्स (कोडिंग-एजेंट): https://github.com/can1357/oh-my-pi/pull/17940 में @will-bogusz द्वारा ब्राउज़र एजेंटों को लिनक्स X11 पर अपने ऐप के सामने क्रोम खींचने से रोकें</li>
+<li>फिक्स (बिल्टिन): https://github.com/can1357/oh-my-pi/pull/17951 में @roboomp द्वारा पहले आउटपुट से पहले रद्द किए गए jq मूल्यांकन को रोकें</li>
+<li>फिक्स (कोडिंग-एजेंट): https://github.com/can1357/oh-my-pi/pull/17969 में @Delije4 द्वारा ट्रिगर किए गए कस्टम संदेशों द्वारा शुरू किए गए टर्न तैयार करें</li>
+<li>फिक्स (एआई): जेमिनी MALFORMED_RESPONSE को https://github.com/can1357/oh-my-pi/pull/17976 में @breakwaterlabs द्वारा एक क्षणिक त्रुटि स्टॉप के रूप में मानें</li>
+<li>फिक्स (कोडिंग-एजेंट): स्कोप्ड मॉडल लॉगआउट के बाद फिर से हल होते हैं, मॉडल-हब रिफ्रेश और https://github.com/can1357/oh-my-pi/pull/17981 में @breakwaterlabs द्वारा RPC लॉगिन</li>
+<li>फिक्स (मार्केटप्लेस): https://github.com/can1357/oh-my-pi/pull/17982 में @breakwaterlabs द्वारा प्लगइनरूट के तहत नंगे नाम वाले प्लगइन स्रोतों को हल करें</li>
+<li>फिक्स (कोडिंग-एजेंट): https://github.com/can1357/oh-my-pi/pull/17986 में @breakwaterlabs द्वारा mnemopi.dbPath में ~ का विस्तार करें</li>
+<li>फिक्स (कोडिंग-एजेंट): https://github.com/can1357/oh-my-pi/pull/17991 में @sjawhar द्वारा प्रति-कॉल संदेशों पर दिनांक/सीडब्ल्यूडी अनुस्मारक बंद रखें</li>
+<li>फिक्स (एक्सटेंशन): https://github.com/can1357/oh-my-pi/pull/17994 में @gudkovWay द्वारा स्टैंडअलोन बिल्ड में बंडल उपयोगिता उपपथ</li>
+<li>फिक्स (टुई): https://github.com/can1357/oh-my-pi/pull/17995 में @ReKon64 द्वारा कैनोनिकल रेंडरर के माध्यम से पुनर्निर्मित टूल कॉल प्रस्तुत करें</li>
+<li>फिक्स (कोडिंग-एजेंट): https://github.com/can1357/oh-my-pi/pull/18000 में @ReKon64 द्वारा HUD जॉब्स विजेट्स में वॉल-क्लॉक-व्युत्पन्न हेडलाइंस का पालन करें</li>
+<li>फिक्स (कैटलॉग): मिस्ट्रल उपनाम आईडी को बंडल किए गए मॉडल में मैप करें जिसे वे https://github.com/can1357/oh-my-pi/pull/18010 में @revofusion द्वारा उपनाम देते हैं</li>
+<li>फिक्स (संघनन): https://github.com/can1357/oh-my-pi/pull/18036 में @roboomp द्वारा प्रति-अनुरोध गेटवे हेडर का समाधान किया गया</li>
+<li>फिक्स (शेल): https://github.com/can1357/oh-my-pi/pull/18042 में @jchanghong023 द्वारा लॉजिकल सीडी के दौरान विंडोज रूट्स को संरक्षित करें</li>
+<li>फिक्स (कोडिंग-एजेंट): जब एजेंट https://github.com/can1357/oh-my-pi/pull/18045 में @roboomp द्वारा पार्क किए जाते हैं तो नींद जारी रहती है</li>
+<li>फिक्स (सत्र): https://github.com/can1357/oh-my-pi/pull/18051 में @sjawhar द्वारा एक के बाद एक ओवरलैपिंग सत्र ट्रांज़िशन चलाएं</li>
+<li>फिक्स (सेटिंग्स): https://github.com/can1357/oh-my-pi/pull/18054 में @roboomp द्वारा प्रोजेक्ट सेटिंग्स लेयर से अक्षम प्रदाताओं को हटा दिया गया</li>
+<li>परीक्षण (शेल): पहचान के आधार पर रुके हुए चरणों का निरीक्षण करें, https://github.com/can1357/oh-my-pi/pull/18072 में @sjawhar द्वारा प्रक्रिया-तालिका स्कैन का नहीं</li>
+<li>फिक्स (टीयूआई): https://github.com/can1357/oh-my-pi/pull/18075 में @roboomp द्वारा रेंडर किए गए पैरेंट को आईआरसी कार्ड के रूप में चलाया जाता है</li>
+<li>फिक्स (सुरक्षा): https://github.com/can1357/oh-my-pi/pull/18085 में @roboomp द्वारा संसाधन पृष्ठों में सत्यापन ढूँढना दिखाया गया</li>
+<li>फिक्स (शेल): एक डिस्क्रिप्टर स्क्रिप्ट को https://github.com/can1357/oh-my-pi/pull/18089 में @sjawhar द्वारा बाहरी कमांड में बंद रखें</li>
+<li>फिक्स (एलएसपी): https://github.com/can1357/oh-my-pi/pull/18117 में @harshaygadekar द्वारा डुअल-मोड सर्वर (#17657) के लिए पुश और पुल डायग्नोस्टिक्स को मर्ज करें</li>
+<li>फिक्स (कौशल): https://github.com/can1357/oh-my-pi/pull/18167 में @will-bogusz द्वारा कौशल://नाम द्वारा सत्र शुरू होने के बाद बनाए गए कौशल को ढूंढें</li>
+<li>फिक्स (रोबोम्प): https://github.com/can1357/oh-my-pi/pull/18170 में @djdembeck द्वारा पुल रेफरी गायब होने पर पीआर हेड ब्रांच प्राप्त करें</li>
+<li>फिक्स (टीयूआई): जब इसके संपादक को https://github.com/can1357/oh-my-pi/pull/18214 में @roboomp द्वारा रद्द कर दिया जाता है तो आस्क डायलॉग के अन्य ड्राफ्ट को रखा जाता है</li>
+<li>फिक्स (मूल): https://github.com/can1357/oh-my-pi/pull/18220 में @will-bogusz द्वारा सफलता की रिपोर्ट करने से पहले लिखे गए AT-SPI टेक्स्ट को वापस पढ़ें</li>
+<li>फिक्स (कोडिंग-एजेंट): https://github.com/can1357/oh-my-pi/pull/18223 में @will-bogusz द्वारा देर से टूल अस्वीकृति के बाद ईवल स्थिति को संरक्षित करें</li>
+<li>फिक्स (एलएसपी): https://github.com/can1357/oh-my-pi/pull/18254 में @एलेक्स-वेंग द्वारा पुनः लोड करने पर एक सुपरसीडेड साझा सर्वर को रोकें</li>
+<li>फिक्स (वेब-सर्च): https://github.com/can1357/oh-my-pi/pull/17677 में @roboomp द्वारा कैप xai होस्ट की गई खोज बदल जाती है</li>
+<li>फिक्स (कोडिंग-एजेंट): OMP की अपनी .env फ़ाइलों से OTEL_* को https://github.com/can1357/oh-my-pi/pull/17685 में @Flare576 द्वारा चाइल्ड प्रोसेस से बाहर रखें</li>
+<li>फिक्स (सत्र): https://github.com/can1357/oh-my-pi/pull/16500 में @roboomp द्वारा बड़ी प्रविष्टियों के बाद पुनर्स्थापित पिकर पूर्वावलोकन</li>
+<li>फिक्स (निक्स): नाइटली 2026-11-08 को ठीक करने के लिए बम्प rust-ओवरले https://github.com/can1357/oh-my-pi/pull/18506 में @n3oney द्वारा उपलब्ध नहीं है</li>
+<li>फिक्स (पीआई-शेल): https://github.com/can1357/oh-my-pi/pull/18517 में @H4vC द्वारा होस्ट कंसोल से विंडोज एक्सटर्नल को अलग करें</li>
+</ul>
+<h2>नए योगदानकर्ता</h2>
+<ul>
+<li>@matteoantoci ने https://github.com/can1357/oh-my-pi/pull/18270 में अपना पहला योगदान दिया</li>
+<li>@hellopoisonx ने https://github.com/can1357/oh-my-pi/pull/18319 में अपना पहला योगदान दिया</li>
+<li>@गेब्रियल-हिस ने https://github.com/can1357/oh-my-pi/pull/18457 में अपना पहला योगदान दिया</li>
+<li>@tatus9 ने https://github.com/can1357/oh-my-pi/pull/18473 में अपना पहला योगदान दिया</li>
+<li>@वाइजहेड ने https://github.com/can1357/oh-my-pi/pull/17743 में अपना पहला योगदान दिया</li>
+<li>@kevinpita ने https://github.com/can1357/oh-my-pi/pull/17798 में अपना पहला योगदान दिया</li>
+<li>@xiong-wei1 ने https://github.com/can1357/oh-my-pi/pull/17829 में अपना पहला योगदान दिया</li>
+<li>@gudkovWay ने https://github.com/can1357/oh-my-pi/pull/17994 में अपना पहला योगदान दिया</li>
+<li>@ReKon64 ने https://github.com/can1357/oh-my-pi/pull/17995 में अपना पहला योगदान दिया</li>
+<li>@Flare576 ने https://github.com/can1357/oh-my-pi/pull/17685 में अपना पहला योगदान दिया
+<strong>पूर्ण Changelog</strong>: https://github.com/can1357/oh-my-pi/compare/v18.18.1...v18.18.2</li>
+</ul>
+<hr />
+<blockquote>
+<p><strong>स्रोत</strong> <a href="https://github.com/can1357/oh-my-pi">can1357/oh-my-pi</a> · <code>v18.18.2</code> · 2026-11-08 · <a href="https://github.com/can1357/oh-my-pi/releases/tag/v18.18.2">अपस्ट्रीम रिलीज</a>
+<em>अनुक्रमण के लिए शब्दशः प्रतिबिंबित। सभी अधिकार अपस्ट्रीम प्रोजेक्ट के हैं।</em></p>
+</blockquote></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release note अपस्ट्रीम प्रोजेक्ट से आते हैं और नीचे पूरी तरह रखे जाते हैं। इस पृष्ठ पर अपग्रेड निर्णय, आरेख और विश्लेषण STAGS द्वारा लिखे गए हैं। कॉपीराइट अपस्ट्रीम लेखकों के पास रहता है। </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/oh-my-pi/18.18.3"> <span class="k">← अगला</span> <span class="t">v18.18.3</span> </a> <a href="/releases/oh-my-pi/18.18.1"> <span class="k">पहले का →</span> <span class="t">v18.18.1</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/can1357/oh-my-pi/releases/tag/v18.18.2" target="_blank" rel="noopener"> <span>GitHub पर मूल</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/can1357/oh-my-pi" target="_blank" rel="noopener"> <span>can1357/oh-my-pi</span> <span class="d">↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">इस पेज पर</summary> <nav> <a href="#" class>@ओह-माय-पी/पीआई-एजेंट-कोर</a><a href="#" class="lv3">जोड़ा गया</a><a href="#" class="lv3">ठीक किया गया</a><a href="#" class>@ओह-माय-पी/पी-ऐ</a><a href="#" class="lv3">जोड़ा गया</a><a href="#" class="lv3">ठीक किया गया</a><a href="#" class>@ओह-माय-पी/ब्राउज़र-रिले</a><a href="#" class="lv3">जोड़ा गया</a><a href="#" class>@ओह-माय-पी/पीआई-कैटलॉग</a><a href="#" class="lv3">ठीक किया गया</a><a href="#" class>@ओह-माय-पी/पीआई-कोडिंग-एजेंट</a><a href="#" class="lv3">परिवर्तन तोड़ना</a><a href="#" class="lv3">जोड़ा गया</a><a href="#" class="lv3">बदला गया</a><a href="#" class="lv3">ठीक किया गया</a><a href="#" class>@ओह-माय-पी/पी-मनेमोपी</a><a href="#" class="lv3">ठीक किया गया</a><a href="#" class>@ओह-माय-पी/पी-नेटिव्स</a><a href="#" class="lv3">जोड़ा गया</a><a href="#" class="lv3">ठीक किया गया</a><a href="#" class>@ओह-माय-पी/ओएमपी-आँकड़े</a><a href="#" class="lv3">ठीक किया गया</a><a href="#" class>@ओह-माय-पी/पी-टुई</a><a href="#" class="lv3">जोड़ा गया</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">संस्करण इतिहास</summary> <ul class="rail-list"> <li> <a href="/releases/oh-my-pi/19.1.1"> <span class="v">v19.1.1</span> <span class="d">26-11-23</span> </a> </li><li> <a href="/releases/oh-my-pi/19.1.0"> <span class="v">v19.1.0</span> <span class="d">26-11-21</span> </a> </li><li> <a href="/releases/oh-my-pi/19.0.1"> <span class="v">v19.0.1</span> <span class="d">26-11-19</span> </a> </li><li> <a href="/releases/oh-my-pi/19.0.0"> <span class="v">v19.0.0</span> <span class="d">26-11-19</span> </a> </li><li> <a href="/releases/oh-my-pi/18.22.2"> <span class="v">v18.22.2</span> <span class="d">26-11-18</span> </a> </li><li> <a href="/releases/oh-my-pi/18.22.1"> <span class="v">v18.22.1</span> <span class="d">26-11-17</span> </a> </li><li> <a href="/releases/oh-my-pi/18.22.0"> <span class="v">v18.22.0</span> <span class="d">26-11-16</span> </a> </li><li> <a href="/releases/oh-my-pi/18.21.0"> <span class="v">v18.21.0</span> <span class="d">26-11-16</span> </a> </li> </ul> <a href="/hi/releases/oh-my-pi" class="mono rail-all"> सभी 40 देखें →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/hi/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>ओपन-सोर्स रिलीज़ इंटेलिजेंस, दैनिक प्रकाशित।</p> </div> <div class="footer-col"> <h3>रास्ता</h3> <ul> <li><a href="/hi/releases">विज्ञप्ति</a></li> <li><a href="/hi/projects">परियोजनाओं</a></li> <li><a href="/hi/releases.xml">आरएसएस फीड</a></li> </ul> </div> <div class="footer-col"> <h3>पुरालेख</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">चीनी पुरालेख</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">तकनीकी नोट्स</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>मेटा</h3> <ul> <li><a href="/privacy">गोपनीयता नीति</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release notes उनकी अपस्ट्रीम परियोजनाओं से संबंधित हैं।</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="खोज विज्ञप्ति"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="रिलीज़, प्रोजेक्ट, संस्करण खोजें..." autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

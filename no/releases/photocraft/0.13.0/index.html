@@ -1,0 +1,520 @@
+<!DOCTYPE html><html lang="no" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>photocraft v0.13.0 — STAGS NextStack</title><meta name="description" content="Fix lag when dragging a floating selection with the Move tool · Open GIMP XCF files: layers, groups, masks, blend modes, channels and selection · Layers Panel: flyout, options and thumbnail sizes (part 1/3)"><meta name="keywords" content="åpen kildekode release notes, release tracker, changelog aggregator, breaking change, deprecation tracker, Kafka releases, Spring Boot releases, Kubernetes releases"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/no/releases/photocraft/0.13.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/no/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="photocraft v0.13.0 — STAGS NextStack"><meta property="og:description" content="Fix lag when dragging a floating selection with the Move tool · Open GIMP XCF files: layers, groups, masks, blend modes, channels and selection · Layers Panel: flyout, options and thumbnail sizes (part 1/3)"><meta property="og:url" content="https://www.stags.cn/no/releases/photocraft/0.13.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="no"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"no","description":"STAGS indekserer release note-er fra infrastruktur- og AI-prosjekter – brytende endringer, avskrivninger og migreringer – i én engelsk-første feed.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/no/releases/photocraft/0.13.0/#article","headline":"photocraft v0.13.0 release notes","datePublished":"2026-10-22","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/storytold/photocraft"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">Gå til innhold</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/no/" class="brand" aria-label="STAGS NextStack — Åpen kildekode utgivelsesinformasjon"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/no/releases">Utgivelser</a><a href="/no/projects">Prosjekter</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/no/releases" class="navmenu-item">Utgivelser</a><a href="/no/projects" class="navmenu-item">Prosjekter</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Søk etter utgivelser"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Search</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Språk"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">NO</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Språk"> <p class="langmenu-head">Språk</p> <a class="langmenu-item" href="/releases/photocraft/0.13.0/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/photocraft/photocraft_v0.13.0" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/photocraft/0.13.0/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/photocraft/0.13.0/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/photocraft/0.13.0/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/photocraft/0.13.0/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/photocraft/0.13.0/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/photocraft/0.13.0/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/photocraft/0.13.0/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/photocraft/0.13.0/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/photocraft/0.13.0/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/photocraft/0.13.0/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/photocraft/0.13.0/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/photocraft/0.13.0/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/photocraft/0.13.0/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/photocraft/0.13.0/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/photocraft/0.13.0/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/photocraft/0.13.0/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/photocraft/0.13.0/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/photocraft/0.13.0/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/photocraft/0.13.0/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/photocraft/0.13.0/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/photocraft/0.13.0/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/photocraft/0.13.0/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/photocraft/0.13.0/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/photocraft/0.13.0/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/photocraft/0.13.0/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/photocraft/0.13.0/" hreflang="no" lang="no" aria-current="true" data-on="true"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/photocraft/0.13.0/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/photocraft/0.13.0/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/photocraft/0.13.0/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/photocraft/0.13.0/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/photocraft/0.13.0/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/photocraft/0.13.0/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/photocraft/0.13.0/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/no/">He</a> <span class="sep">/</span> <a href="/no/releases">Utgivelser</a> <span class="sep">/</span> <a href="/no/releases/photocraft">photocraft</a> </nav> <h1 class="detail-title"> <span class="p">photocraft</span> v0.13.0 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">Redaksjonell</span>  <span class="sep" aria-hidden="true"></span> <span>6158 ord · 28 min lest</span>  <span class="by-mode mode-mirror">Ordrett speil</span> </div> <div class="detail-meta"> <span class="chip chip--minor">me</span> <span><span class="k">Publisert</span>Oct 22, 2026</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/storytold/photocraft" target="_blank" rel="noopener"> <span class="k">Kilde</span>storytold/photocraft </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/photocraft/0.13.0/"> Engelsk original </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/no/releases/photocraft/0.13.0/">Kopier lenken</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">Denne siden er maskinoversatt. Den engelske originalteksten er referansen.</p>      <section data-strength="weak" class="prose analysis-body"><h1>fotohåndverk v0.13.0</h1>
+<blockquote>
+<p>[!MERK]
+<strong>FreeBSD aarch64 er utelatt fra denne utgivelsen.</strong> Vi måtte kutte utgivelser, og vi kan ikke bygge dette målet innenfor 5-timers CI-grensen for noen av Craft-appene, så vi dropper det foreløpig. Dette er en kjent blokkering, flagget for en fremtidig løsning i storytold/craft-common-actions#39. FreeBSD x86_64 og alle andre plattformer er inkludert.</p>
+</blockquote>
+<h2>Hva er endret</h2>
+<ul>
+<li>Rett opp etterslep når du drar et flytende utvalg med Move-verktøyet av @robertoffmoura i https://github.com/storytold/photocraft/pull/6318</li>
+<li>Åpne GIMP XCF-filer: lag, grupper, masker, blandingsmoduser, kanaler og utvalg av @diegochagas i https://github.com/storytold/photocraft/pull/2945</li>
+<li>Lagpanel: uttrekk, alternativer og miniatyrbildestørrelser (del 1/3) av @abc2cb i https://github.com/storytold/photocraft/pull/3289</li>
+<li>Lagpanel: Smart Filters-masken følger miniatyrbildestørrelsen, underradene forblir kompakte (del 2/3) av @abc2cb i https://github.com/storytold/photocraft/pull/3974</li>
+<li>Fyll lag: match masker i opprettelse og forhåndsvisning av mønsterfyll (del 3/3) av @abc2cb i https://github.com/storytold/photocraft/pull/3975</li>
+<li>Integrasjonsbatch: #8229, Davids oppfølginger og 85 FredApps-godkjente PR-er på main av @aiongg i https://github.com/storytold/photocraft/pull/8355</li>
+<li>Vanishing Point: perspektiv kloneprøver uten tildeling per piksel (#7491) av @jlange91 i https://github.com/storytold/photocraft/pull/7772</li>
+<li>Handlinger: trinnet til et bakgrunnsfilter registreres kun av opptaket det startet i (#7289) av @Korg1ch i https://github.com/storytold/photocraft/pull/7784</li>
+<li>Camera raw: en utviklet rå beholder sin EXIF (RW2 inkludert), så filinformasjon viser kameradataene (#6957) av @Korg1ch i https://github.com/storytold/photocraft/pull/7791</li>
+<li>Forskyv på et smart objekt: kartet er innebygd i smartfilteret, så det forskyves (#7423) av @Korg1ch i https://github.com/storytold/photocraft/pull/7799</li>
+<li>feat(ui): inntastingsfelt for søkeskrift som er klebrig på rulle (#7792) av @peppepol i https://github.com/storytold/photocraft/pull/7821</li>
+<li>Free Transform: et resultat over pikselgrensen sier det, ikke &quot;ikke nok minne&quot; (#7807) av @odgrim i https://github.com/storytold/photocraft/pull/7837</li>
+<li>Gratis transformasjon: et resultat kan ta det minnebruken tillater, ikke 2^30 px (#7807) av @odgrim i https://github.com/storytold/photocraft/pull/7838</li>
+<li>Skaler lageffektstøy etter dekning slik at den følger gløden av @Silvertree2010 i https://github.com/storytold/photocraft/pull/7846</li>
+<li>Snarveier: Ctrl+F4 lukker dokumentet ved siden av Ctrl+W (Windows/Linux) av @bommerts i https://github.com/storytold/photocraft/pull/7870</li>
+<li>Lås skiver: Slice Select kan ikke velge en låst skive, og begge skiveverktøyene sier hvorfor (#7865) av @Korg1ch i https://github.com/storytold/photocraft/pull/7898</li>
+<li>Slice Select: den valgte skivens håndtak endre størrelsen på den (#7863) av @Korg1ch i https://github.com/storytold/photocraft/pull/7902</li>
+<li>Filtergalleri › Halvtonemønster: en tonebevarende skjerm på 45° av @andeecollard i https://github.com/storytold/photocraft/pull/7904</li>
+<li>Smart Blur: 3.5× raskere ved radius 12 med identisk utgang (#7921) av @wanikhawar i https://github.com/storytold/photocraft/pull/7924</li>
+<li>Markeringstelt med fast størrelse: Bredde og høyde i alle lengdeenheter (#7910) av @Korg1ch i https://github.com/storytold/photocraft/pull/7928</li>
+<li>Lystemaer skisserer skyveknappen (UI-217-11, #7927) av @Korg1ch i https://github.com/storytold/photocraft/pull/7941</li>
+<li>Notatverktøy: et valgt notat viser forfatteren og fargen i alternativlinjen (#7940) av @Korg1ch i https://github.com/storytold/photocraft/pull/7951</li>
+<li>Handlinger: Emboss lagrer til og laster fra .atn som Photoshops Embs-trinn (#7946) av @Korg1ch i https://github.com/storytold/photocraft/pull/7959</li>
+<li>Fiks filinformasjon som viser 1/1 s for eksponeringer i underkant av ett sekund av @Silvertree2010 i https://github.com/storytold/photocraft/pull/7963</li>
+<li>Slice Select får sitt eget ikon: Slice-kniven med en peker (#7859) av @Korg1ch i https://github.com/storytold/photocraft/pull/7966</li>
+<li>perf(raster): grenser for innhold av fliser sammenligne rader i blokker (P32, #211) av @xsvm i https://github.com/storytold/photocraft/pull/7980</li>
+<li>Windows på ARM: automatisk velger DirectX 12 for Qualcomm-grafikk (#7537) av @Higgs32584 i https://github.com/storytold/photocraft/pull/8004</li>
+<li>Åpne: en fil uten type venter aldri på skriftskanning (#7332) av @Higgs32584 i https://github.com/storytold/photocraft/pull/8005</li>
+<li>automatisering: edit.installedProfiles er ingen vertsbanekommando av @Elvis33LE i https://github.com/storytold/photocraft/pull/8009</li>
+<li>fix (flytende): hold frosne piksler stabile nær maskegrenser (#7989) av @Sir-Starch i https://github.com/storytold/photocraft/pull/8012</li>
+<li>Kodeker: Rett opp ødelagte CMYK JPEG-eksporter (#8008) av @Sir-Starch i https://github.com/storytold/photocraft/pull/8042</li>
+<li>Blyant: juster 1 px click snapping med line walker (#4895) av @Sir-Starch i https://github.com/storytold/photocraft/pull/8053</li>
+<li>fix(psd): pad Gradient Map-blokker (#8070) av @Sir-Starch i https://github.com/storytold/photocraft/pull/8081</li>
+<li>CodeRabbit-oppfølginger for #8095 batch av @davidmann4 i https://github.com/storytold/photocraft/pull/8096</li>
+<li>PSD-lagsammensetninger: en oppføring uten aktivering arver den forrige synligheten, som i Photoshop (#8093) av @Korg1ch i https://github.com/storytold/photocraft/pull/8098</li>
+<li>Integrasjonsbatch: 8 PR-er på main av @davidmann4 i https://github.com/storytold/photocraft/pull/8229</li>
+<li>Content-Aware Move: live forhåndsvisning for store utvalg (TOOL-213-4, #6680) av @davidmann4 i https://github.com/storytold/photocraft/pull/6681</li>
+<li>Handlinger som starter med Fjern markering, spilles av når ingenting er valgt av @Higgs32584 i https://github.com/storytold/photocraft/pull/6801</li>
+<li>Et lag som ikke passer i GPU-minnet bryter ikke lenger GPU-tegningen: eldre sider frigjøres og laget prøves på nytt av @Higgs32584 i https://github.com/storytold/photocraft/pull/6813</li>
+<li>HEIF: respekter nclx-fargebeskrivelsen; HLG/PQ HEIC-er åpner som lineære BT.2020 32-biters (#6752) av @Higgs32584 i https://github.com/storytold/photocraft/pull/6873</li>
+<li>test(ui): en verktøylinje click uten tidligere hover velger verktøyet (del av #2603) av @Higgs32584 i https://github.com/storytold/photocraft/pull/6907</li>
+<li>Bakgrunnstegning: behold de siste ferdige komposittene, slik at en solo-gjenopprettingsopplasting i stedet for å rekompositere (del av #6528) av @Higgs32584 i https://github.com/storytold/photocraft/pull/6908</li>
+<li>Web: ett trykk per trykk, slik at menyene åpnes igjen ved berøring (#2095) av @Higgs32584 i https://github.com/storytold/photocraft/pull/6910</li>
+<li>Snarveier: egendefinerte bindinger på PageUp/PageDown (og andre flerordsnøkler) utløses igjen (#6827) av @00xJS i https://github.com/storytold/photocraft/pull/6912</li>
+<li>Valg merker ikke et dokument endret (#6865) av @Higgs32584 i https://github.com/storytold/photocraft/pull/6919</li>
+<li>Handlinger: ta opp Fil › Eksporter › Eksporter som og spill den på nytt med innstillingene (#7207) av @Korg1ch i https://github.com/storytold/photocraft/pull/7219</li>
+<li>Børster: mapper med søketreff kan skjules mens du søker med @nrq6993-a11y i https://github.com/storytold/photocraft/pull/7270</li>
+<li>macOS: behold pakkens Dock-ikon etter at vinduet åpnes av @nrq6993-a11y i https://github.com/storytold/photocraft/pull/7271</li>
+<li>Tastatursnarveier: Shift tas opp når du fanger en snarvei av @nrq6993-a11y i https://github.com/storytold/photocraft/pull/7303</li>
+<li>Freeform Pen: ⇧ begrenser frihåndsslag til rette 45° linjer av @nrq6993-a11y i https://github.com/storytold/photocraft/pull/7304</li>
+<li>Fargepanel: RGB-glidemodus (#7172) av @nrq6993-a11y i https://github.com/storytold/photocraft/pull/7317</li>
+<li>test(motor): få definer-børstemasketildelingen til å mislykkes alene (feil-etter-en) (#212) av @wwewtech i https://github.com/storytold/photocraft/pull/7353</li>
+<li>Content-Aware Fill arbeidsområde: et slettet samplingområde forhåndsvises som en feil, og en mislykket OK holder det åpent (#7384) av @Korg1ch i https://github.com/storytold/photocraft/pull/7385</li>
+<li>fix(atn): et forhåndsinnstilt bildefiltertrinn eksporterer den oppløste fargen (#7235) av @wwewtech i https://github.com/storytold/photocraft/pull/7389</li>
+<li>Auto-blend lag: gjør bakgrunnen til et lag før du maskerer den av @Higgs32584 i https://github.com/storytold/photocraft/pull/7397</li>
+<li>Menylinje: Alt holdt gjennom en snarvei tar ikke lenger tastaturet, så Enter kommer til dialogen (#7481) av @Korg1ch i https://github.com/storytold/photocraft/pull/7572</li>
+<li>Forhåndsinnstillinger: en Eksporter som forhåndsinnstilling overlever et skadet søskensett (test for #6906) av @00xJS i https://github.com/storytold/photocraft/pull/7576</li>
+<li>Bevar lagrede PCraft-forhåndsvisninger når manifesterstatning mislykkes av @jonathanwxh-cell i https://github.com/storytold/photocraft/pull/7580</li>
+<li>Handlinger: stopp når et Lagre-trinns dokument lukkes av et Lagre dokument-skript (#7367) av @Higgs32584 i https://github.com/storytold/photocraft/pull/7587</li>
+<li>Verktøylinje: fargebrikker forblir sentrert når verktøyene ruller (#7316) av @hectorviov i https://github.com/storytold/photocraft/pull/7595</li>
+<li>Studio: det flytende egenskapskortet har fanen Justeringer (#7265) av @HEOJUNFO i https://github.com/storytold/photocraft/pull/7617</li>
+<li>Flatpak: en annen lansering leverer filene sine til den kjørende PhotoCraft over en Unix-kontakt (#1540) av @diegochagas i https://github.com/storytold/photocraft/pull/7626</li>
+<li>Handlinger: Minimum / Maksimum med bevaring: Rundhet eksporteres ikke lenger som Squareness (#7233) av @Korg1ch i https://github.com/storytold/photocraft/pull/7627</li>
+<li>Vis teknikk og rekkevidde i gløden Layer Style-sider (#6698) av @hectorviov i https://github.com/storytold/photocraft/pull/7636</li>
+<li>Åpne valgmenyen på et hurtigvalg til høyre-click (#7268) av @hectorviov i https://github.com/storytold/photocraft/pull/7640</li>
+<li>Fortsett en åpen sti fra enden med pennen (#6593) av @hectorviov i https://github.com/storytold/photocraft/pull/7647</li>
+<li>Flytt skrevet tekst med et dra like utenfor den (#5956) av @hectorviov i https://github.com/storytold/photocraft/pull/7653</li>
+<li>Flytteverktøy: et utvalg løfter opp til en piksels egen dekning (#7655) av @hectorviov i https://github.com/storytold/photocraft/pull/7661</li>
+<li>perf(format): gjenbruk .pcraft-skrivere mellom dokumentlagring av @reneleonhardt i https://github.com/storytold/photocraft/pull/7694</li>
+<li>fix(handlinger): bevar effektiv slagbredde i ATN-eksport av @PerchAnton i https://github.com/storytold/photocraft/pull/7696</li>
+<li>reparasjon(handlinger): nekt brøkdel Ripple ATN-eksport med tap av @PerchAnton i https://github.com/storytold/photocraft/pull/7708</li>
+<li>Malersymmetri: lerretsredigeringer flytter aksen med pikslene (#7732) av @davidmann4 i https://github.com/storytold/photocraft/pull/7733</li>
+<li>Handlinger: et selektivt fargetrinn beholder verdiene til sin skalarform av @Hamza0101 i https://github.com/storytold/photocraft/pull/7751</li>
+<li>Perspektivbeskjæring: Fargeprøvepunkter flyttes med bildet (#7760) av @davidmann4 i https://github.com/storytold/photocraft/pull/7762</li>
+<li>Lasso: et kort rett segment plasserer et toppunkt i stedet for å lukke omrisset av @Hamza0101 i https://github.com/storytold/photocraft/pull/7769</li>
+<li>Lagre for nettet: senere skiver dekker tidligere, dekkede skiver delt i stykker (#7770) av @davidmann4 i https://github.com/storytold/photocraft/pull/7771</li>
+<li>Kopi: tekst valgt i en feilmelding er kopiert, ikke laget (#7807) av @odgrim i https://github.com/storytold/photocraft/pull/7839</li>
+<li>feat(verktøylinje): velg grupperte verktøy ved hjelp av trykk-dra-slipp av @Ni-zav i https://github.com/storytold/photocraft/pull/2324</li>
+<li>resultatkort: fem rader tar igjen arbeidet som allerede er på main av @davidmann4 i https://github.com/storytold/photocraft/pull/3516</li>
+<li>.atn: et festet korpus av virkelige handlingssett, med byte-exact og last/lagre/reload tester (#219) av @FabioLissi i https://github.com/storytold/photocraft/pull/4496</li>
+<li>fix (skjermvelger): avbryt forespørsler i kø uten foreldede svar fra @Ni-zav i https://github.com/storytold/photocraft/pull/4762</li>
+<li>Fiks lagdelt TIFF-typegeometri av blandet rekkefølge og usikker tekstfallback av @TheSeanLavery i https://github.com/storytold/photocraft/pull/4771</li>
+<li>PSD Duotone: les og skriv blekkblokken (navn, farger, kurver) av @switch87 i https://github.com/storytold/photocraft/pull/4935</li>
+<li>Støtte .act-fargetabeller ende til ende (prøver + fargetabell-dialog) av @abdul-karim-mia i https://github.com/storytold/photocraft/pull/5407</li>
+<li>IO: åpne .psd gjennom PSD-leseren, ikke kodeker (#5258) av @vbasky i https://github.com/storytold/photocraft/pull/5436</li>
+<li>Lag: Gruppelag lager gruppen sammenslått (#5571) av @wanikhawar i https://github.com/storytold/photocraft/pull/5581</li>
+<li>Warp: påfør et stort lags deformering i bakgrunnen, med fremdrift og Esc for å avbryte (#1015) av @ianswope i https://github.com/storytold/photocraft/pull/5590</li>
+<li>Flytteverktøy: ΔX/ΔY-avlesning ved siden av pekeren mens du drar (#5727) av @Higgs32584 i https://github.com/storytold/photocraft/pull/5729</li>
+<li>Eksporter som: Resample-meny, inkl. Nærmeste nabo (#5838) av @davidmann4 i https://github.com/storytold/photocraft/pull/5840</li>
+<li>Former: tetthet og fjær på formlag (#5846) av @davidmann4 i https://github.com/storytold/photocraft/pull/5847</li>
+<li>Displace: OK ber om forskyvningskartet, som i Photoshop (#5806) av @Higgs32584 i https://github.com/storytold/photocraft/pull/5855</li>
+<li>Bilde: Bitmap-dialog med utdataoppløsning og innstillinger per metode (#5559) av @davidmann4 i https://github.com/storytold/photocraft/pull/5889</li>
+<li>Tekst: bruk anti-alias-modus shaping når rastreringstypen (#5902) av @nrq6993-a11y i https://github.com/storytold/photocraft/pull/5907</li>
+<li>BMP-eksport: Indekserte fargedokumenter lagres som palett-BMPer av @Sir-Starch i https://github.com/storytold/photocraft/pull/5928</li>
+<li>Bevel &amp; Emboss: behold glanskonturens kantutjevnelse (antialiasGloss) av @varanus-salvator i https://github.com/storytold/photocraft/pull/5990</li>
+<li>Slag: behold overtrykk (overtrykk) av @varanus-salvator i https://github.com/storytold/photocraft/pull/6002</li>
+<li>Zoomverktøymeny: Zoom inn og zoom ut sist, som i Photoshop (#6005) av @wstock i https://github.com/storytold/photocraft/pull/6028</li>
+<li>refactor: del hsb-konverteringer mellom photocraft-farge og fargevelgeren av @osaidahmed i https://github.com/storytold/photocraft/pull/6146</li>
+<li>feat(psd): redigerbare Render smarte filtre (Clouds, Difference Clouds, Fibres, Lens Flare) av @the-unknown i https://github.com/storytold/photocraft/pull/6160</li>
+<li>Ytelse: en kansellert Gaussian Blur-jobb stopper innenfor budsjett (#6205) av @davidmann4 i https://github.com/storytold/photocraft/pull/6206</li>
+<li>Preferanser: Lagre i bakgrunnen av lagret i forgrunnen (#6207) av @davidmann4 i https://github.com/storytold/photocraft/pull/6208</li>
+<li>Zoomverktøy: hold for å zoome kontinuerlig med animert zoom på (#6210) av @davidmann4 i https://github.com/storytold/photocraft/pull/6211</li>
+<li>Verktøy: penselen til hvert maleverktøy vedvarer på tvers av lanseringer; restaurerte verktøyalternativer klemmes fast (#6212) av @davidmann4 i https://github.com/storytold/photocraft/pull/6213</li>
+<li>GPU: fest behold-overlapp-rekkefølgen med en regresjonstest for flisvekst av @Elvis33LE i https://github.com/storytold/photocraft/pull/6243</li>
+<li>PSD: parameterløse smarte filtre (Blur, Sharpen, Find Edges, Solarize ...) åpnes og lagres som Photoshop (#6296) av @davidmann4 i https://github.com/storytold/photocraft/pull/6297</li>
+<li>PSD: Surface Blur, Smart Blur og Radial Blur smartfiltre åpnes og lagres som Photoshop (#6298) av @davidmann4 i https://github.com/storytold/photocraft/pull/6299</li>
+<li>PSD: Offset og tilpassede smartfiltre åpnes og lagres som Photoshop (#6304) av @davidmann4 i https://github.com/storytold/photocraft/pull/6305</li>
+<li>PSD: Mezzotint og Color Halftone smarte filtre åpnes og lagres som Photoshop (#6316) av @davidmann4 i https://github.com/storytold/photocraft/pull/6317</li>
+<li>Nytt dokument: Fargeprofil, arbeidsområdet eller en annen profil for modusen (#321) av @Higgs32584 i https://github.com/storytold/photocraft/pull/6363</li>
+<li>PSD: Perspective Warp smarte filtre åpnes og lagres som Photoshop (#6268) av @davidmann4 i https://github.com/storytold/photocraft/pull/6397</li>
+<li>Tegnebrett: lag utenfor platene forblir synlige over limbrettet (#5712) av @Higgs32584 i https://github.com/storytold/photocraft/pull/6410</li>
+<li>Overlev en tapt vindu GPU-enhet: tegne ingenting, lagre ulagret arbeid for gjenoppretting, lukk (#3438, #1215) av @00xJS i https://github.com/storytold/photocraft/pull/6464</li>
+<li>fix(ui): bevar formstrekinnstillingene på null bredde av @denstu473 i https://github.com/storytold/photocraft/pull/6472</li>
+<li>Type: begå redigeringen når et annet lag eller dokument blir aktivt (#6483) av @wanikhawar i https://github.com/storytold/photocraft/pull/6509</li>
+<li>Lerretsoverlegg forblir synlige under panorering (#6592) av @wanikhawar i https://github.com/storytold/photocraft/pull/6629</li>
+<li>Tab i fullskjermmodus viser menylinjen og panelene; å forlate fullskjermen gjenoppretter dem som før (#6760) av @MarekSpodBiedry i https://github.com/storytold/photocraft/pull/6830</li>
+<li>Handlinger: .atn Velg emne, Velg og maske, Fargeområde, clipping og lagmasker, farger tilordnet kommandoer (del av #6745) av @Higgs32584 i https://github.com/storytold/photocraft/pull/6881</li>
+<li>Tester: genererte storfilarmaturer og et P20-nummer (#5107) av @davidmann4 i https://github.com/storytold/photocraft/pull/5109</li>
+<li>sikkerhet: forhindre skriptinjeksjon i fuzz arbeidsflyt (SonarCloud S7630) av @dylanmtaylor i https://github.com/storytold/photocraft/pull/8370</li>
+<li>test: ikke-blokkerende søvn i asynkron testsløyfe (SonarCloud rust:S7488) av @dylanmtaylor i https://github.com/storytold/photocraft/pull/8373</li>
+<li>sikkerhet: håndhev HTTPS på krøllnedlastinger (SonarCloud S6506) av @dylanmtaylor i https://github.com/storytold/photocraft/pull/8369</li>
+<li>ci: pin GitHub Handlinger for å fullføre SHA (SonarCloud S7637) av @dylanmtaylor i https://github.com/storytold/photocraft/pull/8368</li>
+<li>refactor(atn): bygg clipping-masken og tre justeringshendelser med makroer (SonarCloud dupliseringsport) av @zuujiscom i https://github.com/storytold/photocraft/pull/8401</li>
+<li>Smarte filtre: distinkte redaktører, delt avsløring og stabil alfa av @abc2cb i https://github.com/storytold/photocraft/pull/3283</li>
+<li>LES MIG: appikonet over tittelen av @bflatastic i https://github.com/storytold/photocraft/pull/8514</li>
+<li>sikkerhet: cap uncached mønsterkonvertering av @dylanmtaylor i https://github.com/storytold/photocraft/pull/8452</li>
+<li>sikkerhet: bundet tett maske som fungerer satt av @dylanmtaylor i https://github.com/storytold/photocraft/pull/8450</li>
+<li>sikkerhet: bundet XCF-kopiert lagmetadata av @dylanmtaylor i https://github.com/storytold/photocraft/pull/8448</li>
+<li>sikkerhet: bundet PDN lagnavn kopier av @dylanmtaylor i https://github.com/storytold/photocraft/pull/8446</li>
+<li>sikkerhet: bundet kumulativt beholdt RAW-flisminne av @dylanmtaylor i https://github.com/storytold/photocraft/pull/8445</li>
+<li>sikkerhet: cap lossless-JPEG Huffman-bord bygget av @dylanmtaylor i https://github.com/storytold/photocraft/pull/8444</li>
+<li>sikkerhet: bruk innringergrenser på RAW forhåndsvisningsdekoding av @dylanmtaylor i https://github.com/storytold/photocraft/pull/8443</li>
+<li>sikkerhet: interpoler RAW-forsterkningskart per piksel, ikke per hel rad av @dylanmtaylor i https://github.com/storytold/photocraft/pull/8442</li>
+<li>sikkerhet: plasser RW2-bitmarkøren i konstant tid av @dylanmtaylor i https://github.com/storytold/photocraft/pull/8441</li>
+<li>sikkerhet: avvis flislagt Sony cRAW- og cap-radreferanser av @dylanmtaylor i https://github.com/storytold/photocraft/pull/8440</li>
+<li>sikkerhet: bundet TIFF-strukturdump-utgang av @dylanmtaylor i https://github.com/storytold/photocraft/pull/8439</li>
+<li>sikkerhet: innrømme HEIF-kodet bildestørrelse, ikke bare transformert av @dylanmtaylor i https://github.com/storytold/photocraft/pull/8438</li>
+<li>sikkerhet: innrømme dyp-EXR-utdatastørrelse og valider biter før indeksering av @dylanmtaylor i https://github.com/storytold/photocraft/pull/8437</li>
+<li>sikkerhet: budsjett Cryptomatte per-piksel parkapasitet av @dylanmtaylor i https://github.com/storytold/photocraft/pull/8436</li>
+<li>sikkerhet: bundet invers-kurve og CLUT-interpolasjonsarbeid av @dylanmtaylor i https://github.com/storytold/photocraft/pull/8435</li>
+<li>sikkerhet: beregne auto-slicedekning per bånd, ikke per celle av @dylanmtaylor i https://github.com/storytold/photocraft/pull/8434</li>
+<li>sikkerhet: sjekk filtereffektens polstringslengde før skanning av @dylanmtaylor i https://github.com/storytold/photocraft/pull/8433</li>
+<li>sikkerhet: bundet Affinity raw child-slot traversal work av @dylanmtaylor i https://github.com/storytold/photocraft/pull/8432</li>
+<li>sikkerhet: indekser Affinity live-hjørneradier etter registrering av @dylanmtaylor i https://github.com/storytold/photocraft/pull/8431</li>
+<li>sikkerhet: indekser Affinitetsobjektfelt for O(1)-oppslag av @dylanmtaylor i https://github.com/storytold/photocraft/pull/8430</li>
+<li>sikkerhet: valider korpusbaner og bundet symlink-traversering i xtask av @dylanmtaylor i https://github.com/storytold/photocraft/pull/8428</li>
+<li>sikkerhet: tell GIF-rammeforsinkelser med et kart av @dylanmtaylor i https://github.com/storytold/photocraft/pull/8427</li>
+<li>sikkerhet: konverter staveforskyvninger i et enkelt pass av @dylanmtaylor i https://github.com/storytold/photocraft/pull/8426</li>
+<li>sikkerhet: stopp kvadratiske nyskanninger i XMP-verdiskanning av @dylanmtaylor i https://github.com/storytold/photocraft/pull/8425</li>
+<li>sikkerhet: dedup Cryptomatte-nøkler og cache-strømlister av @dylanmtaylor i https://github.com/storytold/photocraft/pull/8424</li>
+<li>sikkerhet: deduplisere ATN-handlingsnavn i nesten lineær tid av @dylanmtaylor i https://github.com/storytold/photocraft/pull/8423</li>
+<li>sikkerhet: indekser FITS header-nøkkelord for O(1)-oppslag av @dylanmtaylor i https://github.com/storytold/photocraft/pull/8422</li>
+<li>sikkerhet: indekser XCF-parasittnavn for duplikaterstatning med @dylanmtaylor i https://github.com/storytold/photocraft/pull/8421</li>
+<li>sikkerhet: indekser komp-ID-er i PSD-lagkompimport av @dylanmtaylor i https://github.com/storytold/photocraft/pull/8420</li>
+<li>sikkerhet: bundet RAW-metadataarray leses av @dylanmtaylor i https://github.com/storytold/photocraft/pull/8409</li>
+<li>sikkerhet: bundet nestet automatiseringsavspilling av @dylanmtaylor i https://github.com/storytold/photocraft/pull/8408</li>
+<li>sikkerhet: kode skrivernavn i IPP-forespørsler fra @dylanmtaylor i https://github.com/storytold/photocraft/pull/8407</li>
+<li>ci(freebsd): kjør photocraft-gpu-testene én om gangen av @zuujiscom i https://github.com/storytold/photocraft/pull/8470</li>
+<li>Retter #8519 rask eksport-utvidelse av @benandez i https://github.com/storytold/photocraft/pull/8535</li>
+<li>Formater hurtigeksporttesten (#8535) av @aiongg i https://github.com/storytold/photocraft/pull/8562</li>
+<li>Backlog batch: 271 anmeldte bidragsytere PR-er av @aiongg i https://github.com/storytold/photocraft/pull/8577</li>
+<li>Fiks posisjonering av markeringsramme med fast størrelse, bygget på #6026 av @bsabiston i https://github.com/storytold/photocraft/pull/8309</li>
+<li>fix(ui): fest dokumentfanenes »-knapp til stripens høyre ende (del av #8290) av @Korg1ch i https://github.com/storytold/photocraft/pull/8315</li>
+<li>fix(handlinger): Hue/Saturation bruker Photoshops hue-nøkkel H i .atn-filer (#8302, #8308) av @Korg1ch i https://github.com/storytold/photocraft/pull/8324</li>
+<li>Nytt dokument: etiketter viser pilen, ikke en tekstmarkør (#8331) av @bommerts i https://github.com/storytold/photocraft/pull/8345</li>
+<li>Komponer: effektkart som ikke får plass i effektbufferen bygges over gjengivelsen, ikke gjenoppbygget hele på hver gjengivelse (#8330) av @ianswope i https://github.com/storytold/photocraft/pull/8372</li>
+<li>i18n(pt-br): oversett 131 kjøretidsetiketter som fortsatt vises på engelsk av @s17sh70x2jfl031ag i https://github.com/storytold/photocraft/pull/8097</li>
+<li>Lagre: en fane hvis fil en annen lagring skriver over, er løsnet og merket som ulagret (#6597) av @VishnuByrraju i https://github.com/storytold/photocraft/pull/8105</li>
+<li>Åpne/Lagre: avslå filnavn som ikke er gyldige Unicode i stedet for å omskrive dem (#6601) av @VishnuByrraju i https://github.com/storytold/photocraft/pull/8107</li>
+<li>Alt som holdes under et dra er ingen menylinjetrykk, så Enter begår Free Transform (#8113) av @Korg1ch i https://github.com/storytold/photocraft/pull/8119</li>
+<li>Flytende: hold korte slag hele, så angre fjerner bare de siste av @Silvertree2010 i https://github.com/storytold/photocraft/pull/8128</li>
+<li>Skriv: tone- og fargetoneoppslag avkortes i stedet for å kalle floor by @xsvm i https://github.com/storytold/photocraft/pull/8135</li>
+<li>Fiks verktøytipstekst i scrub_label-funksjonen av @coolvitto i https://github.com/storytold/photocraft/pull/8137</li>
+<li>Paneler: dokken kan dras så bred som vinduet tillater, ikke bare 520 poeng (#7896) av @Korg1ch i https://github.com/storytold/photocraft/pull/8141</li>
+<li>Hurtigeksport: bevar flytende EXR-utgang (#7562) av @jonathanwxh-cell i https://github.com/storytold/photocraft/pull/8142</li>
+<li>Komponer: justeringslag blandes tilbake og rundt uten per-sample-anrop av @xsvm i https://github.com/storytold/photocraft/pull/8143</li>
+<li>fix(psd): et redigert typelag oppdaterer også Photoshop-æraens Txt2-objekter (#6971) av @VishnuByrraju i https://github.com/storytold/photocraft/pull/8146</li>
+<li>fix(ui): grå ut Velg og Mask i alternativlinjen uten et valg (#7520) av @VishnuByrraju i https://github.com/storytold/photocraft/pull/8152</li>
+<li>fix(ui): Bla gjennom ... knapper for dialogmappe og plugin-banefelt (#7942, #7531) av @VishnuByrraju i https://github.com/storytold/photocraft/pull/8154</li>
+<li>fix(info): Infopanel CMYK bruker fargevelgerens fargestyrte konvertering (#8101) av @VishnuByrraju i https://github.com/storytold/photocraft/pull/8155</li>
+<li>fix(fargeprøver): en CMYK-farge beholder blekket som forgrunnen (#7474) av @VishnuByrraju i https://github.com/storytold/photocraft/pull/8158</li>
+<li>fix(ui): menytitler slå på sveve på den øverste skjermkanten (#7702) av @VishnuByrraju i https://github.com/storytold/photocraft/pull/8159</li>
+<li>feat(ui): Skyveknapp for forhåndsvisningsstørrelse for børster for rutenettceller og listerader (#7256) av @VishnuByrraju i https://github.com/storytold/photocraft/pull/8162</li>
+<li>Lagpanel: merk justeringslag holdt som importert, men ikke gjengitt (#6541) av @VishnuByrraju i https://github.com/storytold/photocraft/pull/8173</li>
+<li>fix(handlinger): .atn eksport av bildestørrelse med resample ingen legger ikke lenger til en pikselendring (#7189) av @VishnuByrraju i https://github.com/storytold/photocraft/pull/8182</li>
+<li>fix(baner): Arbeidsbanen tegnes bare når valgt eller et baneverktøy er aktivt (#6551) av @VishnuByrraju i https://github.com/storytold/photocraft/pull/8186</li>
+<li>fix(ui): en enhet etter et område bundet i et params-dokument tilbakestiller ikke lenger dialogområdet (del av #7598) av @VishnuByrraju i https://github.com/storytold/photocraft/pull/8187</li>
+<li>docs(parity): Beskjæringsrader i ui-parity.md samsvarer med koden og resultatkortet (#6562) av @VishnuByrraju i https://github.com/storytold/photocraft/pull/8188</li>
+<li>Preferanser: temaprøvestjernen vokser ikke lenger raden ved å sveve av @nikolainyegaard i https://github.com/storytold/photocraft/pull/8190</li>
+<li>Fordreining: et overflatedrag begår nøyaktig som forhåndsvist, nå under test (#7885) av @Higgs32584 i https://github.com/storytold/photocraft/pull/8201</li>
+<li>Preferanser: liste språkene alfabetisk etter eget navn av @nikolainyegaard i https://github.com/storytold/photocraft/pull/8203</li>
+<li>Color Lookup viser LUT-ene i en Preferences-mappe (#6558) av @JuanAntonioRC i https://github.com/storytold/photocraft/pull/8219</li>
+<li>UI: Control-click åpner høyre-click-menyene på macOS av @BrianMonks i https://github.com/storytold/photocraft/pull/8221</li>
+<li>Alt + hjul zoomer mens Alt holdes nede, selv når modifikasjonstilstanden savner den (#8049) av @Higgs32584 i https://github.com/storytold/photocraft/pull/8223</li>
+<li>Plug-ins: en redusert live forhåndsvisning skalerer innstillingene et manifest markerer &quot;unit&quot;: &quot;px&quot; (#7524) av @Higgs32584 i https://github.com/storytold/photocraft/pull/8232</li>
+<li>Legg til interaktiv draposisjonering for forhåndsvisning av @FartmanAndBurps i https://github.com/storytold/photocraft/pull/8236</li>
+<li>Clipboard: en panikk under lesing av clipboard er rapportert, ikke en krasj (refs #7582) av @Higgs32584 i https://github.com/storytold/photocraft/pull/8237</li>
+<li>CPU-lerret: et stort dokument viser sine egne piksler på 100 % (#7568) av @Higgs32584 i https://github.com/storytold/photocraft/pull/8238</li>
+<li>Behold batch-resultater når handlingen lagres og deretter lukker dokumentet av @jonathanwxh-cell i https://github.com/storytold/photocraft/pull/8242</li>
+<li>Penn: ⌥/Alt-drag griper også det siste ankerets innkommende håndtak (#6077) av @adi-1108 i https://github.com/storytold/photocraft/pull/8243</li>
+<li>Objektvalg: bevar Shift/Alt fra mus-ned av @Ebenezer-03 i https://github.com/storytold/photocraft/pull/8244</li>
+<li>fix (motor): Remove Background ser etter motivet i laget, ikke lerretet (#8235) av @adi-1108 i https://github.com/storytold/photocraft/pull/8245</li>
+<li>docs(arkitektur): slipp referanser til den fjernede rust-framework-options.md av @adi-1108 i https://github.com/storytold/photocraft/pull/8252</li>
+<li>test(kodeker): dekker eksakte TGA-pakke- og koderinngangsgrenser av @adi-1108 i https://github.com/storytold/photocraft/pull/8253</li>
+<li>test(io): dekker PSD-palettgrenser og punktgrafikk-radpakking av @adi-1108 i https://github.com/storytold/photocraft/pull/8256</li>
+<li>test(algo): dekker deinterlace-valg og NTSC-signalgrenser av @adi-1108 i https://github.com/storytold/photocraft/pull/8257</li>
+<li>test(algo): dekker tilpassede konvolusjonsgrenser, polstring og dybdesemantikk av @adi-1108 i https://github.com/storytold/photocraft/pull/8258</li>
+<li>Dialoger: Preferansenes tittel står ikke lenger mot en indre kontur (#8199) av @nathanZW i https://github.com/storytold/photocraft/pull/8265</li>
+<li>bidragsytere: legg til adi-1108 av @adi-1108 i https://github.com/storytold/photocraft/pull/8269</li>
+<li>dokumenter (støtte): Canvas Size la til en hvit kant rundt bildet mitt av @reynold-hu i https://github.com/storytold/photocraft/pull/8270</li>
+<li>test(ui): dekk verktøyets minneutholdenhet av @ManiProjs i https://github.com/storytold/photocraft/pull/8284</li>
+<li>Tastatursnarveier: dialogbryterne går også gjennom motoren (#8286) av @davidmann4 i https://github.com/storytold/photocraft/pull/8287</li>
+<li>fix(ui): Free Transform-hjørner viser diagonal endringspilen på brede eller høye bokser av @steinluiz i https://github.com/storytold/photocraft/pull/8296</li>
+<li>MCP stdio: en linje som ikke er UTF-8 får en parsefeil i stedet for å avslutte økten med @xsvm i https://github.com/storytold/photocraft/pull/8318</li>
+<li>Lag: XMP-metadata per lag (layer.xmpMetadata), lagret slik Photoshop lagrer dem ved @ingling i https://github.com/storytold/photocraft/pull/8367</li>
+<li>fix(atn): avvis ikke-erstatt select.rect-moduser i .atn-eksport (#7194) av @seotarek i https://github.com/storytold/photocraft/pull/7249</li>
+<li>Fix: legg til manglende kinesiske oversettelser for &quot;Up&quot; og &quot;To&quot; av @langrain i https://github.com/storytold/photocraft/pull/7273</li>
+<li>Auto-blend lag: masker og bland hele lagene, forbi lerretet også av @Higgs32584 i https://github.com/storytold/photocraft/pull/7395</li>
+<li>Camera Raw: velg den demosaiske metoden når en raw åpnes av @Unemars i https://github.com/storytold/photocraft/pull/7417</li>
+<li>Camera Raw: forhåndsvisningen i full oppløsning av en rå åpen viser skyveknappene for råstadiet av @Unemars i https://github.com/storytold/photocraft/pull/7421</li>
+<li>CLI-konvertering: nekter å skrive over inndatafilen med mindre --in-place av @wanikhawar i https://github.com/storytold/photocraft/pull/7454</li>
+<li>Avslå streng .atn-eksport av Apply Image med en blandingsmaske av @Silvertree2010 i https://github.com/storytold/photocraft/pull/7571</li>
+<li>Flytteverktøy: flytting av valgte piksler krymper utvalget, transformer kontroller og fester til dem (#7538) av @hectorviov i https://github.com/storytold/photocraft/pull/7574</li>
+<li>Avslå streng .atn-eksport av en maske/kanalmålrettet Free Transform av @Silvertree2010 i https://github.com/storytold/photocraft/pull/7585</li>
+<li>fix(atn): behold en Transform Selections interpolasjon; nekte det transformasjonsbeskrivelsen ikke kan bære av @FinnNk i https://github.com/storytold/photocraft/pull/7590</li>
+<li>fix(atn): nekt streng eksport av lerretsbundne utvalgsmodifikasjoner og plasserte mønsterbøtter av @FinnNk i https://github.com/storytold/photocraft/pull/7591</li>
+<li>Avslå .atn-eksport av avlinger med utdatastørrelse eller oppløsning av @Silvertree2010 i https://github.com/storytold/photocraft/pull/7593</li>
+<li>Lassoverktøy: omrisset er solid til valget er gjort (#7495) av @hectorviov i https://github.com/storytold/photocraft/pull/7605</li>
+<li>Avslå streng ATN-eksport av Select og Mask med penselstrøk av @Silvertree2010 i https://github.com/storytold/photocraft/pull/7611</li>
+<li>Forrige / Neste / Første / Siste børste-kommandoer (, . ⇧, ⇧.) av @Cl4VD3 i https://github.com/storytold/photocraft/pull/7614</li>
+<li>Fade alfakanalen eller hurtigmasken en redigering endret (#7382) av @hectorviov i https://github.com/storytold/photocraft/pull/7624</li>
+<li>Ta opp ett handlingsanrop når avspillingen pauses for en trinndialog av @Silvertree2010 i https://github.com/storytold/photocraft/pull/7637</li>
+<li>Kartlegg skråkantens skyggelegging gjennom glanskonturen, ikke lyset (#7360) av @hectorviov i https://github.com/storytold/photocraft/pull/7638</li>
+<li>Nekt .atn-eksport av bildestørrelse med kun oppløsning uten keepPrintSize av @Silvertree2010 i https://github.com/storytold/photocraft/pull/7656</li>
+<li>Preferanser: Zoom Endrer størrelsen Windows endrer størrelsen på flytende dokumentvinduer, og zoomverktøyet viser det som Resize Windows to Fit (#204) av @KLBMinhLong i https://github.com/storytold/photocraft/pull/7662</li>
+<li>Filinformasjon: skriv ut en langsom lukkerhastighet som brøkdelen et kamera skriver... av @ashsajal1 i https://github.com/storytold/photocraft/pull/7665</li>
+<li>Eksporter som: vis størrelsen filen vil ha (#6595) av @hectorviov i https://github.com/storytold/photocraft/pull/7677</li>
+<li>reparasjon(handlinger): nekt tapsgivende fraksjonell Crystallize ATN-eksport av @PerchAnton i https://github.com/storytold/photocraft/pull/7721</li>
+<li>Handlinger: en innstilling Photoshops hendelse ikke kan holde avviser trinnet av @Hamza0101 i https://github.com/storytold/photocraft/pull/7759</li>
+<li>fix(ui): guider trekker over forhåndsvisningene Puppet Warp, Perspective Warp og Vanishing Point (#7781) av @switch87 i https://github.com/storytold/photocraft/pull/7798</li>
+<li>Hjelpelinjer: vis X- eller Y-posisjonen ved siden av pekeren mens du drar med @hodd1444 i https://github.com/storytold/photocraft/pull/7800</li>
+<li>Avslå streng .atn-eksport av et duplikat av lag på plass av @ksaxena149 i https://github.com/storytold/photocraft/pull/7801</li>
+<li>Legg til et drabart senterdiagram for Radial Blur Zoom av @brianblakely i https://github.com/storytold/photocraft/pull/7808</li>
+<li>Innstillinger › Raw Defaults › Oppløsning: en utviklet raw åpnes på den (#7789) av @Korg1ch i https://github.com/storytold/photocraft/pull/7811</li>
+<li>PNG: korriger sTER øyerekkefølgenavn uten å endre lagrede byte av @danielcamposramos i https://github.com/storytold/photocraft/pull/7815</li>
+<li>Ikke mal fra det samplede punktet når Alt utgis midt i trykken av @Silvertree2010 i https://github.com/storytold/photocraft/pull/7825</li>
+<li>Skriv ut: en IPv6-utskriftsserver analyseres som en vert, ikke delt på siste kolon av @erikerikerik i https://github.com/storytold/photocraft/pull/7831</li>
+<li>Skriv ut: testen uten lytter tar en port som OS sier er gratis, ikke port 1 av @erikerikerik i https://github.com/storytold/photocraft/pull/7835</li>
+<li>Børste: med airbrush-oppbygging på, talltastene satt Flow og Shift+nummersett Opacity (#7785) av @MarekSpodBiedry i https://github.com/storytold/photocraft/pull/7853</li>
+<li>fiks (berør) dobbelttrykksjitter av @RaincloudTheDragon i https://github.com/storytold/photocraft/pull/7871</li>
+<li>Lagre som JPEG: Dialogboks for JPEG-alternativer (kvalitet 0–12, Grunnlinje / Optimalisert / Progressiv) (FILE-215-19) av @Higgs32584 i https://github.com/storytold/photocraft/pull/7883</li>
+<li>Slice Select: Delete sletter den valgte skiven, ikke laget (#7862) av @Korg1ch i https://github.com/storytold/photocraft/pull/7894</li>
+<li>Flytende: Alt-dra børstestørrelsen holder børsten på plass og maler ikke lenger en dæsj (#7884) av @Korg1ch i https://github.com/storytold/photocraft/pull/7919</li>
+<li>Lag rektangel og de andre formdialogene: høyre-click Bredde eller Høyde for å velge enheten deres (#7786) av @Korg1ch i https://github.com/storytold/photocraft/pull/7922</li>
+<li>perf(liquify): parallelle dab-noder og kildelest, P30 −13–15 %, samme piksler av @xsvm i https://github.com/storytold/photocraft/pull/7930</li>
+<li>Lag: pekeren over et miniatyrbilde viser hva ⌘-click laster, med +/−/×-merket (#7824) av @Korg1ch i https://github.com/storytold/photocraft/pull/7932</li>
+<li>fikse (transformere): hold tegnebrettpapir under forhåndsvisninger av underordnede av @chiharumurabayashi-stack i https://github.com/storytold/photocraft/pull/7943</li>
+<li>Type: ved å sveve en servert skrift hentes den etter en kort hvile, ikke når pekeren passerer @kuvshin888 i https://github.com/storytold/photocraft/pull/7947</li>
+<li>Juster: et enslig lag i en tegnebrett justeres etter det tegnebrettet av @NaufalDzz i https://github.com/storytold/photocraft/pull/7956</li>
+<li>Rett opp rullegardinmenyer som åpnes bak modale dialoger på macOS styreflatetrykk (#7113) av @beterhans i https://github.com/storytold/photocraft/pull/7957</li>
+<li>Dekod numeriske tegnreferanser i filinfo XMP-tekst av @Silvertree2010 i https://github.com/storytold/photocraft/pull/7976</li>
+<li>Preferanser: si at gjengivelsesmodus gjelder ved neste lansering, ved siden av @NaufalDzz i https://github.com/storytold/photocraft/pull/7979</li>
+<li>fix(geom): avvis ekstreme deformeringsindekser uten overløp av @Lucenx9 i https://github.com/storytold/photocraft/pull/8010</li>
+<li>perf(raster): les 16- og 32-bits rader i RGBA med fargemodellen løst per rad av @xsvm i https://github.com/storytold/photocraft/pull/8013</li>
+<li>Behold forrige beskjæringslengde når du normaliserer runder til null med @Silvertree2010 i https://github.com/storytold/photocraft/pull/8021</li>
+<li>Hold '#' inne i sitert .cube TITLE når du analyserer av @Silvertree2010 i https://github.com/storytold/photocraft/pull/8023</li>
+<li>Snapping: tegnebrettkanter og -sentre er snap-mål (#8016) av @tessillustrations-droid i https://github.com/storytold/photocraft/pull/8029</li>
+<li>Lagpanel: en gruppes lag rykker inn forbi gruppen (#8017) av @tessillustrations-droid i https://github.com/storytold/photocraft/pull/8030</li>
+<li>fix(format): gjør Windows-innfødt-lagre-publisering holdbar av @denstu473 i https://github.com/storytold/photocraft/pull/8034</li>
+<li>Page Up/Down, Home og End rull på lerretet, som i Photoshop (#8057) av @Korg1ch i https://github.com/storytold/photocraft/pull/8068</li>
+<li>Skriv DOMAIN_MIN/DOMAIN_MAX i .cube-skriveren av @Silvertree2010 i https://github.com/storytold/photocraft/pull/8083</li>
+<li>Innstillinger › Filhåndtering: Ikke legg til &quot;kopi&quot; i filnavnet når du lagrer en kopi (#8080) av @Korg1ch i https://github.com/storytold/photocraft/pull/8085</li>
+<li>fikse (flytende): inkluderer kubisk oversving i kildelesninger av @yongjip i https://github.com/storytold/photocraft/pull/8087</li>
+<li>fix(type): løs eksakte PostScript-navn i type.create av @Gabrieljr42 i https://github.com/storytold/photocraft/pull/8088</li>
+<li>Avvis '+'-tegn i sekskantet fargevelgerfelt av @Silvertree2010 i https://github.com/storytold/photocraft/pull/8091</li>
+<li>Komponer: Fargebalansen regner ut hver kanals kurve én gang, ikke per piksel av @xsvm i https://github.com/storytold/photocraft/pull/8109</li>
+<li>Lagpanel: en click på den tomme plassen under lagene fjerner valget av dem (#8100) av @Korg1ch i https://github.com/storytold/photocraft/pull/8114</li>
+<li>Finn små objekter i store dokumenter med Object Finder av @Silvertree2010 i https://github.com/storytold/photocraft/pull/6692</li>
+<li>macOS: Beep When Done spiller av systemvarslingslyden (NSBeep) i stedet for en terminalklokke (#6537) av @marcoarnulfo i https://github.com/storytold/photocraft/pull/6726</li>
+<li>Puppet warp: Slett og Backspace fjern den valgte pinnen av @sarseev i https://github.com/storytold/photocraft/pull/6754</li>
+<li>Puppet warp: Rett opp avvik mellom forhåndsvisning og den endelige tilstanden av @sarseev i https://github.com/storytold/photocraft/pull/6786</li>
+<li>Intel Iris Xe på DX12: ikke flere røde blokker i børsteforhåndsvisninger og verktøyikoner (#6790) av @Higgs32584 i https://github.com/storytold/photocraft/pull/6791</li>
+<li>Skriv: avsnittsretningsknapper i avsnittspanelet og alternativer … av @tareqziad1998 i https://github.com/storytold/photocraft/pull/6793</li>
+<li>feat(ui): Systeminfo viser grafikkortets eget minne av @FinnNk i https://github.com/storytold/photocraft/pull/6794</li>
+<li>docs(bidragsytere): legg til Gotix-eg til people.toml av @Gotix-eg i https://github.com/storytold/photocraft/pull/6824</li>
+<li>Handlinger: Shift-click lagvelg i .atn importerer som utvalg og eksporterer tilbake (#6784) av @MarekSpodBiedry i https://github.com/storytold/photocraft/pull/6829</li>
+<li>Tittellinje: bare den primære knappen starter et vindusdrag (#6729) av @MarekSpodBiedry i https://github.com/storytold/photocraft/pull/6833</li>
+<li>Objektsøker: sveve med et tomt aktivt lag viser statuslinjetipset (#6549) av @MarekSpodBiedry i https://github.com/storytold/photocraft/pull/6835</li>
+<li>fix(fil): behandle null eller negativ bredde/høyde som ubegrenset i fitImage av @rudrakshagarwal4200-ai i https://github.com/storytold/photocraft/pull/6841</li>
+<li>Deaktiver Konverter til smart objekt for lag som allerede er smarte objekter av @Silvertree2010 i https://github.com/storytold/photocraft/pull/6880</li>
+<li>Omorganiser lagsammensetninger gjennom dra- og konteksthandlinger (#6498) av @vbasky i https://github.com/storytold/photocraft/pull/6891</li>
+<li>fix: oppdage dominerende forgrunner med Object Finder av @euisuh i https://github.com/storytold/photocraft/pull/6896</li>
+<li>GPU-reserve: Prøv GPU igjen etter en feil bygger GPU-lerretet på nytt nå, ingen omstart (#6577) av @00xJS i https://github.com/storytold/photocraft/pull/6897</li>
+<li>perf(camera-raw): utvikle forhåndsvisningen fra brukergrensesnitttråden (#5964) av @fjamesprice i https://github.com/storytold/photocraft/pull/6909</li>
+<li>fix (motor): bevar bakgrunnslaget på Merge Layers av @dangphuc2470 i https://github.com/storytold/photocraft/pull/6925</li>
+<li>Beskjæringsverktøy: bytteverktøy slipper en urørt ramme med forholdstilpasset ramme i stedet for å beskjære av @mroxso i https://github.com/storytold/photocraft/pull/6936</li>
+<li>Fargevelger: oppdater fargen ved trykk, ikke ved utgivelse (#6937) av @mroxso i https://github.com/storytold/photocraft/pull/6942</li>
+<li>docs(xtask): pek laghjelpeteksten på docs/architecture.md av @HyperionBurn i https://github.com/storytold/photocraft/pull/6946</li>
+<li>Fargepanel: hold hex/RGB-avlesning synlig i korte dokker (#6885) av @nrq6993-a11y i https://github.com/storytold/photocraft/pull/6963</li>
+<li>feat(i18n): legg til hindi (hi) språkkatalog og lokaloppløsning av @theshubh77 i https://github.com/storytold/photocraft/pull/6974</li>
+<li>Koble til fil på nytt: be om filen (menylinje og lag-kontekstmeny) av @Tungtono i https://github.com/storytold/photocraft/pull/6994</li>
+<li>Lagre: spør før du erstatter en fil som en utvidelse med små bokstaver navngir av @dotCooCoo i https://github.com/storytold/photocraft/pull/7051</li>
+<li>Lagstil: behold gradientoverleggsfarger når du åpner dialogen på nytt (#7031) av @nrq6993-a11y i https://github.com/storytold/photocraft/pull/7072</li>
+<li>test(cli): pin photocraft-cli argument som analyserer før klappporten (#7071) av @1Git2Clone i https://github.com/storytold/photocraft/pull/7099</li>
+<li>Forhåndsinnstillinger: testen med skadet sett dekker også Eksporter som forhåndsinnstillinger av @dotCooCoo i https://github.com/storytold/photocraft/pull/7109</li>
+<li>dokumenter: fiks avtale om emne-verb i nedlastingsseksjonen av @Jazz1-6 i https://github.com/storytold/photocraft/pull/7112</li>
+<li>fix(atn): kart Bruk Layer Comp-trinn etter navn (#7101) av @denstu473 i https://github.com/storytold/photocraft/pull/7115</li>
+<li>perf(type): oppdater typelag uten å klone dokumentet (#7092) av @nicolasfalesy i https://github.com/storytold/photocraft/pull/7142</li>
+<li>i18n(pl): oversett de 14 talte statusmeldingene som mangler fra polsk av @Korg1ch i https://github.com/storytold/photocraft/pull/7150</li>
+<li>Type: registrer håndverksfonter for hvert skript, ikke bare de japanske av @dotCooCoo i https://github.com/storytold/photocraft/pull/7152</li>
+<li>i18n(id): oversett de 14 talte statusmeldingene som mangler fra indonesisk av @Korg1ch i https://github.com/storytold/photocraft/pull/7159</li>
+<li>i18n(ko): oversett de 14 talte statusmeldingene som mangler fra koreansk av @Korg1ch i https://github.com/storytold/photocraft/pull/7160</li>
+<li>i18n(zh-hans): oversett de 14 talte statusmeldingene som mangler fra forenklet kinesisk av @Korg1ch i https://github.com/storytold/photocraft/pull/7161</li>
+<li>fix(ui): høyre-click en adaptiv vidvinkelbegrensning for orienteringsmenyen, som i Photoshop av @Korg1ch i https://github.com/storytold/photocraft/pull/7167</li>
+<li>Åpne EXR Parts: menyen ber om en fil og viser deledialogen (#7169) av @RehanKhatkar i https://github.com/storytold/photocraft/pull/7174</li>
+<li>Lageffekter i oppløsningsmodus flekk, som i Photoshop (#6995) av @Korg1ch i https://github.com/storytold/photocraft/pull/7204</li>
+<li>Korrigerende Camera Raw - fiks (import/kamera-rå): bevar dokumentidentiteten på tvers av asynkrone åpninger og re-utvikle av @ametadot i https://github.com/storytold/photocraft/pull/7215</li>
+<li>Flytende: zoom forhåndsvisningen med zoomtastene, en styreflateklemming og ×1.1 hjulhakk (#7210) av @Korg1ch i https://github.com/storytold/photocraft/pull/7227</li>
+<li>fix(atn): eksporter registrert layer.select med navneparameter (#7185) av @seotarek i https://github.com/storytold/photocraft/pull/7232</li>
+<li>Lagre som på Linux: den ene filtypen som tilbys gir navnet utvidelsen av @erikerikerik i https://github.com/storytold/photocraft/pull/7240</li>
+<li>Eksporter lag som: dialogen åpnes med lagets størrelse, ikke dokumentets av @erikerikerik i https://github.com/storytold/photocraft/pull/7241</li>
+<li>En andre lansering som kun setter miljøoverstyringer beholder sin egen prosess av @erikerikerik i https://github.com/storytold/photocraft/pull/7242</li>
+<li>fix(atn): avvis radiell uskarphet utenfor midten i .atn-eksport (#7234) av @seotarek i https://github.com/storytold/photocraft/pull/7258</li>
+<li>test(io): SVG-teksttransformeringstest kan ikke bestå uten en font (#4806) av @ahmed0magdy i https://github.com/storytold/photocraft/pull/7260</li>
+<li>fix(atn): avvis numeriske lagreferanser i .atn-eksport (#7248) av @seotarek i https://github.com/storytold/photocraft/pull/7262</li>
+<li>Automatisk blanding av lag: Sømløse toner og farger slår på forsterkningskompensasjon av @Higgs32584 i https://github.com/storytold/photocraft/pull/7396</li>
+<li>i18n(cs): oppdater den tsjekkiske katalogen av @Losminek i https://github.com/storytold/photocraft/pull/7511</li>
+<li>Marserende maur i enhetspiksler, som Photoshops (#7489) av @wanikhawar i https://github.com/storytold/photocraft/pull/7530</li>
+<li>fix(atn): nekt streng eksport av alternativer beskrivelsene ikke kan bære av @FinnNk i https://github.com/storytold/photocraft/pull/7588</li>
+<li>i18n(tr): omfattende gjennomgang, terminologiforfining og industristandard UI-konsistensoverhaling av @yeniufuklar-com i https://github.com/storytold/photocraft/pull/5731</li>
+<li>fix (format): ignorer utilsiktede ZIP-katalogsignaturer i kommentarer av @0x6Ason i https://github.com/storytold/photocraft/pull/5877</li>
+<li>Rett opp trinnene i eksponeringsverdifeltet når desimaler er satt (#5914) av @nrq6993-a11y i https://github.com/storytold/photocraft/pull/5927</li>
+<li>fix(ui): sørg for å slå av View -&gt; Snap off deaktiverer all snapping (#5782) av @seotarek i https://github.com/storytold/photocraft/pull/5936</li>
+<li>Historikkpanel: bla til gjeldende status ved dokumentendring (#5909) av @nrq6993-a11y i https://github.com/storytold/photocraft/pull/5940</li>
+<li>Type: Lag forvrengt tekstknapp i alternativlinjen, som i Photoshop (#5911) av @Fazmin i https://github.com/storytold/photocraft/pull/5951</li>
+<li>Rå: Nikon D4-hvitnivået følger prøvedybden (#5978) av @odgrim i https://github.com/storytold/photocraft/pull/5980</li>
+<li>Raw: ColorSpace fra en Nikon-produsent angir forhåndsvisningsfargerommet (#5987) av @odgrim i https://github.com/storytold/photocraft/pull/5988</li>
+<li>Tekst: innrøm rasterisatorens maksimale arbeidsbyte (#4979) av @saad-mughal435 i https://github.com/storytold/photocraft/pull/6001</li>
+<li>fix(ui): hold forhåndsvisningen av Clone Stamp-kilden skarp når den zoomes inn av @vanvo i https://github.com/storytold/photocraft/pull/6042</li>
+<li>fiks (komponer): stopp effektstøy fra å male tomme uskarpe haler av @jonathanwxh-cell i https://github.com/storytold/photocraft/pull/6112</li>
+<li>oppgave: fjern ubrukte deps og død kode av @osaidahmed i https://github.com/storytold/photocraft/pull/6136</li>
+<li>Filinformasjon: Photoshop-feltrekkefølge og etiketter (#6125, #6126) av @mroxso i https://github.com/storytold/photocraft/pull/6150</li>
+<li>Tittellinje: et vindustrekk som vindusbehandleren fullførte blokkerer ikke lenger neste trekk eller endre størrelse (#5725) av @giang17 i https://github.com/storytold/photocraft/pull/6158</li>
+<li>Gratis transformasjon: ved å velge et annet verktøy eller lag, brukes en bakgrunnsbekreftelse (#5665, #5667) av @dark13b i https://github.com/storytold/photocraft/pull/6186</li>
+<li>Free Transform: en rotert sprites myke kant beholder fargen i stedet for en lys kant av @marcoarnulfo i https://github.com/storytold/photocraft/pull/6224</li>
+<li>Separat fangstkontroller for snarveier fra native snapshot-gjengivelse av @IanHollow i https://github.com/storytold/photocraft/pull/6227</li>
+<li>Paths-panelet: gi nytt navn til en bane på plass, og navngi arbeidsbanen når du lagrer den av @marcoarnulfo i https://github.com/storytold/photocraft/pull/6252</li>
+<li>fix (komponer): interiøreffekter ser bakgrunnen gjennom en normal lags fylling av @marcoarnulfo i https://github.com/storytold/photocraft/pull/6253</li>
+<li>fix(ui): Paths panel footer: cut-off hover highlight and scroll jiggle (del av #6238) av @ArchersIntel i https://github.com/storytold/photocraft/pull/6263</li>
+<li>Kodeker: lagre Cineon (.cin) filmrammer av @marcoarnulfo i https://github.com/storytold/photocraft/pull/6265</li>
+<li>Type: ⌥ på et avsnittsbokshåndtak endrer størrelsen på blokken symmetrisk av @VladimirPozdnyakov i https://github.com/storytold/photocraft/pull/6269</li>
+<li>i18n(ru): oversett de dynamiske etikettene den russiske katalogen manglet av @pavlenkosa i https://github.com/storytold/photocraft/pull/6283</li>
+<li>Smarte filtre: Delete/Backspace fjerner det valgte filteret, ikke dets smarte objekt (#4751) av @marcoarnulfo i https://github.com/storytold/photocraft/pull/6295</li>
+<li>Guider: en guide som slipper taket over en av linjalene fjernes, ikke bare fra lerretet (#6286) av @theoabw i https://github.com/storytold/photocraft/pull/6328</li>
+<li>Få børstemarkørene til å følge pennens orientering og projeksjon av @jonathanwxh-celle i https://github.com/storytold/photocraft/pull/6380</li>
+<li>Print: Functions › Bleed (hjørneavskjæringsmerker på trimlinjen) av @cortezsilvano-bot i https://github.com/storytold/photocraft/pull/6389</li>
+<li>Bidragsytere: legg til Marco Arnulfo av @marcoarnulfo i https://github.com/storytold/photocraft/pull/6390</li>
+<li>fix(rå): størrelse bigtiff long8, slong8 og ifd8 oppføringer som 8 byte av @osaidahmed i https://github.com/storytold/photocraft/pull/6409</li>
+<li>Lagre for web: Bredde, høyde, prosent og ny sampling i bildestørrelse, koblet i proporsjon (#6388) av @marcoarnulfo i https://github.com/storytold/photocraft/pull/6415</li>
+<li>fix (motor): behold gjengivelsen av smarte filtre som ikke kan reproduseres av @osaidahmed i https://github.com/storytold/photocraft/pull/6433</li>
+<li>fix (motor): konverter bakgrunnen og match maskedybden der de ble savnet av @osaidahmed i https://github.com/storytold/photocraft/pull/6440</li>
+<li>Tester: hver GPU-test inneholder gpu_lock (fikser STATUS_ACCESS_VIOLATION-krasj på Windows) av @LochLogic i https://github.com/storytold/photocraft/pull/6445</li>
+<li>Håndverktøy: hold Ctrl/Cmd for å zoome inn, Alt for å zoome ut (#6434) av @wanikhawar i https://github.com/storytold/photocraft/pull/6452</li>
+<li>Typealternativer: dra &quot;T&quot;-ikonet for å endre skriftstørrelsen, som i Photoshop (#6437) av @marcoarnulfo i https://github.com/storytold/photocraft/pull/6453</li>
+<li>fix (motor): match smart objektgjengivelse til dokumentets modus og dybde av @osaidahmed i https://github.com/storytold/photocraft/pull/6455</li>
+<li>perf(kvantiser): Indeksert fargepalett bygget 8× raskere, litt for litt det samme av @nicolasfalesy i https://github.com/storytold/photocraft/pull/6456</li>
+<li>fix (motor): behold komp, skiver og variabler når du konverterer til et smart objekt av @osaidahmed i https://github.com/storytold/photocraft/pull/6457</li>
+<li>fix (photocraft): <code>--control 0</code> logger porten som faktisk er bundet (#6427) av @wanikhawar i https://github.com/storytold/photocraft/pull/6468</li>
+<li>Ctrl+Mellomrom og Alt+Mellomrom zoomer bildet under en åpen dialog av @marcoarnulfo i https://github.com/storytold/photocraft/pull/6480</li>
+<li>Former: fargepanelet, fargeprøver og gradienter fyller den valgte formen (#5568) av @jsnapoli1 i https://github.com/storytold/photocraft/pull/6484</li>
+<li>Layer Comps: double-clicking av en komps navn gir den nytt navn av @marcoarnulfo i https://github.com/storytold/photocraft/pull/6508</li>
+<li>fix (skriv ut): bevar WinAnsi-tegn i PDF-etiketter av @aqibmohd271 i https://github.com/storytold/photocraft/pull/6661</li>
+<li>Ikke panorer lerretet når en dialogboks tittellinje dras (#6810) av @MarekSpodBiedry i https://github.com/storytold/photocraft/pull/6826</li>
+<li>Hue/Saturation: fargetonespor og spektrumsøyler bruker fullstyrke sRGB-nyanser, én delt hue_color (#6540) av @MarekSpodBiedry i https://github.com/storytold/photocraft/pull/6837</li>
+<li>fikse (komponere): løs Løs opp dekning på tvers av justeringer, effekter, a... av @Ni-zav i https://github.com/storytold/photocraft/pull/3193</li>
+<li>Flytting av en form beholder gjengivelsen: Tegnebrett til filer samsvarer med Photoshop av @fabianghe i https://github.com/storytold/photocraft/pull/3330</li>
+<li>Flytteverktøy: vis alle seks Juster-ikonene og en ikonmeny for Distribuer (#3490) av @vangel76 i https://github.com/storytold/photocraft/pull/3532</li>
+<li>Skriv: koble nylige fonter til skriftmenyen (#204) av @reynold-hu i https://github.com/storytold/photocraft/pull/3559</li>
+<li>M11: ti flere akseptoppgaver (21-30) i en andre fil for FILE-216-6 av @reynold-hu i https://github.com/storytold/photocraft/pull/3565</li>
+<li>Kontrollprotokoll: document.pixel / document.sampleColor svarområder (#3666) av @dottedt i https://github.com/storytold/photocraft/pull/3775</li>
+<li>feat(ui): nest lyse og mørke temaer inn i undermenyer av @seotarek i https://github.com/storytold/photocraft/pull/3868</li>
+<li>prestasjon (lagstil): eksponer Bevel &amp; Preg høylys og skyggeskyggelegging av @Ni-zav i https://github.com/storytold/photocraft/pull/3921</li>
+<li>feat(ui): Free Transform 3x3 referansepunkt widget og projektiv homografi pivot snapping av @Gotix-eg i https://github.com/storytold/photocraft/pull/3926</li>
+<li>SVG-import: angi tekst i en installert font når de navngitte mangler av @przemyslvw i https://github.com/storytold/photocraft/pull/4219</li>
+<li>Kodeker: åpne ukomprimerte DICOM enkeltbildebilder (#1048) av @vbasky i https://github.com/storytold/photocraft/pull/4315</li>
+<li>Lagstil: brukerkonturbibliotek med ny…, last inn/erstatt/lagre konturer (#4391) av @vangel76 i https://github.com/storytold/photocraft/pull/4392</li>
+<li>i18n: fullfør den franske (fr) UI-oversettelsen (1041 oppføringer) av @Atalantis i https://github.com/storytold/photocraft/pull/4474</li>
+<li>Kodeker: PCX-kjøringer kan krysse plangrenser innenfor en skanningslinje av @webdevtodayjason i https://github.com/storytold/photocraft/pull/4567</li>
+<li>Kodeker: åpne Amiga IFF/ILBM bitmaps skrivebeskyttet av @vbasky i https://github.com/storytold/photocraft/pull/4713</li>
+<li>Fjern markeringen av lag når clicker limbrettet med Move Auto-Select av @Ni-zav i https://github.com/storytold/photocraft/pull/4991</li>
+<li>fix(i18n): Italiensk skjermblandingsmodus er &quot;Scherma&quot;, ikke &quot;Schermo&quot; av @LorenzoFasolino i https://github.com/storytold/photocraft/pull/5062</li>
+<li>docs(perf): hvordan måle ett scenario og lese tallene av @LorenzoFasolino i https://github.com/storytold/photocraft/pull/5064</li>
+<li>i18n: oversett manglende forenklede kinesiske verktøyetiketter av @linheyang i https://github.com/storytold/photocraft/pull/5131</li>
+<li>Skriv verktøy: click en bane for å starte skriv på den (TYPE-218-1, #218) av @zolyy i https://github.com/storytold/photocraft/pull/5180</li>
+<li>Børsteinnstillinger: deaktiver fuktighets-/mikskontroller utenfor Mixer Brush av @augrclk i https://github.com/storytold/photocraft/pull/5199</li>
+<li>Børsteposisjon: bevar uavhengige Tilt X/Y-overstyringer av @augrclk i https://github.com/storytold/photocraft/pull/5317</li>
+<li>Børsteinnstillinger: vis seksjonslåsnavn, tilstand og fokus av @augrclk i https://github.com/storytold/photocraft/pull/5365</li>
+<li>Kreditt Abdul karim mia i bidragsytere av @abdul-karim-mia i https://github.com/storytold/photocraft/pull/5372</li>
+<li>fix (penn): en ulukket bane forblir med dokumentet (#5373) av @vanvo i https://github.com/storytold/photocraft/pull/5412</li>
+<li>fix(format): serialiser katalogbunten lagres med en pakkeomfattende lås av @FinnNk i https://github.com/storytold/photocraft/pull/5421</li>
+<li>Handlingspanelmeny: Last inn handlinger og resten av kommandoene (#5021) av @vbasky i https://github.com/storytold/photocraft/pull/5443</li>
+<li>feat(tiff): et tiffCompression-alternativ for skriptet TIFF-lagring av @FinnNk i https://github.com/storytold/photocraft/pull/5470</li>
+<li>Verdifelt: musehjulet tråkker dem, som i Photoshop (#5473) av @wanikhawar i https://github.com/storytold/photocraft/pull/5529</li>
+<li>Hold Free Transform forhåndsvisningsfarger i samsvar med lerretet av @jonathanwxh-cell i https://github.com/storytold/photocraft/pull/5545</li>
+<li>fix(ui): hold tegn- og avsnittsstandardene redigerbare før du skriver av @alloutflo i https://github.com/storytold/photocraft/pull/5566</li>
+<li>Arbeidsområde: liste lagrede arbeidsområder i Window › Arbeidsområde og veksleren (storytold/photocraft#5610) av @nrq6993-a11y i https://github.com/storytold/photocraft/pull/5631</li>
+<li>Animert WebP: hver ramme lastes inn i videolag (#1198) av @LloydNicholson i https://github.com/storytold/photocraft/pull/5635</li>
+<li>Visningsalternativer for lagmaske: angi fargen og opasiteten til lagmasken rubylith med @Trade-Mottoes i https://github.com/storytold/photocraft/pull/5644</li>
+<li>Affinitetsimport: budsjettdekodede piksler på tvers av dokumentet av @midasmatterhorn i https://github.com/storytold/photocraft/pull/5738</li>
+<li>Lab: Justeringsresultater er hele prøver, ettersom Photoshop lagrer dem (lab8-kurver passerer) av @timothydaly1 i https://github.com/storytold/photocraft/pull/5771</li>
+<li>32-bits Hue/Saturation som Photoshop gjør det: unclippet saturation og Colorize (to rgb32 orakler passerer) av @timothydaly1 i https://github.com/storytold/photocraft/pull/5781</li>
+<li>Auto-blend lag: bland et lag lerretet beskjærer for å overlappe (#5745) av @Higgs32584 i https://github.com/storytold/photocraft/pull/5816</li>
+<li>Former: avrundede hjørner på levende trekanter, polygoner og stjerner (TOOL-214-12) av @bazmarth i https://github.com/storytold/photocraft/pull/5834</li>
+<li>fix (kodeker): respekter ukomprimert DDS-radbredde av @0x6Ason i https://github.com/storytold/photocraft/pull/5864</li>
+<li>Menyer: Kinesiske, japanske og koreanske etiketter får tilgangsnøkler, &quot;文件(F)&quot; (#5863) av @Higgs32584 i https://github.com/storytold/photocraft/pull/5882</li>
+<li>Pennealternativlinje: Velg i banemodus (#5703) av @Higgs32584 i https://github.com/storytold/photocraft/pull/5888</li>
+<li>Legg til hex-fargeinndata for å forme Fill and Stroke popovers av @EuanTop i https://github.com/storytold/photocraft/pull/6201</li>
+<li>Forhindre clipboard sentreringsoverløp og feil limplassering av @vbasky i https://github.com/storytold/photocraft/pull/4585</li>
+<li>Bygg hver kasses integrasjonstester som én binær av @aiongg i https://github.com/storytold/photocraft/pull/8644</li>
+<li>Bruk chrono i stedet for håndrullet UTC-konvertering av @dylanmtaylor i https://github.com/storytold/photocraft/pull/8234</li>
+</ul>
+<h2>Nye bidragsytere</h2>
+<ul>
+<li>@robertoffmoura ga sitt første bidrag i https://github.com/storytold/photocraft/pull/6318</li>
+<li>@andeecollard ga sitt første bidrag i https://github.com/storytold/photocraft/pull/7904</li>
+<li>@varanus-salvator ga sitt første bidrag i https://github.com/storytold/photocraft/pull/5990</li>
+<li>@benandez ga sitt første bidrag i https://github.com/storytold/photocraft/pull/8535</li>
+<li>@bsabiston ga sitt første bidrag i https://github.com/storytold/photocraft/pull/8309</li>
+<li>@VishnuByrraju ga sitt første bidrag i https://github.com/storytold/photocraft/pull/8105</li>
+<li>@nikolainyegaard ga sitt første bidrag i https://github.com/storytold/photocraft/pull/8190</li>
+<li>@BrianMonks ga sitt første bidrag i https://github.com/storytold/photocraft/pull/8221</li>
+<li>@FartmanAndBurps ga sitt første bidrag i https://github.com/storytold/photocraft/pull/8236</li>
+<li>@adi-1108 ga sitt første bidrag i https://github.com/storytold/photocraft/pull/8243</li>
+<li>@Ebenezer-03 ga sitt første bidrag i https://github.com/storytold/photocraft/pull/8244</li>
+<li>@nathanZW ga sitt første bidrag i https://github.com/storytold/photocraft/pull/8265</li>
+<li>@ManiProjs ga sitt første bidrag i https://github.com/storytold/photocraft/pull/8284</li>
+<li>@steinluiz ga sitt første bidrag i https://github.com/storytold/photocraft/pull/8296</li>
+<li>@langrain ga sitt første bidrag i https://github.com/storytold/photocraft/pull/7273</li>
+<li>@Cl4VD3 ga sitt første bidrag i https://github.com/storytold/photocraft/pull/7614</li>
+<li>@ashsajal1 ga sitt første bidrag i https://github.com/storytold/photocraft/pull/7665</li>
+<li>@ksaxena149 ga sitt første bidrag i https://github.com/storytold/photocraft/pull/7801</li>
+<li>@brianblakely ga sitt første bidrag i https://github.com/storytold/photocraft/pull/7808</li>
+<li>@danielcamposramos ga sitt første bidrag i https://github.com/storytold/photocraft/pull/7815</li>
+<li>@erikerikerik ga sitt første bidrag i https://github.com/storytold/photocraft/pull/7831</li>
+<li>@RaincloudTheDragon ga sitt første bidrag i https://github.com/storytold/photocraft/pull/7871</li>
+<li>@chiharumurabayashi-stack ga sitt første bidrag i https://github.com/storytold/photocraft/pull/7943</li>
+<li>@NaufalDzz ga sitt første bidrag i https://github.com/storytold/photocraft/pull/7956</li>
+<li>@beterhans ga sitt første bidrag i https://github.com/storytold/photocraft/pull/7957</li>
+<li>@Lucenx9 ga sitt første bidrag i https://github.com/storytold/photocraft/pull/8010</li>
+<li>@tessillustrations-droid ga sitt første bidrag i https://github.com/storytold/photocraft/pull/8029</li>
+<li>@yongjip ga sitt første bidrag i https://github.com/storytold/photocraft/pull/8087</li>
+<li>@Gabrieljr42 ga sitt første bidrag i https://github.com/storytold/photocraft/pull/8088</li>
+<li>@sarseev ga sitt første bidrag i https://github.com/storytold/photocraft/pull/6754</li>
+<li>@tareqziad1998 ga sitt første bidrag i https://github.com/storytold/photocraft/pull/6793</li>
+<li>@rudrakshagarwal4200-ai ga sitt første bidrag i https://github.com/storytold/photocraft/pull/6841</li>
+<li>@euisuh ga sitt første bidrag i https://github.com/storytold/photocraft/pull/6896</li>
+<li>@fjamesprice ga sitt første bidrag i https://github.com/storytold/photocraft/pull/6909</li>
+<li>@dangphuc2470 ga sitt første bidrag i https://github.com/storytold/photocraft/pull/6925</li>
+<li>@HyperionBurn ga sitt første bidrag i https://github.com/storytold/photocraft/pull/6946</li>
+<li>@theshubh77 ga sitt første bidrag i https://github.com/storytold/photocraft/pull/6974</li>
+<li>@Tungtono ga sitt første bidrag i https://github.com/storytold/photocraft/pull/6994</li>
+<li>@Jazz1-6 ga sitt første bidrag i https://github.com/storytold/photocraft/pull/7112</li>
+<li>@RehanKhatkar ga sitt første bidrag i https://github.com/storytold/photocraft/pull/7174</li>
+<li>@ametadot ga sitt første bidrag i https://github.com/storytold/photocraft/pull/7215</li>
+<li>@Fazmin ga sitt første bidrag i https://github.com/storytold/photocraft/pull/5951</li>
+<li>@vanvo ga sitt første bidrag i https://github.com/storytold/photocraft/pull/6042</li>
+<li>@giang17 ga sitt første bidrag i https://github.com/storytold/photocraft/pull/6158</li>
+<li>@dark13b ga sitt første bidrag i https://github.com/storytold/photocraft/pull/6186</li>
+<li>@IanHollow ga sitt første bidrag i https://github.com/storytold/photocraft/pull/6227</li>
+<li>@ArchersIntel ga sitt første bidrag i https://github.com/storytold/photocraft/pull/6263</li>
+<li>@VladimirPozdnyakov ga sitt første bidrag i https://github.com/storytold/photocraft/pull/6269</li>
+<li>@pavlenkosa ga sitt første bidrag i https://github.com/storytold/photocraft/pull/6283</li>
+<li>@theoabw ga sitt første bidrag i https://github.com/storytold/photocraft/pull/6328</li>
+<li>@cortezsilvano-bot ga sitt første bidrag i https://github.com/storytold/photocraft/pull/6389</li>
+<li>@LochLogic ga sitt første bidrag i https://github.com/storytold/photocraft/pull/6445</li>
+<li>@jsnapoli1 ga sitt første bidrag i https://github.com/storytold/photocraft/pull/6484</li>
+<li>@aqibmohd271 ga sitt første bidrag i https://github.com/storytold/photocraft/pull/6661</li>
+<li>@Atalantis ga sitt første bidrag i https://github.com/storytold/photocraft/pull/4474</li>
+<li>@linheyang ga sitt første bidrag i https://github.com/storytold/photocraft/pull/5131</li>
+<li>@zolyy ga sitt første bidrag i https://github.com/storytold/photocraft/pull/5180</li>
+<li>@alloutflo ga sitt første bidrag i https://github.com/storytold/photocraft/pull/5566</li>
+<li>@EuanTop ga sitt første bidrag i https://github.com/storytold/photocraft/pull/6201
+<strong>Full Changelog</strong>: https://github.com/storytold/photocraft/compare/v0.12.0...v0.13.0</li>
+</ul>
+<hr />
+<blockquote>
+<p><strong>Kilde</strong> <a href="https://github.com/storytold/photocraft">historiefortalt/fotohåndverk</a> · <code>v0.13.0</code> · 22.10.2026 · <a href="https://github.com/storytold/photocraft/releases/tag/v0.13.0">oppstrømsutgivelse</a>
+<em>Speilet ordrett for indeksering. Alle rettigheter tilhører oppstrømsprosjektet.</em></p>
+</blockquote></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release note-er kommer fra oppstrømsprosjektet og holdes i sin helhet nedenfor. Oppgraderingsdommen, diagrammet og analysen på denne siden er skrevet av STAGS. Opphavsretten forblir hos oppstrømsforfatterne. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/photocraft/0.14.0"> <span class="k">← Neste</span> <span class="t">v0.14.0</span> </a> <a href="/releases/photocraft/0.12.0"> <span class="k">Tidligere →</span> <span class="t">v0.12.0</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/storytold/photocraft/releases/tag/v0.13.0" target="_blank" rel="noopener"> <span>Original på GitHub</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/storytold/photocraft" target="_blank" rel="noopener"> <span>storytold/photocraft</span> <span class="d">↗</span> </a> </li> </ul> </div>  <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">Versjonshistorikk</summary> <ul class="rail-list"> <li> <a href="/releases/photocraft/0.23.1"> <span class="v">v0.23.1</span> <span class="d">26-11-12</span> </a> </li><li> <a href="/releases/photocraft/0.23.0"> <span class="v">v0.23.0</span> <span class="d">26-11-11</span> </a> </li><li> <a href="/releases/photocraft/0.22.0"> <span class="v">v0.22.0</span> <span class="d">26-11-09</span> </a> </li><li> <a href="/releases/photocraft/0.21.0"> <span class="v">v0.21.0</span> <span class="d">26-11-06</span> </a> </li><li> <a href="/releases/photocraft/0.20.2"> <span class="v">v0.20.2</span> <span class="d">26-11-05</span> </a> </li><li> <a href="/releases/photocraft/0.20.1"> <span class="v">v0.20.1</span> <span class="d">26-11-03</span> </a> </li><li> <a href="/releases/photocraft/0.19.0"> <span class="v">v0.19.0</span> <span class="d">26-11-01</span> </a> </li><li> <a href="/releases/photocraft/0.18.0"> <span class="v">v0.18.0</span> <span class="d">26-10-31</span> </a> </li> </ul> <a href="/no/releases/photocraft" class="mono rail-all"> Vis alle 20 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/no/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Åpen kildekode utgivelsesinformasjon, publisert daglig.</p> </div> <div class="footer-col"> <h3>Spor</h3> <ul> <li><a href="/no/releases">Utgivelser</a></li> <li><a href="/no/projects">Prosjekter</a></li> <li><a href="/no/releases.xml">RSS-feed</a></li> </ul> </div> <div class="footer-col"> <h3>Arkiv</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">Kinesisk arkiv</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">Tekniske merknader</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>Meta</h3> <ul> <li><a href="/privacy">Personvernerklæring</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release notes tilhører deres oppstrømsprosjekter.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Søk etter utgivelser"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Søk etter utgivelser, prosjekter, versjoner..." autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

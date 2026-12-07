@@ -1,0 +1,195 @@
+<!DOCTYPE html><html lang="hi" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>pulsar v2.10.3 — STAGS NextStack</title><meta name="description" content="[improve][broker] Omit making a copy of CommandAck when there are no broker interceptors #18997 · [fix][broker] Copy proto command fields into final variables in ServerCnx #18987"><meta name="keywords" content="ओपन सोर्स release notes, रिलीज ट्रैकर, changelog एग्रीगेटर, ब्रेकिंग चेंजेस, डेप्रिकेशन ट्रैकर, काफ्का रिलीज, Spring Boot रिलीज, Kubernetes रिलीज"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/hi/releases/pulsar/2.10.3/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/hi/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="pulsar v2.10.3 — STAGS NextStack"><meta property="og:description" content="[improve][broker] Omit making a copy of CommandAck when there are no broker interceptors #18997 · [fix][broker] Copy proto command fields into final variables in ServerCnx #18987"><meta property="og:url" content="https://www.stags.cn/hi/releases/pulsar/2.10.3/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="hi"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"hi","description":"STAGS बुनियादी ढांचे और AI परियोजनाओं से release note को अनुक्रमित करता है - परिवर्तन, बहिष्करण और माइग्रेशन को तोड़कर - एक अंग्रेजी-प्रथम फ़ीड में।","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/hi/releases/pulsar/2.10.3/#article","headline":"pulsar v2.10.3 release notes","datePublished":"2023-01-05","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/apache/pulsar"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">सामग्री पर जाएं</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/hi/" class="brand" aria-label="STAGS NextStack — ओपन-सोर्स रिलीज़ इंटेलिजेंस"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/hi/releases">विज्ञप्ति</a><a href="/hi/projects">परियोजनाओं</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/hi/releases" class="navmenu-item">विज्ञप्ति</a><a href="/hi/projects" class="navmenu-item">परियोजनाओं</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="खोज विज्ञप्ति"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Search</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="भाषा"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">HI</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="भाषा"> <p class="langmenu-head">भाषा</p> <a class="langmenu-item" href="/releases/pulsar/2.10.3/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/pulsar/pulsar_v2.10.3" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/pulsar/2.10.3/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/pulsar/2.10.3/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/pulsar/2.10.3/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/pulsar/2.10.3/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/pulsar/2.10.3/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/pulsar/2.10.3/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/pulsar/2.10.3/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/pulsar/2.10.3/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/pulsar/2.10.3/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/pulsar/2.10.3/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/pulsar/2.10.3/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/pulsar/2.10.3/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/pulsar/2.10.3/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/pulsar/2.10.3/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/pulsar/2.10.3/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/pulsar/2.10.3/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/pulsar/2.10.3/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/pulsar/2.10.3/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/pulsar/2.10.3/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/pulsar/2.10.3/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/pulsar/2.10.3/" hreflang="hi" lang="hi" aria-current="true" data-on="true"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/pulsar/2.10.3/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/pulsar/2.10.3/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/pulsar/2.10.3/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/pulsar/2.10.3/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/pulsar/2.10.3/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/pulsar/2.10.3/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/pulsar/2.10.3/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/pulsar/2.10.3/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/pulsar/2.10.3/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/pulsar/2.10.3/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/pulsar/2.10.3/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/pulsar/2.10.3/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/hi/">घर</a> <span class="sep">/</span> <a href="/hi/releases">विज्ञप्ति</a> <span class="sep">/</span> <a href="/hi/releases/pulsar">pulsar</a> </nav> <h1 class="detail-title"> <span class="p">pulsar</span> v2.10.3 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">संपादकीय</span>  <span class="sep" aria-hidden="true"></span> <span>1715 शब्द · 8 मिनट पढ़ा</span>  <span class="by-mode mode-mirror">शब्दशः दर्पण</span> </div> <div class="detail-meta"> <span class="chip chip--patch">पैबंद</span> <span><span class="k">प्रकाशित</span>Jan 5, 2023</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/apache/pulsar" target="_blank" rel="noopener"> <span class="k">स्रोत</span>apache/pulsar </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/pulsar/2.10.3/"> अंग्रेजी मूल </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/hi/releases/pulsar/2.10.3/">लिंक की प्रतिलिपि करें</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">यह पृष्ठ मशीनी अनुवादित है। अंग्रेज़ी मूल पाठ ही प्रामाणिक है।</p>      <section data-strength="weak" class="prose analysis-body"><p>#पल्सर v2.10.3</p>
+<h3>दलाल</h3>
+<ul>
+<li>[सुधार] [दलाल] जब कोई ब्रोकर इंटरसेप्टर नहीं है तो CommandAck की एक प्रति बनाना छोड़ दें <a href="https://github.com/apache/pulsar/pull/18997">#18997</a></li>
+<li>[ठीक करें] [ब्रोकर] प्रोटो कमांड फ़ील्ड को ServerCnx में अंतिम वेरिएबल में कॉपी करें <a href="https://github.com/apache/pulsar/pull/18987">#18987</a></li>
+<li>[सुधरें] [दलाल] एक कैश निष्कासन नीति जोड़ें： सबसे धीमे मार्कडिलेटेडपोजिशन द्वारा कैश डेटा को बाहर निकालना #14985</li>
+<li>[ठीक करें] [दलाल] सक्रिय कर्सर द्वारा पढ़ी गई प्रविष्टियों के ब्रोकर कैश निष्कासन को ठीक करें #17273</li>
+<li>[enh][दलाल] प्रवेश कैश प्रविष्टि, निष्कासन #17248 के लिए मेट्रिक्स जोड़ें</li>
+<li>[क्लीनअप] [दलाल] EntryCacheManager #15933 के लिए निकाला गया इंटरफ़ेस</li>
+<li>[सुधार] [दलाल] डायनेमिक अपडेट कैश कॉन्फ़िगरेशन #13679 का समर्थन करें</li>
+<li>[सुधार] [दलाल] रिफैक्टर प्रबंधित लेजर कैशइविक्शनटास्क कार्यान्वयन #14488</li>
+<li>[सुधार] [दलाल] नेमस्पेस बंडल को विभाजित क्यों किया गया इसके लिए लॉग जोड़ें (#19003)</li>
+<li>[ठीक करें][दलाल] PendingAckHandleImpl में गतिरोध ठीक करें (#18989)</li>
+<li>[ठीक करें] [दलाल] शाखा-2.10 अंतहीन ब्लॉकिंग कॉल से बचें। (#18914)</li>
+<li>[ठीक करें] [दलाल] [फ़ंक्शंस-कार्यकर्ता] सुनिश्चित करें कि prometheus मेट्रिक्स को प्रकार (#8407, #13865) #15558 के अनुसार समूहीकृत किया गया है</li>
+<li>[ठीक करें] [दलाल] इंटरसेप्टर हैंडलर अपवाद अपडेट करें (#18940)</li>
+<li>[ठीक करें][दलाल] गलत बंडल स्प्लिट गिनती मीट्रिक ठीक करें (#17970)</li>
+<li>[ठीक करें] [दलाल] PrometheusMetricsGeneratorUtils (#18747) में ByteBufAllocator.DEFAULT.heapBuffer का उपयोग करते समय OOM से बचें, पल्सरबाइटब्यूफएलोकेटर आउटऑफमेमोरीलिस्टनर को ट्रिगर न करें।</li>
+<li>[सुधार][दलाल] उपभोक्ता#बराबर को अधिक प्रभावी बनाएं (#18662)</li>
+<li>[ठीक करें] [दलाल] ट्रिमडिलेटेडएंट्रीज़ विधि में, हटाई गई प्रविष्टि जारी करें (#18305)</li>
+<li>[सुधार] [दलाल] स्वामित्व हटाते समय स्थानीय रूप से प्राप्त लॉक हटाएं (#18197)</li>
+<li>[सुधार] [दलाल] BitSetRecyclable वस्तुओं के अनावश्यक निर्माण से बचें #17998</li>
+<li>[ठीक करें] [दलाल] PersistentMessageExpiryMonitor#findEntryFaired #17816 के लिए रिटर्न जोड़ें</li>
+<li>[ठीक करें] [एमएल] संदेश हानि को रोकने के लिए सही मार्कडिलीटपोज़िशन जारी रखें (#18237)</li>
+<li>[सुधार] [दलाल] गतिशील रूप से ForceDeleteTenantAllowed सेटिंग का समर्थन करें (#18192)</li>
+<li>पल्सर रजिस्ट्रेशनड्राइवर (दूसरा टेक) #17922 के साथ बुकीआईडी को कार्यशील बनाएं</li>
+<li>[ठीक करें] [दलाल] डिफ़ॉल्ट निर्देशिका में अतिरिक्त सर्वलेट निकालें... (#17477)</li>
+<li>[सुधार करें] [दलाल] बहीखाता मौजूद न होने पर PersistentMessageExpiryMonitor की गति समाप्त होने में सुधार करें (#17842)</li>
+<li>[ठीक करें] [दलाल] ट्रिमिंग के दौरान फिक्स म्यूटेक्स कभी रिलीज़ नहीं होता (#17911)</li>
+<li>[ठीक करें] [दलाल] यदि ZK में डायनेमिक कॉन्फिग आइटम ब्रोकर कारण एनपीई में मौजूद नहीं है तो इसे ठीक करें। #17705</li>
+<li>[ठीक करें] [दलाल] सिस्टम सर्विस नेमस्पेस को ठीक करें, आंतरिक ईवेंट विषय बनाएं। (#17867)</li>
+<li>[बगफिक्स] नेमस्पेस हटाने के दौरान स्वचालित विषय निर्माण को रोकें #17609</li>
+<li>[ठीक करें] [दलाल] समवर्ती पहुंच के कारण कैश अमान्यकरण (#18076)</li>
+<li>[ठीक करें][दलाल]विभाजित सिस्टम विषय होने पर नेमस्पेस हटाने के लिए परीक्षण केस जोड़ें विफल हो जाता है (#17338)</li>
+<li>यदि ब्रोकर #16618 पर विषय सक्रिय होने के बाद कोई संदेश प्रकाशित नहीं हुआ है तो सदस्यता प्रतिकृति स्नैपशॉट बनाना छोड़ दें</li>
+<li>[ठीक करें][दलाल] हटाए गए विषय की विषय नीतियां प्राप्त करते समय अपूर्ण भविष्य को ठीक करें (#18824)</li>
+<li>[ठीक करें][दलाल] डिलीट सिस्टम विषय को ठीक करें स्वच्छ विषय नीति (#18823)</li>
+<li>[सुधरें][दलाल][पीआईपी-149]गेटलिस्ट को एसिंक बनाएं #16221</li>
+<li>[ठीक करें] [परतदार-परीक्षण] प्रबंधित कर्सर मेट्रिक्स टेस्ट.टेस्ट प्रबंधित कर्सर मेट्रिक्स #16878</li>
+<li>[सुधार] [दलाल] सिस्टम विषय लेखक/पाठक कनेक्शन की गणना नहीं की गई (#18603)</li>
+<li>[सुधार] [दलाल] सिस्टम विषय लेखक/पाठक कनेक्शन की गणना नहीं की गई। (#18369)</li>
+<li>[ठीक करें][ब्रोकर]किसी विषय पर बैकलॉग हटाने के लिए समय इकाई को एकीकृत करें #17957[ठीक करें][ब्रोकर]किसी विषय पर बैकलॉग हटाने के लिए समय इकाई को एकीकृत करें #17957</li>
+<li>[सुधार] [दलाल] समर्थन सेटिंग ForceDeleteNamespaceAllowed गतिशील रूप से #18181</li>
+<li>[ठीक करें] [दलाल] <code>getPositionAfterN</code> अनंत लूप को ठीक करें। (#17971)</li>
+<li>[ठीक करें] [दलाल] createSubscriptions की लॉग प्रिंट सामग्री को अपडेट करें (#18024)</li>
+<li>[दलाल] PersistentTopicsBase#internalGetPartitionedMetadata async #14153 बनाएं</li>
+<li>[ठीक करें][दलाल] डुप्लिकेट स्कीमा निर्माण को ठीक करें #18701</li>
+<li>[सुधार] [दलाल] सामान्य पूल थ्रेड के उपयोग से बचने के लिए <code>handleAsync</code> के बजाय <code>handle</code> का उपयोग करना (#17403)</li>
+<li>[ठीक करें] [दलाल] <code>Exclusive</code> मोड के साथ डुप्लिकेट संदेशों को भेजने को ठीक करें। (#17237)</li>
+<li>[ठीक करें][दलाल] InMemoryDelayedDeliveryTracker (#18000) में संसाधन बंद होने का क्रम ठीक करें</li>
+<li>[सुधार] [दलाल] अंतहीन प्रतीक्षा से बचने के लिए कोड दोहराव को कम करें <code>CompletableFuture</code> (#14853)</li>
+<li>[सुधार] [एमएल] खाली खाता हटाते समय लॉग प्रिंट करें। (#17859)</li>
+<li>[सुधार करें] अनुमति रद्द करने पर zk में खाली टॉपिकऑथेंटिकेशनमैप को साफ़ करें (#16815)</li>
+<li>[फिक्स] [ब्रोकर] फिक्स अद्यतन विषय विभाजन के बाद अनुमति रद्द नहीं कर सकता (#17393)</li>
+<li>[ठीक करें] [दलाल] स्प्लिटबंडल द्वारा फेंके गए एनपीई को ठीक करें (#17370)</li>
+<li>[फिक्स] [ब्रोकर] फिक्स एग्जीक्यूटविथरेट्री परिणाम शून्य है (#17694)</li>
+<li>[ठीक करें][दलाल] SystemTopicBasedTopicPoliciesService NPE समस्या ठीक करें (#17602)</li>
+<li>[ठीक करें] [दलाल] सक्रिय कर्सर द्वारा पढ़ी गई प्रविष्टियों के ब्रोकर कैश निष्कासन को ठीक करें #17273</li>
+<li>[फिक्स] [ब्रोकर] फिक्स नेमस्पेस को बलपूर्वक हटाया नहीं जा सकता (#18686)</li>
+<li>[ठीक करें] [दलाल] जरूरत पड़ने पर नए विभाजनों के लिए प्रतिकृति सदस्यताएँ बनाएँ (#18659)</li>
+<li>[ठीक करें] [दलाल] DnsResolverUtil.TTL शून्य से अधिक होना चाहिए (#18565)</li>
+<li>[ठीक करें] [दलाल] प्रति सदस्यता का कुल योग सही ढंग से बाइट और संदेश सेट करें (#18451)</li>
+<li>[ठीक करें][दलाल] सक्रिय उपभोक्ताओं के रहते हुए delete_when_subscriptions_caught_up काम न करने को ठीक करें (#18320)</li>
+<li>[सुधार] [दलाल] उपभोक्ता बैकलॉग निष्कासन नीति को उपभोक्ता के लिए पढ़ने की स्थिति को रीसेट नहीं करना चाहिए (#18037)</li>
+<li>[ठीक करें] [दलाल] जब रिसोर्सग्रुपसर्विस निर्धारित कार्य निष्पादित करता है तो एनपीई को ठीक करें। #17840</li>
+<li>[ठीक करें] [भंडारण] ऑटोरिकवरी डिफ़ॉल्ट reppDnsResolverClass से ZkBookieRackAffinityMapping (#15640)</li>
+<li>[दलाल] रीड ऑपरेशन त्रुटि के बाद विलंबित डिलीवरी को ठीक किया गया (#18098)</li>
+<li>[ठीक करें][दलाल] उस समस्या को ठीक करें जहां लीडर ब्रोकर की जानकारी 10 मिनट के बाद उपलब्ध नहीं होती है (#17401)</li>
+<li>[ठीक करें][दलाल] पल्सरऑथराइजेशनप्रोवाइडर में पूर्ण एसिंक कॉल करें (#18050)</li>
+</ul>
+<h3>लेन-देन</h3>
+<ul>
+<li>[ठीक करें][txn] लेनदेन बफ़र पुनर्प्राप्ति को readNext #18833 द्वारा अवरुद्ध कर दिया गया है</li>
+<li>[ठीक करें][txn] लेन-देन लंबित है एके स्टोर भविष्य में पूरी तरह से समस्या नहीं है (#18943)</li>
+<li>[ठीक करें][txn] <code>pendingAckStoreProvider.checkInitializedBefore</code> विफल होने पर PendingAckHandleImpl को ठीक करें (#18859)</li>
+<li>[सुधार][txn] client API (#17423) के लिए लेनदेन में getState जोड़ें</li>
+<li>[सुधार][txn] विलंबित लेनदेन संदेशों का कार्यान्वयन (#17548)</li>
+</ul>
+<h3>पल्सर आईओ और पल्सर फ़ंक्शन</h3>
+<ul>
+<li>[ठीक करें][io] केवल बंडल काफ्का स्कीमा रजिस्ट्री client (#18931)</li>
+<li>[ठीक करें][एफएन] विधि नाम में टाइपो (#18844)</li>
+<li>[ठीक करें][फ़ंक्शन] अमान्य मीट्रिक प्रकार <code>gauge </code> (#18129) ठीक करें</li>
+<li>[फिक्स] [एफएन] यदि <code>FunctionDetails</code> में कोई <code>typeClassName</code> प्रदान नहीं किया गया तो फिक्स फ़ंक्शन प्रारंभ होने में विफल रहा (#18111)</li>
+</ul>
+<h3>स्तरीय भंडारण</h3>
+<ul>
+<li>[ठीक करें] [ऑफलोड] टियर स्टोरेज से डेटा पढ़ते समय संख्यात्मक अतिप्रवाह बग को ठीक करें (#18595)</li>
+<li>[ठीक करें][ऑफलोड] लेजर को ऑफलोड करते समय मेमोरी लीक को ठीक करें (#18500)</li>
+</ul>
+<h3>पल्सर एसक्यूएल</h3>
+<ul>
+<li>[ठीक करें][एसक्यूएल] स्कीमा समस्या के बिना संदेश ठीक करें। (#18745)</li>
+</ul>
+<h3>CLI</h3>
+<ul>
+<li>[ठीक करें][cli] फिक्स CLI client उत्पादन एकाधिक का उपयोग करने में सक्षम नहीं है -एम एकाधिक संदेश भेजें (#18238)</li>
+<li>[ठीक करें] [cli] काउंटर #17826 बढ़ाने के बाद numMessages की जाँच करें</li>
+</ul>
+<h2>एडमिन</h2>
+<ul>
+<li>[सुधार] [व्यवस्थापक] व्यवस्थापक-CLI विषय आँकड़े कमांड में एनपीई को ठीक करें (#18326)</li>
+<li>[सुधार] [व्यवस्थापक] नॉटफाउंड त्रुटि संदेश के लिए विषय का नाम और उप नाम जोड़ें (#15606)</li>
+<li>PIP-105: सदस्यता गुण #16095 प्राप्त करने के लिए नया API</li>
+<li>[ठीक करें] [एडमिन] जब पल्सर-वर्कर-सर्विस अक्षम है और उस तक पहुंचने का प्रयास कर रहा है तो 4xx त्रुटि देता है (#17901)</li>
+<li>पल्सर एडमिन: सिंक विधियों के लिए प्रासंगिक स्टैकट्रेस पकड़ें (#14620)</li>
+<li>[ठीक करें][एडमिन] नेमस्पेस पर ऑफलोड थ्रेशोल्ड प्राप्त करते समय एनपीई को ठीक करें (#18061)</li>
+</ul>
+<h3>सुरक्षा</h3>
+<ul>
+<li>[ठीक करें] [सेकंड] सीवीई-2022-36944 (#18021) से छुटकारा पाने के लिए स्केला-लाइब्रेरी को अपग्रेड करें</li>
+<li>[सुधार करें] [प्रामाणिक] अद्यतन प्रमाणीकरण विफल मेट्रिक्स रिपोर्ट (#17787)</li>
+<li>[ठीक करें] [सेकंड] CVE-2022-42003 (#18394) से छुटकारा पाने के लिए जैक्सन-डेटाबाइंड को 2.13.4.2 में अपग्रेड करें</li>
+<li>[ठीक करें] [सेकंड] CVE-2022-3171 (#18086) से छुटकारा पाने के लिए प्रोटोबफ़ को 3.19.6 में अपग्रेड करें</li>
+<li>[ठीक करें] [सेकंड] फ़ाइल स्तरीय भंडारण: सीवीई-2022-40149 (#18022) से छुटकारा पाने के लिए जेटीसन को अपग्रेड करें</li>
+<li>[ठीक करें] [सेकंड] जैक्सनएक्सएमएल को 2.13.4 (#18020) में अपग्रेड करें</li>
+</ul>
+<h3>निर्भरता एवं लाइब्रेरी अद्यतन</h3>
+<ul>
+<li>बम्प जैक्सन संस्करण 2.13.2 से 2.13.3 #16508</li>
+<li>अमान्य Netty सिस्टम प्रॉपर्टी हटाएं जो Netty 4.1.x (#13563) के लिए कभी मान्य नहीं थी।</li>
+<li>[सुधार] [विविध] Netty को 4.1.86.Final और Netty Tcnative को 2.0.54.Final में अपग्रेड करें (#18599)</li>
+<li>[सुधार] [निर्माण] netty-bom (#18629) द्वारा नियंत्रित किए जाने वाले संस्करण हटाएं</li>
+</ul>
+<h3>सीआई एवं परीक्षण</h3>
+<ul>
+<li>[सुधार] [परीक्षण] मॉक द्वारा प्रदूषित होने से बचने के लिए फ़ील्ड को आरंभ करने के लिए बाध्य करें (#17022)</li>
+<li>[ठीक करें] [परतदार-परीक्षण] प्रबंधित कर्सर मेट्रिक्स टेस्ट.टेस्ट प्रबंधित कर्सर मेट्रिक्स (#16878)</li>
+<li>[सुधार] [परीक्षण] MockZooKeeper #17579 पर व्हाइटबॉक्स हटाएं</li>
+<li>[सुधार] [परीक्षण] MockZooKeeper (#17579) पर व्हाइटबॉक्स हटाने का प्रयास करें</li>
+<li>[सुधार] [परीक्षण] सिस्टम विषय स्कीमा के लिए टेस्ट केस जोड़ें जो संगत बग नहीं है। (#17992)</li>
+<li>[ठीक करें][परतदार-परीक्षण]BatchMessageWithBatchIndexLevelTest.testBatchMessageAck (#17436)</li>
+<li>[ठीक करें] [परीक्षण] 2.10 में पल्सरमैसेजओवरहेड अलग है (#18704)</li>
+<li>[सुधार] [परीक्षण] <code>delete_when_subscriptions_caught_up</code> के लिए सब्सक्राइबिंग रेगेक्स विषय परीक्षण जोड़ें। (#18368)</li>
+</ul>
+<h3>जावा Client</h3>
+<ul>
+<li>[फिक्स] [client] एक्सक्लूसिव सब्सक्रिप्शन के लिए, यदि दो उपभोक्ता बार-बार बनाए जाते हैं, तो दूसरा उपभोक्ता #18633 को ब्लॉक कर देगा।</li>
+<li>[ठीक करें] [client] MessageId#fromByteArrayWithTopic (#18405) में चेक नहीं किए गए बैच_आकार को ठीक करता है</li>
+<li>[ठीक करें][client] संभावित एनपीई को ठीक करें (#18406)</li>
+<li>[ठीक करें] [client] KeySharedPolicy (#18345) वाले उपभोक्ताबिल्डर पर लोडकॉन्फ़ को कॉल करते समय अपवाद को ठीक करें</li>
+<li>[ठीक करें][client] लोकलडेटटाइम रूपांतरण का समर्थन करें (#18334)</li>
+<li>[ठीक करें] [पल्सर-client] सेर होने पर पेंडिंग लुकअप रिक्वेस्टसेमाफोर लीक को ठीक करें... (#18219)</li>
+<li>[ठीक करें][client] बैच कम्युलेट एसीके समस्या के साथ फेलओवर/एक्सक्लूसिव उपभोक्ता को ठीक करें। (#18454)</li>
+<li>[सुधार] [java-client] BatchMessageContainerImpl में संदेशों के लिए init क्षमता जोड़ें (#17822)</li>
+<li>[ठीक करें] [पल्सर-client] चैनल निष्क्रिय होने पर पेंडिंग लुकअप रिक्वेस्टसेमाफोर लीक को ठीक करें (#17856)</li>
+<li>[ठीक करें][client] लुकअप सेवाओं के लिए समापन अपवाद को खोलें (#17717)</li>
+<li>[ठीक करें] [client] बैचिंग सक्षम होने पर डुप्लिकेट संदेशों को पुनः वितरित करने से बचें #18486</li>
+<li>[ठीक करें][client] संदेशों को पुनः वितरित करने के बाद अटके बहु-विषयक उपभोक्ता को ठीक करें (#18491)</li>
+<li>[ठीक करें] [client] ExecutorProvider.ExdependentThreadFactory में newThread का उपयोग करते समय IllegalThreadStateException को ठीक करें</li>
+<li>[ठीक करें][client] दौड़ की स्थिति के कारण मल्टीटॉपिक्सकंज्यूमरइम्प्ल के एनपीई को ठीक करें (#18287)</li>
+</ul>
+<h3>अन्य</h3>
+<ul>
+<li>[ठीक करें] [मेट्रिक्स] गलत मेट्रिक्स टेक्स्ट तब उत्पन्न होता है जब लेबल_क्लस्टर #17704 निर्दिष्ट करता है</li>
+<li>[ठीक करें][मेटा] MemoryMetadataStore और EtcdMetadataStore में getChildren को ठीक करें (#18172)</li>
+<li>[सुधार] [स्कीमा] अद्यतन स्कीमा प्रमाणीकरण को किरायेदार से उत्पादन में बदलें (#18074)</li>
+<li>[ठीक करें] [स्कीमा] स्कीमा अपडेट करते समय लेजर हैंडल लीक (#17283)</li>
+<li>[ठीक करें] [मेट्रिक्स] ने सामान्य.स्टैट्स.Jvmमेट्रिक्स (#15692) का उपयोग करने के लिए ProxyStats को ठीक किया</li>
+<li>[रिफैक्टर][जावा] KeyValueSchema उपयोगों के बारे में दस्तावेज़ और कोड गुणवत्ता में सुधार करें (#17256)</li>
+<li>संदेशों #17907 में निश्चित देरी का पता लगाने के लिए लुकहेड के आकार को कॉन्फ़िगर और अक्षम करने की अनुमति दें</li>
+<li>[रिफैक्टर] [जावा] बैच और गैर-बैच संदेश आईडी के लिए पावती प्रक्रिया को एकीकृत करें #17833</li>
+<li>[ठीक करें] [सामान्य] बेस64 एनकोड समस्या के साथ पार्टीशनडकी को पार्स करने को ठीक करें। (#17687)</li>
+<li>[ठीक करें][स्कीमा] #18283 (#18555) से चेरी-पिक समस्या ठीक करें</li>
+<li>[ठीक करें] [मॉनिटर] मेट्रिक्स स्ट्रिंग एन्कोडिंग ठीक करें (#18138)</li>
+</ul>
+<hr />
+<blockquote>
+<p><strong>स्रोत</strong> <a href="https://github.com/apache/pulsar">अपाचे/पल्सर</a> · <code>v2.10.3</code> · 2023-01-05 · <a href="https://github.com/apache/pulsar/releases/tag/v2.10.3">अपस्ट्रीम रिलीज</a>
+<em>अनुक्रमण के लिए शब्दशः प्रतिबिंबित। सभी अधिकार अपस्ट्रीम प्रोजेक्ट के हैं।</em></p>
+</blockquote></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release note अपस्ट्रीम प्रोजेक्ट से आते हैं और नीचे पूरी तरह रखे जाते हैं। इस पृष्ठ पर अपग्रेड निर्णय, आरेख और विश्लेषण STAGS द्वारा लिखे गए हैं। कॉपीराइट अपस्ट्रीम लेखकों के पास रहता है। </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/pulsar/2.9.4"> <span class="k">← अगला</span> <span class="t">v2.9.4</span> </a> <a href="/releases/pulsar/2.10.2"> <span class="k">पहले का →</span> <span class="t">v2.10.2</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/apache/pulsar/releases/tag/v2.10.3" target="_blank" rel="noopener"> <span>GitHub पर मूल</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/apache/pulsar" target="_blank" rel="noopener"> <span>apache/pulsar</span> <span class="d">↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">इस पेज पर</summary> <nav> <a href="#" class="lv3">दलाल</a><a href="#" class="lv3">लेन-देन</a><a href="#" class="lv3">पल्सर आईओ और पल्सर फ़ंक्शन</a><a href="#" class="lv3">स्तरीय भंडारण</a><a href="#" class="lv3">पल्सर एसक्यूएल</a><a href="#" class="lv3">CLI</a><a href="#" class>एडमिन</a><a href="#" class="lv3">सुरक्षा</a><a href="#" class="lv3">निर्भरता एवं लाइब्रेरी अद्यतन</a><a href="#" class="lv3">सीआई एवं परीक्षण</a><a href="#" class="lv3">जावा Client</a><a href="#" class="lv3">अन्य</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">संस्करण इतिहास</summary> <ul class="rail-list"> <li> <a href="/releases/pulsar/5.0.1"> <span class="v">v5.0.1</span> <span class="d">26-10-26</span> </a> </li><li> <a href="/releases/pulsar/5.0.0"> <span class="v">v5.0.0</span> <span class="d">26-10-05</span> </a> </li><li> <a href="/releases/pulsar/4.2.5"> <span class="v">v4.2.5</span> <span class="d">26-10-05</span> </a> </li><li> <a href="/releases/pulsar/4.0.14"> <span class="v">v4.0.14</span> <span class="d">26-10-05</span> </a> </li><li> <a href="/releases/pulsar/5.0.0-m2"> <span class="v">v5.0.0-M2</span> <span class="d">26-09-16</span> </a> </li><li> <a href="/releases/pulsar/4.2.4"> <span class="v">v4.2.4</span> <span class="d">26-08-03</span> </a> </li><li> <a href="/releases/pulsar/4.0.13"> <span class="v">v4.0.13</span> <span class="d">26-08-03</span> </a> </li><li> <a href="/releases/pulsar/4.2.3"> <span class="v">v4.2.3</span> <span class="d">26-07-06</span> </a> </li> </ul> <a href="/hi/releases/pulsar" class="mono rail-all"> सभी 100 देखें →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/hi/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>ओपन-सोर्स रिलीज़ इंटेलिजेंस, दैनिक प्रकाशित।</p> </div> <div class="footer-col"> <h3>रास्ता</h3> <ul> <li><a href="/hi/releases">विज्ञप्ति</a></li> <li><a href="/hi/projects">परियोजनाओं</a></li> <li><a href="/hi/releases.xml">आरएसएस फीड</a></li> </ul> </div> <div class="footer-col"> <h3>पुरालेख</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">चीनी पुरालेख</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">तकनीकी नोट्स</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>मेटा</h3> <ul> <li><a href="/privacy">गोपनीयता नीति</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release notes उनकी अपस्ट्रीम परियोजनाओं से संबंधित हैं।</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="खोज विज्ञप्ति"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="रिलीज़, प्रोजेक्ट, संस्करण खोजें..." autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

@@ -1,0 +1,313 @@
+<!DOCTYPE html><html lang="hi" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>trl v1.7.0 — STAGS NextStack</title><meta name="description" content="The flip announced in v1.6 has landed. Setting loss_type is optional, and the default now resolves to 'chunked_nll' — giving every SFTTrainer run 30% less peak VRAM on average (up to 50% on large-vocab models) with…"><meta name="keywords" content="ओपन सोर्स release notes, रिलीज ट्रैकर, changelog एग्रीगेटर, ब्रेकिंग चेंजेस, डेप्रिकेशन ट्रैकर, काफ्का रिलीज, Spring Boot रिलीज, Kubernetes रिलीज"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/hi/releases/trl/1.7.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/hi/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="trl v1.7.0 — STAGS NextStack"><meta property="og:description" content="The flip announced in v1.6 has landed. Setting loss_type is optional, and the default now resolves to 'chunked_nll' — giving every SFTTrainer run 30% less peak VRAM on average (up to 50% on large-vocab models) with…"><meta property="og:url" content="https://www.stags.cn/hi/releases/trl/1.7.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="hi"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"hi","description":"STAGS बुनियादी ढांचे और AI परियोजनाओं से release note को अनुक्रमित करता है - परिवर्तन, बहिष्करण और माइग्रेशन को तोड़कर - एक अंग्रेजी-प्रथम फ़ीड में।","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/hi/releases/trl/1.7.0/#article","headline":"trl v1.7.0 release notes","datePublished":"2026-06-25","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/huggingface/trl"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">सामग्री पर जाएं</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/hi/" class="brand" aria-label="STAGS NextStack — ओपन-सोर्स रिलीज़ इंटेलिजेंस"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/hi/releases">विज्ञप्ति</a><a href="/hi/projects">परियोजनाओं</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/hi/releases" class="navmenu-item">विज्ञप्ति</a><a href="/hi/projects" class="navmenu-item">परियोजनाओं</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="खोज विज्ञप्ति"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Search</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="भाषा"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">HI</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="भाषा"> <p class="langmenu-head">भाषा</p> <a class="langmenu-item" href="/releases/trl/1.7.0/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/trl/trl_v1.7.0" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/trl/1.7.0/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/trl/1.7.0/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/trl/1.7.0/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/trl/1.7.0/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/trl/1.7.0/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/trl/1.7.0/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/trl/1.7.0/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/trl/1.7.0/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/trl/1.7.0/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/trl/1.7.0/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/trl/1.7.0/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/trl/1.7.0/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/trl/1.7.0/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/trl/1.7.0/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/trl/1.7.0/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/trl/1.7.0/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/trl/1.7.0/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/trl/1.7.0/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/trl/1.7.0/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/trl/1.7.0/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/trl/1.7.0/" hreflang="hi" lang="hi" aria-current="true" data-on="true"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/trl/1.7.0/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/trl/1.7.0/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/trl/1.7.0/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/trl/1.7.0/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/trl/1.7.0/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/trl/1.7.0/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/trl/1.7.0/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/trl/1.7.0/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/trl/1.7.0/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/trl/1.7.0/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/trl/1.7.0/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/trl/1.7.0/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/hi/">घर</a> <span class="sep">/</span> <a href="/hi/releases">विज्ञप्ति</a> <span class="sep">/</span> <a href="/hi/releases/trl">trl</a> </nav> <h1 class="detail-title"> <span class="p">trl</span> v1.7.0 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">संपादकीय</span>  <span class="sep" aria-hidden="true"></span> <span>3334 शब्द · 16 मिनट पढ़ा</span>  <span class="by-mode mode-mirror">शब्दशः दर्पण</span> </div> <div class="detail-meta"> <span class="chip chip--minor">नाबालिग</span> <span><span class="k">प्रकाशित</span>Jun 25, 2026</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/huggingface/trl" target="_blank" rel="noopener"> <span class="k">स्रोत</span>huggingface/trl </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/trl/1.7.0/"> अंग्रेजी मूल </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/hi/releases/trl/1.7.0/">लिंक की प्रतिलिपि करें</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">यह पृष्ठ मशीनी अनुवादित है। अंग्रेज़ी मूल पाठ ही प्रामाणिक है।</p>      <section data-strength="weak" class="prose analysis-body"><h1>trl v1.7.0</h1>
+<h2>विशेषताएँ</h2>
+<h3>SFT डिफ़ॉल्ट <code>loss_type</code> अब <code>&quot;chunked_nll&quot;</code> है</h3>
+<p>v1.6 में घोषित फ्लिप उतर गया है। <code>loss_type</code> सेट करना वैकल्पिक है, और डिफ़ॉल्ट अब <code>&quot;chunked_nll&quot;</code> पर हल हो जाता है - प्रत्येक <code>SFTTrainer</code> रन को <strong>~औसतन 30% कम पीक वीआरएएम (बड़े-वोकैब मॉडल पर ~50% तक)</strong> दीवार-घड़ी के समय तटस्थ या थोड़ा तेज के साथ देता है। किसी कार्रवाई की आवश्यकता नहीं.
+<code>use_liger_kernel=True</code> (दोनों पथ असंगत हैं) होने पर ऑटो-रिज़ॉल्यूशन वापस <code>&quot;nll&quot;</code> पर आ जाता है। यदि आप पुराना व्यवहार चाहते हैं - उदा. कस्टम शीर्षों के लिए - इसे स्पष्ट रूप से पिन करें:</p>
+<pre><code class="language-python">SFTConfig(loss_type=&quot;nll&quot;)
+</code></pre>
+<p>https://github.com/huggingface/trl/pull/5846 में @qgallouedec द्वारा</p>
+<h3>GRPO/RLOO/AsyncGRPO में MoE सहायक हानि</h3>
+<p>प्रशिक्षण के बाद MoE मॉडल में अब राउटर लोड-बैलेंसिंग सहायक हानि को सही ढंग से शामिल किया गया है, जो मॉडल के स्वयं के संदर्भ को आगे और <code>SFTTrainer</code> से मेल खाता है। <code>model_init_kwargs</code> के माध्यम से सक्षम करें:</p>
+<pre><code class="language-python">GRPOConfig(
+    ...,
+    model_init_kwargs={&quot;output_router_logits&quot;: True, &quot;router_aux_loss_coef&quot;: 0.001},
+)
+</code></pre>
+<p><code>_get_per_token_logps_and_entropies</code> के माध्यम से प्लंब किया गया (अब <code>aux_loss</code> सहित 3-टुपल लौटाता है), प्रति ट्रेनर से मिलान किए गए ग्रेड-एकम स्केलिंग के साथ पॉलिसी हानि में जोड़ दिया गया, और <code>aux_loss</code> के रूप में लॉग किया गया। AsyncGRPO इसे खंडित LM-हेड पथ (SFT के खंडित पथ के समान) में <code>load_balancing_loss_func</code> के माध्यम से पुन: गणना करता है।
+https://github.com/huggingface/trl/pull/6083, में @AminDiro द्वारा और https://github.com/huggingface/trl/pull/6085 में @qgallouedec द्वारा <code>router_aux_loss_coef</code> कॉन्फिग वायरिंग</p>
+<h3>नया प्रयोगात्मक जीएमपीओ ट्रेनर</h3>
+<p><a href="https://huggingface.co/papers/2507.20673">ज्यामितीय-मीन नीति अनुकूलन</a> एक प्रायोगिक प्रशिक्षक के रूप में उतरता है। GRPPO के प्रति-टोकन अंकगणितीय माध्य महत्व अनुपात को <strong>अनुक्रम-स्तरीय ज्यामितीय माध्य</strong> (clipped लॉग-अनुपात का माध्य, फिर <code>exp</code>) से बदल देता है; clipping लाभ चिह्न द्वारा एक तरफा है और लॉग स्पेस में लगाया जाता है। पेपर के अनुसार डिफ़ॉल्ट <code>epsilon=0.4</code>।</p>
+<pre><code class="language-python">from trl.experimental.gmpo import GMPOConfig, GMPOTrainer
+
+trainer = GMPOTrainer(
+    model=&quot;Qwen/Qwen3-4B&quot;,
+    args=GMPOConfig(epsilon=0.4),
+    reward_funcs=accuracy_reward,
+    train_dataset=dataset,
+)
+</code></pre>
+<p>https://github.com/huggingface/trl/pull/6078 में @राघुलचंद्रमौली द्वारा</p>
+<h3>जीआरपीओ/आरएलओओ में ट्रांसफार्मरों की लगातार बैचिंग</h3>
+<p>v1.4 में <code>use_transformers_paged</code> को हटा दिया गया था; इसे अब उचित [ट्रांसफार्मर निरंतर बैचिंग] (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation#transformers.GenerationMixin.generate_batch) से बदल दिया गया है। पुरानी शाखा ने चुपचाप महत्व-नमूना सुधार (<code>logprobs = None</code>) को नजरअंदाज कर दिया; नया पथ <code>output.logprobs</code> से लॉगप्रोब्स को कैप्चर करता है और KV-कैश ट्यूनिंग के लिए <code>ContinuousBatchingConfig</code> को उजागर करता है।</p>
+<pre><code class="language-python">GRPOConfig(
+    ...,
+    use_transformers_continuous_batching=True,
+    transformers_continuous_batching_config={
+        &quot;use_cuda_graph&quot;: False,
+        &quot;max_memory_percent&quot;: 0.4,  # leave headroom for training
+    },
+)
+</code></pre>
+<p>बेंचमार्क (Llama-3.2-1B-Instruct, A100 80GB, GSM8K): <strong>1.25× N=64 पीढ़ियों पर तेज</strong> <strong>-16 जीबी पीक VRAM</strong> बनाम डिफ़ॉल्ट <code>generate()</code> के साथ। परिवर्तनीय पूर्ण लंबाई के साथ N ≥ 32 का उपयोग करें।
+<code>use_transformers_paged=True</code> अभी भी काम करता है और <code>FutureWarning</code> के साथ नए ध्वज को अग्रेषित करता है। <code>transformers&gt;=5.8.0</code> की आवश्यकता है.
+https://github.com/huggingface/trl/pull/5765 में @sergiopaniego द्वारा</p>
+<h3>AsyncGRPO: vLLM ≥ 0.22.0 के साथ मूल वजन सिंक</h3>
+<p><code>WeightTransferClient</code> अब पुराने 2-कॉल प्रवाह के बजाय vLLM के मूल [4-चरण RL वेट-ट्रांसफर API] (https://docs.vllm.ai/en/latest/training/weight_transfer/) को चलाता है: <code>pause(mode=&quot;keep&quot;)</code> → <code>start_weight_update</code> → थ्रेडेड <code>update_weights</code> + NCCL प्रसारण → <code>finish_weight_update</code> → <code>resume</code>। एकल-नोड, FSDP2×4 + TP=4, और 2-नोड FSDP2×4 + DP=2×TP=4 (वजन-सिंक समय ≈ 0.18-0.8 s) पर H100 पर शुरू से अंत तक मान्य।
+https://github.com/huggingface/trl/pull/5892 में @AminDiro द्वारा</p>
+<h3>AsyncGRPO में पैडिंग-मुक्त प्रशिक्षण</h3>
+<p>AsyncGRPO अब उसी पैडिंग-मुक्त पथ का समर्थन करता है जो SFT के पास पहले से था। बैच को समतल करता है और सबसे लंबे अनुक्रम में राइट-पैडिंग के बजाय <code>position_ids</code>-आधारित दस्तावेज़ सीमाओं का उपयोग करता है - विषम-लंबाई वाले वर्कलोड पर सार्थक स्पीडअप और मेमोरी बचत।
+https://github.com/huggingface/trl/pull/5854 में @qgallouedec द्वारा</p>
+<h3>प्रायोगिक हार्बर एकीकरण</h3>
+<p>एक नया <code>trl.experimental.harbor</code> एडाप्टर <code>environment_factory</code> के माध्यम से [हार्बर] (https://www.harborframework.com) एजेंटिक टास्क सूट को <code>GRPOTrainer</code> में प्लग करता है। OpenReward एकीकरण के समान पैटर्न - एक विशिष्ट तार सभी तीन ट्रेनर स्लॉट्स:</p>
+<pre><code class="language-python">from trl import GRPOConfig, GRPOTrainer
+from trl.experimental.harbor import HarborSpec
+
+spec = HarborSpec(&quot;AdithyaSK/data_agent_rl_environment_train&quot;, agent=&quot;bash&quot;, num_tasks=64)
+
+trainer = GRPOTrainer(
+    model=&quot;Qwen/Qwen3-4B&quot;,
+    args=GRPOConfig(num_generations=8, max_steps=50, max_tool_calling_iterations=25),
+    train_dataset=spec.train_dataset,
+    environment_factory=spec.environment_factory,
+    reward_funcs=spec.reward_funcs,
+)
+</code></pre>
+<p>अंतर्निर्मित <code>bash</code> हार्नेस, प्लस <code>jupyter</code> और <code>terminal_notes</code> उदाहरण हार्नेस। नए <code>trl[harbor]</code> अतिरिक्त द्वारा गेट किया गया।
+https://github.com/huggingface/trl/pull/6018 में @adithya-s-k द्वारा</p>
+<h3>ट्रेनर कॉन्फ़िगरेशन में <code>trust_remote_code</code></h3>
+<p>ट्रेनर कॉन्फ़िगरेशन पर एक एकल <code>trust_remote_code: bool = False</code> फ़ील्ड अब <strong>संपूर्ण लोड सतह</strong> - मॉडल, प्रोसेसर / टोकननाइज़र, संदर्भ मॉडल, इनाम मॉडल, इनाम टोकननाइज़र, शिक्षक - को कवर करता है, बजाय उपयोगकर्ताओं को इसे कई स्वतंत्र क्वार्ग डिक्ट्स के माध्यम से थ्रेड करने के लिए मजबूर करने के।</p>
+<pre><code class="language-python">SFTConfig(trust_remote_code=True)
+</code></pre>
+<p>डेटाक्लास को संयोजित करते समय डुप्लिकेट <code>--trust_remote_code</code> से बचने के लिए <code>ModelConfig.trust_remote_code</code> को हटा दिया जाता है; CLI व्यवहार अपरिवर्तित है.
+https://github.com/huggingface/trl/pull/5802 में @qgallouedec द्वारा</p>
+<h3>केटीओ ↔ डीपीओ संरेखण: परीक्षण, मूल्यांकन, सिंक_रेफ_मॉडल</h3>
+<p>स्नातक स्तर की पढ़ाई से पहले अंतिम संरेखण चक्र: केटीओ के पास अब <code>pad_to_multiple_of</code>, <code>sync_ref_model</code>, <code>evaluate()</code>, विधि आदेश/हस्ताक्षर, मीट्रिक प्लेसमेंट (सभी <code>_compute_loss</code> में स्थानांतरित हो गए), और एक वास्तविक पाठ + वीएलएम (बहु-छवि सहित) परीक्षण सूट पर डीपीओ के साथ समानता है।
+सभी पीआर @albertvillanova द्वारा: #6029, #6030, #6033, #6034, #6035, #6080, #6093, #6148, #6149, #6150, #6152, #6160, #6163।</p>
+<h3>GRPO/RLOO में LFM2-VL मल्टीमॉडल इनपुट</h3>
+<p>GRPO और RLOO अब शुरू से अंत तक <a href="https://huggingface.co/LiquidAI/LFM2-VL-1.6B">LFM2-VL</a> मल्टीमॉडल इनपुट का समर्थन करते हैं।
+https://github.com/huggingface/trl/pull/6114 में @zwischenraum द्वारा</p>
+<h3>नए अंतर्निहित इनाम सहायक</h3>
+<ul>
+<li>https://github.com/huggingface/trl/pull/6058 में @qgallouedec द्वारा <code>get_repetition_penalty_reward</code></li>
+<li>https://github.com/huggingface/trl/pull/6066 में @qgallouedec द्वारा <code>get_cosine_scaled_reward</code></li>
+</ul>
+<h3>एसएफटी रिफैक्टर: डेटासेट तैयारी के दौरान लेबल बनाएं</h3>
+<p>लेबल निर्माण कोलेटर से निकलकर डेटासेट तैयारी में चला जाता है, इसलिए &quot;प्रशिक्षण योग्य क्या है&quot; को बिल्कुल एक ही स्थान पर परिभाषित किया जाता है। एक एकल बैच <code>map</code> एक <code>labels</code> कॉलम तैयार करता है जहां प्रत्येक लागू मास्क 1 होने पर प्रत्येक टोकन अपनी आईडी रखता है, अन्यथा <code>-100</code>। सादा एलएम भंडारण-तटस्थ रहता है; मास्क कॉलम वाले पूर्व-टोकनयुक्त डेटासेट अब उसी पथ से गुजरते हैं। #3927 को ठीक करने की दिशा में चरण 1।
+https://github.com/huggingface/trl/pull/6037 में @0xadvait द्वारा</p>
+<h3>Idefis3 चैट टेम्पलेट</h3>
+<p>Idefics3 के लिए <code>{% generation %}</code>-मार्कर प्रशिक्षण टेम्पलेट, <code>assistant_only_loss=True</code> को सक्षम करता है।
+https://github.com/huggingface/trl/pull/5871 में @aazizyan द्वारा</p>
+<h3>वीएलएलएम संस्करण स्वीप</h3>
+<ul>
+<li>https://github.com/huggingface/trl/pull/6107 में @qgallouedec द्वारा vLLM 0.19.1 का समर्थन करें</li>
+<li>https://github.com/huggingface/trl/pull/6108 में @qgallouedec द्वारा vLLM 0.20.0 का समर्थन करें</li>
+<li>https://github.com/huggingface/trl/pull/6119 में @qgallouedec द्वारा vLLM 0.22.1 का समर्थन करें</li>
+<li>https://github.com/huggingface/trl/pull/6153 में @qgallouedec द्वारा vLLM 0.23.0 का समर्थन करें</li>
+<li>https://github.com/huggingface/trl/pull/6109 में @qgallouedec द्वारा vLLM 0.12 ड्रॉप करें</li>
+<li>https://github.com/huggingface/trl/pull/6154 में @qgalloouedec द्वारा vLLM 0.13 ड्रॉप करें</li>
+</ul>
+<h3>अन्य</h3>
+<ul>
+<li>https://github.com/huggingface/trl/pull/6006 में @behroozazarkhalili द्वारा ग्रेडिएंट संचय के लिए <code>num_items_in_batch</code> द्वारा JSD आसवन हानि को सामान्य करें</li>
+<li><code>[AsyncGRPO]</code> रोलआउट वर्कर: https://github.com/huggingface/trl/pull/5861 में @ggcr द्वारा aiohttp सीमा को <code>max(100, max_inflight_tasks)</code> पर सेट करें</li>
+<li>GRPO/RLOO के साथ GRPO को संरेखित करें: https://github.com/huggingface/trl/pull/6055 में @anshulculhari7 द्वारा लॉग किए गए मेट्रिक्स का औसत निकालने पर NaN मान छोड़ें</li>
+<li><code>evaluate()</code> को https://github.com/huggingface/trl/pull/6116 में @qgallouedec द्वारा ट्रेनर के समान डेटासेट प्रकारों को स्वीकार करने योग्य बनाएं</li>
+<li>https://github.com/huggingface/trl/pull/6161 में @albertvillanova द्वारा <code>unpair_preference_dataset</code> में अतिरिक्त कॉलम रखें</li>
+<li>चेतावनी दें जब अनुक्रम-स्तरीय महत्व नमूनाकरण को https://github.com/huggingface/trl/pull/6042 में @discobot द्वारा टोकन-सारांश हानि प्रकार के साथ जोड़ा जाता है</li>
+<li><code>fix(profiling)</code>: https://github.com/huggingface/trl/pull/5979 में @Anai-Guo द्वारा ट्रैकियो बैकएंड पर <code>ProfilingContext</code> मेट्रिक्स लॉग करें</li>
+<li>प्रयोगात्मक उदाहरण स्क्रिप्ट को https://github.com/huggingface/trl/pull/6141 में @sergiopaniego द्वारा पैक किए गए पेड़ से बाहर ले जाएं</li>
+<li>https://github.com/huggingface/trl/pull/6045 और https://github.com/huggingface/trl/pull/6046 में @qgallouedec द्वारा अनावश्यक <code>.contiguous()</code> कॉल हटाएं</li>
+<li>https://github.com/huggingface/trl/pull/6142 में @qgallouedec द्वारा लॉगर आयात को सुसंगत बनाएं</li>
+</ul>
+<h2>ठीक करता है</h2>
+<ul>
+<li><strong>मेमोरी में डुप्लिकेट करने के बजाय संदर्भ मॉडल के साथ जमे हुए परतों को साझा करें</strong> - <code>num_shared_layers</code> के साथ <code>create_reference_model</code> &quot;साझा&quot; जमे हुए परतों को डबल-आवंटित कर रहा था क्योंकि लूप ने कभी भी <code>_ref_param</code> को वापस असाइन नहीं किया था। अब ऐसा होता है, इसलिए साझा परतें एक बार आयोजित की जाती हैं। https://github.com/huggingface/trl/pull/6053 में @behroozazarkhalili द्वारा</li>
+<li><strong>https://github.com/huggingface/trl/pull/6065 में @albertvillanova द्वारा FSDP2 + PEFT के अंतर्गत <code>chunked_nll</code> मिश्रित टेन्सर/डीटेन्सर त्रुटि को ठीक करें</strong></li>
+<li><strong>FSDP2 + <code>chunked_nll</code> के तहत प्रति-चंक <code>lm_head.weight</code> को ठीक करें</strong> https://github.com/huggingface/trl/pull/6077 में @albertvillanova द्वारा</li>
+<li><strong>https://github.com/huggingface/trl/pull/6091 में @albertvillanova द्वारा कोर प्रशिक्षकों के लिए और https://github.com/huggingface/trl/pull/6093 में @albertvillanova द्वारा KTO के लिए Zero-3 + PEFT मिश्रित-dtype त्रुटि को ठीक करें</strong></li>
+<li>जब LoRA कॉन्फिगरेशन https://github.com/huggingface/trl/pull/6043 में @discobot द्वारा <code>target_parameters</code> का उपयोग करता है तो रेफ एडाप्टर निर्माण को ठीक करें</li>
+<li>जब <code>use_liger_kernel</code> को https://github.com/huggingface/trl/pull/5977 में @akshansh47 द्वारा <code>lm_head</code> पर एक PEFT एडॉप्टर के साथ जोड़ा जाए तो इसे बढ़ाएं</li>
+<li><code>[fix]</code> GLM-4-MoE टेम्प्लेट: https://github.com/huggingface/trl/pull/6044 में @qgallouedec द्वारा टर्न-टर्मिनेटिंग टोकन को स्वयं मोड़ें</li>
+<li>https://github.com/huggingface/trl/pull/6059 में @albertvillanova द्वारा अतिरिक्त कॉलम छोड़ने वाले <code>unpair_preference_dataset</code> को ठीक करें</li>
+<li><code>fix(gold)</code>: https://github.com/huggingface/trl/pull/6063 में @he-yufeng द्वारा वीएलएम प्रॉम्प्ट विशेष टोकन संरक्षित करें</li>
+<li><code>fix(sft)</code>: https://github.com/huggingface/trl/pull/6054 में @he-yufeng द्वारा तैयारी के दौरान रूपांतरित डेटासेट को अस्वीकार करें</li>
+<li>https://github.com/huggingface/trl/pull/6112 में @strickvl द्वारा README में टूटी हुई लाइट-मोड बैनर छवि को ठीक करें</li>
+<li>https://github.com/huggingface/trl/pull/6117 में @burtenshaw द्वारा ब्राउज़रजिम OpenEnv उदाहरण निर्भरता और कार्य वायरिंग को ठीक करें</li>
+<li>https://github.com/huggingface/trl/pull/6062 में @albertvillanova द्वारा <code>_unpair_row</code> के हस्ताक्षर ठीक करें</li>
+<li>https://github.com/huggingface/trl/pull/6023 में @DaoyuanLi2816 द्वारा गोल्ड और डिस्टिलेशन कॉन्फ़िगरेशन से चुपचाप अनदेखा किए गए W&amp;B/हब फ़ील्ड को हटाएं</li>
+</ul>
+<h2>दस्तावेज़ीकरण और उदाहरण</h2>
+<ul>
+<li>डॉक्स: प्रयोगात्मक ट्रेनर डॉकस्ट्रिंग्स को https://github.com/huggingface/trl/pull/6011 में @DaoyuanLi2816 द्वारा उनके <code>__init__</code> हस्ताक्षरों के साथ सिंक करें</li>
+<li>डॉक्स: https://github.com/huggingface/trl/pull/6015 में @DaoyuanLi2816 द्वारा कॉन्फिग डॉकस्ट्रिंग्स में पुराने डिफ़ॉल्ट मानों को ठीक करें</li>
+<li>डॉक्स: https://github.com/huggingface/trl/pull/6022 में @DaoyuanLi2816 द्वारा उनके हस्ताक्षर से हटे हुए फ़ंक्शन डॉकस्ट्रिंग्स को ठीक करें</li>
+<li><code>paper_index</code> में टूटे हुए दस्तावेज़ लिंक को ठीक करें (प्रायोगिक पृष्ठ विभाजित हो गया था) https://github.com/huggingface/trl/pull/6070 में @DaoyuanLi2816 द्वारा</li>
+<li>https://github.com/huggingface/trl/pull/6073 में @DaoyuanLi2816 द्वारा गोल्ड ट्रेनर डॉक्स (गोल्ड प्रायोगिक है) में टूटे हुए आयात को ठीक करें</li>
+<li>https://github.com/huggingface/trl/pull/6071 में @DaoyuanLi2816 द्वारा डॉक्स में टूटे हुए सेक्शन एंकर को ठीक करें</li>
+<li>https://github.com/huggingface/trl/pull/6084 में @DaoyuanLi2816 द्वारा BCO ट्रेनर डॉक्स में टूटे हुए उदाहरण लिंक को ठीक करें</li>
+<li><code>docs(rloo)</code>: https://github.com/huggingface/trl/pull/6096 में @abderahmane-ai द्वारा GRPPO से केएल पेनल्टी फॉर्मूला विचलन पर स्पष्ट टिप्पणी जोड़ें</li>
+<li>https://github.com/huggingface/trl/pull/6101 में @sergiopaniego द्वारा <code>vllm&gt;=0.22.0</code> की आवश्यकता के लिए async GRPO दस्तावेज़ों को ठीक करें</li>
+<li>https://github.com/huggingface/trl/pull/6131 में @ShamSaleem द्वारा MiniLLM डॉक्स में GKD ट्रेनर के टूटे हुए आंतरिक डॉक लिंक को ठीक करें</li>
+<li>https://github.com/huggingface/trl/pull/6014 में @qgallouedec द्वारा <code>epsilon</code> सहायता/डॉकस्ट्रिंग शब्दों को संरेखित करें</li>
+<li>https://github.com/huggingface/trl/pull/6081 में @albertvillanova द्वारा डॉकस्ट्रिंग्स में वैकल्पिक मापदंडों की शैली ठीक करें</li>
+<li>https://github.com/huggingface/trl/pull/6147 में @albertvillanova द्वारा डॉकस्ट्रिंग्स में कोड उदाहरणों के प्रारूप को संरेखित करें</li>
+<li>https://github.com/huggingface/trl/pull/6104 में @qgallouedec द्वारा हार्बर उदाहरणों में लाइसेंस जोड़ें</li>
+</ul>
+<h2>सीआई</h2>
+<ul>
+<li>https://github.com/huggingface/trl/pull/6033 में @albertvillanova द्वारा कोर प्रशिक्षकों के लिए समर्पित कक्षाओं में वीएलएम परीक्षण निकालें</li>
+<li>https://github.com/huggingface/trl/pull/6026 में @albertvillanova द्वारा DPO और SFT के लिए विज़न डेटासेट और टेक्स्ट मॉडल के साथ रेज़ टेस्ट जोड़ें</li>
+<li>https://github.com/huggingface/trl/pull/6004 में @albertvillanova द्वारा <code>VLLMGeneration</code> में <code>_push_param_to_vllm</code> हेल्पर निकालें</li>
+<li>https://github.com/huggingface/trl/pull/6012 में @qgallouedec द्वारा शेष <code>trl/experimental</code> से मिलान करने के लिए <code>async_grpo</code> में सापेक्ष आयात का उपयोग करें</li>
+<li>GRPO के साथ AsyncGRPO को संरेखित करें: <code>num_completions_to_print</code>, <code>epsilon_high</code> फ़ॉलबैक, <code>logging_steps</code> डॉकस्ट्रिंग, हानि चर नाम, https://github.com/huggingface/trl/pull/6020, https://github.com/huggingface/trl/pull/6019, https://github.com/huggingface/trl/pull/6016, https://github.com/huggingface/trl/pull/6013 और https://github.com/huggingface/trl/pull/6021 में @qgallouedec द्वारा clip-अनुपात मेट्रिक्स</li>
+<li>https://github.com/huggingface/trl/pull/6106 में @qgallouedec द्वारा Idefics3 परीक्षण पैरामीटर में दृष्टि आवश्यकता मार्कर जोड़ें</li>
+<li>https://github.com/huggingface/trl/pull/6074 में @albertvillanova द्वारा डिफ़ॉल्ट <code>chunked_nll</code> हानि के बाद वितरित SFT परीक्षण को अपडेट करें</li>
+<li><code>test</code>: https://github.com/huggingface/trl/pull/6103 में @behroozazarkhalili द्वारा साझा धावकों पर OOM से बचने के लिए <code>test_gkd_trainer_with_liger</code> में बाउंड मेमोरी</li>
+<li>https://github.com/huggingface/trl/pull/6069 में @qgallouedec द्वारा <code>sft_fa2</code> अपरिवर्तनीय परीक्षण को ठीक करें</li>
+<li>https://github.com/huggingface/trl/pull/6097, https://github.com/huggingface/trl/pull/6098, https://github.com/huggingface/trl/pull/6099 और https://github.com/huggingface/trl/pull/6100 में @albertvillanova द्वारा CI <code>actions/checkout</code> / <code>astral-sh/setup-uv</code> / <code>actions/setup-python</code> / <code>pre-commit/action</code> के लिए संस्करण टैग के बजाय SHA पिन करें</li>
+<li>https://github.com/huggingface/trl/pull/6164 में @albertvillanova द्वारा <code>parse_version</code> को <code>Version</code> से बदलें</li>
+<li>हॉटफिक्स सीआई: https://github.com/huggingface/trl/pull/6090 में @albertvillanova द्वारा अस्थायी रूप से <code>deepspeed &lt; 0.19.2</code> पिन करें</li>
+<li><code>chore</code>: https://github.com/huggingface/trl/pull/6051 में @hf-सुरक्षा-विश्लेषण[बॉट] द्वारा <code>tests_transformers_branch.yml</code> को अपडेट करें</li>
+<li><code>chore</code>: https://github.com/huggingface/trl/pull/6047 में @hf-सुरक्षा-विश्लेषण[बॉट] द्वारा <code>clear_cache.yml</code> को अपडेट करें</li>
+<li><code>chore</code>: https://github.com/huggingface/trl/pull/6048 में @hf-सुरक्षा-विश्लेषण[बॉट] द्वारा <code>docker-build.yml</code> को अपडेट करें</li>
+<li>https://github.com/huggingface/trl/pull/6082 में @albertvillanova द्वारा CI <code>pr_style_bot</code> वर्कफ़्लो हटाएं</li>
+<li>https://github.com/huggingface/trl/pull/6052 में @qgallouedec द्वारा समस्या लेबलर को हटाएं</li>
+<li>https://github.com/huggingface/trl/pull/6041 में @dependabot[bot] द्वारा 4 अपडेट के साथ एक्शन ग्रुप को टक्कर दें</li>
+<li>https://github.com/huggingface/trl/pull/6125 में @anidoesdev द्वारा <code>num_iterations &gt; 1</code> का उल्लेख करने के लिए <code>_get_train_sampler</code> टिप्पणी बदलें</li>
+</ul>
+<h2>नए योगदानकर्ता</h2>
+<ul>
+<li>@अनाई-गुओ ने https://github.com/huggingface/trl/pull/5979 में अपना पहला योगदान दिया</li>
+<li>@ggcr ने https://github.com/huggingface/trl/pull/5861 में अपना पहला योगदान दिया</li>
+<li>@he-yufeng ने https://github.com/huggingface/trl/pull/6063 में अपना पहला योगदान दिया</li>
+<li>@discobot ने https://github.com/huggingface/trl/pull/6043 में अपना पहला योगदान दिया</li>
+<li>@anshulculhari7 ने https://github.com/huggingface/trl/pull/6055 में अपना पहला योगदान दिया</li>
+<li>@abderahmane-ai ने https://github.com/huggingface/trl/pull/6096 में अपना पहला योगदान दिया</li>
+<li>@akshansh47 ने https://github.com/huggingface/trl/pull/5977 में अपना पहला योगदान दिया</li>
+<li>@strickvl ने https://github.com/huggingface/trl/pull/6112 में अपना पहला योगदान दिया</li>
+<li>@ShamSaleem ने https://github.com/huggingface/trl/pull/6131 में अपना पहला योगदान दिया</li>
+<li>@0xadvait ने https://github.com/huggingface/trl/pull/6037 में अपना पहला योगदान दिया</li>
+<li>@anidoesdev ने https://github.com/huggingface/trl/pull/6125 में अपना पहला योगदान दिया</li>
+<li>@zwischenraum ने https://github.com/huggingface/trl/pull/6114 में अपना पहला योगदान दिया</li>
+</ul>
+<h2>क्या बदला है</h2>
+<ul>
+<li>⬆️ https://github.com/huggingface/trl/pull/6010 में @qgallouedec द्वारा बम्प देव संस्करण</li>
+<li>दस्तावेज़: https://github.com/huggingface/trl/pull/6011 में @DaoyuanLi2816 द्वारा प्रयोगात्मक ट्रेनर डॉकस्ट्रिंग्स को उनके <strong>init</strong> हस्ताक्षरों के साथ सिंक करें</li>
+<li>डॉक्स: https://github.com/huggingface/trl/pull/6015 में @DaoyuanLi2816 द्वारा कॉन्फिग डॉकस्ट्रिंग्स में पुराने डिफ़ॉल्ट मानों को ठीक करें</li>
+<li>फिक्स (प्रोफाइलिंग): https://github.com/huggingface/trl/pull/5979 में @Anai-Guo द्वारा ट्रैकियो बैकएंड पर प्रोफाइलिंग कॉन्टेक्स्ट मेट्रिक्स लॉग करें</li>
+<li>डॉक्स: https://github.com/huggingface/trl/pull/6022 में @DaoyuanLi2816 द्वारा उनके हस्ताक्षर से हटे हुए फ़ंक्शन डॉकस्ट्रिंग्स को ठीक करें</li>
+<li>https://github.com/huggingface/trl/pull/6026 में @albertvillanova द्वारा DPO और SFT के लिए विज़न डेटासेट और टेक्स्ट मॉडल के साथ रेज़ टेस्ट जोड़ें</li>
+<li>केटीओ को डीपीओ के साथ संरेखित करें: https://github.com/huggingface/trl/pull/6029 में @albertvillanova द्वारा _टोकनाइज़ में केवल टेक्स्ट डेटा के लिए वीएलएम बैच आयाम को खोलें</li>
+<li>https://github.com/huggingface/trl/pull/6033 में @albertvillanova द्वारा कोर प्रशिक्षकों के लिए समर्पित कक्षाओं में वीएलएम परीक्षण निकालें</li>
+<li>https://github.com/huggingface/trl/pull/6004 में @albertvillanova द्वारा VLLMGeneration में _push_param_to_vllm हेल्पर निकालें</li>
+<li>केटीओ को डीपीओ के साथ संरेखित करें: https://github.com/huggingface/trl/pull/6034 में @albertvillanova द्वारा टेक्स्ट डेटा कोलेटर के लिए परीक्षण जोड़ें</li>
+<li>केटीओ को डीपीओ के साथ संरेखित करें: https://github.com/huggingface/trl/pull/6035 में @albertvillanova द्वारा पैड_टू_मल्टीपल_ऑफ़ का समर्थन करें</li>
+<li>KTO को DPO के साथ संरेखित करें: https://github.com/huggingface/trl/pull/6030 में @albertvillanova द्वारा VLM परीक्षण जोड़ें</li>
+<li>https://github.com/huggingface/trl/pull/6006 में @behroozazarkhalili द्वारा ग्रेडिएंट संचय के लिए num_items_in_batch द्वारा JSD आसवन हानि को सामान्य करें</li>
+<li>https://github.com/huggingface/trl/pull/6041 में @dependabot[bot] द्वारा 4 अपडेट के साथ एक्शन ग्रुप को टक्कर दें</li>
+<li>[ठीक करें] GLM-4-MoE टेम्प्लेट: https://github.com/huggingface/trl/pull/6044 में @qgallouedec द्वारा टर्न-टर्मिनेटिंग टोकन को स्वयं टर्न पर ले जाएं</li>
+<li>ठीक करें: https://github.com/huggingface/trl/pull/6053 में @behroozazarkhalili द्वारा मेमोरी में डुप्लिकेट करने के बजाय जमी हुई परतों को संदर्भ मॉडल के साथ साझा करें</li>
+<li>https://github.com/huggingface/trl/pull/5846 में @qgallouedec द्वारा chunked_nll को डिफ़ॉल्ट SFT हानि</li>
+<li>https://github.com/huggingface/trl/pull/6045 में @qgallouedec द्वारा अनावश्यक <code>.contiguous()</code> कॉल हटाएं</li>
+<li>https://github.com/huggingface/trl/pull/6023 में @DaoyuanLi2816 द्वारा गोल्ड और डिस्टिलेशन कॉन्फ़िगरेशन से चुपचाप अनदेखा किए गए W&amp;B/हब फ़ील्ड को हटाएं</li>
+<li>[AsyncGRPO] रोलआउट वर्कर: https://github.com/huggingface/trl/pull/5861 में @ggcr द्वारा aiohttp सीमा को अधिकतम (100, max_inflight_tasks) पर सेट करें</li>
+<li>https://github.com/huggingface/trl/pull/5892 में @AminDiro द्वारा vllm&gt;=0.22.0 के साथ async grpo नेटिव वेट सिंक</li>
+<li>https://github.com/huggingface/trl/pull/6059 में @albertvillanova द्वारा अतिरिक्त कॉलम छोड़ने वाले <code>unpair_preference_dataset</code> को ठीक करें</li>
+<li>फिक्स (सोना): https://github.com/huggingface/trl/pull/6063 में @he-yufeng द्वारा वीएलएम प्रॉम्प्ट विशेष टोकन संरक्षित करें</li>
+<li>https://github.com/huggingface/trl/pull/6070 में @DaoyuanLi2816 द्वारा पेपर_इंडेक्स में टूटे हुए दस्तावेज़ लिंक को ठीक करें (प्रायोगिक पृष्ठ विभाजित हो गया था)</li>
+<li>घर का काम: https://github.com/huggingface/trl/pull/6051 में @hf-security-analyse[bot] द्वारा test_transformers_branch.yml अपडेट करें</li>
+<li>https://github.com/huggingface/trl/pull/6065 में @albertvillanova द्वारा FSDP2 + PEFT के अंतर्गत चंक्ड_एनएल मिश्रित टेन्सर/डीटेन्सर त्रुटि को ठीक करें</li>
+<li>https://github.com/huggingface/trl/pull/6062 में @albertvillanova द्वारा _unpair_row के हस्ताक्षर ठीक करें</li>
+<li>फिक्स(एसएफटी): https://github.com/huggingface/trl/pull/6054 में @he-yufeng द्वारा तैयारी के दौरान रूपांतरित डेटासेट को अस्वीकार करें</li>
+<li>https://github.com/huggingface/trl/pull/6073 में @DaoyuanLi2816 द्वारा गोल्ड ट्रेनर डॉक्स (गोल्ड प्रायोगिक है) में टूटे हुए आयात को ठीक करें</li>
+<li>https://github.com/huggingface/trl/pull/6071 में @DaoyuanLi2816 द्वारा डॉक्स में टूटे हुए सेक्शन एंकर को ठीक करें (स्लग बेमेल, बदला हुआ/हटाया गया सेक्शन)</li>
+<li>https://github.com/huggingface/trl/pull/6074 में @albertvillanova द्वारा डिफ़ॉल्ट chunked_nll हानि के बाद वितरित SFT परीक्षण को अपडेट करें</li>
+<li>https://github.com/huggingface/trl/pull/6078 में @राघुलचंद्रमौली द्वारा जीएमपीओ (ज्यामितीय-मीन नीति अनुकूलन) प्रयोगात्मक ट्रेनर जोड़ें</li>
+<li>https://github.com/huggingface/trl/pull/6081 में @albertvillanova द्वारा डॉकस्ट्रिंग्स में वैकल्पिक मापदंडों की शैली ठीक करें</li>
+<li>केटीओ को डीपीओ के साथ संरेखित करें: https://github.com/huggingface/trl/pull/6080 में @albertvillanova द्वारा समर्थन कॉन्फिग पैड_टू_मल्टीपल_ऑफ़</li>
+<li>घर का काम: https://github.com/huggingface/trl/pull/6047 में @hf-security-analyse[bot] द्वारा Clear_cache.yml अपडेट करें</li>
+<li>घर का काम: https://github.com/huggingface/trl/pull/6048 में @hf-security-analyse[bot] द्वारा docker-build.yml अपडेट करें</li>
+<li>https://github.com/huggingface/trl/pull/5854 में @qgallouedec द्वारा AsyncGRPO में पैडिंग-मुक्त प्रशिक्षण</li>
+<li>https://github.com/huggingface/trl/pull/6082 में @albertvillanova द्वारा CI pr_style_bot वर्कफ़्लो हटाएं</li>
+<li>https://github.com/huggingface/trl/pull/6084 में @DaoyuanLi2816 द्वारा BCO ट्रेनर डॉक्स में टूटे हुए उदाहरण लिंक को ठीक करें</li>
+<li>हॉटफिक्स सीआई: https://github.com/huggingface/trl/pull/6090 में @albertvillanova द्वारा अस्थायी रूप से डीपस्पीड &lt;0.19.2 पिन करें</li>
+<li>https://github.com/huggingface/trl/pull/6083 में @AminDiro द्वारा GRPO, RLOO, और AsyncGRPO प्रशिक्षकों में MoE सहायक हानि जोड़ें</li>
+<li>https://github.com/huggingface/trl/pull/6018 में @adithya-s-k द्वारा GRPPO पर्यावरण प्रशिक्षण के लिए प्रयोगात्मक हार्बर एकीकरण जोड़ें</li>
+<li>https://github.com/huggingface/trl/pull/6069 में @qgallouedec द्वारा <code>sft_fa2</code> अपरिवर्तनीय परीक्षण को ठीक करें</li>
+<li>https://github.com/huggingface/trl/pull/6012 में @qgallouedec द्वारा शेष trl/experimental` से मिलान करने के लिए async_grpo में सापेक्ष आयात का उपयोग करें</li>
+<li>जब LoRA कॉन्फिगरेशन https://github.com/huggingface/trl/pull/6043 में @discobot द्वारा <code>target_parameters</code> का उपयोग करता है तो रेफ एडाप्टर निर्माण को ठीक करें</li>
+<li>https://github.com/huggingface/trl/pull/6052 में @qgallouedec द्वारा समस्या लेबलर को हटाएं</li>
+<li>https://github.com/huggingface/trl/pull/5871 में @aazizyan द्वारा जनरेशन मार्करों के साथ Idefics3 मूल और प्रशिक्षण चैट टेम्पलेट जोड़ें</li>
+<li>GRPO/RLOO के साथ GRPO को संरेखित करें: https://github.com/huggingface/trl/pull/6055 में @anshulculhari7 द्वारा लॉग किए गए मेट्रिक्स का औसत निकालने पर NaN मान छोड़ें</li>
+<li>डॉक्स (आरलू): https://github.com/huggingface/trl/pull/6096 में @abderahmane-ai द्वारा GRPPO से केएल पेनल्टी फॉर्मूला विचलन पर स्पष्ट टिप्पणी जोड़ें</li>
+<li>करतब (जीआरपीओ): https://github.com/huggingface/trl/pull/5765 में @sergiopaniego द्वारा निरंतर बैचिंग वाले ट्रांसफार्मर के साथ अप्रचलित <code>use_transformers_paged</code> को बदलें</li>
+<li>परीक्षण: https://github.com/huggingface/trl/pull/6103 में @behroozazarkhalili द्वारा साझा धावकों पर OOM से बचने के लिए test_gkd_trainer_with_liger में बाउंड मेमोरी</li>
+<li>https://github.com/huggingface/trl/pull/6106 में @qgallouedec द्वारा Idefics3 परीक्षण पैरामीटर में दृष्टि आवश्यकता मार्कर जोड़ें</li>
+<li>https://github.com/huggingface/trl/pull/6097 में @albertvillanova द्वारा CI क्रियाओं/चेकआउट के लिए संस्करण टैग के बजाय SHA पिन करें</li>
+<li>https://github.com/huggingface/trl/pull/6098 में @albertvillanova द्वारा CI एस्ट्रल-श/सेटअप-यूवी के लिए संस्करण टैग के बजाय SHA पिन करें</li>
+<li>https://github.com/huggingface/trl/pull/6099 में @albertvillanova द्वारा CI क्रियाओं/सेटअप-python के लिए संस्करण टैग के बजाय SHA पिन करें</li>
+<li>https://github.com/huggingface/trl/pull/6100 में @albertvillanova द्वारा CI प्री-कमिट/एक्शन के लिए संस्करण टैग के बजाय SHA पिन करें</li>
+<li>https://github.com/huggingface/trl/pull/6091 में @albertvillanova द्वारा कोर प्रशिक्षकों के लिए Zero-3 + PEFT मिश्रित-dtype त्रुटि को ठीक करें</li>
+<li>KTO को DPO के साथ संरेखित करें: https://github.com/huggingface/trl/pull/6093 में @albertvillanova द्वारा गैर-क्वांटीकृत मॉडल के लिए Zero-3 + PEFT dtype बेमेल को ठीक करें</li>
+<li>https://github.com/huggingface/trl/pull/6077 में @albertvillanova द्वारा एफएसडीपी2 + चंक्ड_एनएल के तहत प्रति-चंक एलएम_हेड.वेट को ठीक करें</li>
+<li>जब उपयोग_लिगर_कर्नेल को https://github.com/huggingface/trl/pull/5977 में @akshansh47 द्वारा lm_head पर PEFT एडॉप्टर के साथ जोड़ा जाता है तो बढ़ाएँ</li>
+<li>https://github.com/huggingface/trl/pull/6014 में @qgallouedec द्वारा <code>epsilon</code> सहायता/डॉकस्ट्रिंग शब्दों को संरेखित करें</li>
+<li>https://github.com/huggingface/trl/pull/6112 में @strickvl द्वारा README में टूटी हुई लाइट-मोड बैनर छवि को ठीक करें</li>
+<li>https://github.com/huggingface/trl/pull/6109 में @qgalloouedec द्वारा vLLM 0.12 समर्थन ड्रॉप करें</li>
+<li>https://github.com/huggingface/trl/pull/6085 में @qgallouedec द्वारा <code>router_aux_loss_coef</code> जोड़ें</li>
+<li>https://github.com/huggingface/trl/pull/6107 में @qgallouedec द्वारा vLLM 0.19.1 के लिए समर्थन जोड़ें</li>
+<li>https://github.com/huggingface/trl/pull/6104 में @qgallouedec द्वारा हार्बर उदाहरणों में लाइसेंस जोड़ें</li>
+<li>https://github.com/huggingface/trl/pull/6046 में @qgallouedec द्वारा शिफ्ट लॉग/लेबल पैटर्न से अनावश्यक <code>.contiguous()</code> हटाएं</li>
+<li>https://github.com/huggingface/trl/pull/6117 में @burtenshaw द्वारा ब्राउज़रजिम OpenEnv उदाहरण निर्भरता और कार्य वायरिंग को ठीक करें</li>
+<li>https://github.com/huggingface/trl/pull/6101 में @sergiopaniego द्वारा vllm&gt;=0.22.0 की आवश्यकता के लिए async GRPPO डॉक्स को ठीक करें</li>
+<li>https://github.com/huggingface/trl/pull/6058 में @qgallouedec द्वारा <code>get_repetition_penalty_reward</code> जोड़ें</li>
+<li>https://github.com/huggingface/trl/pull/5802 में @qgallouedec द्वारा ट्रेनर कॉन्फ़िगरेशन में <code>trust_remote_code</code> जोड़ें</li>
+<li>https://github.com/huggingface/trl/pull/6020 में @qgallouedec द्वारा AsyncGRPO num_completions_to_print को GRPO (int | None) के साथ संरेखित करें</li>
+<li>https://github.com/huggingface/trl/pull/6019 में @qgallouedec द्वारा AsyncGRPO epsilon_high को GRPO के साथ संरेखित करें (epsilon पर कोई फ़ॉलबैक नहीं)</li>
+<li>https://github.com/huggingface/trl/pull/6016 में @qgallouedec द्वारा AsyncGRPOConfig डॉकस्ट्रिंग में उल्लिखित लॉगिंग_स्टेप्स डिफ़ॉल्ट को ठीक करें</li>
+<li>https://github.com/huggingface/trl/pull/6013 में @qgallouedec द्वारा GRPOTrainer के साथ async GRPPO हानि चर नामों को संरेखित करें</li>
+<li>https://github.com/huggingface/trl/pull/6116 में @qgallouedec द्वारा <code>evaluate()</code> को ट्रेनर के समान डेटासेट प्रकार स्वीकार करें</li>
+<li>https://github.com/huggingface/trl/pull/6108 में @qgallouedec द्वारा vLLM 0.20.0 के लिए समर्थन जोड़ें</li>
+<li>https://github.com/huggingface/trl/pull/6119 में @qgallouedec द्वारा vLLM 0.22.1 के लिए समर्थन जोड़ें</li>
+<li>https://github.com/huggingface/trl/pull/6131 में @ShamSaleem द्वारा MiniLLM डॉक्स में GKD ट्रेनर के टूटे हुए आंतरिक डॉक लिंक को ठीक करें</li>
+<li>https://github.com/huggingface/trl/pull/6021 में @qgallouedec द्वारा GRPOTrainer के साथ AsyncGRPO clip-अनुपात मेट्रिक्स को संरेखित करें</li>
+<li>https://github.com/huggingface/trl/pull/6066 में @qgallouedec द्वारा <code>get_cosine_scaled_reward</code> जोड़ें</li>
+<li>प्रयोगात्मक उदाहरण स्क्रिप्ट को https://github.com/huggingface/trl/pull/6141 में @sergiopaniego द्वारा पैक किए गए पेड़ से बाहर ले जाएं</li>
+<li>https://github.com/huggingface/trl/pull/6142 में @qgallouedec द्वारा लॉगर आयात को सुसंगत बनाएं</li>
+<li>रिफैक्टर (एसएफटी): https://github.com/huggingface/trl/pull/6037 में @0xadvait द्वारा मिलान के बजाय डेटासेट तैयारी के दौरान लेबल बनाएं</li>
+<li>https://github.com/huggingface/trl/pull/6153 में @qgallouedec द्वारा vLLM 0.23.0 के लिए समर्थन जोड़ें</li>
+<li>https://github.com/huggingface/trl/pull/6125 में @anidoesdev द्वारा <code>num_iterations &gt; 1</code> का उल्लेख करने के लिए <code>_get_train_sampler</code> टिप्पणी बदलें</li>
+<li>चेतावनी दें जब अनुक्रम-स्तरीय महत्व नमूनाकरण को https://github.com/huggingface/trl/pull/6042 में @discobot द्वारा टोकन-सारांश हानि प्रकार के साथ जोड़ा जाता है</li>
+<li>https://github.com/huggingface/trl/pull/6154 में @qgallouedec द्वारा vLLM 0.13 समर्थन ड्रॉप करें</li>
+<li>केटीओ को डीपीओ के साथ संरेखित करें: https://github.com/huggingface/trl/pull/6148 में @albertvillanova द्वारा मूल्यांकन() ओवरराइड जोड़ें</li>
+<li>केटीओ को डीपीओ के साथ संरेखित करें: https://github.com/huggingface/trl/pull/6149 में @albertvillanova द्वारा विधियों के आदेश और हस्ताक्षर को संरेखित करें</li>
+<li>KTO को DPO के साथ संरेखित करें: https://github.com/huggingface/trl/pull/6150 में @albertvillanova द्वारा सभी मेट्रिक्स गणना को लॉग से _compute_los में ले जाएं</li>
+<li>केटीओ को डीपीओ के साथ संरेखित करें: https://github.com/huggingface/trl/pull/6152 में @albertvillanova द्वारा सिंक_रेफ_मॉडल का समर्थन करें</li>
+<li>https://github.com/huggingface/trl/pull/6164 में parse_version को Version by @albertvillanova से बदलें</li>
+<li>https://github.com/huggingface/trl/pull/6161 में @albertvillanova द्वारा unpair_preference_dataset में अतिरिक्त कॉलम रखें</li>
+<li>KTO को DPO के साथ संरेखित करें: https://github.com/huggingface/trl/pull/6160 में @albertvillanova द्वारा परीक्षण जोड़ें</li>
+<li>https://github.com/huggingface/trl/pull/6147 में @albertvillanova द्वारा डॉकस्ट्रिंग्स में कोड उदाहरणों के प्रारूप को संरेखित करें</li>
+<li>KTO को DPO के साथ संरेखित करें: https://github.com/huggingface/trl/pull/6163 में @albertvillanova द्वारा VLM मल्टी-इमेज टेस्ट जोड़ें</li>
+<li>https://github.com/huggingface/trl/pull/6114 में @zwischenraum द्वारा GRPO और RLOO में LFM2-VL मल्टीमॉडल इनपुट का समर्थन करें
+<strong>पूर्ण Changelog</strong>: https://github.com/huggingface/trl/compare/v1.6.0...v1.7.0</li>
+</ul>
+<hr />
+<blockquote>
+<p><strong>स्रोत</strong> <a href="https://github.com/huggingface/trl">हगिंगफेस/टीआरएल</a> · <code>v1.7.0</code> · 2026-06-25 · <a href="https://github.com/huggingface/trl/releases/tag/v1.7.0">अपस्ट्रीम रिलीज</a>
+<em>अनुक्रमण के लिए शब्दशः प्रतिबिंबित। सभी अधिकार अपस्ट्रीम प्रोजेक्ट के हैं।</em></p>
+</blockquote></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release note अपस्ट्रीम प्रोजेक्ट से आते हैं और नीचे पूरी तरह रखे जाते हैं। इस पृष्ठ पर अपग्रेड निर्णय, आरेख और विश्लेषण STAGS द्वारा लिखे गए हैं। कॉपीराइट अपस्ट्रीम लेखकों के पास रहता है। </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/trl/1.7.1"> <span class="k">← अगला</span> <span class="t">v1.7.1</span> </a> <span></span> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/huggingface/trl/releases/tag/v1.7.0" target="_blank" rel="noopener"> <span>GitHub पर मूल</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/huggingface/trl" target="_blank" rel="noopener"> <span>huggingface/trl</span> <span class="d">↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">इस पेज पर</summary> <nav> <a href="#" class>विशेषताएँ</a><a href="#" class="lv3">SFT डिफ़ॉल्ट losstype अब &quot;chunkednll&quot; है</a><a href="#" class="lv3">GRPO/RLOO/AsyncGRPO में MoE सहायक हानि</a><a href="#" class="lv3">नया प्रयोगात्मक जीएमपीओ ट्रेनर</a><a href="#" class="lv3">जीआरपीओ/आरएलओओ में ट्रांसफार्मरों की लगातार बैचिंग</a><a href="#" class="lv3">AsyncGRPO: vLLM ≥ 0.22.0 के साथ मूल वजन सिंक</a><a href="#" class="lv3">AsyncGRPO में पैडिंग-मुक्त प्रशिक्षण</a><a href="#" class="lv3">प्रायोगिक हार्बर एकीकरण</a><a href="#" class="lv3">ट्रेनर कॉन्फ़िगरेशन में trustremotecode</a><a href="#" class="lv3">केटीओ ↔ डीपीओ संरेखण: परीक्षण, मूल्यांकन, सिंकरेफमॉडल</a><a href="#" class="lv3">GRPO/RLOO में LFM2-VL मल्टीमॉडल इनपुट</a><a href="#" class="lv3">नए अंतर्निहित इनाम सहायक</a><a href="#" class="lv3">एसएफटी रिफैक्टर: डेटासेट तैयारी के दौरान लेबल बनाएं</a><a href="#" class="lv3">Idefis3 चैट टेम्पलेट</a><a href="#" class="lv3">वीएलएलएम संस्करण स्वीप</a><a href="#" class="lv3">अन्य</a><a href="#" class>ठीक करता है</a><a href="#" class>दस्तावेज़ीकरण और उदाहरण</a><a href="#" class>सीआई</a><a href="#" class>नए योगदानकर्ता</a><a href="#" class>क्या बदला है</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">संस्करण इतिहास</summary> <ul class="rail-list"> <li> <a href="/releases/trl/1.18.2"> <span class="v">v1.18.2</span> <span class="d">26-11-19</span> </a> </li><li> <a href="/releases/trl/1.18.1"> <span class="v">v1.18.1</span> <span class="d">26-11-17</span> </a> </li><li> <a href="/releases/trl/1.18.0"> <span class="v">v1.18.0</span> <span class="d">26-11-13</span> </a> </li><li> <a href="/releases/trl/1.17.1"> <span class="v">v1.17.1</span> <span class="d">26-10-30</span> </a> </li><li> <a href="/releases/trl/1.17.0"> <span class="v">v1.17.0</span> <span class="d">26-10-29</span> </a> </li><li> <a href="/releases/trl/1.16.0"> <span class="v">v1.16.0</span> <span class="d">26-10-15</span> </a> </li><li> <a href="/releases/trl/1.15.0"> <span class="v">v1.15.0</span> <span class="d">26-10-08</span> </a> </li><li> <a href="/releases/trl/1.14.2"> <span class="v">v1.14.2</span> <span class="d">26-10-06</span> </a> </li> </ul> <a href="/hi/releases/trl" class="mono rail-all"> सभी 20 देखें →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/hi/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>ओपन-सोर्स रिलीज़ इंटेलिजेंस, दैनिक प्रकाशित।</p> </div> <div class="footer-col"> <h3>रास्ता</h3> <ul> <li><a href="/hi/releases">विज्ञप्ति</a></li> <li><a href="/hi/projects">परियोजनाओं</a></li> <li><a href="/hi/releases.xml">आरएसएस फीड</a></li> </ul> </div> <div class="footer-col"> <h3>पुरालेख</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">चीनी पुरालेख</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">तकनीकी नोट्स</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>मेटा</h3> <ul> <li><a href="/privacy">गोपनीयता नीति</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release notes उनकी अपस्ट्रीम परियोजनाओं से संबंधित हैं।</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="खोज विज्ञप्ति"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="रिलीज़, प्रोजेक्ट, संस्करण खोजें..." autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

@@ -1,0 +1,229 @@
+<!DOCTYPE html><html lang="hi" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>seatunnel 2.3.3 — STAGS NextStack</title><meta name="description" content="[Translation] [Spark] Fix SeaTunnelRowConvertor fail to convert when schema contains row type (#5170)"><meta name="keywords" content="ओपन सोर्स release notes, रिलीज ट्रैकर, changelog एग्रीगेटर, ब्रेकिंग चेंजेस, डेप्रिकेशन ट्रैकर, काफ्का रिलीज, Spring Boot रिलीज, Kubernetes रिलीज"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/hi/releases/seatunnel/2.3.3/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/hi/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="seatunnel 2.3.3 — STAGS NextStack"><meta property="og:description" content="[Translation] [Spark] Fix SeaTunnelRowConvertor fail to convert when schema contains row type (#5170)"><meta property="og:url" content="https://www.stags.cn/hi/releases/seatunnel/2.3.3/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="hi"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"hi","description":"STAGS बुनियादी ढांचे और AI परियोजनाओं से release note को अनुक्रमित करता है - परिवर्तन, बहिष्करण और माइग्रेशन को तोड़कर - एक अंग्रेजी-प्रथम फ़ीड में।","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/hi/releases/seatunnel/2.3.3/#article","headline":"seatunnel 2.3.3 release notes","datePublished":"2023-08-22","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/apache/seatunnel"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">सामग्री पर जाएं</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/hi/" class="brand" aria-label="STAGS NextStack — ओपन-सोर्स रिलीज़ इंटेलिजेंस"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/hi/releases">विज्ञप्ति</a><a href="/hi/projects">परियोजनाओं</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/hi/releases" class="navmenu-item">विज्ञप्ति</a><a href="/hi/projects" class="navmenu-item">परियोजनाओं</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="खोज विज्ञप्ति"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Search</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="भाषा"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">HI</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="भाषा"> <p class="langmenu-head">भाषा</p> <a class="langmenu-item" href="/releases/seatunnel/2.3.3/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/seatunnel/seatunnel_2.3.3" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/seatunnel/2.3.3/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/seatunnel/2.3.3/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/seatunnel/2.3.3/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/seatunnel/2.3.3/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/seatunnel/2.3.3/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/seatunnel/2.3.3/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/seatunnel/2.3.3/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/seatunnel/2.3.3/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/seatunnel/2.3.3/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/seatunnel/2.3.3/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/seatunnel/2.3.3/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/seatunnel/2.3.3/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/seatunnel/2.3.3/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/seatunnel/2.3.3/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/seatunnel/2.3.3/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/seatunnel/2.3.3/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/seatunnel/2.3.3/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/seatunnel/2.3.3/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/seatunnel/2.3.3/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/seatunnel/2.3.3/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/seatunnel/2.3.3/" hreflang="hi" lang="hi" aria-current="true" data-on="true"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/seatunnel/2.3.3/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/seatunnel/2.3.3/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/seatunnel/2.3.3/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/seatunnel/2.3.3/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/seatunnel/2.3.3/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/seatunnel/2.3.3/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/seatunnel/2.3.3/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/seatunnel/2.3.3/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/seatunnel/2.3.3/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/seatunnel/2.3.3/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/seatunnel/2.3.3/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/seatunnel/2.3.3/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/hi/">घर</a> <span class="sep">/</span> <a href="/hi/releases">विज्ञप्ति</a> <span class="sep">/</span> <a href="/hi/releases/seatunnel">seatunnel</a> </nav> <h1 class="detail-title"> <span class="p">seatunnel</span> 2.3.3 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">संपादकीय</span>  <span class="sep" aria-hidden="true"></span> <span>1652 शब्द · 8 मिनट पढ़ा</span>  <span class="by-mode mode-mirror">शब्दशः दर्पण</span> </div> <div class="detail-meta"> <span class="chip chip--patch">पैबंद</span> <span><span class="k">प्रकाशित</span>Aug 22, 2023</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/apache/seatunnel" target="_blank" rel="noopener"> <span class="k">स्रोत</span>apache/seatunnel </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/seatunnel/2.3.3/"> अंग्रेजी मूल </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/hi/releases/seatunnel/2.3.3/">लिंक की प्रतिलिपि करें</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">यह पृष्ठ मशीनी अनुवादित है। अंग्रेज़ी मूल पाठ ही प्रामाणिक है।</p>      <section data-strength="weak" class="prose analysis-body"><h1>सीटटनल 2.3.3</h1>
+<h1>2.3.3 Release Note</h1>
+<h2>बग फिक्स</h2>
+<h3>कोर</h3>
+<ul>
+<li>[अनुवाद] [स्पार्क] स्कीमा में पंक्ति प्रकार होने पर SeaTunnelRowConvertor कनवर्ट करने में विफल होने को ठीक करें (#5170)</li>
+</ul>
+<h3>कनेक्टर</h3>
+<ul>
+<li>[कनेक्टर] [Jdbc] JdbcOutputFormat डेटाबेस कनेक्शन लीक की समस्या को ठीक करें (#4802)</li>
+<li>[कनेक्टर-V2] [AmazonDynamoDB] इस समस्या को ठीक करें कि सभी तालिका डेटा प्राप्त नहीं किया जा सकता (#5146)</li>
+<li>[कनेक्टर-वी2] [सीडीसी-बेस] फिक्स सीडीसी कनेक्शन बंद नहीं होता (#4922)</li>
+<li>[कनेक्टर-V2] [Clickhouse] clickhouse स्रोत कनेक्टर को ठीक करें, पढ़ें Nullable() प्रकार शून्य नहीं है, उदाहरण: Nullable(Float64) जबकि मान शून्य है, परिणाम 0.0 (#5080) है</li>
+<li>[कनेक्टर-V2] [ClickhouseFile] फ़ील्ड मान शून्य होने पर ClickhouseFile लेखन फ़ाइल को ठीक करना विफल रहा (#4937)</li>
+<li>[कनेक्टर-वी2] [डोरिस] डोरिस यूआरएलडीकोड त्रुटि के लिए स्ट्रीमलोड सामग्री-प्रकार जोड़ें (#4880)</li>
+<li>[कनेक्टर-वी2] [ई2ई] मावेन स्कोप ठीक करें (#4901)</li>
+<li>[कनेक्टर-V2] [फ़ाइल-बेस] Hadoop Kerberos प्रमाणीकरण संबंधी समस्याओं को ठीक करें (#5171)</li>
+<li>[कनेक्टर-वी2] [फ्लिंक-रनटाइम] फ्लिंक रजिस्टर टेबल पर्यावरण रनिंग मोड को <code>job.mode</code> (#4826) पर सेट किया गया है</li>
+<li>[कनेक्टर-वी2] [एचबेससिंक] डिफ़ॉल्ट टाइमस्टैम्प ठीक करें (#4958)</li>
+<li>[कनेक्टर-वी2] [हाइव] उपयोगकर्ता द्वारा परिभाषित हाइव-साइट.एक्सएमएल का समर्थन करें (#4965)</li>
+<li>[कनेक्टर-वी2] [जेडीबीसी] समर्थन postgresql json प्रकार (#5194)</li>
+<li>[कनेक्टर-वी2] [जेडीबीसी] एक्सए लेनदेन बग को ठीक करें (#5020)</li>
+<li>[कनेक्टर-V2] [Jdbc] JdbcSourceConfigFactory में त्रुटि टिप्पणी को संशोधित करें (#5088)</li>
+<li>[कनेक्टर-वी2] [जेडीबीसी-ओरेकल] ओरेकल नंबर प्रकार मैपिंग समस्या को ठीक करें (#5209)</li>
+<li>[कनेक्टर-V2] [Jdbc-Postgres] 9.5 के नीचे PostgreSQL संस्करण संगत हैं, सीडीसी सिंक समस्या का उपयोग करें (#5120)</li>
+<li>[कनेक्टर-V2] [JindoOssFile] प्लगइन-मैपिंग.प्रॉपर्टीज़ को ठीक करें (#5215)</li>
+<li>[कनेक्टर-वी2] [लोकलफाइलसिंक] लोकलफाइल सिंक फाइल_फॉर्मेट_टाइप को ठीक करें (#5118)</li>
+<li>[कनेक्टर-वी2] [मोंगोडब] दस्तावेज़ त्रुटि सामग्री को ठीक करें और अनावश्यक कोड हटा दें (#4982)</li>
+<li>[कनेक्टर-वी2] [मोंगोडब] ऐतिहासिक मापदंडों के साथ संगत (#4997)</li>
+<li>[कनेक्टर-V2] [MongoDB-CDC] स्नैपशॉट चरण में वृद्धिशील डेटा प्रकार त्रुटि (#5184)</li>
+<li>[कनेक्टर-वी2] [मोंगोडीबी-सीडीसी] समाधान स्टार्टअप रिज्यूम टोकन नकारात्मक है (#5143)</li>
+<li>[कनेक्टर-वी2] [मोंगोडीबी-सीडीसी] सार्वभौमिक तर्क के अनुकूल डेटा प्रारूप को परिष्कृत करें (#5162)</li>
+<li>[कनेक्टर-वी2] [मोंगोडीबी-सीडीसी] #5057 (#5195) के कारण होने वाली सरणी सूचकांक विसंगतियों को ठीक करें</li>
+<li>[कनेक्टर-V2] [MySql-CDC] mysql (#5037) के लिए jdbc कनेक्शन लीक को ठीक करें</li>
+<li>[कनेक्टर-V2] [MySql-CDC] mysql बिट कॉलम को जावा बाइट में ठीक करें (#4817)</li>
+<li>[कनेक्टर-V2] [MySql-CDC] जब BinlogClient का पुन: उपयोग किया जाता है तो फिक्स श्रोता जारी नहीं होता (#5011)</li>
+<li>[कनेक्टर-V2] [MySql-CDC] सर्वरआईडी int से long (#5033) (#5035)</li>
+<li>[कनेक्टर-वी2] [पैमोन] बम्प पैमोन-बंडल संस्करण को 0.4.0-incubating (#5219)</li>
+<li>[कनेक्टर-V2] [Redis] redis नोड्स प्रारूप त्रुटि को ठीक करें (#4981)</li>
+<li>[कनेक्टर-वी2] [स्टाररॉक्स] स्टाररॉक्स को ठीक करेंJsonSerializer सरणी/मैप/पंक्ति को स्ट्रिंग में बदल देगा (#5281)</li>
+<li>[कनेक्टर-वी2] [स्टाररॉक्स] कोड शैली ठीक करें (#4966)</li>
+</ul>
+<h3>ज़ेटा (एसटी-इंजन)</h3>
+<ul>
+<li>[ज़ेटा] सहनीय-विफलता=0 (#5263) पर चौकियों के रुकने की समस्या का समाधान हो गया</li>
+<li>[ज़ेटा] नौकरी फिर से शुरू होने पर सीटुननल.श -एल निष्पादित करते समय दिखाई देने वाली दो समान आईडी की समस्या को ठीक करें (#5191)</li>
+<li>[ज़ेटा] इनिट लास्टकॉमिटइन्फो के बिना सिंकफ्लोलाइफसाइकल को ठीक करें (#5152)</li>
+<li>[ज़ेटा] मल्टीपलटेबलजॉबकॉन्फ़िगपार्सर को ठीक करें, एनवी विकल्प को अनदेखा करें (#5067)</li>
+<li>[ज़ेटा] संदेश के बिना चेकपॉइंट त्रुटि रिपोर्ट ठीक करें (#5137)</li>
+<li>[ज़ेटा] [REST-API] फिक्स क्लास नहीं मिला अपवाद (#5063)</li>
+<li>[ज़ेटा] [REST-API] ब्राउज़र के लंबे प्रकार के इंटरसेप्ट को ठीक करें (#5267)</li>
+<li>[ज़ेटा] कार्य स्थिति मेमोरी लीक को ठीक करें (#5139)</li>
+<li>[ज़ेटा] सीटुननल.श निष्पादित करते समय ठीक करें, कंसोल त्रुटि प्रिंट कर सकता है (#4984)</li>
+<li>[ज़ेटा] जॉब फ़ॉल्ट टॉलरेंस या रीस्टोर के कारण होने वाली डुप्लिकेट मेट्रिक्स की समस्या को ठीक किया गया (#5214)</li>
+<li>[ज़ेटा] नौकरी की स्थिति की जांच करके अनावश्यक नौकरी सबमिशन से बचें (#5229)</li>
+<li>[ज़ेटा] मल्टी-नोड ऑपरेशन के दौरान GetMetricsOperation की क्रमांकन समस्या को ठीक करें (#5206)</li>
+<li>[ज़ेटा] सेवपॉइंट जॉब बहाल होने के बाद ठीक करें, चेकपॉइंट फ़ाइल उत्पन्न नहीं हो सकती #4985 (#5051)</li>
+<li>[ज़ेटा] मल्टी-टेबल जॉब डेटा हानि और विलंबता समस्याओं को ठीक किया गया (#149) (#5031)</li>
+<li>[ज़ेटा] HdfsStorage को ठीक करें जो चेकपॉइंट फ़ाइल को नहीं हटा सकता #5046 (#5054)</li>
+<li>[ज़ेटा] यदि आरंभीकरण कार्य में कोई त्रुटि आती है और कार्य मास्टर पर वापस नहीं आ पाता है तो इसे ठीक करें (#4888)</li>
+</ul>
+<h3>परीक्षण</h3>
+<ul>
+<li>[परीक्षण] भाग 5 के लिए स्प्लिट अद्यतन मॉड्यूल एकीकरण परीक्षण (#5208)</li>
+<li>[परीक्षण] दस्तावेज़ बदलने पर कोड शैली जांच जोड़ें (#5183)</li>
+<li>[परीक्षण] टेस्टसेवपॉइंट परीक्षण चालू करें (#5199)</li>
+<li>[परीक्षण] सीआई कार्य नाम त्रुटि ठीक करें (#5032)</li>
+<li>[परीक्षण] [ई2ई] testGetErrorInfo मामले की त्रुटि ठीक करें (#5282)</li>
+<li>[परीक्षण] [काफ्का] काफ्का ई2ई त्रुटि (#5200)</li>
+<li>[परीक्षण] [मोंगोडीबी-सीडीसी] मोंगोडब सीडीसी ई2ई अस्थिरता को ठीक करें (#5128)</li>
+<li>[परीक्षण] उन फ़ाइलों की घोषणा करें जिनमें चेकआउट पर हमेशा UNIX पंक्ति का अंत होगा (#5221)</li>
+<li>[परीक्षण] एक छोटा सा बग ठीक किया गया (#5274)</li>
+<li>[परीक्षण] आईएमएपी फ़ाइल भंडारण ई2ई बग को ठीक किया गया (#5237)</li>
+<li>[परीक्षण] भाग 4 के लिए स्प्लिट अद्यतन मॉड्यूल एकीकरण परीक्षण (#5028)</li>
+<li>[परीक्षण] जीटा सीआई त्रुटि ठीक करें (#5254)</li>
+</ul>
+<h3>अन्य</h3>
+<ul>
+<li>प्रोजेक्ट विवरण अपडेट करें (#4967)</li>
+<li>संस्करण को 2.3.3-SNAPSHOT (#5043) में अद्यतन करें</li>
+<li>सीटुनल शेड वन के लिए com.google.common.base.Preconditions को ठीक करें (#5284)</li>
+<li>शैली त्रुटि ठीक करें (#5280)</li>
+<li>कोड शैली ठीक करें (#5092)</li>
+</ul>
+<h2>सुधार करो</h2>
+<h3>कोर</h3>
+<ul>
+<li>[API और ज़ेटा] कनेक्टर कस्टम सीरियलाइज़र एनकोड/डीकोड स्थिति का उपयोग करना (#5238)</li>
+<li>[API] सेवमोड api में सुधार करें (#4767)</li>
+</ul>
+<h3>कनेक्टर</h3>
+<ul>
+<li>[सीडीसी बेस] विकल्प नियम में कुछ विभाजित पैरामीटर जोड़ें (#5161)</li>
+<li>[सीडीसी बेस] सीडीसी का बिल्कुल एक बार समर्थन करें और बिनलॉगऑफसेट तुलना बग को ठीक करें (#5057)</li>
+<li>[सीडीसी बेस] एक तेज़ नमूनाकरण विधि जोड़ें जो चरित्र प्रकारों का समर्थन करती है (#5179)</li>
+<li>[सीडीसी बेस] ड्राइवर का दायरा प्रदाता में बदलें (#5002)</li>
+<li>[सीडीसी बेस] सीडीसी कनेक्टर के लिए ड्राइवर निकालें (#4952)</li>
+<li>[कनेक्टर-वी2] [फाइल] ऑप्टिमाइज़ फाइल्स कमिट ऑर्डर (#5045)</li>
+<li>[कनेक्टर-वी2] [हाइवसिंक] निरस्त होने पर ड्रॉप विभाजन हटा दें (#4940)</li>
+<li>[कनेक्टर-वी2] [जेडीबीसी] जेडीबीसी सिंक #4736 (#5168) में शेड्यूलर निकालें</li>
+<li>[कनेक्टर-वी2] [जेडीबीसी] यूआरएल जांचें, शून्य नहीं, मैत्रीपूर्ण संदेश फेंकें (#5097)</li>
+<li>[कनेक्टर-वी2] [जेडीबीसी] स्प्लिट कुंजियों के रूप में दशमलव प्रकारों के लिए समर्थन (#4634)</li>
+<li>[कनेक्टर-वी2] [मोंगोडब] सिंक समर्थन लेनदेन अद्यतन/लेखन (#5034)</li>
+<li>[कनेक्टर-वी2] [मोंगोडब] पढ़ने के तर्क को अनुकूलित करें (#5001)</li>
+<li>[कनेक्टर-वी2] [नियो4जे] नियो4जे सिंक बैच लिखने और डॉक्स अपडेट करने का समर्थन करता है (#4841)</li>
+<li>[कनेक्टर-वी2] [ओएसएस-जिंदो] जिंदो ओएसएस कनेक्टर को अनुकूलित करें (#4964)</li>
+<li>[कनेक्टर-वी2] [टेबलस्टोर सिंक] टेबलस्टोर सिंक में शेड्यूलर निकालें (#5272)</li>
+</ul>
+<h3>परिवर्तन</h3>
+<ul>
+<li>[ट्रांसफॉर्म-वी2] [एसक्यूएल] कैटलॉगटेबलनेम को एसक्यूएल अभिव्यक्ति के रूप में उपयोग करने में सहायता (#5273)</li>
+</ul>
+<h3>सीआई</h3>
+<ul>
+<li>[सीआई/सीडी] 'पथ-अनदेखा' हटाएं, मार्कडाउन फ़ाइलों के लिए कोड शैली जांच सक्षम करें (#5286)</li>
+</ul>
+<h3>ज़ेटा (एसटी-इंजन)</h3>
+<ul>
+<li>[ज़ेटा] कुंजी लॉग आउटपुट स्तर को अपग्रेड करें (#4993)</li>
+<li>[ज़ेटा] पुनर्स्थापित करते समय हैंडलसेवमोड को ट्रिगर न करें (#5192)</li>
+<li>[ज़ेटा] चेकपॉइंट को स्थानांतरित करने की सूचना चेकपॉइंट चरण में पूरी हो गई है (#5185)</li>
+<li>[ज़ेटा] सीपीयू लागत कम करने के लिए टास्क में स्लीप जोड़ें (#5117)</li>
+<li>[ज़ेटा] जॉबमेट्रिक्स की बैच पुनर्प्राप्ति के लिए एक इंटरफ़ेस जोड़ें (#4576)</li>
+<li>[ज़ेटा] आईमैप स्टोरेज फ़ाइल निर्भरता पैकेज को सबमॉड्यूल में ले जाएं (#5218)</li>
+<li>[ज़ेटा] कार्य से त्रुटि की रिपोर्ट करते समय चेकपॉइंट समन्वयक लॉग त्रुटि में सुधार करें (#178) (#5134)</li>
+<li>[ज़ेटा] रिस्टोर करते समय चेकप्वाइंट कोऑर्डिनेटर को सुधारें, सूचित करें (#5136)
+##विशेषता</li>
+</ul>
+<h3>कनेक्टर</h3>
+<ul>
+<li>[कनेक्टर-वी2] [सीडीसी-बेस] प्राथमिक कुंजी के बिना समर्थन तालिकाएं (अद्वितीय कुंजी के साथ) (#163) (#5150)</li>
+<li>[कनेक्टर-वी2] [सीडीसी-बेस] आरंभिक के लिए ठीक एक बार समर्थन अक्षम/सक्षम करें (#4921)</li>
+<li>[कनेक्टर-वी2] [सीडीसी-बेस] समय क्षेत्र को डिफ़ॉल्ट समय क्षेत्र में बदलें (#5030)</li>
+<li>[कनेक्टर-वी2] [सीडीसी-बेस] स्ट्रिंग प्रकार के शार्ड फ़ील्ड का समर्थन करें (#5147)</li>
+<li>[कनेक्टर-V2] [Clickhouse] clickhouse कनेक्टर समय क्षेत्र कुंजी, डिफ़ॉल्ट सिस्टम समय क्षेत्र जोड़ें (#5078)</li>
+<li>[कनेक्टर-V2] [Clickhouse] Clickhouse चौकियों के साथ लिखता है (#4999)</li>
+<li>[कनेक्टर-वी2] [डोरिस] डोरिस फ़ैक्टरी प्रकार कनवर्टर जोड़ें (#5061)</li>
+<li>[कनेक्टर-वी2] [फ़ाइल] 'फ़ाइल_फ़िल्टर_पैटर्न' का कॉन्फ़िगरेशन जोड़ें, जिसका उपयोग फ़ाइलों को फ़िल्टर करने के लिए किया जाता है (#5153)</li>
+<li>[कनेक्टर-V2] [फ़ाइल] कॉस सोर्स जोड़ें और सिंक करें (#4979)</li>
+<li>[कनेक्टर-वी2] [हाइव] हाइव विकल्प जोड़ें क्योंकि वेब की आवश्यकता है (#5154)</li>
+<li>[कनेक्टर-वी2] [जेडीबीसी] जेडीबीसी कैटलॉग ऑटो क्रिएट टेबल जोड़ें (#4917)</li>
+<li>[कनेक्टर-वी2] [जेडीबीसी] ओशनबेस बोली फ़ैक्टरी जोड़ें (#4989)</li>
+<li>[कनेक्टर-वी2] [जेडीबीसी] विभाजन कुंजी के रूप में जेडीबीसी स्रोत समर्थन स्ट्रिंग प्रकार (#4947)</li>
+<li>[कनेक्टर-वी2] [जेडीबीसी-डीएम] डीएम अप्सर्ट समर्थन जोड़ें (#5073)</li>
+<li>[कनेक्टर-वी2] [काफ्का] काफ्का से डेबेज़ियम प्रारूप संदेश पढ़ने में सहायता (#5066)</li>
+<li>[कनेक्टर-वी2] [काफ्का] कनेक्टर-काफ्का स्रोत काफ्का कनेक्ट स्रोत द्वारा निकाले गए डेटा रूपांतरण का समर्थन करता है (#4516)</li>
+<li>[कनेक्टर-वी2] [मोंगोडब] मोंगोडब समर्थन सीडीसी सिंक (#4833)</li>
+<li>[कनेक्टर-वी2] [मोंगोडब-सीडीसी] समर्थन स्रोत मोंगोडब सीडीसी (#4923)</li>
+<li>[कनेक्टर-V2] [Mysql-CDC] टिनिंट(1) का बूल में रूपांतरण समर्थित है (#5105)</li>
+<li>[कनेक्टर-V2] [Redis] समाप्ति समय निर्धारित करने के लिए redis का समर्थन करें (#4975)</li>
+</ul>
+<h3>ज़ेटा (एसटी-इंजन)</h3>
+<ul>
+<li>[ज़ेटा] [सीडीसी-बेस] सपोर्ट स्कीमा इवोल्यूशन फ्रेमवर्क (डीडीएल) (#5125)</li>
+<li>[ज़ेटा] [REST-API] जॉब सबमिट करने के लिए REST API जोड़ें (#5107)</li>
+<li>[ज़ेटा] चेकपॉइंट समर्थन एचडीएफएस हा मोड (#4942)</li>
+<li>[ज़ेटा] एक ऐतिहासिक जॉब का समाप्ति समय कॉन्फ़िगर किया जा सकता है (#5180)</li>
+<li>[ज़ेटा] समर्थन इतिहास सेवा रिकॉर्ड कार्य निष्पादन त्रुटि (#5114)</li>
+<li>[ज़ेटा] कॉन्फ़िगरेशन फ़ाइलें उपयोगकर्ता चर प्रतिस्थापन का समर्थन करती हैं (#4969)</li>
+</ul>
+<h3>परिवर्तन</h3>
+<ul>
+<li>[ट्रांसफॉर्म-वी2] [एसक्यूएल] एसक्यूएल ट्रांसफॉर्म प्लगइन के लिए 'सेलेक्ट *' और 'लाइक' क्लॉज को सपोर्ट करें (#4991)</li>
+</ul>
+<h3>सीआई</h3>
+<ul>
+<li>[सीआई] फोर्क रेपो पर रन सीआई का समर्थन करने के लिए एक्शन कॉन्फिगरेशन अपडेट करें (#5065)</li>
+<li>[ई2ई] [एफ़टीपीफ़ाइल] एफ़टीपी फ़ाइल ई2ई टेस्ट केस जोड़ें (#4647)</li>
+</ul>
+<h2>दस्तावेज़</h2>
+<ul>
+<li>[कनेक्टर-V2][Clickhouse] clickhouse कनेक्टर दस्तावेज़ का पुनर्निर्माण करें (#5085)</li>
+<li>[कनेक्टर-वी2][डोरिस] डोरिस कनेक्टर दस्तावेज़ का पुनर्निर्माण करें (#4903)</li>
+<li>[कनेक्टर-वी2][एचडीएफएस] एकीकृत प्रारूप एचडीएफएस (#4871) का उपयोग करते हुए रिफैक्टर कनेक्टर-वी2 दस्तावेज़</li>
+<li>[कनेक्टर-वी2][एचटीपी] एचटीपी कनेक्टर दस्तावेज़ का पुनर्निर्माण करें (#4962)</li>
+<li>[कनेक्टर-वी2][हुडी] हुडी कनेक्टर दस्तावेज़ का पुनर्निर्माण करें (#4905)</li>
+<li>[कनेक्टर-वी2][जेडीबीसी] लाइन सीमा स्टोर मान प्रकार को बिगडेसीमल में बदलें (#4900)</li>
+<li>[कनेक्टर-वी2][जेडीबीसी-डीबी2、जेडीबीसी-वर्टिका] डीबी2 सोर्स वर्टिका सोर्स और डीबी2 सिंक वर्टिका सिंक दस्तावेज़ में सुधार करें (#5102)</li>
+<li>[कनेक्टर-वी2][जेडीबीसी-ओरेकल] जेडीबीसी ओरेकल डॉक्यूमेंटेशन जोड़ें (#5239)</li>
+<li>[कनेक्टर-वी2][काफ्का] काफ्का कनेक्टर दस्तावेज़ का पुनर्निर्माण करें (#4778)</li>
+<li>[कनेक्टर-V2][MyHours] MyHours कनेक्टर दस्तावेज़ का पुनर्निर्माण करें (#5129)</li>
+<li>[कनेक्टर-V2][PostgreSQL] एकीकृत प्रारूप PostgreSQL #4590 (#4757) का उपयोग कर रिफैक्टर कनेक्टर-v2 दस्तावेज़</li>
+<li>[कनेक्टर-वी2][एस3फ़ाइल] एस3फ़ाइल स्रोत और एस3फ़ाइल सिंक दस्तावेज़ में सुधार करें (#5101)</li>
+<li>[कनेक्टर-वी2][सेलेक्टडीबी-क्लाउड] सेलेक्टडीबी-क्लाउड कनेक्टर दस्तावेज़ का पुनर्निर्माण करें (#5130)</li>
+<li>[कनेक्टर-वी2][स्टाररॉक्स] स्टाररॉक्स कनेक्टर दस्तावेज़ का पुनर्निर्माण करें (#5132)</li>
+<li>[कनेक्टर-वी2][स्टाररॉक्स] स्टाररॉक्स <code>nodeUrls</code> संपत्ति का नाम ठीक (#4951)</li>
+<li>[पढ़ें] बेकार github वर्कफ़्लो हटाएं, और 'इंजीनियरिंग संरचना' का विवरण समायोजित करें (#4305)</li>
+<li>[ज़ेटा] सेवपॉइंट दस्तावेज़ जोड़ें (#5081)</li>
+<li>बग-रिपोर्ट.yml अपडेट करें (#5160)</li>
+<li>जावा में स्कीमा सुविधा में मूल्य प्रकार जोड़ें (#5087)</li>
+<li>दस्तावेज़ीकरण और आंशिक शब्द अनुकूलन (#4936)</li>
+<li>रिपॉजिटरी नाम को इनक्यूबेटर-सीटनल से सीटटनल में बदलें (#4868)</li>
+<li>अद्यतन .asf.yaml (#5242)</li>
+<li>रीडमी को अपडेट करें (#4968)</li>
+<li>docker छवि के निर्माण में Kubernetes, dockerफ़ाइल दस्तावेज़ त्रुटि के साथ सेट अप करें (#5022)</li>
+<li>Kubernetes (#4793) के साथ सेट अप में Dockerफ़ाइल और सीटुननल-फ्लिंक.yaml को ठीक करें</li>
+<li>ट्रांसफॉर्म वेबसाइट यूआरएल बदलें (#4954)</li>
+<li>क्विक-स्टार्ट-सीटनल-इंजन.एमडी अपडेट करें (#4943)</li>
+<li>दस्तावेज़ में <code>incubating</code> कीवर्ड हटाएँ (#5257)</li>
+</ul>
+<hr />
+<blockquote>
+<p><strong>स्रोत</strong> <a href="https://github.com/apache/seatunnel">अपाचे/सीटनल</a> · <code>2.3.3</code> · 2023-08-22 · <a href="https://github.com/apache/seatunnel/releases/tag/2.3.3">अपस्ट्रीम रिलीज</a>
+<em>अनुक्रमण के लिए शब्दशः प्रतिबिंबित। सभी अधिकार अपस्ट्रीम प्रोजेक्ट के हैं।</em></p>
+</blockquote></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release note अपस्ट्रीम प्रोजेक्ट से आते हैं और नीचे पूरी तरह रखे जाते हैं। इस पृष्ठ पर अपग्रेड निर्णय, आरेख और विश्लेषण STAGS द्वारा लिखे गए हैं। कॉपीराइट अपस्ट्रीम लेखकों के पास रहता है। </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/seatunnel/2.3.4"> <span class="k">← अगला</span> <span class="t">2.3.4</span> </a> <a href="/releases/seatunnel/2.3.2"> <span class="k">पहले का →</span> <span class="t">2.3.2</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/apache/seatunnel/releases/tag/2.3.3" target="_blank" rel="noopener"> <span>GitHub पर मूल</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/apache/seatunnel" target="_blank" rel="noopener"> <span>apache/seatunnel</span> <span class="d">↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">इस पेज पर</summary> <nav> <a href="#" class>बग फिक्स</a><a href="#" class="lv3">कोर</a><a href="#" class="lv3">कनेक्टर</a><a href="#" class="lv3">ज़ेटा (एसटी-इंजन)</a><a href="#" class="lv3">परीक्षण</a><a href="#" class="lv3">अन्य</a><a href="#" class>सुधार करो</a><a href="#" class="lv3">कोर</a><a href="#" class="lv3">कनेक्टर</a><a href="#" class="lv3">परिवर्तन</a><a href="#" class="lv3">सीआई</a><a href="#" class="lv3">ज़ेटा (एसटी-इंजन)</a><a href="#" class="lv3">कनेक्टर</a><a href="#" class="lv3">ज़ेटा (एसटी-इंजन)</a><a href="#" class="lv3">परिवर्तन</a><a href="#" class="lv3">सीआई</a><a href="#" class>दस्तावेज़</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">संस्करण इतिहास</summary> <ul class="rail-list"> <li> <a href="/releases/seatunnel/3.1.0"> <span class="v">3.1.0</span> <span class="d">26-11-17</span> </a> </li><li> <a href="/releases/seatunnel/3.0.0"> <span class="v">v3.0.0</span> <span class="d">26-09-29</span> </a> </li><li> <a href="/releases/seatunnel/2.3.13"> <span class="v">2.3.13</span> <span class="d">26-03-14</span> </a> </li><li> <a href="/releases/seatunnel/2.3.12"> <span class="v">2.3.12</span> <span class="d">25-09-12</span> </a> </li><li> <a href="/releases/seatunnel/2.3.11"> <span class="v">2.3.11</span> <span class="d">25-05-27</span> </a> </li><li> <a href="/releases/seatunnel/2.3.10"> <span class="v">2.3.10</span> <span class="d">25-03-26</span> </a> </li><li> <a href="/releases/seatunnel/2.3.9"> <span class="v">2.3.9</span> <span class="d">25-01-19</span> </a> </li><li> <a href="/releases/seatunnel/2.3.8"> <span class="v">2.3.8</span> <span class="d">24-10-14</span> </a> </li> </ul> <a href="/hi/releases/seatunnel" class="mono rail-all"> सभी 51 देखें →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/hi/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>ओपन-सोर्स रिलीज़ इंटेलिजेंस, दैनिक प्रकाशित।</p> </div> <div class="footer-col"> <h3>रास्ता</h3> <ul> <li><a href="/hi/releases">विज्ञप्ति</a></li> <li><a href="/hi/projects">परियोजनाओं</a></li> <li><a href="/hi/releases.xml">आरएसएस फीड</a></li> </ul> </div> <div class="footer-col"> <h3>पुरालेख</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">चीनी पुरालेख</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">तकनीकी नोट्स</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>मेटा</h3> <ul> <li><a href="/privacy">गोपनीयता नीति</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release notes उनकी अपस्ट्रीम परियोजनाओं से संबंधित हैं।</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="खोज विज्ञप्ति"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="रिलीज़, प्रोजेक्ट, संस्करण खोजें..." autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

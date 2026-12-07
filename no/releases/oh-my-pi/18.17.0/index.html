@@ -1,0 +1,496 @@
+<!DOCTYPE html><html lang="no" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>oh-my-pi v18.17.0 — STAGS NextStack</title><meta name="description" content="Added Agent.queuedMessageGate to filter queued messages before delivery and observe claimed messages returned undelivered. · Added wireToolsFingerprint(), returning a hash of the tool specs sent with a request."><meta name="keywords" content="åpen kildekode release notes, release tracker, changelog aggregator, breaking change, deprecation tracker, Kafka releases, Spring Boot releases, Kubernetes releases"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/no/releases/oh-my-pi/18.17.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/no/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="oh-my-pi v18.17.0 — STAGS NextStack"><meta property="og:description" content="Added Agent.queuedMessageGate to filter queued messages before delivery and observe claimed messages returned undelivered. · Added wireToolsFingerprint(), returning a hash of the tool specs sent with a request."><meta property="og:url" content="https://www.stags.cn/no/releases/oh-my-pi/18.17.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="no"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"no","description":"STAGS indekserer release note-er fra infrastruktur- og AI-prosjekter – brytende endringer, avskrivninger og migreringer – i én engelsk-første feed.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/no/releases/oh-my-pi/18.17.0/#article","headline":"oh-my-pi v18.17.0 release notes","datePublished":"2026-11-06","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/can1357/oh-my-pi"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">Gå til innhold</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/no/" class="brand" aria-label="STAGS NextStack — Åpen kildekode utgivelsesinformasjon"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/no/releases">Utgivelser</a><a href="/no/projects">Prosjekter</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/no/releases" class="navmenu-item">Utgivelser</a><a href="/no/projects" class="navmenu-item">Prosjekter</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Søk etter utgivelser"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Search</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Språk"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">NO</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Språk"> <p class="langmenu-head">Språk</p> <a class="langmenu-item" href="/releases/oh-my-pi/18.17.0/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/releases" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/oh-my-pi/18.17.0/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/oh-my-pi/18.17.0/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/oh-my-pi/18.17.0/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/oh-my-pi/18.17.0/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/oh-my-pi/18.17.0/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/oh-my-pi/18.17.0/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/oh-my-pi/18.17.0/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/oh-my-pi/18.17.0/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/oh-my-pi/18.17.0/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/oh-my-pi/18.17.0/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/oh-my-pi/18.17.0/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/oh-my-pi/18.17.0/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/oh-my-pi/18.17.0/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/oh-my-pi/18.17.0/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/oh-my-pi/18.17.0/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/oh-my-pi/18.17.0/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/oh-my-pi/18.17.0/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/oh-my-pi/18.17.0/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/oh-my-pi/18.17.0/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/oh-my-pi/18.17.0/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/oh-my-pi/18.17.0/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/oh-my-pi/18.17.0/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/oh-my-pi/18.17.0/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/oh-my-pi/18.17.0/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/oh-my-pi/18.17.0/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/oh-my-pi/18.17.0/" hreflang="no" lang="no" aria-current="true" data-on="true"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/oh-my-pi/18.17.0/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/oh-my-pi/18.17.0/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/oh-my-pi/18.17.0/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/oh-my-pi/18.17.0/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/oh-my-pi/18.17.0/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/oh-my-pi/18.17.0/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/oh-my-pi/18.17.0/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/no/">He</a> <span class="sep">/</span> <a href="/no/releases">Utgivelser</a> <span class="sep">/</span> <a href="/no/releases/oh-my-pi">oh-my-pi</a> </nav> <h1 class="detail-title"> <span class="p">oh-my-pi</span> v18.17.0 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">Redaksjonell</span>  <span class="sep" aria-hidden="true"></span> <span>6492 ord · 30 min lest</span>  <span class="by-mode mode-mirror">Ordrett speil</span> </div> <div class="detail-meta"> <span class="chip chip--minor">me</span> <span><span class="k">Publisert</span>Nov 6, 2026</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/can1357/oh-my-pi" target="_blank" rel="noopener"> <span class="k">Kilde</span>can1357/oh-my-pi </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/oh-my-pi/18.17.0/"> Engelsk original </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/no/releases/oh-my-pi/18.17.0/">Kopier lenken</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">Denne siden er maskinoversatt. Den engelske originalteksten er referansen.</p>      <section data-strength="weak" class="prose analysis-body"><h1>oh-my-pi v18.17.0</h1>
+<h2>@oh-my-pi/pi-agent-core</h2>
+<h3>Lagt til</h3>
+<ul>
+<li>Lagt til <code>Agent.queuedMessageGate</code> for å filtrere meldinger i kø før levering og observere påståtte meldinger returnert ulevert.</li>
+<li>Lagt til <code>wireToolsFingerprint()</code>, og returnerer en hash av verktøyspesifikasjonene sendt med en forespørsel.</li>
+</ul>
+<h2>@oh-my-pi/pi-ai</h2>
+<h3>Lagt til</h3>
+<ul>
+<li>Lagt til opt-in standard Responses WebSockets for katalogstøttede modeller, med inkrementelle svinger og automatisk HTTP/SSE fallback; aktiver gjennom OMP-innstillinger (<a href="https://github.com/can1357/oh-my-pi/pull/17354">#17354</a> av <a href="https://github.com/TatsukiMeng">@TatsukiMeng</a>)</li>
+<li><code>AuthStorage</code> kan nå konstrueres over en <code>AuthStorageBackend</code> i stedet for en legitimasjonsbutikk, slik at en annen tråds forekomst kan betjene hver samtale</li>
+<li>Antropiske offisielle-API-sesjoner bruker meldingstråder, og sender bare nye meldinger per tur for raskere første tokens; veksle med <code>statefulResponses: false</code> eller <code>PI_ANTHROPIC_MESSAGE_THREADS=0</code>/<code>1</code></li>
+<li>Lagt til <code>devin-cli</code> (Devin CLI setenøkkel) og <code>devin-windsurf</code> (Windsurf Enterprise-pålogging), begge lagret som en <code>devin</code> API-nøkkel (<a href="https://github.com/can1357/oh-my-pi/pull/13637">#13637</a> av <a href="ZZ">@pavel-kalmykov</a>, <a href="https://github.com/can1357/oh-my-pi/pull/13288">#13288</a> av <a href="https://github.com/pavel-kalmykov">@pavel-kalmykov</a>)
+– Factory Droid Gemini 4 Argon-forespørsler samsvarer nå med Droids forespørsel og samtalehåndtering (<a href="https://github.com/can1357/oh-my-pi/pull/17861">#17861</a> av <a href="https://github.com/will-bogusz">@will-bogusz</a>)</li>
+</ul>
+<h3>Endret</h3>
+<ul>
+<li>Endring av Codex ultrarask tjenestenivå åpner nå en tilkobling for det valgte nivået, så forespørs rute riktig</li>
+<li>Factory Droid-forespørsler og pålogging samsvarer nå med gjeldende Droid client</li>
+<li>Codex HTTP-forespørsler (vendinger, komprimering, bildegenerering, nettsøk, modelloppdagelse) sender ikke lenger <code>OpenAI-Beta: responses=experimental</code>, som samsvarer med den offisielle Codex client</li>
+</ul>
+<h3>Rettet</h3>
+<ul>
+<li>Fast kontobytte stopper ved ratebegrensede kontoer; andre kvalifiserte lagrede kontoer prøves nå først</li>
+<li>Faste OpenRouter-beslutninger som ignorerer <code>compat.openRouterRouting</code> og <code>compat.extraBody</code>, inkludert <code>@provider</code>-pinner (<a href="https://github.com/can1357/oh-my-pi/issues/18140">#18140</a>)</li>
+<li>OAuth-megler validerer nå metadata for bosted, inferensregion og valgt organisasjon i opplastede legitimasjoner og eksterne øyeblikksbilder
+– Fikset Muse Code-abonnementsøkter som mislyktes med <code>403 client_attestation_denied</code> når verktøy var tilgjengelige (<a href="https://github.com/can1357/oh-my-pi/issues/17435">#17435</a>, <a href="https://github.com/can1357/oh-my-pi/pull/17515">#17515</a> av <a href="https://github.com/harshav167">@harshav167</a>, fortsatte i <a href="ZZ">#18041</a>PH <a href="https://github.com/abilliontokens">@abilliontokens</a>)</li>
+<li>Rettet <code>xai-tts</code> feil med <code>422 missing field language</code>; <code>language</code> er nå standard til <code>auto</code> (<a href="https://github.com/can1357/oh-my-pi/pull/17992">#17992</a> av <a href="https://github.com/Mirceone">@Mirceone</a>)</li>
+<li>Fixed Codex WebSocket slår om å sende misformet inkrementell inngang etter tilkoblinger eller <code>onPayload</code>-redigeringer, og forvarming av opptatte sockets (<a href="https://github.com/can1357/oh-my-pi/pull/17809">#17809</a> av <a href="https://github.com/xiangnan0811">@xiangnan0811</a>)
+– API-nøkkelpålogginger lagrer nå nøkler under autorisasjonsregelens <code>store-as</code>-leverandør (<a href="https://github.com/can1357/oh-my-pi/pull/13637">#13637</a> av <a href="https://github.com/pavel-kalmykov">@pavel-kalmykov</a>)
+– Faste <code>openai-responses</code>-, Codex- og Muse Code-fortsettelser etter at en utgangsgrense kuttet et verktøykall, inkludert resonneringsførste modeller (<a href="https://github.com/can1357/oh-my-pi/issues/17847">#17847</a>, <a href="https://github.com/can1357/oh-my-pi/pull/18189">#18189</a> av <a href="https://github.com/mttzzz">@mttzzz</a>)</li>
+<li>Gemini og Vertex misformet respons rapporterer nå riktig stoppårsak og beholder tokenbruk; RPC-promptfeil rapporteres som kan prøves på nytt</li>
+<li>Fast omrangering når Cohere-kompatible svar utelater modellfeltet</li>
+<li>Forespørsler om omrangering sender nå konfigurerte modelloverskrifter, inkludert tilpassede <code>Authorization</code></li>
+<li>Provider på nytt prøver ikke lenger svar som er eksplisitt merket som ikke kan prøves på nytt</li>
+</ul>
+<h2>@oh-my-pi/pi-catalog</h2>
+<h3>Lagt til</h3>
+<ul>
+<li>Lagt til <code>tool-name-prefix</code>-kompatakse for Responses-verter som avviser visse verktøynavn; Muse Code setter den til <code>_</code> (<a href="https://github.com/can1357/oh-my-pi/issues/17435">#17435</a>, <a href="https://github.com/can1357/oh-my-pi/pull/17515">#17515</a> av <a href="https://github.com/harshav167">@harshav167</a>, videreført i <a href="https://github.com/can1357/oh-my-pi/pull/18053Z">#18053</a> av <a href="@aZbill">3ZZbillion)PHZtokens</a></li>
+<li>Lagt til <code>supports-message-threads</code>-kompatakse (<code>supportsMessageThreads</code>), aktivert for Claude 4.5+ på førsteparts Anthropic
+– Lagt til opt-in Responses WebSocket-funksjon via OMP-innstillinger eller SDK-preferanser, av som standard (<a href="https://github.com/can1357/oh-my-pi/pull/17354">#17354</a> av <a href="https://github.com/TatsukiMeng">@TatsukiMeng</a>)</li>
+<li>Lagt til Factory Droid Gemini 4 Argon på Global inferens for kontoer med funksjonsflagget (<a href="https://github.com/can1357/oh-my-pi/pull/17861">#17861</a> av <a href="https://github.com/will-bogusz">@will-bogusz</a>)</li>
+<li>Lagt til Factory Droid Muse Spark 1.3 (global region, <code>muse_spark_1_3</code> flagg) med lav til xhøy innsats (<a href="https://github.com/can1357/oh-my-pi/pull/17862">#17862</a> av <a href="https://github.com/will-bogusz">@will-bogusz</a>)</li>
+</ul>
+<h3>Endret</h3>
+<ul>
+<li>Oppdatert Factory Droid client versjonsrapportering; forbedret verktøyinndatastrømming for Claude via Azure Foundry</li>
+</ul>
+<h3>Rettet</h3>
+<p>– Rettet nylig publiserte Azure-modeller mangler etter katalogoppdatering (<a href="https://github.com/can1357/oh-my-pi/issues/18173">#18173</a>, <a href="https://github.com/can1357/oh-my-pi/pull/18174">#18174</a> av <a href="https://github.com/dunkpi">@dunkpi</a>)</p>
+<ul>
+<li>Fixed Factory Droid skjule modeller når live-ruting familie standard gir ingen brukbare oppstrøms; eksplisitte tomme ruter per modell skjuler dem fortsatt (<a href="https://github.com/can1357/oh-my-pi/pull/17862">#17862</a> av <a href="https://github.com/will-bogusz">@will-bogusz</a>)</li>
+</ul>
+<h2>@oh-my-pi/pi-coding-agent</h2>
+<h3>Lagt til</h3>
+<ul>
+<li>Bash-kommandoer, forgrunn og bakgrunn, viser nå en live-utførelsesvisualisering i Raw- eller Python-lignende Pseudo-visning, med variable verdier og avspillingshistorikk; deaktiver med <code>display.shellVisualization</code> (standard på).</li>
+<li><code>grep</code> og <code>glob</code> inne i en ovnfs-kasse ber ovnfs-demonen om å søke i kassen under prosessen, og unngår per-filmontering rundturer; daemonen og dens mount kommer fra <code>ovnfs --json status</code> når ovnfs binær er funnet. De faller tilbake til det opprinnelige søket når demonen er utilgjengelig eller avviser forespørselen, og avbryting av verktøyet avbryter demonens søk. ovnfs med admin protokoll 5 er nødvendig.</li>
+<li>Lagt til <code>skills.manualSkills</code> glob-mønstre for å skjule ferdigheter fra modellkatalogen mens de holder dem manuelt påkallelige (<a href="https://github.com/can1357/oh-my-pi/pull/18114">#18114</a> av <a href="https://github.com/Shadorain">@Shadorain</a>)
+– Lagt til Keenable nettsøk (<code>web/keenable</code>), ved bruk av <code>KEENABLE_API_KEY</code> eller en lagret <code>keenable</code>-legitimasjon, eller et nøkkelløst offentlig endepunkt når det er eksplisitt valgt (<a href="https://github.com/can1357/oh-my-pi/pull/17953">#17953</a> av <a href="https://github.com/KGKallasmaa">@KGKallasmaa</a>)
+– <code>web_search</code>-resultater viser mislykkede leverandører med årsak og statuskode i <code>details.failures</code> (<a href="https://github.com/can1357/oh-my-pi/pull/18124">#18124</a> av <a href="https://github.com/will-bogusz">@will-bogusz</a>)</li>
+<li>Lagt til opt-in automatisk oppdatering i bakgrunnen (<code>update.auto</code>, tilbys i oppsett) som installerer nye utgivelser via din installasjonsmetode og kjører dem neste lansering; hoppet over Nix, kildekasser og Tern.</li>
+<li><code>omp update</code> nekter å kjøre mens en annen oppdatering (inkludert automatisk oppdatering) installeres.</li>
+<li>Lagt til <code>none</code> til <code>edit.mode</code> (og <code>PI_EDIT_VARIANT</code>) for å fjerne <code>edit</code>-verktøyet; <code>bash</code> forblir tilgjengelig selv om <code>bash.enabled</code> er av.
+– Lagt til standard-av <code>providers.openaiResponsesWebsockets</code> for å bruke WebSockets for støttede standard Responses-modeller (<a href="https://github.com/can1357/oh-my-pi/pull/17354">#17354</a> av <a href="https://github.com/TatsukiMeng">@TatsukiMeng</a>)</li>
+<li>Festede økter viser en nål ved siden av tittelen; <code>/unpin [session id]</code> løsner en økt (<a href="https://github.com/can1357/oh-my-pi/pull/17848">#17848</a> av <a href="https://github.com/SuperUserA">@SuperUserA</a>)</li>
+<li>Utvidelser kan tegne verktøykall og <code>message</code>/<code>event</code>-blokker fulle, kompakte eller skjulte via <code>pi.registerTranscriptPresenter()</code>, og tegne på nytt med <code>ctx.ui.refreshTranscript(ids)</code>; aktiver med <code>extensionRenderers.transcriptPresenters</code> (standard av) (<a href="https://github.com/can1357/oh-my-pi/pull/17960">#17960</a> av <a href="https://github.com/materemias">@materemias</a>) (<a href="https://github.com/can1357/oh-my-pi/pull/17997">#17997</a> av <a href="https://github.com/materemias">@materemias</a>)</li>
+<li>Påfølgende kompakte transkripsjonsblokker gjengis som tette rader uten tomme mellomrom; utvidelsesgjengivelser melder seg på via <code>isTranscriptBlockCompact()</code> (<a href="https://github.com/can1357/oh-my-pi/pull/17997">#17997</a> av <a href="https://github.com/materemias">@materemias</a>)</li>
+<li>Lagt til en lenkeleser i fullskjerm for lenker i tilbakerulling: trykk Alt+O igjen (eller Page Up) mens lenkekoder vises (<a href="https://github.com/can1357/oh-my-pi/pull/16476">#16476</a> av <a href="https://github.com/materemias">@materemias</a>)</li>
+<li>Lagt til et <code>cache</code> statuslinjesegment (<code>full</code>/<code>nerd</code> forhåndsinnstillinger) som viser om neste melding treffer promptbufferen; Tern og <code>/session</code> viser hvorfor ikke og hvor mye som sendes på nytt (<a href="https://github.com/can1357/oh-my-pi/issues/12677">#12677</a>) (<a href="https://github.com/can1357/oh-my-pi/pull/17496">#17496</a> av <a href="https://github.com/will-bogusz">@will-bogusz</a>)</li>
+<li><code>^</code>-modelletiketter aksepterer et <code>:level</code>-suffiks (f.eks. <code>^openai-codex/gpt-6-astra:high</code>) for å angi subagentens innsats (overstyrer <code>task.maxEffort</code>), med fullføring av hver modells støttede nivåer (<a href="https://github.com/can1357/oh-my-pi/pull/17574">#17574</a> av [@792ZZZPH46PH46ZZPH46)</li>
+<li>Lagt til det magiske nøkkelordet <code>chillax</code> for kort tankegang med minst mulig innsats på støttede modeller; konfigurere via <code>magicKeywords.chillax</code></li>
+<li>Lagt til <code>tui.colorfulMarkdown</code> (på som standard): svarer fargeoverskrifter etter nivå, fet og kursiv tekst, innebygd kode og tabelloverskrifter fra temaets palett; slå den av for forrige enkelt overskriftsfarge og vanlig fet/kursiv</li>
+<li>Lagt til <code>tui.motion</code> (<code>full</code>/<code>reduced</code>/<code>none</code>), <code>tui.spinnerInterval</code> (<code>0</code> = statisk) og <code>tui.maxFps</code> for å kontrollere animasjons- og overmalingshastighet, også via <code>--motion</code>/<code>--spinner-interval</code>/ZZPH74Z <code>PI_MOTION</code>/<code>PI_SPINNER_INTERVAL</code>/<code>PI_MAX_FPS</code>; en eksplisitt <code>tui.spinnerInterval</code> slår <code>tui.motion</code>, og tastetrykkekko holder 30 fps (<a href="https://github.com/can1357/oh-my-pi/pull/14240">#14240</a> av <a href="https://github.com/mccraigmccraig">@mccraigmccraig</a>)</li>
+<li>Lagt til <code>omp zsh</code>, <code>omp bash</code> og <code>omp sh</code> for å kjøre omp sin innebygde skallmotor direkte, sende alle argumenter gjennom og avslutte med skallets status.</li>
+<li><code>omp zsh</code>/<code>omp bash</code> oppbevar skallhistorikken i din <code>$HISTFILE</code>, kompatibel med ekte zsh, inkludert <code>!</code> utvidelse, <code>fc</code> og <code>history</code>.</li>
+<li><code>omp zsh</code> kjører interaktivt som zsh (linjeredigering, <code>bindkey</code>, fullføring, jobbkontroll, prompthooks, vanlige moduler), så oh-my-zsh og powerlevel10k-konfigurasjoner starter.
+– RPC <code>bash</code>-resultater rapporterer trunkert utdata via feltene <code>elidedBytes</code>/<code>elidedLines</code> og <code>columnTruncated*</code>/<code>columnMax</code>, dekodet av Go, Python og Rust SDKZ (<a href="ZZ">#179467</a> av <a href="https://github.com/H4vC">@H4vC</a>)</li>
+<li>Lagt til <code>pi.getShortcutConflict(chord)</code> slik at utvidelser kan sjekke om en nøkkelakkord er ledig eller hvem som har den (<a href="https://github.com/can1357/oh-my-pi/pull/17961">#17961</a> av <a href="https://github.com/materemias">@materemias</a>)
+– Eksporterte <code>unwrapHashlineHeaderPath</code> fra <code>@oh-my-pi/pi-coding-agent</code> for å gjøre et <code>[path#TAG]</code>-mål om til sin vanlige bane (<a href="https://github.com/can1357/oh-my-pi/pull/17961">#17961</a> av <a href="https://github.com/materemias">@materemias</a>)
+– <code>devin-cli</code>-pålogging importerer Devin CLI-legitimasjon, så <code>devin</code>-leverandøren krever ikke lenger <code>DEVIN_API_KEY</code> (<a href="https://github.com/can1357/oh-my-pi/pull/13637">#13637</a> av <a href="https://github.com/pavel-kalmykov">@pavel-kalmykov</a>)</li>
+<li><code>devin-windsurf</code>-pålogging autentiserer <code>devin</code>-leverandøren med en eksisterende Windsurf Enterprise-konto (<a href="https://github.com/can1357/oh-my-pi/pull/13288">#13288</a> av <a href="https://github.com/pavel-kalmykov">@pavel-kalmykov</a>)</li>
+</ul>
+<h3>Endret</h3>
+<ul>
+<li>ovnfs slås på av seg selv når binæren blir funnet (<code>ovnfs.path</code>, ellers <code>ovnfs</code> på PATH): agenter får veiledningen for separat utsjekking, og isolerte underagenter bruker ovnfs-utsjekker når <code>isolation.backend</code> er <code>auto</code></li>
+<li>Tekstomtale er nå standard til lav og gjelder også for Codex, og matcher den offisielle Codex client: kortere svar som avsluttes før; sett <code>textVerbosity</code> til <code>medium</code> for den gamle lengden
+– Et kostnadstak satt på hovedtråden gjelder nå for å kjøre subagenter umiddelbart</li>
+<li>RPC-ledningsprotokoll og oppgavestrømming har lavere serialiseringskostnader</li>
+<li>Lokal Whisper tale-til-tekst, Parakeet/Nemotron-tale, og den lokale lille modellen installerer kjøretidene sine ved første gangs bruk, krympende installasjoner; første gangs bruk trenger nettverkstilgang</li>
+<li><code>wait</code> uten noe nytt returnerer etter 5 s (tilbake til 5m over gjentatte ventetider) i stedet for å blokkere opptil 30 minutter, og dytter agenten mot annet arbeid</li>
+<li><code>wait</code> returnerer jobber som avsluttes innen 1,5 sekunder fra hverandre i ett resultat</li>
+<li>Kringkastinger og fremdriftsnotater avkorter ikke lenger <code>wait</code> eller avbryter bash/eval; en direktemelding avslutter fortsatt ventetiden og leverer hver melding i kø</li>
+<li><code>wait</code> for et svar gir opp etter 5 minutter (var 30) og returnerer med en gang hvis den andre agenten venter på brukeren</li>
+<li>I Tern sendes streamet assistenttekst og tenkning uten tempo, noe som reduserer omp sin CPU-bruk; andre terminaler holder den jevne avsløringen</li>
+<li>Kilde-utsjekking-økter starter raskere; eksisterende byggestempler forblir lesbare</li>
+<li>Agentens <code>bash</code>-verktøy berører aldri skallhistorikken eller fullføringen din, og dens <code>zsh -i</code>/<code>bash -i</code> hopper over <code>.zshrc</code>/<code>.bashrc</code></li>
+<li>Embedded Bash følger Bash 5.3 semantikk og bevarer støttede aliaser</li>
+<li>CLI-flagg, skriving av kun sesjonsinnstillinger, og SDK-overstyrer rangerer nå en innstillings env var (<code>PI_MOTION=none omp --motion full</code> bruker full bevegelse); env vars rangerer fortsatt innstillingsfiler</li>
+<li>JS- og Python-verktøyavbrudd rapporterer nå den opprinnelige avbruddsårsaken</li>
+<li>Mange samtidige subagenter kjører nå i arbeidertråder slik at de ikke bremser TUI; nye <code>task.workerThreads</code> caps arbeidere (standard 4; <code>0</code> holder alt på hovedtråden)</li>
+<li>Interaktiv oppstart når den første rammen ~75 ms raskere når ferdigheter er oppført i systemmeldingen</li>
+<li>&quot;Hva er nytt&quot; release notes vises nå like etter den første rammen; slutte før det holder dem til neste start</li>
+<li>Subagenter kan ikke lenger kringkaste (<code>write agent://all</code> mislykkes, peker på en direkte <code>agent://&lt;id&gt;</code>-melding) og blir ikke lenger bedt om å kunngjøre redigeringer av delte filer; hovedagenten kan fortsatt kringkaste
+– Factory Droid Gemini 4 Argon-økter holder tidligere svinger intakte gjennom lagring og omlasting, med riktig bildeklemming (<a href="https://github.com/can1357/oh-my-pi/pull/17861">#17861</a> av <a href="https://github.com/will-bogusz">@will-bogusz</a>)</li>
+</ul>
+<h3>Rettet</h3>
+<ul>
+<li>På macOS holder nettleserverktøyets hodeløse Chromium bakgrunnsfaner med normal CPU-prioritet, så på en travel maskin <code>tab.traceStart()</code>, åpner en andre fane og andre anrop til bakgrunnsfaner ikke lenger stopper eller får timeout</li>
+<li>Subagenter som laster MCP-verktøy (som Katas <code>load_*</code>) endrer ikke lenger hovedsesjonens verktøy eller systemmelding</li>
+<li>Montering av et MCP-verktøy midt i økten på prefiksbundne modeller endrer ikke lenger beskrivelsen av evalverktøyet, og monteringsvarselet når modellen</li>
+<li>Arbeidstråd-subagenter er raskere: Bytting av visninger på lange transkripsjoner forsinker ikke lenger, <code>wait</code> strømmer ikke lenger fulle transkripsjoner, og de stopper mindre på en travel hovedtråd</li>
+<li>Streaming av et stort parti <code>task</code>-anrop bremses ikke lenger kvadratisk (ca. 80 ms → 2 ms for et 200 KB-anrop)
+– <code>computer</code> fra Eval bruker nå <code>zoom</code> for lesbare nærbilder i stedet for å beskjære det nedskalerte skjermbildet (<a href="https://github.com/can1357/oh-my-pi/pull/18158">#18158</a> av <a href="https://github.com/will-bogusz">@will-bogusz</a>)</li>
+<li>Python eval <code>@tool</code> definisjoner med typekommentarer registreres nå på Python 3.9 (<a href="https://github.com/can1357/oh-my-pi/pull/18143">#18143</a> av <a href="https://github.com/Winston-Hsiao">@Winston-Hsiao</a>)</li>
+<li><code>read</code> av et SEC EDGAR-arkiveringsdokument eller -mappe returnerer det dokumentet, ikke firmaprofilen (<a href="https://github.com/can1357/oh-my-pi/pull/18150">#18150</a> av <a href="https://github.com/will-bogusz">@will-bogusz</a>)</li>
+<li><code>read</code> av en Les dokumentene-siden returnerer ikke lenger en annen depots koblede fil (<a href="https://github.com/can1357/oh-my-pi/pull/18162">#18162</a> av <a href="https://github.com/will-bogusz">@will-bogusz</a>)</li>
+<li>En nettleser click ved siden av en direkte <code>tab.waitForDownload()</code> feiler nå med et <code>tab.run</code>-forslag som faktisk fanger nedlastingen (<a href="https://github.com/can1357/oh-my-pi/issues/17615">#17615</a>) (<a href="https://github.com/can1357/oh-my-pi/pull/18155">#18155</a> av <a href="ZZPH">@will-bogusz</a>
+– Nettleseren <code>open({ viewport })</code> har nå størrelsen på reléfaner, <code>app.cdp_url</code>/<code>app.path</code> nettlesere, og ledes til Chromium ved første åpning (<a href="https://github.com/can1357/oh-my-pi/pull/18160">#18160</a> av <a href="https://github.com/will-bogusz">@will-bogusz</a>)
+– Forkastede tom-, resonnerings- eller lengdestoppsvinger teller fortsatt fakturert bruk i øktsum og <code>omp stats</code> (<a href="https://github.com/can1357/oh-my-pi/issues/18178">#18178</a>)</li>
+<li><code>/extensions</code> viser den aktive <code>~/.agents</code>-ferdigheten når en <code>~/.claude</code>-kopi med høyere prioritet ikke er valgt (<a href="https://github.com/can1357/oh-my-pi/issues/18190">#18190</a>)
+– Verktøyresultater hvis <code>details</code> inneholder en kaster som ikke lenger stopper alle senere øktlagringer (<a href="https://github.com/can1357/oh-my-pi/pull/18134">#18134</a> av <a href="https://github.com/MonsieurBarti">@MonsieurBarti</a>)</li>
+<li><code>write</code> til en ny <code>ssh://</code>-fil mislykkes ikke lenger når innholdet avsluttes med et <code>read</code>-avkortingsvarsel (<a href="https://github.com/can1357/oh-my-pi/pull/18154">#18154</a> av <a href="https://github.com/will-bogusz">@will-bogusz</a>)
+– <code>find</code> returnerer bekreftede treff som delvise resultater når budsjettet på 20 sekunder går ut i stedet for å mislykkes (<a href="https://github.com/can1357/oh-my-pi/issues/14809">#14809</a>) (<a href="https://github.com/can1357/oh-my-pi/pull/18161">#18161</a> av <a href="https://github.com/will-bogusz">@will-bogusz</a>)</li>
+<li>Bakgrunnsmerknader om fullføring av bash gir kommandoen navnet, så parallelle jobber kan skilles (<a href="https://github.com/can1357/oh-my-pi/issues/12607">#12607</a>) (<a href="https://github.com/can1357/oh-my-pi/pull/18166">#18166</a> av <a href="https://github.com/will-bogusz">@will-bogusz</a>)</li>
+<li>LSP-resultater forblir oppdaterte for åpne filer som er redigert utenfor OMP, og filer som ikke har vært brukt i 5 minutter, lukkes på språkserveren (<a href="https://github.com/can1357/oh-my-pi/pull/18153">#18153</a> av <a href="https://github.com/will-bogusz">@will-bogusz</a>)
+– Markdown-redigeringer varsler ikke lenger feilaktig at gyldig tekst (f.eks. <code>| a |||</code>) ikke klarer å analysere (<a href="https://github.com/can1357/oh-my-pi/pull/18151">#18151</a> av <a href="https://github.com/will-bogusz">@will-bogusz</a>)</li>
+<li>Bash-argumenter som <code>&quot;skill:// external command&quot;</code> når eksterne kommandoer som skrevet i stedet for å mislykkes med exit 126 (<a href="https://github.com/can1357/oh-my-pi/pull/18163">#18163</a> av <a href="https://github.com/will-bogusz">@will-bogusz</a>)
+– Tynne verktøybilder er polstret til synsmodellens minstestørrelse i stedet for å forårsake 400 (<a href="https://github.com/can1357/oh-my-pi/issues/18081">#18081</a>)</li>
+<li>JSON-avkortingsmeldinger rapporterer lesebudsjettet på 50 kB i stedet for bytene som vises (<a href="https://github.com/can1357/oh-my-pi/pull/18022">#18022</a> av <a href="https://github.com/eggpeat">@eggpeat</a>)
+– Utvidelseslenker, renderere og <code>ctx.ui.getLinkClicksAvailable()</code> fungerer nå ved hver lansering, ikke bare den første etter en redigering (<a href="https://github.com/can1357/oh-my-pi/pull/18116">#18116</a> av <a href="https://github.com/materemias">@materemias</a>)
+– Multi-line AST Grep-opptak vises på én <code>meta:</code>-rad i stedet for å dele opp på tvers av rader (<a href="https://github.com/can1357/oh-my-pi/pull/18105">#18105</a> av <a href="https://github.com/JustasMasiulis">@JustasMasiulis</a>)
+– Utvidelsessnarveier samsvarer nå uavhengig av modifikatorrekkefølge eller stavemåte: reserverte akkorder blir ignorert, og det sist lastede duplikatet vinner (<a href="https://github.com/can1357/oh-my-pi/pull/17961">#17961</a> av <a href="https://github.com/materemias">@materemias</a>)
+– Å bygge fra kilden fungerer igjen (<a href="https://github.com/can1357/oh-my-pi/pull/18074">#18074</a> av <a href="https://github.com/Maziar123">@Maziar123</a>)</li>
+<li><code>.</code>/<code>c</code> fortsett rapporterer ikke lenger &quot;Ingenting å gjenoppta&quot; etter <code>/handoff</code>, komprimering eller en <code>/skill:</code>-startet økt</li>
+<li><code>omp bash</code> og <code>omp sh</code> viser en melding når <code>PS1</code> er deaktivert</li>
+<li><code>display.cacheMissMarker</code> flagger nå svinger som sender mesteparten av samtalen på nytt (f.eks. etter et inaktivt gap), selv når systempromptblokken ble bufret</li>
+<li>En løpende økt beholder innstillingsverdiene når <code>config.yml</code> får en verdi som omp-versjonen ikke kjenner, og bevarer verktøy og hurtigbuffer</li>
+<li>Ved å tvinge frem en melding i kø med Enter gjenopptas nå agenten pålitelig</li>
+<li>Å avbryte en Python evalcelle blokkert på toppnivå <code>await</code> kansellerer cellen og beholder kjernen og variablene (<a href="https://github.com/can1357/oh-my-pi/pull/18115">#18115</a> av <a href="https://github.com/Winston-Hsiao">@Winston-Hsiao</a>)</li>
+<li>Apostrof i skråstrek-kommando og ledetekst-mal-argumenter (f.eks. <code>/fix the user's login bug</code>) når nå <code>$ARGUMENTS</code> og <code>$1</code>, <code>$2</code>, … intakte (<a href="https://github.com/can1357/oh-my-pi/issues/18008">#18008</a>)</li>
+<li>Bash-utgang: Midtavkorting deler ikke lenger linjer og rapporterer nøyaktige linjeområder; stille suksess returnerer <code>(no output, exit code 0)</code> (<a href="https://github.com/can1357/oh-my-pi/pull/17957">#17957</a> av <a href="https://github.com/H4vC">@H4vC</a>)</li>
+<li>En ny sesjons første ramme viser alltid din konfigurerte standardmodell og tenkenivå, ikke en fra en annen økt eller mappe</li>
+<li>System-prompt ferdighetsoppføringer viser det komprimerte rutinghintet i stedet for en avkortet beskrivelse når den har plass til 160 tegn; tidligere hoppede ferdigheter komprimeres på nytt
+– Ferdighetsbeskrivelser slutter å utløse bakgrunnsmodellforespørsler når kostnadstaket i økttreet er nådd, og forbruket deres teller mot grensen (<a href="https://github.com/can1357/oh-my-pi/issues/18016">#18016</a>)
+– Den inaktive oppsummeringen overlever gjenoppta, omstart og gjenoppbygging av transkripsjon, og forblir på slutten til samtalen går videre (<a href="https://github.com/can1357/oh-my-pi/pull/18113">#18113</a> av <a href="https://github.com/materemias">@materemias</a>)
+– Chatteøkter på en <code>web</code> (eller annen modelltype) rollemodell faller ikke lenger tilbake til <code>web/*</code>-søkeleverandører og mislykkes med <code>Unhandled API in mapOptionsForApi: web-search</code> (<a href="https://github.com/can1357/oh-my-pi/pull/18056">#18056</a> av <a href="https://github.com/haesol-shin">@haesol-shin</a>)
+– Grupperte <code>read</code>-rader som navngir en nettadresse, kobler hele nettadressen, ikke bare det siste banesegmentet (<a href="https://github.com/can1357/oh-my-pi/pull/18071">#18071</a> av <a href="https://github.com/iacore">@iacore</a>)
+– Et annet <code>ask</code>-notat på et senere enkeltvalgsspørsmål erstatter ikke lenger det forrige spørsmålets notat (<a href="https://github.com/can1357/oh-my-pi/issues/17979">#17979</a>)</li>
+<li>Den første kjøringen av en kompilert binær etter installasjon eller oppgradering mislykkes ikke lenger <code>omp --smoke-test</code> med <code>SubagentCodeChangedError</code> eller holder subagenter på hovedtråden (<a href="https://github.com/can1357/oh-my-pi/issues/18060">#18060</a>)
+– Hvis du prøver en avbrutt sving på nytt, beholdes det usendte komponistutkastet (<a href="https://github.com/can1357/oh-my-pi/pull/17977">#17977</a> av <a href="https://github.com/Shadorain">@Shadorain</a>)
+– <code>tts</code>-verktøyet bruker Grok Voice igjen i stedet for stille å falle tilbake til Kokoro, og sender <code>language</code> til xAI (automatisk oppdaget hvis utelatt) (<a href="https://github.com/can1357/oh-my-pi/pull/17992">#17992</a> av <a href="https://github.com/Mirceone">@Mirceone</a>)</li>
+<li>Windows bash-utgang på ikke-UTF-8-kodesider (CJK) blir ikke lenger til mojibake etter en ugyldig byte; byten vises som <code>�</code> (<a href="https://github.com/can1357/oh-my-pi/pull/17947">#17947</a> av <a href="https://github.com/H4vC">@H4vC</a>)
+– Etterpåklokskap fjerner ikke lenger den siste mentale modellen (ofte <code>User Preferences</code>) fra ledeteksten når gjengivelsesbudsjettet er over (<a href="https://github.com/can1357/oh-my-pi/issues/17548">#17548</a>, <a href="https://github.com/can1357/oh-my-pi/pull/17955">#17955</a> av <a href="https://github.com/harshaygadekar">@harshaygadekar</a>)</li>
+<li>Subagenter vekket av IRC, restaurert, gjenopplivet eller kjørt på nytt av et arbeidsområde beholder <code>task.softRequestBudget</code>-beskyttelsen; den og <code>task.agentSoftRequestBudget</code> løses etter agentnavn (f.eks. <code>scout</code>), ikke oppgave-ID (<a href="https://github.com/can1357/oh-my-pi/pull/17988">#17988</a> av <a href="https://github.com/sinhduc01">@sinhduc01</a>, <a href="https://github.com/can1357/oh-my-pi/pull/18121">#18121</a> av [https://github.com/can1357/oh-my-pi/pull/18121) av [ZZeggpeat)549]</li>
+<li>En fokusert underagents <code>blocked</code>-indikator følger sin egen godkjenningsmodus, verktøypolicyer og bevilgninger i stedet for hovedsesjonens</li>
+<li>Bash-verktøy: <code>exec &gt;file</code>, <code>exec 2&gt;/dev/null</code> eller <code>exec &lt;file</code> omdirigerer ikke lenger senere kommandoer i økten</li>
+<li>Bash-verktøy: en <code>EXIT</code>-felle skytes én gang på slutten av kommandoen, ikke etter hver senere kommando</li>
+<li>Bash-verktøy: sen utgang fra en bakgrunnsjobb (<code>(sleep 1; echo late) &amp;</code>) vises ikke lenger i en senere kommandos utgang</li>
+<li>Bash-verktøy: <code>env -i</code> passerer ikke lenger variabler som ikke er skallnavn (<code>A-B=1</code>), og <code>X=v env -i</code>/<code>X=v env -u X</code> passerer ikke lenger en eksportert ytre <code>X</code></li>
+<li>Bash-verktøy: <code>xargs</code> rapporterer en signal-drept kommando som GNU xargs: <code>xargs: CMD: terminated by signal N</code>, stopper med status 125</li>
+<li>macOS: å starte en bash-verktøyøkt setter ikke lenger umask kort til 022, noe som kan gi nye filer feil tillatelser</li>
+<li>Bash-verktøy: et shebang-løst kjørbart skript som kjøres i bakgrunnen fra en FIFO (<code>./script &lt; fifo &amp;</code>) kjører som bash i stedet for å mislykkes med <code>Exec format error</code></li>
+<li>Subagenter henger ikke lenger i et asynkront Python <code>@tool</code>-anrop som venter på en <code>asyncio.Lock</code> som holdes av en annen subagents samtale</li>
+<li>Hvis du kansellerer en subagent midt i samtalen, kanselleres dens asynkrone Python <code>@tool</code> koroutine, frigjør låser og rapporterer <code>Python tool request was cancelled</code></li>
+<li>Agent Hub viser ikke lenger en tidligere økts subagenter etter å ha opprettet eller byttet økter</li>
+<li><code>ast_grep</code> og <code>ast_edit</code> oppdager språk for filtypene med store bokstaver</li>
+<li>snapcompact behandler ikke lenger inkompatible eldre arkiver som reduksjoner</li>
+<li><code>computer</code>-vindusoppslag og appåpning fungerer for app-ID-er, stier og <code>~</code>-baner, og overlever Wayland-tillatelsestidsavbrudd</li>
+<li>Innebygd hodeløs Chrome overlever ikke lenger vertsprosessen, og livssyklusen <code>computer</code>/nettleseren fungerer i SDK-innbygginger og lokale testkjøringer</li>
+<li>Feil fra kredittleverandør mislykkes nå umiddelbart i stedet for å prøve på nytt i lange perioder; Prøv på nytt fungerer umiddelbart når kontoen er finansiert.</li>
+<li>DeepSeek-stil <code>*** End</code> og <code>*** End Patch</code> markører skrives ikke lenger inn i filer eller avkorter senere redigeringer</li>
+<li>Komponistprediksjon spøkelsestekst forsvinner ikke lenger når rådgivermeldinger kommer</li>
+</ul>
+<h2>@oh-my-pi/pi-mnemopi</h2>
+<h3>Endret</h3>
+<ul>
+<li>Utviklingsinstallasjoner gjenbruker fastembeds ONNX Runtime i stedet for å installere en duplikat native runtime.</li>
+</ul>
+<h2>@oh-my-pi/pi-natives</h2>
+<h3>Bryte endringer</h3>
+<ul>
+<li>Erstattet <code>parseShell()</code> med <code>RunTrace.present()</code> og <code>ShellVisualization</code>.</li>
+</ul>
+<h3>Lagt til</h3>
+<ul>
+<li>Lagt til <code>RunTrace</code>: kommandotilstander, variabeltilordninger, utdata per produsent, avgrenset replay, Raw/Pseudo-presentasjon og gjenoppretting av vedvarende spor.</li>
+<li>Lagt til <code>obash --trace=PATH</code> for å skrive en JSON utførelsessporing ved utgang; <code>UnitCompiled</code>-hendelser inkluderer nå kildenodetabeller.</li>
+<li><code>Shell</code> og <code>executeShell</code> kjører nå pi-shells Bash-motor med Bash 5.3 semantikk, inkludert aliaser som inneholder rørledninger, underskall og separatorer.</li>
+<li>Native shell er raskere på tvers av parsing, funksjoner, utvidelse, omdirigeringer, aritmetikk, looper og ekstern kommandooppstart.</li>
+<li>Sixel bildeutgang bruker nå en innebygd koder.</li>
+<li>Innebygd <code>ps -o</code> aksepterer Apples <code>utime</code> (alias <code>putime</code>) for brukerens CPU-tid, i stedet for å mislykkes med <code>unknown output format specifier 'utime'</code>.</li>
+<li>Shell spawn benchmarks rapporterer nå median og p99 latens.</li>
+</ul>
+<h3>Endret</h3>
+<ul>
+<li>Innebygd <code>jq</code> rapporterer nå feil som ren tekst med <code>line:column</code>-plasseringer.
+– Arbeidsprofilflamegrafer er nå statiske SVG-er med speilbare titler.</li>
+<li>Innebygde <code>grep -r</code>, <code>rg</code>, <code>find</code> og <code>fd</code> er raskere på små og store trær og strømmer ut til rør i partier.</li>
+</ul>
+<h3>Rettet</h3>
+<ul>
+<li>Rettet et krasj på Linux når en zsh-modus sortering eller <code>strftime</code>/<code>$langinfo</code> kalte en lokalitet som ikke er installert.</li>
+<li>Rettet <code>env -i</code> i bash-verktøyet som sendte eksporterte skallfunksjoner (<code>BASH_FUNC_name%%</code>) og ikke-miljøskallvariabler til kommandoen.</li>
+<li>Rettet <code>$!</code> i kommandoerstatninger, subshells og pipeline-stadier for å navngi forelderens siste bakgrunnsjobb, som i Bash (<a href="https://github.com/can1357/oh-my-pi/pull/18107">#18107</a> av <a href="https://github.com/sjawhar">@sjawhar</a>)</li>
+<li>Fast innebygd lokal <code>rsync</code>-utgang på en opptatt maskin som noen ganger er forskjellig fra rsync 3.5.1: <code>--delete</code>/info-linjer fra underkataloger kan skrives ut etter toppnivånavnene og bytetotalene i <code>sent … received …</code>/<code>--stats</code> kan være av 4.</li>
+<li>Fikset Windows <code>rsync</code> som behandlet en én-bokstavs daemonvert som <code>h::module</code> som en kjørebane (<a href="https://github.com/can1357/oh-my-pi/pull/18048">#18048</a> av <a href="https://github.com/jchanghong023">@jchanghong023</a>)</li>
+<li>Fikset git, dets hjelpere og commit hooks startet ved å omp-lese terminalen, som kunne svelge tastetrykk og la Tern-protokolltekst som <code>_tsp;e;{&quot;ev&quot;:&quot;ack&quot;,…}</code> i komponisten; de arver ikke lenger terminalen eller deler økten.</li>
+<li>Fikset <code>ssh</code> startet av den innebygde <code>rsync</code> (og <code>sort --compress-program</code>) prompten på brukerens terminal, f.eks. vertsnøkkelbekreftelser som vises etter utgang; de deler ikke lenger omp sin terminal eller økt.</li>
+<li>Fast historikk sparer henging når en gammel lås ikke kan fjernes.
+– Fikset oppstart av native addon på glibc 2.17–2.28, som mangler <code>posix_spawn_file_actions_addchdir_np</code> (<a href="https://github.com/can1357/oh-my-pi/pull/18046">#18046</a> av <a href="https://github.com/jchanghong023">@jchanghong023</a>)</li>
+<li>Fikset Windows <code>rmdir</code> som aksepterer etterfølgende punkt- eller mellomromsoperander som kan fjerne en annen katalog (<a href="https://github.com/can1357/oh-my-pi/pull/18047">#18047</a> av <a href="https://github.com/jchanghong023">@jchanghong023</a>)</li>
+<li>Fikset <code>timeout</code>, <code>nohup</code>, <code>git</code> og lignende verktøy i skallfunksjoner som hopper over operander eller kjører funksjonens argumenter (<a href="https://github.com/can1357/oh-my-pi/pull/18030">#18030</a> av <a href="https://github.com/sjawhar">@sjawhar</a>)</li>
+<li>Fikset opprinnelige Windows-kommandoer som ikke løser kjørbare filer via <code>PATH</code>/<code>PATHEXT</code>, og absolutte stier som er prefiks med cwd (<a href="https://github.com/can1357/oh-my-pi/pull/18041">#18041</a> av <a href="https://github.com/jchanghong023">@jchanghong023</a>)</li>
+<li>Rettet minimerte <code>git stash pop</code> og <code>git status</code> tellende statuslinjer og &quot;Dropped&quot;-meldinger som usporede filer (<a href="https://github.com/can1357/oh-my-pi/pull/18159">#18159</a> av <a href="https://github.com/eggpeat">@eggpeat</a>)</li>
+<li>Fast assosiative arrays som bremser kvadratisk: 100 000 innlegg og oppslag faller fra ~90 s til ~0.1 s.</li>
+<li>Fikset GTK3 Åpne/Lagre dialoger på Linux: <code>ax()</code> og elementinndata fungerer, og Wayland-vinduslister inkluderer dem (<a href="https://github.com/can1357/oh-my-pi/pull/18011">#18011</a> av <a href="https://github.com/will-bogusz">@will-bogusz</a>)</li>
+<li><code>capabilities()</code> rapporterer nå <code>input: false</code> og <code>inputPermission: &quot;unavailable&quot;</code> på Wayland uten en RemoteDesktop-portal (f.eks. svai); inndata mislykkes umiddelbart (<a href="https://github.com/can1357/oh-my-pi/pull/18012">#18012</a> av <a href="https://github.com/will-bogusz">@will-bogusz</a>)</li>
+<li>Rettet at <code>.bzl</code>-filer ble behandlet som Python i stedet for Starlark i <code>ast-grep</code>, <code>astGrep</code>, <code>astEdit</code> og kodesammendrag (<a href="https://github.com/can1357/oh-my-pi/pull/18145">#18145</a> av <a href="ZZPH569Z">@eggpeat</a>
+– Minimert <code>rustfmt --check</code>-utdata rapporterer nå hvor mange filer som trenger formatering i stedet for feiltelling av diff-plasseringer (<a href="https://github.com/can1357/oh-my-pi/pull/18147">#18147</a> av <a href="https://github.com/will-bogusz">@will-bogusz</a>)</li>
+<li>Minimert <code>git diff</code>, <code>git show</code> og <code>diff -r</code> viser nå binære filer (som <code>Bin</code>), rene navn og modusendringer (<a href="https://github.com/can1357/oh-my-pi/pull/18148">#18148</a> av <a href="https://github.com/will-bogusz">@will-bogusz</a></li>
+<li>Fast Wayland <code>el.type</code> og <code>el.press(keys)</code> endret appens fokus før de nektet; de nekter nå først (<a href="https://github.com/can1357/oh-my-pi/pull/17915">#17915</a> av <a href="https://github.com/will-bogusz">@will-bogusz</a>)</li>
+<li>Fikset Windows-bakgrunnsdrag i Tk-apper som rapporterer suksess mens du ikke gjør noe; de følger nå <code>computer.backgroundFallback</code> (<a href="https://github.com/can1357/oh-my-pi/pull/17913">#17913</a> av <a href="https://github.com/will-bogusz">@will-bogusz</a>)</li>
+<li>Innebygd <code>rsync</code> matcher nå rsync 3.5.1 for uåpnelige <code>--log-file</code>-feil; tomme <code>--log-file=</code> logger til syslog (<a href="https://github.com/can1357/oh-my-pi/pull/17980">#17980</a> av <a href="https://github.com/sjawhar">@sjawhar</a>)</li>
+<li>Fikset X11-overtakelse og <code>raise()</code>-feil på et vindu tidligere målrettet av bakgrunnsskriving, f.eks. under Openbox (<a href="https://github.com/can1357/oh-my-pi/pull/17910">#17910</a> av <a href="https://github.com/will-bogusz">@will-bogusz</a>)</li>
+<li>Fikset X11-bakgrunnsnøkler i Qt 5/6-apper uten å gjøre noe stille; de bruker nå overtakelse, eller nekter når <code>computer.backgroundFallback</code> er <code>refuse</code> (<a href="https://github.com/can1357/oh-my-pi/pull/17911">#17911</a> av <a href="https://github.com/will-bogusz">@will-bogusz</a>)</li>
+<li>Fast Wayland <code>doubleClick</code> og <code>click</code> med <code>count</code> som ble registrert som en enkelt click i KDE Plasma Qt-apper (<a href="https://github.com/can1357/oh-my-pi/pull/17903">#17903</a> av <a href="https://github.com/will-bogusz">@will-bogusz</a>)</li>
+<li>Fikset <code>press()</code>, <code>perform()</code> og <code>menu.select()</code> feil på Linux i nettlesere, VS Code, LibreOffice og ikke-engelske språk; <code>press()</code> veksler nå veksle/radioknapper (<a href="https://github.com/can1357/oh-my-pi/pull/17936">#17936</a> av <a href="https://github.com/will-bogusz">@will-bogusz</a>)</li>
+<li>Rettet <code>computer.focusedWindow()</code>, <code>ax()</code> og <code>observe()</code> på GNOME/KDE Wayland som leste en skalloverflate i stedet for den fokuserte appen (<a href="https://github.com/can1357/oh-my-pi/pull/17922">#17922</a> av <a href="https://github.com/will-bogusz">@will-bogusz</a>)</li>
+<li>Fikset overtakelsesnøkler til iPhone-speiling og skjermdeling som lar Fn holdes, slipper Shift og senere bokstaver (<a href="https://github.com/can1357/oh-my-pi/pull/17909">#17909</a> av <a href="https://github.com/will-bogusz">@will-bogusz</a>)
+– En ubesvart Wayland RemoteDesktop-tillatelsesdialog mislykkes nå ved inndata med <code>Timeout</code> før kjøringsfristen, og sender ingenting (<a href="https://github.com/can1357/oh-my-pi/pull/17932">#17932</a> av <a href="https://github.com/will-bogusz">@will-bogusz</a>)</li>
+<li>Fast X11-overtakelsesinngang stoppet med <code>Cancelled</code> etter at du skrev lokalt; Escape stopper nå datamaskinbruk resten av svingen (<a href="https://github.com/can1357/oh-my-pi/pull/17912">#17912</a> av <a href="https://github.com/will-bogusz">@will-bogusz</a>)</li>
+<li>Fikset X11 bakgrunn <code>el.type</code>/<code>el.press</code> som hever vinduet og tok tastaturet ditt; elementer uten GTK 3-fokus bruker nå overtakelse (<a href="https://github.com/can1357/oh-my-pi/pull/17921">#17921</a> av <a href="https://github.com/will-bogusz">@will-bogusz</a>)</li>
+</ul>
+<h2>@oh-my-pi/omptype</h2>
+<h3>Bryte endringer</h3>
+<ul>
+<li><code>fromJsonSchema</code> returnerer en ugjennomsiktig heldokumentvalidator (ingen <code>.pick()</code>/<code>.props</code>); <code>format</code> er kun for merknader med mindre det er merket av via <code>formats</code>; dårlig <code>$ref</code> kaster <code>invalid $ref</code>/<code>unresolved $ref</code>.</li>
+</ul>
+<h3>Lagt til</h3>
+<ul>
+<li>Lagt til <code>fromJsonSchema(schema, { draft, schemas, formats })</code>, validerer JSON Schema-utkast 2020-12 og utkast 7, inkludert dynamiske/eksterne refs og ikke-evaluerte nøkkelord.</li>
+</ul>
+<h3>Endret</h3>
+<ul>
+<li>Raskere <code>fromJsonSchema</code>-validering, inkludert <code>$ref</code>-tunge skjemaer.</li>
+</ul>
+<h3>Rettet</h3>
+<ul>
+<li><code>fromJsonSchema</code> faller tilbake til tolket validering i stedet for å kaste <code>EvalError</code> der generert kode er forbudt.</li>
+</ul>
+<h2>@oh-my-pi/snapcompact</h2>
+<h3>Rettet</h3>
+<ul>
+<li><code>compact()</code> beholder nå bildeinnhold fra arkiverte historier før 16.1.0 i sammendraget med droppet historie.</li>
+</ul>
+<h2>@oh-my-pi/omp-stats</h2>
+<h3>Rettet</h3>
+<ul>
+<li>Frustration teller ikke lenger agenttilskrevet meldinger som brukermeldinger; historikken korrigeres ved neste synkronisering (<a href="https://github.com/can1357/oh-my-pi/issues/18183">#18183</a>).</li>
+<li>Økter synkroniseres raskt mens en <code>omp stats</code>-dashbordside er åpen, uten gjentatte sideoppdateringer under full synkronisering.</li>
+</ul>
+<h2>@oh-my-pi/pi-tui</h2>
+<h3>Bryte endringer</h3>
+<ul>
+<li><code>MarkdownTheme.heading</code> mottar overskriftsdybden (1–6) som et andre argument; innringere må bestå det.</li>
+<li>Shell-visualisering bruker den opprinnelige presentasjonsmotoren: shell node IDer er ugjennomsiktige strenger, og native shell noder mottar presentasjonsdata, ikke rå utførelsesspor.</li>
+<li>Erstattet <code>CustomEditor.modelMentionLabel</code> med <code>resolveModelMention</code> (returnerer <code>{ label, selector }</code>); <code>collapseModelMentions</code> tar samme tilbakeringing; <code>getModelMentionSuggestions</code> returnerer <code>ModelMentionCompletion</code>.</li>
+<li><code>SetupHost</code> må implementere <code>autoUpdate</code>, <code>canAutoUpdate()</code> og <code>saveAutoUpdate()</code> for oppsettversjon 3s autooppdateringsscene.</li>
+<li>Fjernet <code>SPINNER_ADVANCE_MS</code> til fordel for den delte spinnerklokken; <code>sharedSpinnerFrame</code> eksporteres fra <code>spinner-clock</code>.</li>
+<li>Fjernet <code>formatMeta</code> fra <code>render/render-utils</code>.</li>
+<li><code>TranscriptContainer.nativeBlocks()</code> og <code>Composer.describeSurface()</code> krever nå rammens <code>DescribeContext</code>.</li>
+<li><code>GradientHighlightSpec.lightness</code> kartlegger nå gradientposisjon til lyshet som <code>hue</code> i stedet for å ta en fast prosentandel.</li>
+</ul>
+<h3>Lagt til</h3>
+<ul>
+<li>Fargerik Markdown, på som standard (<code>setMarkdownColorful</code>): overskrifter etter nivå, fet/kursiv, innebygd kode og tabelloverskrifter har distinkte nyanser fra temaets <code>terminal.ansi</code>-palett. <code>MarkdownTheme</code> får valgfrie <code>strong</code>, <code>emphasis</code> og <code>tableHeader</code> roller; <code>Theme.ansiFg()</code> maler et palettspor, og faller tilbake til terminalens egen palett.</li>
+<li>Bash-kort viser inkrementell Python-lignende pseudokode med en Raw-veksling, feilmerker og variable verdier; inspektøren legger til lag, delt kilde og avspilling av tidsstempel. Innfødte verter tegner en innebygd segmentert kjøreboks (<code>shell</code> = kommando, <code>omp.tool.bash.output</code> = output).</li>
+<li><code>VersionUpdate</code>, <code>WelcomeComponent.setVersionUpdate()</code> og <code>ComposerWelcomeUpdate.versionUpdate</code>: velkomstbanneret viser selvoppdateringsfremgang, beredskap eller feil i bakgrunnen.</li>
+<li><code>newSessionThinkingLevel</code> / <code>resolveConfiguredThinkingLevel</code> løser starttankenivået for en ny økt; <code>ComposerCache.writeStatus</code> aksepterer <code>{ shared: false }</code> for å holde et prosjekts status utenfor ethvert prosjekt.</li>
+<li><code>SettingItem.menu</code> avslører en cycling-rads valg som en meny åpnet av <code>SettingsList.openSubmenuFor</code>; Enter/Space fortsatt syklus.</li>
+<li><code>StatusLineComponent.setSessionPinned()</code> / <code>setPinnedSessionIds()</code> / <code>isSessionPinned()</code> spor festede økter; <code>session_name</code> viser temaets pin-ikon for dem (<a href="https://github.com/can1357/oh-my-pi/pull/17848">#17848</a> av <a href="https://github.com/SuperUserA">@SuperUserA</a>)</li>
+<li>Utvidelsestranskripsjonspresentanter (<code>setTranscriptPresenters</code>, <code>readTranscriptPresentation</code>, <code>TranscriptPresentationState</code> i <code>chat/transcript-presentation</code>) tegner verktøykort og leser oppføringer fulle, kompakte eller skjulte (<a href="https://github.com/can1357/oh-my-pi/pull/17960">#17960</a> av <a href="https://github.com/materemias">@materemias</a></li>
+<li><code>PresentedBlock</code> bruker transkripsjonsforelesere til rådgiver, ferdigheter, utførelse, bakgrunnsjobb, TTSR og andre blokker som ikke er verktøy; <code>TtsrNotificationComponent.rules</code> avslører sine sammenslåtte regler (<a href="https://github.com/can1357/oh-my-pi/pull/17997">#17997</a> av <a href="https://github.com/materemias">@materemias</a>)</li>
+<li><code>LinkBrowserComponent</code> (<code>overlays/link-browser</code>) blar gjennom en transkripsjon i fullskjermsformat med stabile lenkehintkoder; <code>LinkHints</code> / <code>viewportLinkTargets()</code> dele tagging med <code>Composer</code>; <code>ChatTranscriptBuilder</code> godtar <code>textRenderers</code> (<a href="https://github.com/can1357/oh-my-pi/pull/16476">#16476</a> av <a href="https://github.com/materemias">@materemias</a>)</li>
+<li><code>cache</code> statuslinjesegment med varme/kalde indikatorer, pluss <code>StatusLineSession.getPromptCacheStatus</code>, <code>icon.cacheWarm</code> / <code>icon.cacheCold</code>, <code>omp.composer.cache</code> fakta og <code>promptCacheBrief</code> / <code>promptCacheDetails</code> hjelpere (<a href="ZZPH607Z">#12677</a> (<a href="https://github.com/can1357/oh-my-pi/pull/17496">#17496</a> av <a href="https://github.com/will-bogusz">@will-bogusz</a>)
+– <code>^</code>-modellomtaler foreslår støttede innsatsnivåer etter <code>:</code> og oppdater mens du skriver via valgfri <code>AutocompleteProvider.trySyncModelMentionCompletion</code>, så Tab godtar gjeldende rad (<a href="https://github.com/can1357/oh-my-pi/pull/17574">#17574</a> av <a href="ZZPH61Z">@a-glapiZnski</a></li>
+<li>Delt spinnerklokke (<code>spinner-clock</code>: <code>setSpinnerInterval</code>, <code>sharedSpinnerFrame</code>, <code>spinnerTickDelay</code>) tikker alle spinnere sammen; <code>0</code> gjør dem statiske (<a href="https://github.com/can1357/oh-my-pi/pull/14240">#14240</a> av <a href="https://github.com/mccraigmccraig">@mccraigmccraig</a>)</li>
+<li>Tak for bildehastighet (<code>frame-rate</code>: <code>setMaxFps</code>, <code>minFrameIntervalMs</code>) for gjengivelse og animasjoner; bilder som ventes av et tastetrykk, hold 30 fps (<a href="https://github.com/can1357/oh-my-pi/pull/14240">#14240</a> av <a href="https://github.com/mccraigmccraig">@mccraigmccraig</a>)
+– <code>setMotionEffects</code> (<code>motion-effects</code>) slår av dekorative bevegelser: statuslinjeblink, varemerketoning, magisk søkeordsveip og native <code>fx</code>-spenn (<a href="https://github.com/can1357/oh-my-pi/pull/14240">#14240</a> av <a href="ZZ">@mccraigmccraig</a>PH617</li>
+<li><code>CompactTranscriptBlock</code> (<code>chrome/transcript-container</code>): påfølgende blokker hvis <code>isTranscriptBlockCompact()</code> er sann gjengivelse uten tomme rader mellom dem, i terminale og opprinnelige (TSP) overflater (<a href="https://github.com/can1357/oh-my-pi/pull/17997">#17997</a> av <a href="https://github.com/materemias">@materemias</a>)</li>
+</ul>
+<h3>Endret</h3>
+<ul>
+<li>Spør kort slipper per-spørsmål seksjonsoverskrifter; hvert spørsmål viser sin ID og flagg inline (<code>(db · 3 options)</code>) (<a href="https://github.com/can1357/oh-my-pi/pull/18104">#18104</a> av <a href="https://github.com/JustasMasiulis">@JustasMasiulis</a>)</li>
+<li>Fanen i <code>/usage</code>-detaljervisningen bytter tilbake til Oversikt (<a href="https://github.com/can1357/oh-my-pi/pull/17962">#17962</a> av <a href="https://github.com/SuperUserA">@SuperUserA</a>)
+– LSP-resultater bruker én overskrift med forespørsel og tellinger, forhåndsviser hver referanses kildelinje og syntaksfremhevende forhåndsvisninger og definisjonsbiter (<a href="https://github.com/can1357/oh-my-pi/pull/18106">#18106</a> av <a href="https://github.com/JustasMasiulis">@JustasMasiulis</a>)
+– Grep- og AST Grep-overskrifter viser søkeomfanget etter mønsteret, feil viser verktøytittelen og mønsteret, og sammenslåtte AST Grep-rader dropper <code>meta:</code>-rader (<a href="https://github.com/can1357/oh-my-pi/pull/18105">#18105</a> av <a href="https://github.com/JustasMasiulis">@JustasMasiulis</a>)</li>
+<li>AST Edits overskrift viser søkeomfanget; <code>proposed</code>-tilstanden og erstatningstallene flyttes til kortets nederste kant (<a href="https://github.com/can1357/oh-my-pi/pull/18105">#18105</a> av <a href="https://github.com/JustasMasiulis">@JustasMasiulis</a>)</li>
+<li>Sentrerte ark og dialogbokser på smale native terminaler fyller ruten bare når innholdet når halve skjermhøyden.</li>
+</ul>
+<h3>Rettet</h3>
+<ul>
+<li>Ternbekreftelser og synlighetsrapporter vises ikke lenger som tekst i editoren når de ankommer under en liming, inkludert gjennom Windows ConPTY.
+– <code>find</code>-kortet markerer søk som er avkortet av 20-sekundersbudsjettet som <code>timed out</code> (<a href="https://github.com/can1357/oh-my-pi/pull/18161">#18161</a> av <a href="https://github.com/will-bogusz">@will-bogusz</a>)</li>
+<li>Terns klassiske gjengivelse etterlater ikke lenger gamle innebygde bilder over tekst mens et svar strømmer eller ruten endrer størrelse.</li>
+<li>Den innfødte komponistens første ramme viser det bufrede tenke-/innsatsnivået i stedet for det vanlige modellikonet.</li>
+<li>Clicking av popup-vinduer for en mange verdsatt enum-innstilling på opprinnelige innstillingssider åpner nå menyen.</li>
+<li>Still notater overføres ikke lenger mellom påfølgende enkeltvalgsspørsmål (<a href="https://github.com/can1357/oh-my-pi/issues/17979">#17979</a>)
+– LSP-referanser gjengis ikke lenger som diagnostikk eller pekefinger når en linje ser ut som et diagnostikksammendrag eller kodegjerde (<a href="https://github.com/can1357/oh-my-pi/pull/18106">#18106</a> av <a href="https://github.com/JustasMasiulis">@JustasMasiulis</a>)</li>
+<li>LSP-diagnosekortet viser diagnostikk per fil, teller hver fil og rapporterer serverfeil i stedet for <code>No issues</code> (<a href="https://github.com/can1357/oh-my-pi/pull/18106">#18106</a> av <a href="https://github.com/JustasMasiulis">@JustasMasiulis</a>)
+– Når du lukker et overlegg som andre åpnet over, får de ikke lenger fokus på det (<a href="https://github.com/can1357/oh-my-pi/pull/16476">#16476</a>)
+– ASCII-tregrener er to kolonner brede (<code>|-</code>, <code>'-</code>), så underordnede rader justeres som Unicode-trær (<a href="https://github.com/can1357/oh-my-pi/pull/18103">#18103</a> av <a href="https://github.com/JustasMasiulis">@JustasMasiulis</a>)</li>
+</ul>
+<h2>@oh-my-pi/pi-utils</h2>
+<h3>Lagt til</h3>
+<ul>
+<li>Lagt til <code>getUpdateStateDir()</code>, og returnerer tilstandskatalogen for automatisk oppdatering (<code>~/.omp/update</code>).</li>
+<li>Lagt til <code>logger.setLogForwarder()</code> og <code>logger.emitForeign()</code> for å videresende loggposter på tvers av tråder, og bevare kontekst og tidsstempler.</li>
+<li>Lagt til <code>expandTilde()</code> for å utvide en ledende <code>~</code> til hjemmekatalogen.</li>
+</ul>
+<h3>Rettet</h3>
+<ul>
+<li>Faste tidsavbrudd for <code>spawn</code>/<code>exec</code> som aldri ble utløst når kommandoens rot gikk ut før <code>spawn()</code> kom tilbake, noe som lot en etterkommer som holdt stdout eller stderr stall-utgang lese til den gikk ut.</li>
+<li><code>ptree</code>-kommandoer med <code>subreaper: true</code> avslutter nå pålitelig alle etterkommere ved grasiøs avslutning.</li>
+<li><code>fatal()</code> i en arbeidertråd når nå foreldrenes <code>error</code>-lyttere i stedet for bare å avslutte med kode 1.</li>
+<li>Fikset terminal stderr-vakten som lekket en kopi av terminalen inn i prosesser skapt fra opprinnelig kode.</li>
+</ul>
+<h2>@oh-my-pi/pi-wire</h2>
+<h3>Lagt til</h3>
+<ul>
+<li>Lagt til skallsporingsvisualisering: <code>ShellTrace</code>-modell og TSP <code>shell</code>-type for skallløp, nodetilstand og layout.</li>
+<li>Kodevisninger får scorebasert linjeskyggelegging, merkede sammenleggbare folder med notater, toner og svevekort, og en oversiktsstripe.</li>
+</ul>
+<h2>Hva er endret</h2>
+<ul>
+<li>feat(coding-agent): bla gjennom og velg utvidelseslenker hvor som helst i transkripsjonen av @materemias i https://github.com/can1357/oh-my-pi/pull/16476</li>
+<li>Feat/in session pin-indikator av @SuperUserA i https://github.com/can1357/oh-my-pi/pull/17848</li>
+<li>feat(coding-agent,tui): la ^ modelltagger sette en underagents innledende innsatsnivå av @a-glapinski i https://github.com/can1357/oh-my-pi/pull/17574</li>
+<li>fix(ai): replay full Codex-inngang etter nettsocket-tilkopling av @xiangnan0811 i https://github.com/can1357/oh-my-pi/pull/17809</li>
+<li>fix (skall): dekod Windows ANSI-utgang per program og per linje av @H4vC i https://github.com/can1357/oh-my-pi/pull/17947</li>
+<li>fix(etterpåklokskap): reserveseksjonsoverhead i mentale modeller gjengir budsjett (#17548) av @harshaygadekar i https://github.com/can1357/oh-my-pi/pull/17955</li>
+<li>feat(tui): veksle /bruksvisninger med Tab i begge retninger av @SuperUserA i https://github.com/can1357/oh-my-pi/pull/17962</li>
+<li>feat(ai): legg til katalog-gatede WebSockets for standard svar fra @TatsukiMeng i https://github.com/can1357/oh-my-pi/pull/17354</li>
+<li>fix (coding-agent): behold det usendte komponistutkastet på nytt av @Shadorain i https://github.com/can1357/oh-my-pi/pull/17977</li>
+<li>fix (spotlight): adresser hver skjulte linje og behold det samtalen ber om av @H4vC i https://github.com/can1357/oh-my-pi/pull/17957</li>
+<li>feat(coding-agent): vis om neste melding leser promptbufferen av @will-bogusz i https://github.com/can1357/oh-my-pi/pull/17496</li>
+<li>feat(tui): bevegelseskontroller — konfigurerbar spinner-tråkkfrekvens, rammehastighetstak og en forhåndsinnstilt bevegelse av @mccraigmccraig i https://github.com/can1357/oh-my-pi/pull/14240</li>
+<li>test(mcp): slutt å kjøre en ny MCP-kampstart mot 150/300 ms tidsfrister av @sjawhar i https://github.com/can1357/oh-my-pi/pull/17857</li>
+<li>docs(coding-agent): gjenopprett --models-raden i CLI-referansen av @will-bogusz i https://github.com/can1357/oh-my-pi/pull/17881</li>
+<li>fix(snapcompact,coding-agent): tell et eldre arkivs rammer som slettet, ikke erstattet av @will-bogusz i https://github.com/can1357/oh-my-pi/pull/17883</li>
+<li>oppgave: fjern tre oxlint-advarsler og formater to filer hovedavvist av @sjawhar i https://github.com/can1357/oh-my-pi/pull/17888</li>
+<li>fix(coding-agent): finn appvinduer etter program-ID eller bane ved @will-bogusz i https://github.com/can1357/oh-my-pi/pull/17896</li>
+<li>fix (innfødte): tempo Wayland multi-clicks slik at KDE Qt-apper ser doble clicks av @will-bogusz i https://github.com/can1357/oh-my-pi/pull/17903</li>
+<li>fix (nettleser): avslutt en prosesslokal hodeløs Chrome når prosessen som startet den blir drept av @will-bogusz i https://github.com/can1357/oh-my-pi/pull/17908</li>
+<li>fix (innfødte): stopp overtakelsesnøkler til iPhone-speiling og skjermdeling fra å forlate Fn holdt av @will-bogusz i https://github.com/can1357/oh-my-pi/pull/17909</li>
+<li>fix(innfødte): slipp fokuset på det virtuelle X11-tastaturet før overtakelse aktiverer vinduet av @will-bogusz i https://github.com/can1357/oh-my-pi/pull/17910</li>
+<li>fix (innfødte): nekt X11 bakgrunnsnøkler til Qt-apper i stedet for å rapportere dem sendt av @will-bogusz i https://github.com/can1357/oh-my-pi/pull/17911</li>
+<li>fix(innfødte): hold X11-overtakelsestastene kjørende når kjernetastaturet bytter kilde av @will-bogusz i https://github.com/can1357/oh-my-pi/pull/17912</li>
+<li>fix (innfødte): nekt bakgrunnsdrag på Windows Tk-vinduer av @will-bogusz i https://github.com/can1357/oh-my-pi/pull/17913</li>
+<li>fix(innfødte): nekt inndata fra Wayland-element før du fokuserer elementet av @will-bogusz i https://github.com/can1357/oh-my-pi/pull/17915</li>
+<li>fix(oppgave): stoppe parkerte barn fra å feste subagenten som skapte dem av @sjawhar i https://github.com/can1357/oh-my-pi/pull/17916</li>
+<li>fix(innfødte): unngå at X11-bakgrunnselementskriving hever elementets vindu av @will-bogusz i https://github.com/can1357/oh-my-pi/pull/17921</li>
+<li>fix(natives): navngi det fokuserte applikasjonsvinduet på Wayland, ikke en alltid aktiv skallramme av @will-bogusz i https://github.com/can1357/oh-my-pi/pull/17922</li>
+<li>fix(ai): æret x-should-retry false på openai-ledningen og leverandøren prøver på nytt av @roboomp i https://github.com/can1357/oh-my-pi/pull/17923</li>
+<li>fix(tui): koble til URL-en til hver leserad i en gruppe av @iacore i https://github.com/can1357/oh-my-pi/pull/17929</li>
+<li>fix(modeller): dukket opp mislykket oppdagelse av utvidelsesleverandør i omp-modeller av @roboomp i https://github.com/can1357/oh-my-pi/pull/17930</li>
+<li>fix(coding-agent): åpne ~ baner fra hjemmemappen i datamaskinapper.åpne av @will-bogusz i https://github.com/can1357/oh-my-pi/pull/17931</li>
+<li>fix(innfødte): gi opp en ubesvart Wayland RemoteDesktop-dialog før kjøringen avsluttes av @will-bogusz i https://github.com/can1357/oh-my-pi/pull/17932</li>
+<li>fix(innfødte): match AT-SPI-handlinger etter maskinnavnene deres av @will-bogusz i https://github.com/can1357/oh-my-pi/pull/17936</li>
+<li>fix (prøv på nytt): få frem en saldo uten kreditt i stedet for å sove kvotegjetning av @iacore i https://github.com/can1357/oh-my-pi/pull/17937</li>
+<li>fix(agent): send ut køendringer etter krav og leveringsoverganger av @xiaoyingv i https://github.com/can1357/oh-my-pi/pull/17939</li>
+<li>fix(tui): scoped agent hub-liste til gjeldende sesjonstre av @roboomp i https://github.com/can1357/oh-my-pi/pull/17949</li>
+<li>stil(pi-edit): formater sloppy.rs slik rustfmt vil ha det av @sjawhar i https://github.com/can1357/oh-my-pi/pull/17952</li>
+<li>fix(pi-ast): gjenkjenne store bokstaver .R-utvidelse for R-kilder av @e-kotov i https://github.com/can1357/oh-my-pi/pull/17958</li>
+<li>fix(ai): send modelloverskrifter på omrangeringsforespørsler fra @breakwaterlabs i https://github.com/can1357/oh-my-pi/pull/17974</li>
+<li>fix(ai): godta omrangeringssvar uten modellfelt av @breakwaterlabs i https://github.com/can1357/oh-my-pi/pull/17975</li>
+<li>fix(builtins): rapporterte en rsync --log-fil som ikke kan åpnes slik rsync 3.5.1 gjør av @sjawhar i https://github.com/can1357/oh-my-pi/pull/17980</li>
+<li>reparer (spør): fjernet mål med besvart notat etter merknad av @roboomp i https://github.com/can1357/oh-my-pi/pull/17984</li>
+<li>fix(coding-agent): bevar softRequestBudget på tvers av subagent wake, restore og workpool av @sinhduc01 i https://github.com/can1357/oh-my-pi/pull/17988</li>
+<li>refactor(coding-agent): rute gjøremålsredigeringer gjort utenfor gjøremålsverktøyet gjennom én sesjonsmetode av @Dangerboi i https://github.com/can1357/oh-my-pi/pull/17989</li>
+<li>fix (tale): send nødvendig språk til xAI TTS av @Mirceone i https://github.com/can1357/oh-my-pi/pull/17992</li>
+<li>fiks(ferdigheter): inngjerdet bakgrunnskomprimering etter øktkostnadstak av @roboomp i https://github.com/can1357/oh-my-pi/pull/18019</li>
+<li>feat(web-søk): legg til Keenable søkemotor (web/keenable) av @KGKallasmaa i https://github.com/can1357/oh-my-pi/pull/17953</li>
+<li>fix(ai,catalog): gjenopprett Muse Code-abonnementer, som mislykkes hver tur med 403 client_attestation_denied av @harshav167 i https://github.com/can1357/oh-my-pi/pull/17515</li>
+<li>Devin: adopter CLI-legitimasjon (credentials.toml) som en lagret devin-konto av @pavel-kalmykov i https://github.com/can1357/oh-my-pi/pull/13637</li>
+<li>Devin (Windsurf Enterprise) pålogging: devin-windsurf auth hook av @pavel-kalmykov i https://github.com/can1357/oh-my-pi/pull/13288</li>
+<li>feat(utvidelser): legg til getShortcutConflict og eksporter unwrapHashlineHeaderPath av @materemias i https://github.com/can1357/oh-my-pi/pull/17961</li>
+<li>fix(tui): lag ASCII-tregrener to kolonner brede av @JustasMasiulis i https://github.com/can1357/oh-my-pi/pull/18103</li>
+<li>feat(tui): tag Still spørsmål i stedet for en seksjonsoverskrift per spørsmål av @JustasMasiulis i https://github.com/can1357/oh-my-pi/pull/18104</li>
+<li>feat(tui): legg søkeomfanget i Grep, AST Grep og AST Edit-overskrifter av @JustasMasiulis i https://github.com/can1357/oh-my-pi/pull/18105</li>
+<li>fix (coding-agent): hold den inaktive oppsummeringen på tvers av transkripsjonsavspillinger av @materemias i https://github.com/can1357/oh-my-pi/pull/18113</li>
+<li>bragd(ferdigheter): legg til ferdighetsmønstre kun for manuelle av @Shadorain i https://github.com/can1357/oh-my-pi/pull/18114</li>
+<li>feat(tui): gjengi LSP-resultater under én overskrift, med referanseforhåndsvisninger av @JustasMasiulis i https://github.com/can1357/oh-my-pi/pull/18106</li>
+<li>fix(coding-agent): last utvidelser som trekker svar før den første rammen av @materemias i https://github.com/can1357/oh-my-pi/pull/18116</li>
+<li>feat(ai,catalog): identifiser Factory Droid-forespørsler som droid 1.1.0 av @will-bogusz i https://github.com/can1357/oh-my-pi/pull/17885</li>
+<li>feat(katalog): legg til Muse Spark 1.3 til Factory Droid av @will-bogusz i https://github.com/can1357/oh-my-pi/pull/17862</li>
+<li>feat(ai,catalog,coding-agent): legg til Factory Droid Gemini 4 Argon med forespørselsdialekten av @will-bogusz i https://github.com/can1357/oh-my-pi/pull/17861</li>
+<li>feat(extensions): la utvidelser tegne verktøyanrop fulle, kompakte eller skjulte av @materemias i https://github.com/can1357/oh-my-pi/pull/17960</li>
+<li>feat(tui): presenter transkripsjonsblokker uten verktøy og pakk kompakte rader av @materemias i https://github.com/can1357/oh-my-pi/pull/17997</li>
+<li>fix (innfødte): gjenopprett oppstart på eldre glibc av @jchanghong023 i https://github.com/can1357/oh-my-pi/pull/18046</li>
+<li>fix(builtins): avvis Windows rmdir-operander som normaliseres til en annen katalog av @jchanghong023 i https://github.com/can1357/oh-my-pi/pull/18047</li>
+<li>test(tråd): hold kun løpets egen tur i executor-routings falske modell av @sjawhar i https://github.com/can1357/oh-my-pi/pull/18050</li>
+<li>reparer (prøv på nytt): hopp over rollemodeller når du løser reservekjedenøkkelen av @haesol-shin i https://github.com/can1357/oh-my-pi/pull/18056</li>
+<li>fix(coding-agent): ignorerte native addons i subagent code-skew check av @roboomp i https://github.com/can1357/oh-my-pi/pull/18065</li>
+<li>fix(tui): koble en leserads hele URL av @iacore i https://github.com/can1357/oh-my-pi/pull/18071</li>
+<li>fiks: synkroniser kildeinstallasjonsartefakter av @Maziar123 i https://github.com/can1357/oh-my-pi/pull/18074</li>
+<li>fix (kodingsmiddel): putt smale verktøybilder til synsgrenser av @roboomp i https://github.com/can1357/oh-my-pi/pull/18083</li>
+<li>fix(shell): hvert subshell kopierer $! av @sjawhar i https://github.com/can1357/oh-my-pi/pull/18107</li>
+<li>fix(coding-agent): hold Python-kjernen i live når en avventende celle blir avbrutt av @Winston-Hsiao i https://github.com/can1357/oh-my-pi/pull/18115</li>
+<li>fix(coding-agent): holdt apostrof bokstavelig i skråstrek kommando args av @roboomp i https://github.com/can1357/oh-my-pi/pull/18009</li>
+<li>fix (innfødte): les GTK3-fildialoger som AT-SPI-vinduer av @will-bogusz i https://github.com/can1357/oh-my-pi/pull/18011</li>
+<li>fix (innfødte): rapporter Wayland-inndata utilgjengelig når ingen RemoteDesktop-portal eksisterer av @will-bogusz i https://github.com/can1357/oh-my-pi/pull/18012</li>
+<li>fix(utils): hold Linux-subreaperen i live gjennom en grasiøs stopp av @sjawhar i https://github.com/can1357/oh-my-pi/pull/18018</li>
+<li>fix (les): rapporter JSON spørringsbytebudsjett i trunkeringsmeldinger av @eggpeat i https://github.com/can1357/oh-my-pi/pull/18022</li>
+<li>test(skall): unngå prosesstabellskanning mens du måler spawn grace av @sjawhar i https://github.com/can1357/oh-my-pi/pull/18024</li>
+<li>fix(shell): kjør en vertsbildes egen operand inne i en funksjonstekst av @sjawhar i https://github.com/can1357/oh-my-pi/pull/18030</li>
+<li>fix (skall): gjenopprett Windows PATH og PATHEXT kommandooppslag av @jchanghong023 i https://github.com/can1357/oh-my-pi/pull/18041</li>
+<li>reparasjon (builtins): gjenkjenne enkeltbokstavs rsync daemon-verter på Windows av @jchanghong023 i https://github.com/can1357/oh-my-pi/pull/18048</li>
+<li>feat(coding-agent): registrere mislykkede nettsøkleverandører i verktøydetaljer av @will-bogusz i https://github.com/can1357/oh-my-pi/pull/18124</li>
+<li>fix(ai): videresendt åpen ruter-rutingskompat på avgjørelser dommere av @roboomp i https://github.com/can1357/oh-my-pi/pull/18142</li>
+<li>fix (kodingsagent): registrer annoterte Python-evalverktøy på Python 3.9 av @Winston-Hsiao i https://github.com/can1357/oh-my-pi/pull/18143</li>
+<li>fix(pi-ast): kart .bzl-filer til Starlark i stedet for Python av @eggpeat i https://github.com/can1357/oh-my-pi/pull/18145</li>
+<li>fix(pi-shell): telle filer, ikke diff-plasseringer, i minimert rustfmt --sjekk utdata av @will-bogusz i https://github.com/can1357/oh-my-pi/pull/18147</li>
+<li>fix (pi-shell): liste binære og linjeløse filer i minimerte diff-sammendrag av @will-bogusz i https://github.com/can1357/oh-my-pi/pull/18148</li>
+<li>fix (kodingsagent): les SEC EDGAR-arkiveringsdokumenter i stedet for firmaprofilen av @will-bogusz i https://github.com/can1357/oh-my-pi/pull/18150</li>
+<li>fix(lsp): synkroniser åpne dokumenter redigert utenfor OMP før kryssfilforespørsler av @will-bogusz i https://github.com/can1357/oh-my-pi/pull/18153</li>
+<li>fix(coding-agent): lag nye ssh://-filer fra begrenset leseutgang av @will-bogusz i https://github.com/can1357/oh-my-pi/pull/18154</li>
+<li>fix(coding-agent): vis nettleseragenter hvordan de venter på en nedlasting de starter av @will-bogusz i https://github.com/can1357/oh-my-pi/pull/18155</li>
+<li>fix(tui-debug): kjør filoppføringer med bun under den kompilerte omp-binærfilen av @will-bogusz i https://github.com/can1357/oh-my-pi/pull/18156</li>
+<li>fix(coding-agent): si at datamaskinens skjermbildebane inneholder den skalerte rammen av @will-bogusz i https://github.com/can1357/oh-my-pi/pull/18158</li>
+<li>fix(coding-agent): bruk den åpne visningsporten på vedlagte og synlige nettlesere av @will-bogusz i https://github.com/can1357/oh-my-pi/pull/18160</li>
+<li>fix(finn): returner treffene som er bekreftet før funnets deadline av @will-bogusz i https://github.com/can1357/oh-my-pi/pull/18161</li>
+<li>fix(coding-agent): hent Les dokumentets råkilde kun fra sidens egen redigeringskobling av @will-bogusz i https://github.com/can1357/oh-my-pi/pull/18162</li>
+<li>fix(shell): send et skjema etterfulgt av ord til eksterne kommandoer som skrevet av @will-bogusz i https://github.com/can1357/oh-my-pi/pull/18163</li>
+<li>fix(coding-agent,tui): navngi kommandoen i bakgrunnsjobbmeldinger av @will-bogusz i https://github.com/can1357/oh-my-pi/pull/18166</li>
+<li>fix (katalog): behold kjøretidsløste endepunkter av @dunkpi i https://github.com/can1357/oh-my-pi/pull/18174</li>
+<li>fix(coding-agent): holdt fakturert bruk av varig kasserte assistentsvinger av @roboomp i https://github.com/can1357/oh-my-pi/pull/18180</li>
+<li>rettelse(statistikk): ekskluderte agent-tilskrevet frustration-meldinger av @roboomp i https://github.com/can1357/oh-my-pi/pull/18184</li>
+<li>fix(ai): gjenopprettet kutt-svar-verktøy kaller på replay med nødvendig resonnement og ledningsnavn av @mttzzz i https://github.com/can1357/oh-my-pi/pull/18189</li>
+<li>fix (utvidelser): korrigert deduplisering av deaktivert leverandør av @roboomp i https://github.com/can1357/oh-my-pi/pull/18192</li>
+<li>fix (oppgave): bevar budsjetter per agent ved gjenoppliving og gjenoppretting av @eggpeat i https://github.com/can1357/oh-my-pi/pull/18121</li>
+<li>rettelse (økt): vedvarer oppføringer hvis detaljer holder en kastende getter av @MonsieurBarti i https://github.com/can1357/oh-my-pi/pull/18134</li>
+<li>test(tui): dekk ternterminaldeteksjon og Kitty plassholderstøtte av @eggpeat i https://github.com/can1357/oh-my-pi/pull/18199</li>
+<li>test(coding-agent): fjern påstander om sprø cd-adopsjonsalternativer fra @eggpeat i https://github.com/can1357/oh-my-pi/pull/18200</li>
+<li>test(factory-droid): dekk Argon-replay uten content.role av @eggpeat i https://github.com/can1357/oh-my-pi/pull/18202</li>
+<li>fix(coding-agent): scope MCP-verktøy en økts samtale lastes inn til den økten av @H4vC i https://github.com/can1357/oh-my-pi/pull/18225</li>
+</ul>
+<h2>Nye bidragsytere</h2>
+<ul>
+<li>@SuperUserA ga sitt første bidrag i https://github.com/can1357/oh-my-pi/pull/17848</li>
+<li>@TatsukiMeng ga sitt første bidrag i https://github.com/can1357/oh-my-pi/pull/17354</li>
+<li>@mccraigmccraig ga sitt første bidrag i https://github.com/can1357/oh-my-pi/pull/14240</li>
+<li>@xiaoyingv ga sitt første bidrag i https://github.com/can1357/oh-my-pi/pull/17939</li>
+<li>@e-kotov ga sitt første bidrag i https://github.com/can1357/oh-my-pi/pull/17958</li>
+<li>@breakwaterlabs ga sitt første bidrag i https://github.com/can1357/oh-my-pi/pull/17974</li>
+<li>@Dangerboi ga sitt første bidrag i https://github.com/can1357/oh-my-pi/pull/17989</li>
+<li>@Mirceone ga sitt første bidrag i https://github.com/can1357/oh-my-pi/pull/17992</li>
+<li>@KGKallasmaa ga sitt første bidrag i https://github.com/can1357/oh-my-pi/pull/17953</li>
+<li>@Winston-Hsiao ga sitt første bidrag i https://github.com/can1357/oh-my-pi/pull/18115</li>
+<li>@dunkpi ga sitt første bidrag i https://github.com/can1357/oh-my-pi/pull/18174</li>
+<li>@mttzzz ga sitt første bidrag i https://github.com/can1357/oh-my-pi/pull/18189</li>
+<li>@MonsieurBarti ga sitt første bidrag i https://github.com/can1357/oh-my-pi/pull/18134
+<strong>Full Changelog</strong>: https://github.com/can1357/oh-my-pi/compare/v18.16.0...v18.17.0</li>
+</ul>
+<hr />
+<blockquote>
+<p><strong>Kilde</strong> <a href="https://github.com/can1357/oh-my-pi">can1357/oh-my-pi</a> · <code>v18.17.0</code> · 2026-11-06 · <a href="https://github.com/can1357/oh-my-pi/releases/tag/v18.17.0">oppstrømsutgivelse</a>
+<em>Speilet ordrett for indeksering. Alle rettigheter tilhører oppstrømsprosjektet.</em></p>
+</blockquote></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release note-er kommer fra oppstrømsprosjektet og holdes i sin helhet nedenfor. Oppgraderingsdommen, diagrammet og analysen på denne siden er skrevet av STAGS. Opphavsretten forblir hos oppstrømsforfatterne. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/oh-my-pi/18.18.0"> <span class="k">← Neste</span> <span class="t">v18.18.0</span> </a> <a href="/releases/oh-my-pi/18.16.0"> <span class="k">Tidligere →</span> <span class="t">v18.16.0</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/can1357/oh-my-pi/releases/tag/v18.17.0" target="_blank" rel="noopener"> <span>Original på GitHub</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/can1357/oh-my-pi" target="_blank" rel="noopener"> <span>can1357/oh-my-pi</span> <span class="d">↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">På denne siden</summary> <nav> <a href="#" class>@oh-my-pi/pi-agent-core</a><a href="#" class="lv3">Lagt til</a><a href="#" class>@oh-my-pi/pi-ai</a><a href="#" class="lv3">Lagt til</a><a href="#" class="lv3">Endret</a><a href="#" class="lv3">Rettet</a><a href="#" class>@oh-my-pi/pi-catalog</a><a href="#" class="lv3">Lagt til</a><a href="#" class="lv3">Endret</a><a href="#" class="lv3">Rettet</a><a href="#" class>@oh-my-pi/pi-coding-agent</a><a href="#" class="lv3">Lagt til</a><a href="#" class="lv3">Endret</a><a href="#" class="lv3">Rettet</a><a href="#" class>@oh-my-pi/pi-mnemopi</a><a href="#" class="lv3">Endret</a><a href="#" class>@oh-my-pi/pi-natives</a><a href="#" class="lv3">Bryte endringer</a><a href="#" class="lv3">Lagt til</a><a href="#" class="lv3">Endret</a><a href="#" class="lv3">Rettet</a><a href="#" class>@oh-my-pi/omptype</a><a href="#" class="lv3">Bryte endringer</a><a href="#" class="lv3">Lagt til</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">Versjonshistorikk</summary> <ul class="rail-list"> <li> <a href="/releases/oh-my-pi/19.1.1"> <span class="v">v19.1.1</span> <span class="d">26-11-23</span> </a> </li><li> <a href="/releases/oh-my-pi/19.1.0"> <span class="v">v19.1.0</span> <span class="d">26-11-21</span> </a> </li><li> <a href="/releases/oh-my-pi/19.0.1"> <span class="v">v19.0.1</span> <span class="d">26-11-19</span> </a> </li><li> <a href="/releases/oh-my-pi/19.0.0"> <span class="v">v19.0.0</span> <span class="d">26-11-19</span> </a> </li><li> <a href="/releases/oh-my-pi/18.22.2"> <span class="v">v18.22.2</span> <span class="d">26-11-18</span> </a> </li><li> <a href="/releases/oh-my-pi/18.22.1"> <span class="v">v18.22.1</span> <span class="d">26-11-17</span> </a> </li><li> <a href="/releases/oh-my-pi/18.22.0"> <span class="v">v18.22.0</span> <span class="d">26-11-16</span> </a> </li><li> <a href="/releases/oh-my-pi/18.21.0"> <span class="v">v18.21.0</span> <span class="d">26-11-16</span> </a> </li> </ul> <a href="/no/releases/oh-my-pi" class="mono rail-all"> Vis alle 40 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/no/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Åpen kildekode utgivelsesinformasjon, publisert daglig.</p> </div> <div class="footer-col"> <h3>Spor</h3> <ul> <li><a href="/no/releases">Utgivelser</a></li> <li><a href="/no/projects">Prosjekter</a></li> <li><a href="/no/releases.xml">RSS-feed</a></li> </ul> </div> <div class="footer-col"> <h3>Arkiv</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">Kinesisk arkiv</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">Tekniske merknader</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>Meta</h3> <ul> <li><a href="/privacy">Personvernerklæring</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release notes tilhører deres oppstrømsprosjekter.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Søk etter utgivelser"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Søk etter utgivelser, prosjekter, versjoner..." autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

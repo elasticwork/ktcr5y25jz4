@@ -1,0 +1,490 @@
+<!DOCTYPE html><html lang="no" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>openclaw v2026.11.7 — STAGS NextStack</title><meta name="description" content="Conversation recovery: Recover interrupted replies and child results across Gateway restarts without losing pending work. (#198905, #201544, #200924, #200967) Authored Thanks @RomneyDa, @galiniliev, and @vincentkoc."><meta name="keywords" content="åpen kildekode release notes, release tracker, changelog aggregator, breaking change, deprecation tracker, Kafka releases, Spring Boot releases, Kubernetes releases"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/no/releases/openclaw/2026.11.7/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/no/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="openclaw v2026.11.7 — STAGS NextStack"><meta property="og:description" content="Conversation recovery: Recover interrupted replies and child results across Gateway restarts without losing pending work. (#198905, #201544, #200924, #200967) Authored Thanks @RomneyDa, @galiniliev, and @vincentkoc."><meta property="og:url" content="https://www.stags.cn/no/releases/openclaw/2026.11.7/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="no"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"no","description":"STAGS indekserer release note-er fra infrastruktur- og AI-prosjekter – brytende endringer, avskrivninger og migreringer – i én engelsk-første feed.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/no/releases/openclaw/2026.11.7/#article","headline":"openclaw v2026.11.7 release notes","datePublished":"2026-11-23","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/openclaw/openclaw"},"opinion":"重视更新连续性与多浏览器配对的可升；其余可等"}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">Gå til innhold</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/no/" class="brand" aria-label="STAGS NextStack — Åpen kildekode utgivelsesinformasjon"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/no/releases">Utgivelser</a><a href="/no/projects">Prosjekter</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/no/releases" class="navmenu-item">Utgivelser</a><a href="/no/projects" class="navmenu-item">Prosjekter</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Søk etter utgivelser"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Search</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Språk"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">NO</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Språk"> <p class="langmenu-head">Språk</p> <a class="langmenu-item" href="/releases/openclaw/2026.11.7/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/openclaw/openclaw_v2026.11.7" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/openclaw/2026.11.7/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/openclaw/2026.11.7/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/openclaw/2026.11.7/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/openclaw/2026.11.7/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/openclaw/2026.11.7/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/openclaw/2026.11.7/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/openclaw/2026.11.7/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/openclaw/2026.11.7/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/openclaw/2026.11.7/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/openclaw/2026.11.7/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/openclaw/2026.11.7/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/openclaw/2026.11.7/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/openclaw/2026.11.7/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/openclaw/2026.11.7/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/openclaw/2026.11.7/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/openclaw/2026.11.7/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/openclaw/2026.11.7/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/openclaw/2026.11.7/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/openclaw/2026.11.7/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/openclaw/2026.11.7/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/openclaw/2026.11.7/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/openclaw/2026.11.7/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/openclaw/2026.11.7/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/openclaw/2026.11.7/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/openclaw/2026.11.7/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/openclaw/2026.11.7/" hreflang="no" lang="no" aria-current="true" data-on="true"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/openclaw/2026.11.7/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/openclaw/2026.11.7/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/openclaw/2026.11.7/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/openclaw/2026.11.7/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/openclaw/2026.11.7/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/openclaw/2026.11.7/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/openclaw/2026.11.7/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/no/">He</a> <span class="sep">/</span> <a href="/no/releases">Utgivelser</a> <span class="sep">/</span> <a href="/no/releases/openclaw">openclaw</a> </nav> <h1 class="detail-title"> <span class="p">openclaw</span> v2026.11.7 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">Redaksjonell</span>  <span class="sep" aria-hidden="true"></span> <span>3480 ord · 16 min lest</span>  <span class="by-mode mode-analysis">STAGS analyse</span> </div> <div class="detail-meta"> <span class="chip chip--patch">le</span> <span><span class="k">Publisert</span>Nov 23, 2026</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/openclaw/openclaw" target="_blank" rel="noopener"> <span class="k">Kilde</span>openclaw/openclaw </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/openclaw/2026.11.7/"> Engelsk original </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/no/releases/openclaw/2026.11.7/">Kopier lenken</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">Denne siden er maskinoversatt. Den engelske originalteksten er referansen.</p>  <section aria-labelledby="verdict-h" data-strength="strong" class="verdict surface-raised"> <p class="verdict-eyebrow">STAGS ANALYSE</p> <div class="verdict-hd"> <h2 id="verdict-h">Oppgrader dom</h2> <span class="verdict-level level-upgrade">Anbefalt oppgradering</span> </div> <p class="verdict-text">重视更新连续性与多浏览器配对的可升；其余可等</p> <div class="verdict-row"> <span class="verdict-k">Hvem skal bry seg</span> <span class="verdict-tags"> <span class="tag">对话恢复</span><span class="tag">网关响应</span><span class="tag">浏览器配对</span> </span> </div> <div class="verdict-row verdict-risk"> <span class="verdict-k">Risk note</span> <span>无破坏性变更</span> </div>  </section>    <section data-strength="strong" class="prose analysis-body"><h1>openclaw v2026.11.7</h1>
+<h2>2026.11.7</h2>
+<h3>Høydepunkter</h3>
+<ul>
+<li><strong>Samtalegjenoppretting:</strong> Gjenopprett avbrutt svar og underordnede resultater på tvers av gatewayen starter på nytt uten å miste ventende arbeid. (#198905, #201544, #200924, #200967) Forfattet av @steipete. Takk @RomneyDa, @galiniliev og @vincentkoc.</li>
+<li><strong>Pålitelig automatisering:</strong> La en automasjonseier-samtale reparere feil, og skille gjenopprettede eller med vilje hoppet over fra ekte feil. (#161007, #201638, #152165, #194276) Relatert #194261 Takk @RomneyDa, @vyctorbrzezowski, @vincentkoc, @obviyus, @pash-openai, @wr-web og @slatem.</li>
+<li><strong>Jevnere oppdateringer:</strong> Fullfør Git- og pakkeoppdateringer gjennom skjemaendringer, travle databaser og beholdt gjenopprettingstilstand i stedet for å stoppe før eller etter at den nye utgivelsen starter. (#201600, #201463, #201545, #201330) Forfattet av @steipete. Takk @RomneyDa, @vincentkoc og @fuller-stack-dev.</li>
+<li><strong>Responsiv gateway:</strong> Hold chatter, beredskapskontroller og ikke-relaterte økter responsive under langsomme filsystemoperasjoner, store gjenopprettingspakker og sideutvinning. (#191236, #201248, #200623, #200925) Forfattet av @steipete. Takk @RomneyDa og @vincentkoc.</li>
+<li><strong>Nettleserparing:</strong> Par en annen nettleser med en kort kode godkjent på Gateway-verten, med klarere instruksjoner mens godkjenning venter. (#191513, #200905) Takk @vincentkoc, @RomneyDa, @daniel-lxs, @jalehman og @etzelm.</li>
+<li><strong>Gjeldende ChatGPT-kataloger:</strong> Oppdag nylig tilgjengelige abonnementsmodeller uten å vente på en ny OpenClaw-utgivelse og hold påloggingsoppdagelsen uavhengig av npm. (#201130, #201493) Relatert #201480 Takk @RomneyDa, @obviyus og @daniel-lxs.</li>
+</ul>
+<h3>Endringer</h3>
+<ul>
+<li><strong>Kunnskapssøk:</strong> Finn gjeldende poster ved å bruke erstattet ordlyd og match kanonisk ekvivalente Unicode-søkeordstavinger. (#193742, #195092) Relatert #193054, #195031 Takk @RomneyDa, @daniel-lxs, @Linux2010, @jalehman og @saariuslystoned.</li>
+<li><strong>Talk-transkripsjon:</strong> Bruk en lagret Deepgram-, ElevenLabs- eller Mistral API-nøkkel for direkte transkripsjon. (#199858) Relatert #199684 Takk @daniel-lxs.</li>
+<li><strong>Session control — bryter SDK endring:</strong> Flytt setActiveEmbeddedRun(...)-registreringer med sesjonsnøkkel til den vertsleverte runAttempt-tilbakekallingen og beholder deres eksakte oppryddingsfunksjon; uopptatt registrering rapporterer nå SESSION_CONTROLLER_ADMISSION_REQUIRED. (#175837) Forfattet av @steipete. Takk @RomneyDa og @jalehman.</li>
+<li><strong>Gateway-metoder — bryter med SDK-endring:</strong> Erstatt mutable chatAbortControllers og chatQueuedTurns tilgang med dispatchGatewayMethod fra openclaw/plugin-sdk/gateway-method-runtime, erklærer contracts.gatewayMethodDispatch]:- [&quot;reauthentic&quot;; manifestert i plugin-programmet; eksisterende innringertillatelser gjelder fortsatt. (#175837) Forfattet av @steipete. Takk @RomneyDa, @vincentkoc, @johan-eilertsen, og @jalehman.</li>
+<li><strong>Start observasjon — bryter SDK endring:</strong> Oppdater AgentTurnStartOwner.observe()-forbrukere fra expiresAtMs til startDeadlineAtMs; dette er utførelse-start-fristen, ikke utføringstidsavbruddet, og har ingen kompatibilitetsalias. Se docs/plugins/sdk-migration.md for veiledning for migrering. (#175837) Forfattet av @steipete. Takk @jalehman.</li>
+</ul>
+<h3>Rettelser</h3>
+<ul>
+<li><strong>Svar- og kommandogrenser:</strong> Hold skråstrekkommandoer i vanlig prosa fra å utføre og advare før du prøver på nytt en verktøyhandling hvis svar gikk tapt. (#200458, #201523) Takk @Patrick-Erichsen og @VACInc.</li>
+<li><strong>Stopp og styring:</strong> Svar på meldinger som sendes etter stopp, bevar styringen gjennom langvarige verktøy, og la brukere styre mens en kodemodus-skallkommando kjører. (#195612, #199878, #200998) Relatert #194303 Forfattet av @steipete. Takk @RomneyDa, @amittell, @obviyus og @VACInc.</li>
+<li><strong>Subagensresultater:</strong> Hold resultatene knyttet til den forespurte tur og forhindre at ett barns leveringssvikt mister søskenresultater. (#200873, #201563, #195275) Forfattet av @steipete. Takk @RomneyDa, @VACInc og @jalehman.</li>
+<li><strong>Planlagt arbeid:</strong> Bevar automasjonseierskap gjennom konto-, deling- og gruppeendringer, og hold planlagt globalt arbeid i den eksisterende samtalen. (#201008, #201434, #188173) Takk @RomneyDa, @obviyus, @vincentkoc, @jalehman og @shakkernerd.</li>
+<li><strong>Claude CLI:</strong> Behold endelige svar etter fremdriftsmeldinger, inkluder lange underordnede resultater i fullføringssvinger, og vis verktøyhistorikk med en tilpasset Claude-konfigurasjonskatalog. (#200470, #200226, #198337) Relatert #199633 Forfattet av @steipete. Takk @RomneyDa, @gouyu-hou, @chaeyn, @obviyus, @etzelm, @VACInc, @mulderp82, @xiaoguomeiyitian og @Szqub.</li>
+<li><strong>Kodeks:</strong> Hold gjenopptatte samtaler på samme innfødte forfatter, skille API-kvote fra abonnementsbruk, og bevar linjeskift i strømmede svar. (#201474, #192165, #201102) Takk @RomneyDa, @jalehman, @vincentkoc, @TheRealUnknownSoldier, @VACInc og @freeqaz.</li>
+<li><strong>Gjenoppretting av modell og påloggingsinformasjon:</strong> Hold delt OAuth-oppdatering med den kjørende gatewayen, bruk ambient AWS-legitimasjon for Bedrock Mantle, og rapporter hvorfor en oppført modell avviser en forespørsel. (#198214, #190988, #200073) Relatert #163006 Takk @RomneyDa, @obviyus og @netcrazed.</li>
+<li><strong>Komprimering:</strong> Bruk konfigurerte reserver etter kvotefeil, unngå falske avbrudd etter komprimering, og bevar utvalgte ferdigheter i sandkasseøkter. (#194813, #194722, #198029) Relatert #194803, #194715 Forfattet av @steipete. Takk @RomneyDa, @VACInc, @saariuslystoned, @vyctorbrzezowski, @jason-allen-oneal og @obviyus.</li>
+<li><strong>Telegram:</strong> Fullfør store medieopplastinger, behold tilbakeringingskontroller når erstatningslevering mislykkes, og svar på meldinger selv når vedlegget deres ikke kan lastes ned. (#151923, #193948, #200682) Relatert #193947 Takk @RomneyDa, @amittell, @obviyus og @AmelioMansour.</li>
+<li><strong>Discord og Slack:</strong> Koble til alle Discord-kontoer igjen etter strømbrudd, unngå at uavhengige forespørsler erstatter aktive oppgaver, og hold Slack-fullføringer på toppnivå på toppnivå. (#201415, #201518, #187065) Relatert #162189 Takk @RomneyDa, @obviyus, @mattreyes0824, @vincentkoc og @wr-web.</li>
+<li><strong>Matrix og Feishu:</strong> Ta vare på bildetekster og svarplassering, vis Matrix-avstemninger og stemmer i Element X, og fullfør lange Feishu-svar i det samme strømmekortet. (#188018, #191700, #161777) Relatert #188038, #191678, #139443 Takk @seriouslysean, @thatsrue, @obviyus, @chelsealong, @geekforlife, @ArthurNie og @Simon25.</li>
+<li><strong>Taleanrop:</strong> Unngå rå JSON og avkortede lange svar, ignorer oppringertranskripsjoner med ekko, og svar når bakgrunnsstøy forhindrer endepunkt. (#151367, #191537, #191498) Takk @Weiming-Hu, @weiming, @obviyus og @mnowrot.</li>
+<li><strong>Mobil og macOS:</strong> Start en ny Android-chat mens et svar kjører, godta native Talk-oppsett, og la macOS-appen svare på sin første chat uten falske avslag med lavt minne. (#191372, #191194, #200373) Relatert #191339, #200340 Takk @RomneyDa, @gouyu-hou, @saariuslystoned, @vyctorbrzezowski, @obviyus og @jalehman.</li>
+<li><strong>Nettleserverktøy:</strong> Hold brukerens Chrome-fane fokusert, les tekst fra riktig side etter navigering, og ta opp bakgrunnsfaner i hodeløs modus. (#134400, #196659, #201626) Relatert #196658 Forfattet av @steipete. Takk @RomneyDa, @scotthuang, @martins-oss og @obviyus.</li>
+<li><strong>Kontrollgrensesnitt:</strong> Bevar diktering mens mikrofontillatelse venter, vis transkripsjonsfremdrift og gjenopprett tilkoblinger umiddelbart etter at du har returnert til appen. (#199069, #200235, #199887) Relatert #199065, #199875 Forfattet av @steipete. Takk @RomneyDa og @daniel-lxs.</li>
+<li><strong>Rask navigering:</strong> Åpne kanaler og enheter uten å vente på irrelatert chat eller konfigureringsarbeid, og åpne Knowledge Browse uten å skanne urelaterte butikker. (#194393, #194795, #194792) Forfattet av @steipete. Takk @RomneyDa og @vyctorbrzezowski.</li>
+<li><strong>Konfigurasjon og Doktor:</strong> Bevar beskyttet skriving gjennom symbolske tilstandsrøtter, gjenopprett rapportert trunkert konfigurasjon og unngå urelaterte systemgatewayer som blokkerer migreringer. (#155538, #201501, #190194) Relatert #190177 Forfattet av @steipete. Takk @RomneyDa, @mfurkanakinci, @vincentkoc og @Satoshi-Kusumoto.</li>
+<li><strong>Sikkerhetskopier og PostgreSQL:</strong> Tillat planlagte sikkerhetskopier utover ti minutter, beskytt bekreftelse mot samtidig opprydding, gjenopprett gjennom symlinkede mål, og fullfør nettverksdatabaseporter uten timer med unngåelig venting. (#191346, #198659, #197795, #201374) Relatert #197779, #201249 Takk @RomneyDa, @wangmiao0668000666, @vincentkoc, @chelsealong, @etzelm, @deevejamoringen, og @deevejamoringen.</li>
+<li><strong>Oppdater rapportering og gjenoppretting:</strong> Bevar advarsler og nøyaktig medgått tid, unngå å be eiere om å prøve en oppdatering som allerede kjører på nytt, og gjenopprett avbrutt samtalestatus. (#194242, #194289, #188159) Relatert #188149 Forfattet av @steipete. Takk @RomneyDa, @vincentkoc og @shakkernerd.</li>
+<li><strong>Installasjon og plugins:</strong> Installer lokale fil-URL-er på Windows, scenenative avhengigheter når kjøring nektes, og la Git-installasjoner fungere mens Node klargjøres. (#190734, #193801, #195382) Relatert #195366 Forfattet av @steipete. Takk @RomneyDa, @AmelioMansour, @wr-web og @okbilinmeyen7komut-alt.</li>
+<li><strong>Minne og kunnskap:</strong> Gjenopprett indeksering etter tidsavbrudd for innebygging, støtte konfigurerte lokale Ollama-vertsnavn og gjenopprett avbrutt Knowledge-skriving uten å duplisere reparasjonsarbeid. (#191556, #191479, #193116, #198146) Forfattet av @steipete. Takk @RomneyDa, @galiniliev, @Finn763, @triciah73, @jalehman og @vincentkoc.</li>
+<li><strong>Sandbox og maler:</strong> Fortsett å jobbe etter at standard sandbox-bildeendringer, unngå urelatert arbeidsområdestrid, og tillat forsøk på nytt etter delvis skriftlig maloppretting. (#193986, #197561, #199447) Relatert #193964 Forfattet av @steipete. Takk @RomneyDa, @karam2022, @zhangguiping-xydt og @obviyus.</li>
+<li><strong>Filer og baner:</strong> Håndter Markdown-linjeavslutninger for vognretur, punktfiler og påfølgende prikker, og flerlinjers frontmaterie uten å miste tekst. (#200783, #197398, #199739, #198439) Relatert #200757 Takk @RomneyDa, @LinzeShi og @obviyus.</li>
+<li><strong>Beholdt arbeid:</strong> Gjenopprett beholdte nedlastinger etter at arbeideren har tatt tilbake, hold nylig brukte arbeidstrær utenfor inaktiv opprydding, og bevar avstemte filer under fremspoling. (#198102, #201333, #137942) Forfattet av @steipete. Takk @RomneyDa, @jalehman, @joshavant og @zhangguiping-xydt.</li>
+<li><strong>Lang innliming av tekst:</strong> behold langlimt tekst i komponisten som brukertekst i stedet for å automatisk konvertere den til et vedlegg. Takk @RomneyDa.</li>
+<li><strong>Bruksrapportering:</strong> skille historisk bruk fra direkte slutningskostnad i stedet for å presentere manglende historisk kostnad som en målt null. Takk @RomneyDa og @vincentkoc.</li>
+<li><strong>Bundled Codex-justering:</strong> juster ACP Codex-overstyringen med den medfølgende 0.170.0-kjøretiden mens ACP 2.2.2 beholdes. Takk @RomneyDa og @vincentkoc.</li>
+<li><strong>Leverandørkroker:</strong> bevarer installerte agent- og plugin-transportkroker når SDK lastes inn senere, i stedet for å erstatte dem med inaktive standardinnstillinger. Takk @RomneyDa og @vincentkoc.</li>
+</ul>
+<h3>Fullfør bidragsposten</h3>
+<p>Denne reviderte posten dekker hele historikken for v2026.11.6..3f05d1ac58c19a4bc5417e4685af2ffff56f7b22: 390 PR-er innen rekkevidde + 0 beholdte kun-seed-PR-er = 390 unike PR-er. Generasjonsmanifestet gir også direkte forpliktelser som redaksjonelle innspill; de grupperte notatene ovenfor prioriterer brukerpåvirkning.</p>
+<h4>Trekk forespørsler</h4>
+<ul>
+<li><strong>PR #190194</strong> Relatert #190177. Forfattet av @steipete. Takk @Satoshi-Kusumoto.</li>
+<li><strong>PR #190191</strong> Takk @KhanCold.</li>
+<li><strong>PR #190560</strong> Takk @vincentkoc.</li>
+<li><strong>PR #151367</strong> Takk @Weiming-Hu, @weiming og @obviyus.</li>
+<li><strong>PR #190698</strong> Takk @dmsrg399.</li>
+<li><strong>PR #190466</strong> Takk @JamesY023.</li>
+<li><strong>PR #190734</strong> Takk @AmelioMansour.</li>
+<li><strong>PR #188770</strong> Takk @vyctorbrzezowski og @vincentkoc.</li>
+<li><strong>PR #190988</strong> Relatert #163006. Takk @netcrazed.</li>
+<li><strong>PR #190436</strong> Forfattet av @steipete. Takk @Subseaking.</li>
+<li><strong>PR #190667</strong> Takk @Bartok9.</li>
+<li><strong>PR #191024</strong> Takk @vincentkoc.</li>
+<li><strong>PR #191090</strong> Takk @vincentkoc.</li>
+<li><strong>PR #190324</strong> Takk @vincentkoc.</li>
+<li><strong>PR #191370</strong> Takk @VACInc.</li>
+<li><strong>PR #191404</strong> Takk @VACInc.</li>
+<li><strong>PR #191251</strong> Relatert #191119. Forfattet av @steipete. Takk @davesanvil.</li>
+<li><strong>PR #191155</strong> Takk @Alix-007 og @obviyus.</li>
+<li><strong>PR #191126</strong> Relatert #191123. Takk @vincentkoc.</li>
+<li><strong>PR #191284</strong> Forfattet av @steipete.</li>
+<li><strong>PR #191667</strong> Forfattet av @steipete.</li>
+<li><strong>PR #191498</strong> Takk @Weiming-Hu og @weiming.</li>
+<li><strong>PR #191537</strong> Takk @mnowrot.</li>
+<li><strong>PR #191556</strong> Takk @Finn763.</li>
+<li><strong>PR #191346</strong> Takk @wangmiao0668000666.</li>
+<li><strong>PR #191530</strong> Forfattet av @steipete.</li>
+<li><strong>PR #191671</strong> Takk @kvnloo.</li>
+<li><strong>PR #191721</strong> Takk @nocodet888-arch.</li>
+<li><strong>PR #191755</strong> Takk @hannesrudolph.</li>
+<li><strong>PR #191479</strong> Takk @triciah73.</li>
+<li><strong>PR #191782</strong> Forfattet av @steipete.</li>
+<li><strong>PR #191770</strong> Takk @vincentkoc.</li>
+<li><strong>PR #191660</strong> Takk @sla55er.</li>
+<li><strong>PR #192275</strong> Forfattet av @steipete.</li>
+<li><strong>PR #191236</strong> Takk @vincentkoc.</li>
+<li><strong>PR #192197</strong> Forfattet av @steipete.</li>
+<li><strong>PR #191692</strong> Takk @madmada.</li>
+<li><strong>PR #191733</strong> Relatert #182176. Takk @RomneyDa og @goslingmanagment.</li>
+<li><strong>PR #193436</strong> Takk @RomneyDa.</li>
+<li><strong>PR #193452</strong> Forfattet av @steipete.</li>
+<li><strong>PR #193625</strong> Takk @vincentkoc.</li>
+<li><strong>PR #193546</strong> Takk @zhangguiping-xydt og @obviyus.</li>
+<li><strong>PR #193742</strong> Relatert #193054. Takk @daniel-lxs.</li>
+<li><strong>PR #193116</strong> Forfattet av @steipete. Takk @jalehman.</li>
+<li><strong>PR #191508</strong> Relatert #191507. Takk @daniel-lxs.</li>
+<li><strong>PR #194289</strong> Forfattet av @steipete.</li>
+<li><strong>PR #194106</strong> Relatert #194082. Takk @Wang-Zephyr og @kimjinsuhh.</li>
+<li><strong>PR #195005</strong> Takk @saariuslystoned og @obviyus.</li>
+<li><strong>PR #195283</strong> Forfattet av @steipete.</li>
+<li><strong>PR #194242</strong> Forfattet av @steipete.</li>
+<li><strong>PR #193801</strong> Forfattet av @steipete.</li>
+<li><strong>PR #194423</strong> Takk @jason-allen-oneal.</li>
+<li><strong>PR #194527</strong> Forfattet av @steipete.</li>
+<li><strong>PR #194393</strong> Forfattet av @steipete.</li>
+<li><strong>PR #194795</strong> Forfattet av @steipete.</li>
+<li><strong>PR #194792</strong> Takk @vyctorbrzezowski.</li>
+<li><strong>PR #194871</strong> Takk @vyctorbrzezowski.</li>
+<li><strong>PR #194475</strong> Forfattet av @steipete.</li>
+<li><strong>PR #193682</strong> Forfattet av @steipete.</li>
+<li><strong>PR #195251</strong> Forfattet av @steipete.</li>
+<li><strong>PR #195286</strong> Forfattet av @steipete.</li>
+<li><strong>PR #194722</strong> Relatert #194715. Takk @VACInc.</li>
+<li><strong>PR #194813</strong> Relatert #194803. Takk @saariuslystoned og @vyctorbrzezowski.</li>
+<li><strong>PR #195138</strong> Forfattet av @steipete.</li>
+<li><strong>PR #195290</strong> Forfattet av @steipete.</li>
+<li><strong>PR #194989</strong> Forfattet av @steipete.</li>
+<li><strong>PR #194660</strong> Forfattet av @steipete.</li>
+<li><strong>PR #194567</strong> Forfattet av @steipete.</li>
+<li><strong>PR #194541</strong> Forfattet av @steipete.</li>
+<li><strong>PR #194325</strong> Forfattet av @steipete.</li>
+<li><strong>PR #193109</strong> Relatert #193108. Forfattet av @steipete. Takk @ooiuuii.</li>
+<li><strong>PR #194964</strong> Forfattet av @steipete.</li>
+<li><strong>PR #194088</strong> Takk @wangmiao0668000666 og @obviyus.</li>
+<li><strong>PR #193775</strong> Takk @VACInc.</li>
+<li><strong>PR #191372</strong> Relatert #191339. Takk @saariuslystoned og @vyctorbrzezowski.</li>
+<li><strong>PR #194872</strong> Forfattet av @steipete.</li>
+<li><strong>PR #193986</strong> Relatert #193964. Forfattet av @steipete. Takk @karam2022.</li>
+<li><strong>PR #194399</strong> Takk @vincentkoc.</li>
+<li><strong>PR #194772</strong> Forfattet av @steipete.</li>
+<li><strong>PR #195308</strong> Relatert #195284. Takk @saariuslystoned og @obviyus.</li>
+<li><strong>PR #195382</strong> Relatert #195366. Takk @wr-web og @okbilinmeyen7komut-alt.</li>
+<li><strong>PR #196077</strong> Takk @jalehman.</li>
+<li><strong>PR #196619</strong> Takk @Mahdi-Hasan og @obviyus.</li>
+<li><strong>PR #197038</strong> Takk @Alix-007 og @obviyus.</li>
+<li><strong>PR #197667</strong> Takk @jalehman.</li>
+<li><strong>PR #196421</strong> Takk @SunnyShu0925 og @Patrick-Erichsen.</li>
+<li><strong>PR #196197</strong> Relatert #196195. Takk @Chr0mium24 og @obviyus.</li>
+<li><strong>PR #193948</strong> Relatert #193947. Takk @AmelioMansour og @obviyus.</li>
+<li><strong>PR #198457</strong> Takk @hannesrudolph.</li>
+<li><strong>PR #198337</strong> Takk @obviyus, @xiaoguomeiyitian og @Szqub.</li>
+<li><strong>PR #151923</strong> Takk @amittell og @obviyus.</li>
+<li><strong>PR #199044</strong> Forfattet av @steipete.</li>
+<li><strong>PR #198954</strong> Relatert #198953. Takk @llbohacll og @obviyus.</li>
+<li><strong>PR #199020</strong> Relatert #199010. Takk @ericcaiwx-star og @d-enk.</li>
+<li><strong>PR #199646</strong> Takk @Anurag-5ingh og @obviyus.</li>
+<li><strong>PR #199396</strong> Takk @vincentkoc.</li>
+<li><strong>PR #197598</strong> Takk @zhangguiping-xydt og @obviyus.</li>
+<li><strong>PR #188024</strong> Takk @vincentkoc.</li>
+<li><strong>PR #188269</strong> Takk @ooiuuii og @obviyus.</li>
+<li><strong>PR #188037</strong> Relatert #188004. Takk @LiuwqGit og @enzo110.</li>
+<li><strong>PR #188387</strong> Relatert #188360. Takk @shakkernerd.</li>
+<li><strong>PR #188499</strong> Relatert #188485. Takk @shakkernerd.</li>
+<li><strong>PR #187899</strong> Relatert #187857. Takk @yousan, @obviyus og @hannesrudolph.</li>
+<li><strong>PR #200079</strong> Relatert #200078. Takk @vincentkoc.</li>
+<li><strong>PR #137942</strong> Takk @zhangguiping-xydt.</li>
+<li><strong>PR #187959</strong> Relatert #187947. Takk @sunlit-deng, @obviyus og @hannesrudolph.</li>
+<li><strong>PR #188173</strong> Takk @shakkernerd.</li>
+<li><strong>PR #185238</strong> Takk @etzelm.</li>
+<li><strong>PR #188341</strong> Forfattet av @steipete.</li>
+<li><strong>PR #187965</strong> Relatert #187964. Takk @masatohoshino og @obviyus.</li>
+<li><strong>PR #187065</strong> Takk @wr-web og @obviyus.</li>
+<li><strong>PR #188159</strong> Relatert #188149. Takk @shakkernerd.</li>
+<li><strong>PR #188420</strong> Forfattet av @steipete.</li>
+<li><strong>PR #200128</strong> Takk @vincentkoc.</li>
+<li><strong>PR #188148</strong> Relatert #188133. Takk @shakkernerd.</li>
+<li><strong>PR #187907</strong> Relatert #184254. Forfattet av @steipete. Takk @pawelbbdrozd.</li>
+<li><strong>PR #188257</strong> Relatert #188220. Takk @shakkernerd.</li>
+<li><strong>PR #188018</strong> Relatert #188038. Takk @seriouslysean, @thatsrue og @obviyus.</li>
+<li><strong>PR #187896</strong> Relatert #187879. Takk @shakkernerd.</li>
+<li><strong>PR #188021</strong> Takk @vincentkoc.</li>
+<li><strong>PR #188044</strong> Takk @vincentkoc.</li>
+<li><strong>PR #188709</strong> Forfattet av @steipete.</li>
+<li><strong>PR #155538</strong> Takk @mfurkanakinci.</li>
+<li><strong>PR #188146</strong> Relatert #188131. Takk @shakkernerd.</li>
+<li><strong>PR #187938</strong> Relatert #187919. Forfattet av @steipete. Takk @najef1979-kode.</li>
+<li><strong>PR #188203</strong> Relatert #188181. Takk @shakkernerd.</li>
+<li><strong>PR #188177</strong> Relatert #188160. Takk @shakkernerd.</li>
+<li><strong>PR #187980</strong> Relatert #187973. Takk @shakkernerd.</li>
+<li><strong>PR #188105</strong> Takk @obviyus.</li>
+<li><strong>PR #161007</strong> Takk @obviyus.</li>
+<li><strong>PR #180304</strong> Takk @VACInc.</li>
+<li><strong>PR #187346</strong> Forfattet av @steipete.</li>
+<li><strong>PR #162772</strong> Takk @obviyus.</li>
+<li><strong>PR #200190</strong> Forfattet av @steipete.</li>
+<li><strong>PR #200566</strong> Takk @RomneyDa.</li>
+<li><strong>PR #201147</strong> Takk @RomneyDa.</li>
+<li><strong>PR #201197</strong> Takk @RomneyDa og @vincentkoc.</li>
+<li><strong>PR #201200</strong> Takk @RomneyDa og @vincentkoc.</li>
+<li><strong>PR #200520</strong> Takk @RomneyDa og @vincentkoc.</li>
+<li><strong>PR #201196</strong> Takk @RomneyDa og @vincentkoc.</li>
+<li><strong>PR #200386</strong> Takk @RomneyDa og @vincentkoc.</li>
+<li><strong>PR #200402</strong> Takk @vincentkoc.</li>
+<li><strong>PR #200518</strong> Takk @RomneyDa og @vincentkoc.</li>
+<li><strong>PR #200954</strong> Takk @RomneyDa.</li>
+<li><strong>PR #201201</strong> Takk @RomneyDa og @vincentkoc.</li>
+<li><strong>PR #200519</strong> Takk @RomneyDa og @vincentkoc.</li>
+<li><strong>PR #200527</strong> Takk @RomneyDa og @vincentkoc.</li>
+<li><strong>PR #201202</strong> Takk @RomneyDa og @vincentkoc.</li>
+<li><strong>PR #200379</strong> Takk @RomneyDa og @vincentkoc.</li>
+<li><strong>PR #200419</strong> Takk @RomneyDa.</li>
+<li><strong>PR #200428</strong> Takk @RomneyDa.</li>
+<li><strong>PR #200450</strong> Takk @RomneyDa.</li>
+<li><strong>PR #200466</strong> Takk @vincentkoc.</li>
+<li><strong>PR #200373</strong> Relatert #200340. Takk @jalehman.</li>
+<li><strong>PR #193164</strong> Forfattet av @steipete.</li>
+<li><strong>PR #187711</strong> Relatert #187677. Takk @yy19971996, @obviyus og @ngbigfield-collab01.</li>
+<li><strong>PR #194579</strong> Takk @zhangguiping-xydt og @obviyus.</li>
+<li><strong>PR #194640</strong> Takk @zhangguiping-xydt og @obviyus.</li>
+<li><strong>PR #195126</strong> Takk @zhangguiping-xydt og @obviyus.</li>
+<li><strong>PR #198597</strong> Forfattet av @steipete.</li>
+<li><strong>PR #198886</strong> Takk @wangmiao0668000666 og @obviyus.</li>
+<li><strong>PR #197398</strong> Takk @LinzeShi og @obviyus.</li>
+<li><strong>PR #195233</strong></li>
+<li><strong>PR #193538</strong> Takk @wangmiao0668000666 og @obviyus.</li>
+<li><strong>PR #197483</strong> Relatert #197473. Takk @wr-web, @obviyus og @liugedragon.</li>
+<li><strong>PR #199878</strong> Forfattet av @steipete.</li>
+<li><strong>PR #197877</strong> Takk @jaxonparrott og @vyctorbrzezowski.</li>
+<li><strong>PR #194331</strong> Forfattet av @steipete. Takk @faisalcredologi.</li>
+<li><strong>PR #195171</strong> Relatert #143390. Takk @obviyus og @ruel225.</li>
+<li><strong>PR #194593</strong> Takk @zhangguiping-xydt og @obviyus.</li>
+<li><strong>PR #194687</strong> Takk @vincentkoc.</li>
+<li><strong>PR #199447</strong> Takk @zhangguiping-xydt og @obviyus.</li>
+<li><strong>PR #200562</strong> Takk @RomneyDa.</li>
+<li><strong>PR #194364</strong> Takk @RomneyDa.</li>
+<li><strong>PR #199085</strong> Takk @obviyus.</li>
+<li><strong>PR #197500</strong> Relatert #197166. Takk @obviyus og @zijunl.</li>
+<li><strong>PR #194924</strong> Relatert #194922. Takk @saariuslystoned og @obviyus.</li>
+<li><strong>PR #197695</strong> Takk @obviyus.</li>
+<li><strong>PR #175837</strong> Forfattet av @steipete. Takk @jalehman.</li>
+<li><strong>PR #197561</strong> Forfattet av @steipete.</li>
+<li><strong>PR #199995</strong> Forfattet av @steipete.</li>
+<li><strong>PR #196383</strong> Takk @Patrick-Erichsen.</li>
+<li><strong>PR #200140</strong> Takk @vincentkoc.</li>
+<li><strong>PR #198563</strong> Relatert #198536. Takk @anmol0b.</li>
+<li><strong>PR #199563</strong> Forfattet av @steipete.</li>
+<li><strong>PR #198659</strong> Takk @vincentkoc.</li>
+<li><strong>PR #199739</strong> Takk @LinzeShi og @obviyus.</li>
+<li><strong>PR #198439</strong> Takk @LinzeShi og @obviyus.</li>
+<li><strong>PR #199889</strong> Relatert #199888. Takk @daniel-lxs.</li>
+<li><strong>PR #196141</strong> Takk @joshawant.</li>
+<li><strong>PR #198007</strong> Relatert #197952. Takk @obviyus og @jorge-monalee.</li>
+<li><strong>PR #198146</strong> Takk @vincentkoc.</li>
+<li><strong>PR #199374</strong> Forfattet av @steipete.</li>
+<li><strong>PR #195341</strong> Takk @RomneyDa.</li>
+<li><strong>PR #199414</strong> Takk @vyctorbrzezowski.</li>
+<li><strong>PR #199069</strong> Relatert #199065. Takk @daniel-lxs.</li>
+<li><strong>PR #199372</strong> Takk @vyctorbrzezowski.</li>
+<li><strong>PR #199858</strong> Relatert #199684. Takk @daniel-lxs.</li>
+<li><strong>PR #177886</strong> Relatert #177854. Takk @HootRock, @obviyus og @DonnieFi.</li>
+<li><strong>PR #198875</strong> Relatert #198848. Takk @anmol0b.</li>
+<li><strong>PR #198820</strong> Relatert #198819. Takk @ooiuuii og @obviyus.</li>
+<li><strong>PR #195092</strong> Relatert #195031. Takk @Linux2010, @jalehman og @saariuslystoned.</li>
+<li><strong>PR #198102</strong> Takk @joshawant.</li>
+<li><strong>PR #197457</strong> Forfattet av @steipete.</li>
+<li><strong>PR #194492</strong> Forfattet av @steipete.</li>
+<li><strong>PR #197809</strong> Forfattet av @steipete.</li>
+<li><strong>PR #201130</strong> Takk @obviyus.</li>
+<li><strong>PR #193098</strong> Takk @vincentkoc.</li>
+<li><strong>PR #198905</strong> Forfattet av @steipete.</li>
+<li><strong>PR #195216</strong> Relatert #195208. Takk @chriscaffey.</li>
+<li><strong>PR #198303</strong> Forfattet av @steipete.</li>
+<li><strong>PR #197315</strong> Takk @Alix-007 og @obviyus.</li>
+<li><strong>PR #193703</strong> Relatert #193659. Takk @LiuwqGit og @ryyst8nbfd-debug.</li>
+<li><strong>PR #197751</strong> Relatert #197674. Takk @obviyus og @Didier275.</li>
+<li><strong>PR #198029</strong> Takk @jason-allen-oneal og @obviyus.</li>
+<li><strong>PR #197705</strong> Forfattet av @steipete.</li>
+<li><strong>PR #196206</strong> Forfattet av @steipete.</li>
+<li><strong>PR #200073</strong> Takk @obviyus.</li>
+<li><strong>PR #199137</strong> Relatert #199115. Takk @hannesrudolph.</li>
+<li><strong>PR #191513</strong> Takk @daniel-lxs og @jalehman.</li>
+<li><strong>PR #187942</strong> Takk @vincentkoc.</li>
+<li><strong>PR #195331</strong> Forfattet av @steipete.</li>
+<li><strong>PR #198214</strong> Takk @obviyus.</li>
+<li><strong>PR #196064</strong> Forfattet av @steipete.</li>
+<li><strong>PR #194591</strong> Relatert #194517. Takk @ylcn91, @obviyus og @reisball.</li>
+<li><strong>PR #191194</strong> Takk @saariuslystoned og @obviyus.</li>
+<li><strong>PR #194830</strong> Takk @vyctorbrzezowski.</li>
+<li><strong>PR #195661</strong> Forfattet av @steipete.</li>
+<li><strong>PR #195387</strong> Forfattet av @steipete.</li>
+<li><strong>PR #200492</strong> Takk @vincentkoc.</li>
+<li><strong>PR #200632</strong> Takk @vincentkoc.</li>
+<li><strong>PR #200856</strong> Takk @RomneyDa.</li>
+<li><strong>PR #200807</strong> Takk @vincentkoc.</li>
+<li><strong>PR #200708</strong> Takk @RomneyDa.</li>
+<li><strong>PR #201600</strong> Takk @fuller-stack-dev.</li>
+<li><strong>PR #201496</strong> Takk @vincentkoc.</li>
+<li><strong>PR #200613</strong> Takk @fuller-stack-dev.</li>
+<li><strong>PR #200658</strong> Forfattet av @steipete.</li>
+<li><strong>PR #200762</strong> Takk @fuller-stack-dev.</li>
+<li><strong>PR #200721</strong> Forfattet av @steipete.</li>
+<li><strong>PR #200769</strong> Relatert #200695. Takk @DonnieFi og @VACInc.</li>
+<li><strong>PR #199666</strong> Takk @etzelm og @VACInc.</li>
+<li><strong>PR #197795</strong> Relatert #197779. Takk @chelsealong og @etzelm.</li>
+<li><strong>PR #190124</strong> Takk @etzelm og @VACInc.</li>
+<li><strong>PR #201463</strong> Takk @fuller-stack-dev.</li>
+<li><strong>PR #201678</strong> Takk @vincentkoc.</li>
+<li><strong>PR #201545</strong> Takk @fuller-stack-dev.</li>
+<li><strong>PR #201501</strong> Takk @vincentkoc.</li>
+<li><strong>PR #201535</strong> Takk @vishnusenthil-16.</li>
+<li><strong>PR #201331</strong> Takk @fuller-stack-dev.</li>
+<li><strong>PR #200687</strong> Forfattet av @steipete.</li>
+<li><strong>PR #201330</strong> Forfattet av @steipete.</li>
+<li><strong>PR #201309</strong> Forfattet av @steipete.</li>
+<li><strong>PR #200927</strong> Forfattet av @steipete.</li>
+<li><strong>PR #199343</strong> Relatert #199278. Takk @etzelm og @VACInc.</li>
+<li><strong>PR #181363</strong> Forfattet av @steipete.</li>
+<li><strong>PR #191037</strong> Relatert #190640. Takk @ericcurtin, @obviyus og @sercada.</li>
+<li><strong>PR #189494</strong> Relatert #189440. Takk @wr-web, @obviyus og @Pkieffaber-dotcom.</li>
+<li><strong>PR #200470</strong> Takk @chaeyn og @obviyus.</li>
+<li><strong>PR #177417</strong> Takk @akshitkhokhani og @obviyus.</li>
+<li><strong>PR #201112</strong> Takk @freeqaz.</li>
+<li><strong>PR #200918</strong> Forfattet av @steipete.</li>
+<li><strong>PR #201117</strong> Relatert #201104. Takk @ericcurtin, @obviyus og @jaxonparrott.</li>
+<li><strong>PR #201373</strong> Forfattet av @steipete.</li>
+<li><strong>PR #201301</strong> Takk @RomneyDa.</li>
+<li><strong>PR #195612</strong> Relatert #194303. Takk @amittell og @obviyus.</li>
+<li><strong>PR #200458</strong> Takk @Patrick-Erichsen.</li>
+<li><strong>PR #195275</strong> Takk @jalehman.</li>
+<li><strong>PR #201123</strong></li>
+<li><strong>PR #201487</strong> Relatert #194857. Takk @vincentkoc og @lyrakat.</li>
+<li><strong>PR #201636</strong> Relatert #201605. Takk @obviyus og @mike1122real-hub.</li>
+<li><strong>PR #201434</strong> Takk @obviyus.</li>
+<li><strong>PR #201103</strong> Takk @VACInc.</li>
+<li><strong>PR #201510</strong> Takk @vincentkoc.</li>
+<li><strong>PR #201557</strong> Takk @vincentkoc.</li>
+<li><strong>PR #201445</strong> Forfattet av @steipete.</li>
+<li><strong>PR #193596</strong> Takk @ceckert.</li>
+<li><strong>PR #201248</strong> Forfattet av @steipete.</li>
+<li><strong>PR #201374</strong> Relatert #201249. Takk @deepujain og @evemorgen.</li>
+<li><strong>PR #197595</strong> Takk @clawSean.</li>
+<li><strong>PR #201299</strong> Relatert #201250. Takk @chelsealong og @evemorgen.</li>
+<li><strong>PR #200793</strong> Takk @VACInc.</li>
+<li><strong>PR #189036</strong> Takk @ceckert.</li>
+<li><strong>PR #189999</strong> Takk @etzelm.</li>
+<li><strong>PR #189977</strong> Takk @etzelm.</li>
+<li><strong>PR #201272</strong> Takk @vincentkoc.</li>
+<li><strong>PR #201022</strong> Takk @VACInc.</li>
+<li><strong>PR #201566</strong> Forfattet av @steipete.</li>
+<li><strong>PR #193875</strong> Takk @ceckert.</li>
+<li><strong>PR #200628</strong> Relatert #198475. Takk @DonnieFi, @vincentkoc og @Patrick-Erichsen.</li>
+<li><strong>PR #200623</strong> Forfattet av @steipete.</li>
+<li><strong>PR #201371</strong> Relatert #201348. Takk @obviyus og @shannon0430.</li>
+<li><strong>PR #200783</strong> Relatert #200757. Takk @LinzeShi og @obviyus.</li>
+<li><strong>PR #200890</strong> Relatert #200804. Takk @deepujain, @obviyus og @potterdigital.</li>
+<li><strong>PR #200032</strong> Relatert #200030. Takk @daniel-lxs.</li>
+<li><strong>PR #201352</strong> Takk @davelutztx, @xena68 og @obviyus.</li>
+<li><strong>PR #200682</strong> Takk @obviyus.</li>
+<li><strong>PR #201626</strong> Takk @obviyus.</li>
+<li><strong>PR #134400</strong> Forfattet av @steipete. Takk @scotthuang.</li>
+<li><strong>PR #135315</strong> Forfattet av @steipete.</li>
+<li><strong>PR #197091</strong> Relatert #197065. Takk @Jo2234 og @obviyus.</li>
+<li><strong>PR #191700</strong> Relatert #191678. Takk @chelsealong, @obviyus og @geekforlife.</li>
+<li><strong>PR #196659</strong> Relatert #196658. Takk @martins-oss og @obviyus.</li>
+<li><strong>PR #194276</strong> Relatert #194261. Takk @wr-web, @obviyus og @slatem.</li>
+<li><strong>PR #161777</strong> Relatert #139443. Takk @ArthurNie, @obviyus og @Simon2256928.</li>
+<li><strong>PR #200846</strong> Relatert #200646. Takk @obviyus og @alexph-dev.</li>
+<li><strong>PR #183803</strong> Forfattet av @steipete. Takk @ensignwesley.</li>
+<li><strong>PR #195004</strong> Takk @saariuslystoned og @VACInc.</li>
+<li><strong>PR #201415</strong> Relatert #162189. Takk @obviyus og @mattreyes0824.</li>
+<li><strong>PR #201102</strong> Takk @freeqaz.</li>
+<li><strong>PR #200766</strong> Takk @fuller-stack-dev.</li>
+<li><strong>PR #201306</strong> Forfattet av @steipete.</li>
+<li><strong>PR #197588</strong> Relatert #197532. Takk @sukhdeepjohar og @aatreya.</li>
+<li><strong>PR #200864</strong> Takk @RomneyDa.</li>
+<li><strong>PR #186942</strong> Relatert #186842. Takk @wr-web, @obviyus og @bluet.</li>
+<li><strong>PR #119783</strong> Relatert #119591. Takk @metaforismo, @Patrick-Erichsen og @wenyonglim.</li>
+<li><strong>PR #200835</strong> Takk @freeqaz.</li>
+<li><strong>PR #201491</strong> Takk @freeqaz.</li>
+<li><strong>PR #201667</strong> Takk @freeqaz.</li>
+<li><strong>PR #200226</strong> Relatert #199633. Takk @etzelm, @VACInc og @mulderp82.</li>
+<li><strong>PR #201638</strong> Takk @obviyus.</li>
+<li><strong>PR #126542</strong> Forfattet av @steipete.</li>
+<li><strong>PR #107735</strong> Relatert #102206. Takk @joshawant og @solavrc.</li>
+<li><strong>PR #139037</strong> Takk @hartmark og @obviyus.</li>
+<li><strong>PR #120056</strong> Relatert #116731. Takk @NarahariRaghava og @warren2008-2020-spes.</li>
+<li><strong>PR #152165</strong> Takk @pash-openai.</li>
+<li><strong>PR #186652</strong> Forfattet av @steipete.</li>
+<li><strong>PR #151042</strong> Takk @pash-openai.</li>
+<li><strong>PR #200983</strong></li>
+<li><strong>PR #192165</strong> Takk @TheRealUnknownSoldier og @VACInc.</li>
+<li><strong>PR #201474</strong> Takk @vincentkoc.</li>
+<li><strong>PR #201254</strong> Takk @VACInc.</li>
+<li><strong>PR #201493</strong> Relatert #201480. Takk @daniel-lxs.</li>
+<li><strong>PR #199299</strong> Takk @etzelm og @VACInc.</li>
+<li><strong>PR #200878</strong> Takk @whoisaldo.</li>
+<li><strong>PR #200966</strong> Forfattet av @steipete.</li>
+<li><strong>PR #200329</strong> Relatert #200323, #200325. Takk @daniel-lxs.</li>
+<li><strong>PR #201692</strong> Takk @LolPanda2004 og @obviyus.</li>
+<li><strong>PR #200905</strong> Takk @etzelm.</li>
+<li><strong>PR #201569</strong> Forfattet av @steipete.</li>
+<li><strong>PR #195679</strong> Relatert #195649. Takk @ElNeMeR70, @obviyus og @609NFT.</li>
+<li><strong>PR #201523</strong> Takk @VACInc.</li>
+<li><strong>PR #199377</strong> Relatert #165731. Takk @etzelm, @VACInc og @geekforlife.</li>
+<li><strong>PR #201106</strong> Takk @vincentkoc.</li>
+<li><strong>PR #199887</strong> Relatert #199875. Takk @daniel-lxs.</li>
+<li><strong>PR #201683</strong> Takk @freeqaz.</li>
+<li><strong>PR #201584</strong> Takk @jalehman.</li>
+<li><strong>PR #200262</strong> Takk @PollyBot13 og @sallyom.</li>
+<li><strong>PR #196367</strong> Relatert #196312. Takk @indra622, @obviyus og @judeKim.</li>
+<li><strong>PR #201698</strong> Takk @obviyus.</li>
+<li><strong>PR #201533</strong> Forfattet av @steipete.</li>
+<li><strong>PR #200857</strong> Takk @sallyom.</li>
+<li><strong>PR #200940</strong> Takk @etzelm.</li>
+<li><strong>PR #200853</strong> Takk @jjjhenriksen.</li>
+<li><strong>PR #201207</strong> Takk @vyctorbrzezowski.</li>
+<li><strong>PR #198729</strong> Forfattet av @steipete.</li>
+<li><strong>PR #201333</strong> Forfattet av @steipete.</li>
+<li><strong>PR #201518</strong> Takk @vincentkoc.</li>
+<li><strong>PR #201037</strong> Forfattet av @steipete.</li>
+<li><strong>PR #201477</strong> Forfattet av @steipete.</li>
+<li><strong>PR #200989</strong> Forfattet av @steipete.</li>
+<li><strong>PR #201363</strong> Forfattet av @steipete.</li>
+<li><strong>PR #199530</strong> Forfattet av @steipete. Takk @obviyus.</li>
+<li><strong>PR #201356</strong> Takk @VACInc.</li>
+<li><strong>PR #201271</strong> Relatert #194451. Takk @VACInc og @alexph-dev.</li>
+<li><strong>PR #201008</strong> Takk @vincentkoc.</li>
+<li><strong>PR #201159</strong> Takk @obviyus.</li>
+<li><strong>PR #200655</strong> Relatert #199731. Takk @vincentkoc og @JxnLexn.</li>
+<li><strong>PR #200669</strong> Forfattet av @steipete.</li>
+<li><strong>PR #200925</strong> Forfattet av @steipete.</li>
+<li><strong>PR #200873</strong> Forfattet av @steipete.</li>
+<li><strong>PR #200967</strong> Forfattet av @steipete.</li>
+<li><strong>PR #201563</strong> Forfattet av @steipete.</li>
+<li><strong>PR #200998</strong> Takk @VACInc.</li>
+<li><strong>PR #200743</strong> Forfattet av @steipete.</li>
+<li><strong>PR #200924</strong> Forfattet av @steipete.</li>
+<li><strong>PR #201544</strong> Forfattet av @steipete.</li>
+<li><strong>PR #200714</strong> Takk @obviyus og @fuller-stack-dev.</li>
+<li><strong>PR #196797</strong> Takk @PollyBot13.</li>
+<li><strong>PR #200235</strong> Takk @daniel-lxs.</li>
+<li><strong>PR #201185</strong> Takk @RomneyDa.</li>
+<li><strong>PR #201265</strong> Takk @RomneyDa.</li>
+<li><strong>PR #201181</strong> Takk @RomneyDa.</li>
+<li><strong>PR #201168</strong> Takk @RomneyDa.</li>
+<li><strong>PR #201769</strong> Takk @RomneyDa.</li>
+<li><strong>PR #201205</strong> Takk @RomneyDa.</li>
+<li><strong>PR #190329</strong> Takk @vincentkoc og @RomneyDa.</li>
+<li><strong>PR #201343</strong> Takk @RomneyDa.</li>
+<li><strong>PR #201840</strong> Takk @RomneyDa.</li>
+<li><strong>PR #201505</strong> Takk @jjjhenriksen.</li>
+</ul>
+<h3>Frigivelsesbekreftelse</h3>
+<ul>
+<li>npm-pakke: https://www.npmjs.com/package/openclaw/v/2026.11.7</li>
+<li>register tarball: https://registry.npmjs.org/openclaw/-/openclaw-2026.11.7.tgz</li>
+<li>integritet: <code>sha512-6x49d02jEj8jjQAEkSZpyX8BCNnJLLCV3IHUTxQuN+OEJepo7RODk8JHURivefy+WZMqzvsyp+p8DlZUQnub6w==</code></li>
+<li>utgivelse SHA: <code>e31bbf056de321127988ec5c1a36ff1b59297de0</code></li>
+<li>fullstendig utgivelses CI-rapport: https://github.com/openclaw/releases/blob/main/evidence/2026.11.7/release-evidence.md</li>
+<li>utgivelsespublisering: https://github.com/openclaw/openclaw/actions/runs/45085670158</li>
+<li>npm preflight: https://github.com/openclaw/openclaw/actions/runs/45071714438</li>
+<li>full utgivelsesvalidering: https://github.com/openclaw/openclaw/actions/runs/45082144820</li>
+<li>plugin npm publisere: https://github.com/openclaw/openclaw/actions/runs/45086975960</li>
+<li>ClawHub-registeroppdatering: uavhengig publisering; se sammendraget for utgivelsespublisering for status.</li>
+<li>OpenClaw npm-publisering: https://github.com/openclaw/openclaw/actions/runs/45089562852</li>
+<li>npm Telegram beta E2E: følger ikke med
+– Android APK: hoppet over – Android-utgivelser er uavhengige av Gateway-utgivelser.</li>
+</ul>
+<hr />
+<blockquote>
+<p><strong>Kilde</strong> <a href="https://github.com/openclaw/openclaw">openclaw/openclaw</a> · <code>v2026.11.7</code> · 2026-11-23 · <a href="https://github.com/openclaw/openclaw/releases/tag/v2026.11.7">oppstrømsutgivelse</a>
+<em>Speilet ordrett for indeksering. Alle rettigheter tilhører oppstrømsprosjektet.</em></p>
+</blockquote></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release note-er kommer fra oppstrømsprosjektet og holdes i sin helhet nedenfor. Oppgraderingsdommen, diagrammet og analysen på denne siden er skrevet av STAGS. Opphavsretten forblir hos oppstrømsforfatterne. </p> <nav class="pager" aria-label="Release navigation"> <span></span> <a href="/releases/openclaw/2026.11.6"> <span class="k">Tidligere →</span> <span class="t">v2026.11.6</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/openclaw/openclaw/releases/tag/v2026.11.7" target="_blank" rel="noopener"> <span>Original på GitHub</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/openclaw/openclaw" target="_blank" rel="noopener"> <span>openclaw/openclaw</span> <span class="d">↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">På denne siden</summary> <nav> <a href="#" class>2026.11.7</a><a href="#" class="lv3">Høydepunkter</a><a href="#" class="lv3">Endringer</a><a href="#" class="lv3">Rettelser</a><a href="#" class="lv3">Fullfør bidragsposten</a><a href="#" class="lv3">Frigivelsesbekreftelse</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">Versjonshistorikk</summary> <ul class="rail-list"> <li> <a href="/releases/openclaw/2026.11.7" aria-current="true"> <span class="v">v2026.11.7</span> <span class="d">26-11-23</span> </a> </li><li> <a href="/releases/openclaw/2026.11.6"> <span class="v">v2026.11.6</span> <span class="d">26-11-19</span> </a> </li><li> <a href="/releases/openclaw/2026.10.33"> <span class="v">v2026.10.33</span> <span class="d">26-11-18</span> </a> </li><li> <a href="/releases/openclaw/2026.11.5"> <span class="v">v2026.11.5</span> <span class="d">26-11-17</span> </a> </li><li> <a href="/releases/openclaw/2026.11.4"> <span class="v">v2026.11.4</span> <span class="d">26-11-16</span> </a> </li><li> <a href="/releases/openclaw/2026.9.37"> <span class="v">v2026.9.37</span> <span class="d">26-11-10</span> </a> </li><li> <a href="/releases/openclaw/2026.11.3"> <span class="v">v2026.11.3</span> <span class="d">26-11-10</span> </a> </li><li> <a href="/releases/openclaw/2026.11.2"> <span class="v">v2026.11.2</span> <span class="d">26-11-08</span> </a> </li> </ul> <a href="/no/releases/openclaw" class="mono rail-all"> Vis alle 20 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/no/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Åpen kildekode utgivelsesinformasjon, publisert daglig.</p> </div> <div class="footer-col"> <h3>Spor</h3> <ul> <li><a href="/no/releases">Utgivelser</a></li> <li><a href="/no/projects">Prosjekter</a></li> <li><a href="/no/releases.xml">RSS-feed</a></li> </ul> </div> <div class="footer-col"> <h3>Arkiv</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">Kinesisk arkiv</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">Tekniske merknader</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>Meta</h3> <ul> <li><a href="/privacy">Personvernerklæring</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release notes tilhører deres oppstrømsprosjekter.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Søk etter utgivelser"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Søk etter utgivelser, prosjekter, versjoner..." autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

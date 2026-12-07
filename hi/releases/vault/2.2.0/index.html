@@ -1,0 +1,695 @@
+<!DOCTYPE html><html lang="hi" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>vault v2.2.0 — STAGS NextStack</title><meta name="description" content="containers: Remove cap_ipc_lock capability on vault at build time to allow running Vault in common container runtimes. Vault in containers will no longer be able to call mlock() to lock memory."><meta name="keywords" content="ओपन सोर्स release notes, रिलीज ट्रैकर, changelog एग्रीगेटर, ब्रेकिंग चेंजेस, डेप्रिकेशन ट्रैकर, काफ्का रिलीज, Spring Boot रिलीज, Kubernetes रिलीज"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/hi/releases/vault/2.2.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/hi/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="vault v2.2.0 — STAGS NextStack"><meta property="og:description" content="containers: Remove cap_ipc_lock capability on vault at build time to allow running Vault in common container runtimes. Vault in containers will no longer be able to call mlock() to lock memory."><meta property="og:url" content="https://www.stags.cn/hi/releases/vault/2.2.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="hi"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"hi","description":"STAGS बुनियादी ढांचे और AI परियोजनाओं से release note को अनुक्रमित करता है - परिवर्तन, बहिष्करण और माइग्रेशन को तोड़कर - एक अंग्रेजी-प्रथम फ़ीड में।","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/hi/releases/vault/2.2.0/#article","headline":"vault v2.2.0 release notes","datePublished":"2026-10-15","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/hashicorp/vault"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">सामग्री पर जाएं</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/hi/" class="brand" aria-label="STAGS NextStack — ओपन-सोर्स रिलीज़ इंटेलिजेंस"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/hi/releases">विज्ञप्ति</a><a href="/hi/projects">परियोजनाओं</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/hi/releases" class="navmenu-item">विज्ञप्ति</a><a href="/hi/projects" class="navmenu-item">परियोजनाओं</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="खोज विज्ञप्ति"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Search</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="भाषा"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">HI</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="भाषा"> <p class="langmenu-head">भाषा</p> <a class="langmenu-item" href="/releases/vault/2.2.0/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/vault/vault_v2.2.0" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/vault/2.2.0/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/vault/2.2.0/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/vault/2.2.0/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/vault/2.2.0/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/vault/2.2.0/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/vault/2.2.0/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/vault/2.2.0/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/vault/2.2.0/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/vault/2.2.0/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/vault/2.2.0/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/vault/2.2.0/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/vault/2.2.0/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/vault/2.2.0/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/vault/2.2.0/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/vault/2.2.0/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/vault/2.2.0/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/vault/2.2.0/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/vault/2.2.0/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/vault/2.2.0/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/vault/2.2.0/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/vault/2.2.0/" hreflang="hi" lang="hi" aria-current="true" data-on="true"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/vault/2.2.0/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/vault/2.2.0/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/vault/2.2.0/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/vault/2.2.0/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/vault/2.2.0/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/vault/2.2.0/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/vault/2.2.0/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/vault/2.2.0/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/vault/2.2.0/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/vault/2.2.0/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/vault/2.2.0/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/vault/2.2.0/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/hi/">घर</a> <span class="sep">/</span> <a href="/hi/releases">विज्ञप्ति</a> <span class="sep">/</span> <a href="/hi/releases/vault">vault</a> </nav> <h1 class="detail-title"> <span class="p">vault</span> v2.2.0 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">संपादकीय</span>  <span class="sep" aria-hidden="true"></span> <span>16011 शब्द · 73 मिनट पढ़ा</span>  <span class="by-mode mode-mirror">शब्दशः दर्पण</span> </div> <div class="detail-meta"> <span class="chip chip--minor">नाबालिग</span> <span><span class="k">प्रकाशित</span>Oct 15, 2026</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/hashicorp/vault" target="_blank" rel="noopener"> <span class="k">स्रोत</span>hashicorp/vault </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/vault/2.2.0/"> अंग्रेजी मूल </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/hi/releases/vault/2.2.0/">लिंक की प्रतिलिपि करें</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">यह पृष्ठ मशीनी अनुवादित है। अंग्रेज़ी मूल पाठ ही प्रामाणिक है।</p>      <section data-strength="weak" class="prose analysis-body"><h1>वॉल्ट v2.2.0</h1>
+<h3>15 अक्टूबर 2026</h3>
+<p>महत्वपूर्ण परिवर्तन:</p>
+<ul>
+<li>कंटेनर: सामान्य कंटेनर रनटाइम में वॉल्ट चलाने की अनुमति देने के लिए निर्माण समय पर <code>vault</code> पर <code>cap_ipc_lock</code> क्षमता हटा दें। कंटेनर में वॉल्ट अब मेमोरी को लॉक करने के लिए <code>mlock()</code> को कॉल नहीं कर पाएगा। ऑपरेटरों को वॉल्ट के कॉन्फ़िगरेशन में <code>disable_mlock = true</code> सेट करना चाहिए। रनटाइम ऑपरेटरों को डेटा सुरक्षा की गारंटी के लिए स्वैपिंग को अक्षम करने की सलाह दी जाती है।</li>
+<li>कंटेनर: निम्नलिखित पैकेज यूबीआई आधारित कंटेनर छवियों से हटा दिए गए हैं: जीएनयूपीजी, ओपनएसएल, प्रॉप्स।</li>
+<li>कंटेनर: निर्माण के समय वॉल्ट पर कैप_आईपीसी_लॉक क्षमता सेट करें। वॉल्ट कंटेनर चलाते समय कंटेनर रनटाइम को <code>IPC_LOCK</code> क्षमताओं को जोड़ने की आवश्यकता होगी।</li>
+<li>भौतिक/postgresql: ब्रेकिंग चेंज - PostgreSQL स्टोरेज बैकएंड प्रमाणीकरण अब प्रबंधित पहचान पर Azure वर्कलोड पहचान को प्राथमिकता देता है। <code>go-pgmultiauth</code> को v1.1.0 पर अपडेट करें। यदि वर्कलोड पहचान कॉन्फ़िगर की गई है तो मौजूदा प्रबंधित पहचान-आधारित PostgreSQL कॉन्फ़िगरेशन काम करना बंद कर सकता है।  प्रभावित उपयोगकर्ताओं को PostgreSQL प्रमाणीकरण को वर्कलोड पहचान में स्थानांतरित करना होगा।</li>
+<li>pki: डिफ़ॉल्ट <code>sign-verbatim</code> निर्देशिका नीति के साथ ACME को अंतिम रूप देना अब CSR को अस्वीकार कर देता है जिसमें URI SAN, ईमेल SAN या अन्य SAN शामिल हैं। ACME चुनौतियाँ केवल DNS नाम और IP पते सत्यापित करती हैं; उन SAN प्रकारों को कभी भी मान्य नहीं किया जाता है और उन्हें जारी प्रमाणपत्रों में प्रदर्शित नहीं होना चाहिए। जिन ऑपरेटरों को पिछले व्यवहार की आवश्यकता होती है, वे <code>default_directory_policy = &quot;sign-verbatim-unsafe&quot;</code> को <code>config/acme</code> में सेट कर सकते हैं, यह स्वीकार करते हुए कि परिणामी प्रमाणपत्रों में असत्यापित पहचान दावे हो सकते हैं।</li>
+<li>sdk/helpers/docker: docker हेल्पर्स को github.com/docker/docker से github.com/moby/moby पर माइग्रेट करें। यह आवश्यक था क्योंकि github.com/docker/docker का अब रखरखाव नहीं किया जाता है। GHSA-x744-4wpc-v9h2 और GHSA-pxq6-2prw-chj9 का समाधान करता है।
+सुरक्षा:</li>
+<li>CVE-2026-1229 को हल करने के लिए <code>cloudflare/circl</code> को v1.6.3 में अपग्रेड करें</li>
+<li>GO-2026-4503 को हल करने के लिए <code>filippo.io/edwards25519</code> को v1.1.1 में अपग्रेड करें</li>
+<li>एसीएल: विशेषाधिकार-वृद्धि भेद्यता को ठीक करें जहां <code>policies</code> अनुरोध फ़ील्ड पर <code>denied_parameters</code> बाधा को मिश्रित-केस नीति नाम (उदाहरण के लिए &quot;सुपर-एडमिन&quot; के बजाय &quot;सुपर-एडमिन&quot;) सबमिट करके बाईपास किया जा सकता है। वॉल्ट अब <code>allowed_parameters</code>/<code>denied_parameters</code> बाधाओं का मूल्यांकन करने से पहले <code>policies</code> पैरामीटर को लोअरकेस में सामान्य करता है।</li>
+<li>api/auth/gcp: CVE-2026-39883 को ठीक करने के लिए go.opentelemetry.io/otel/sdk को अपडेट करें।</li>
+<li>api/auth: सुरक्षा भेद्यता CVE-2026-34986 और GHSA-78h2-9frx-2jm8 को ठीक करने के लिए github.com/go-jose/go-jose को अपडेट करें।</li>
+<li>api: GO-2026-4918 को हल करने के लिए golang.org/x/net को अपडेट करें</li>
+<li>auth/aws: उस समस्या को ठीक करें जहां उपयोगकर्ता AWS client की गलत कैशिंग के कारण वॉल्ट में प्रमाणीकरण को बायपास करने में सक्षम हो सकता है</li>
+<li>प्रमाणीकरण/प्रमाणपत्र: सुनिश्चित करें कि नवीनीकृत किया जा रहा प्रमाणपत्र सत्र से जुड़े प्रमाणपत्र से मेल खाता है।</li>
+<li>प्रमाणीकरण/त्रिज्या: उपयोगकर्ता नाम टकराव को रोकने और केस-असंवेदनशील उपयोगकर्ता हैंडलिंग को सक्षम करने के लिए केस_इनसेंसिटिव_नाम टॉगल जोड़ा गया।</li>
+<li>कोर (उद्यम): एसीएल पैरामीटर प्रतिबंधों में नीति-नाम कैनोनिकलाइज़ेशन बाईपास को रोकें।</li>
+<li>कोर/एसीएल: लिस्ट एसीएल बाईपास को ठीक करें जहां एक अनुगामी-स्लैश अनुरोध अधिक विशिष्ट इनकार नियम को छोड़ सकता है।</li>
+<li>कोर/पहचान: प्रस्तुत पहचान टेम्पलेट्स में वाइल्डकार्ड को अस्वीकार करें।</li>
+<li>कोर/प्लगइन: <code>sys/raw</code> के माध्यम से लिखे गए राफ्ट स्नैपशॉट से पुनर्स्थापित प्लगइन कैटलॉग प्रविष्टियों को ठीक करें, या <code>plugin_directory</code> के बाहर बाइनरी चलाने में सक्षम होने के कारण दोहराया गया।</li>
+<li>कोर/नीति: पथ-नेविगेशन सेगमेंट (<code>.</code> या <code>..</code>) वाले विकृत विरासत नीति संदर्भों को अनदेखा करने के लिए अनुरोध-समय एसीएल निर्माण को सख्त करें ताकि ट्रैवर्सल-शैली के नाम कभी भी हल न हों या लागू न हों।</li>
+<li>कोर: जब इस हेडर को प्लगइन बैकएंड पर अग्रेषित किया जाता है तो प्राधिकरण हेडर से किसी भी वॉल्ट टोकन को सही ढंग से हटा दें। हेडर केवल तभी अग्रेषित किया जाएगा जब पासथ्रू अनुरोध हेडर की सूची में &quot;प्राधिकरण&quot; स्पष्ट रूप से शामिल किया गया हो।</li>
+<li>कोर: सटीक-अस्वीकार ACL नीतियों का एक बायपास तय किया गया है जहां केस-वेरिएंट AppRole, AWS, Azure, GCP, Kubernetes, SCEP, या TPM भूमिका नाम, GitHub टीम या उपयोगकर्ता नीति मैपिंग कुंजी, प्रमाणपत्र या CRL नाम, ACL/RGP/EGP नीति नाम, या उपयोगकर्तापास उपयोगकर्ता नाम अस्वीकार से बच सकते हैं और उसी संरक्षित संसाधन के बैकएंड द्वारा हल किए जा सकते हैं। ओक्टा समूह के नाम, उनके डिफ़ॉल्ट केस-असंवेदनशील कॉन्फ़िगरेशन में छोड़े गए माउंट पर LDAP और RADIUS नाम, और एंटरप्राइज SCIM client नाम (<code>identity/scim/client/&lt;name&gt;</code>, जहां एक केस-वेरिएंट लेखन मौजूदा client को ओवरराइट करता है) इस फिक्स द्वारा कवर नहीं किए जाते हैं और उसी बाईपास के अधीन रहते हैं; उन माउंट और पथों पर सटीक इनकार के साथ वाइल्डकार्ड अनुमति के संयोजन से बचें।</li>
+<li>कोर: github.com/jackc/pgx/v3 और github.com/jackc/pgx/v4 पर हमारी निर्भरता को हटाकर GHSA-j88v-2chj-qfwx को हल करें।</li>
+<li>कोर: github.com/jackc/pgx/v5 पर अपग्रेड करके GO-2026-4518 और GHSA-jqcq-xjh3-6g23 को हल करें</li>
+<li>कोर: सुरक्षा भेद्यता v0.1.1 को ठीक करने के लिए github.com/Azure/go-ntlmssp को अपडेट करें।</li>
+<li>कोर: सुरक्षा भेद्यता GHSA-wf45-q9ch-q8gh को ठीक करने के लिए github.com/apache/thrift को अपडेट करें</li>
+<li>कोर: सुरक्षा भेद्यता ghsa-8wv5-x4w7-5gww को ठीक करने के लिए github.com/apache/thrift को v0.24.0 पर अपडेट करें।</li>
+<li>कोर: सुरक्षा भेद्यता GHSA-xmrv-pmrh-hhx2 को ठीक करने के लिए github.com/aws/aws-sdk-go-v2/ को अपडेट करें।</li>
+<li>कोर: सुरक्षा भेद्यता CVE-2026-34986 और GHSA-78h2-9frx-2jm8 को ठीक करने के लिए github.com/go-jose/go-jose को अपडेट करें।</li>
+<li>कोर: सुरक्षा भेद्यता GHSA-92mm-2pjq-r785 को ठीक करने के लिए github.com/hashicorp/go-getter को अपडेट करें।</li>
+<li>कोर: सुरक्षा भेद्यता GHSA-j88v-2chj-qfwx को ठीक करने के लिए github.com/jackc/pgx/v5 को अपडेट करें।</li>
+<li>कोर: सुरक्षा भेद्यता GO-2026-6107 को ठीक करने के लिए go.etcd.io/etcd/client/pkg/v3 को v3.7.1 पर अपडेट करें।</li>
+<li>कोर: CVE-2026-39883 को ठीक करने के लिए go.opentelemetry.io/otel/sdk को अपडेट करें।</li>
+<li>कोर: सुरक्षा कमजोरियों GO-2026-6354 और GO-2026-6355 को ठीक करने के लिए golang.org/x/crypto को v0.56.0 पर अपडेट करें।</li>
+<li>कोर: GO-2026-4918 को हल करने के लिए golang.org/x/net को अपडेट करें&quot;</li>
+<li>कोर: सुरक्षा भेद्यता GHSA-2v4p-qf9q-27wj को ठीक करने के लिए google.golang.org/grpc को v1.83.2 पर अपडेट करें।</li>
+<li>कोर: सुरक्षा भेद्यता GO-2026-5052 को ठीक करने के लिए सॉफ़्टवेयर.sslmate.com/src/go-pkcs12 को v0.7.2 पर अपडेट करें।</li>
+<li>कोर: निरंतर-समय पुनर्प्राप्ति टोकन तुलना का उपयोग करें।</li>
+<li>कोर: <code>path</code> और <code>file_path</code> दोनों को मान्य करें, <code>sys/audit/{path}</code> के अनुरोधों के लिए खाली नहीं हो सकता</li>
+<li>कोर: यूआरएल-एन्कोडेड पथों को अस्वीकार करें जो कैनोनिकल पथ निर्दिष्ट नहीं करते हैं।</li>
+<li>http: प्रमाणीकरण टोकन हेडर (<code>X-Vault-Token</code> और <code>Authorization: Bearer</code>) के आकार को सीमित करने के लिए कॉन्फ़िगर करने योग्य <code>max_token_header_size</code> श्रोता विकल्प (डिफ़ॉल्ट 8 KB) जोड़ें, जिससे ओवरसाइज़्ड हेडर सामग्री के माध्यम से सेवा से इनकार करने के संभावित हमले को रोका जा सके। stdlib-स्तर <code>MaxHeaderBytes</code> बैकस्टॉप भी अब HTTP सर्वर पर सेट है। सीमा को अक्षम करने के लिए <code>max_token_header_size = -1</code> सेट करें।</li>
+<li>पहचान/स्किम (उद्यम): <code>identity/entity/merge</code> एंडपॉइंट अब उन अनुरोधों को अस्वीकार कर देता है जिनमें कोई एससीआईएम-प्रबंधित इकाई शामिल है, जो विशेषाधिकार प्राप्त ऑपरेटरों को एससीआईएम सीमाओं के पार उपनाम, समूह सदस्यता या नीतियों को स्थानांतरित करने के लिए एससीआईएम स्वामित्व रेलिंग को बायपास करने से रोकता है।</li>
+<li>पहचान: इकाई बैच-डिलीट एंडपॉइंट (पहचान/इकाई/बैच-डिलीट) को अन्य नामस्थान से संबंधित इकाइयों के अंतर्निहित भंडारण को हटाने से रोकें।</li>
+<li>पहचान: इकाई नाम अपडेट अब किसी भिन्न इकाई पर अपडेट को पुनः लक्षित करने से रोकने के लिए बेमेल आईडी या बाहरी_आईडी चयनकर्ताओं को अस्वीकार कर देते हैं।</li>
+<li>sdk: github.com/jackc/pgx/v3 और github.com/jackc/pgx/v4 पर हमारी निर्भरता को हटाकर GHSA-j88v-2chj-qfwx का समाधान करें।</li>
+<li>sdk: github.com/jackc/pgx/v5 पर अपग्रेड करके GO-2026-4518 और GHSA-jqcq-xjh3-6g23 का समाधान करें</li>
+<li>sdk: सुरक्षा भेद्यता v0.1.1 को ठीक करने के लिए github.com/Azure/go-ntlmssp को अपडेट करें।</li>
+<li>sdk: सुरक्षा भेद्यता CVE-2026-34986 और GHSA-78h2-9frx-2jm8 को ठीक करने के लिए github.com/go-jose/go-jose को अपडेट करें।</li>
+<li>sdk: सुरक्षा भेद्यता GHSA-j88v-2chj-qfwx को ठीक करने के लिए github.com/jackc/pgx/v5 को अपडेट करें।</li>
+<li>sdk: GO-2026-4918 को हल करने के लिए golang.org/x/net को अपडेट करें&quot;</li>
+<li>रहस्य/स्पिफ़ (उद्यम): सुनिश्चित करें कि टेम्पलेट मान ठीक से बच गए हैं।</li>
+<li>परिवर्तन (उद्यम): उपयुक्त डीबी विशिष्ट उद्धरण और escaping जोड़ें।</li>
+<li>यूआई: डोमप्यूरिफाई को 3.4.0 में अपग्रेड करें</li>
+<li>यूआई: यूआई बिल्ड के लिए स्कार्फ एनालिटिक्स अक्षम करें।</li>
+<li>वॉल्ट/sdk: CVE-2026-1229 को हल करने के लिए <code>cloudflare/circl</code> को v1.6.3 में अपग्रेड करें</li>
+<li>वॉल्ट/sdk: GO-2026-4394 को हल करने के लिए <code>go.opentelemetry.io/otel/sdk</code> को v1.40.0 में अपग्रेड करें
+परिवर्तन:</li>
+<li>लाइसेंस: client लाइसेंसिंग मॉडल में एजेंटिक IAM शर्तें जोड़ें और वॉल्ट प्लेटफ़ॉर्म लाइसेंसिंग मॉडल के लिए शर्तें अपडेट करें।</li>
+<li>api: <code>sys/seal-status</code> प्रतिक्रिया से <code>hcp_link_status</code> और <code>hcp_link_resource_ID</code> फ़ील्ड हटा दिए गए।</li>
+<li>ऑडिट: <code>supplemental_audit_data</code> नामक एक नई शीर्ष-स्तरीय कुंजी अब अनुरोध और प्रतिक्रिया डेटा संरचनाओं के भीतर &quot;प्रतिक्रिया&quot; प्रकार की ऑडिट प्रविष्टियों में दिखाई दे सकती है। इन नए फ़ील्ड में डेटा हो सकता है जो अनुरोध/प्रतिक्रिया डेटा का और वर्णन करता है और मुख्य रूप से ऑडिटिंग में सहायता के लिए गैर-JSON आधारित अनुरोधों और प्रतिक्रियाओं के लिए उपयोग किया जाता है। यदि वांछित हो तो फ़ील्ड मानों के HMAC को हटाने के लिए <code>audit-non-hmac-request-keys</code> और <code>audit-non-hmac-response-keys</code> <code>supplemental_audit_data</code> के भीतर कुंजियों पर लागू होते हैं।</li>
+<li>ऑथ/एलीक्लाउड: प्लगइन को <a href="https://github.com/hashicorp/vault-plugin-auth-alicloud/releases/tag/v0.24.0">v0.24.0</a> पर अपडेट करें</li>
+<li>प्रमाणीकरण/नीला: प्लगइन को <a href="https://github.com/hashicorp/vault-plugin-auth-azure/releases/tag/v0.25.1">v0.25.1</a> पर अपडेट करें</li>
+<li>प्रमाणीकरण/सीएफ: प्लगइन को <a href="https://github.com/hashicorp/vault-plugin-auth-cf/releases/tag/v0.24.0">v0.24.0</a> पर अपडेट करें</li>
+<li>ऑथ/जीसीपी: प्लगइन को <a href="https://github.com/hashicorp/vault-plugin-auth-gcp/releases/tag/v0.24.1">v0.24.1</a> पर अपडेट करें</li>
+<li>auth/jwt: प्लगइन को <a href="https://github.com/hashicorp/vault-plugin-auth-jwt/releases/tag/v0.27.1">v0.27.1</a> पर अपडेट करें</li>
+<li>ऑथ/केर्बरोस: प्लगइन को <a href="https://github.com/hashicorp/vault-plugin-auth-kerberos/releases/tag/v0.18.0">v0.18.0</a> पर अपडेट करें</li>
+<li>auth/kubernetes: प्लगइन को <a href="https://github.com/hashicorp/vault-plugin-auth-kubernetes/releases/tag/v0.25.0">v0.25.0</a> पर अपडेट करें</li>
+<li>प्रमाणीकरण/ओसीआई: प्लगइन को <a href="https://github.com/hashicorp/vault-plugin-auth-oci/releases/tag/v0.22.0">v0.22.0</a> पर अपडेट करें</li>
+<li>प्रमाणीकरण/saml: प्लगइन को <a href="https://github.com/hashicorp/vault-plugin-auth-saml/releases/tag/v0.9.0">v0.9.0</a> पर अपडेट करें</li>
+<li>प्रमाणीकरण/टोकन: <code>auth/token/revoke-self</code> और <code>auth/token/revoke-accessor</code> के माध्यम से JWT निरस्तीकरण अब समर्थित नहीं है। <code>auth/token/revoke</code> और <code>auth/token/revoke-orphan</code> को अब OAuth JWT को रद्द करने और आंतरिक संग्रहीत JWT आईडी फॉर्म को अस्वीकार करने के लिए पूर्ण JWT की आवश्यकता है। गैर-जेडब्ल्यूटी वॉल्ट टोकन व्यवहार अपरिवर्तित है।</li>
+<li>cli: <code>vault operator diagnose</code> अब HCP लिंक कनेक्टिविटी जांच नहीं चलाता है, और <code>vault status</code> अब HCP लिंक स्थिति नहीं दिखाता है।</li>
+<li>cli/स्थिति: <code>vault status</code> अब सील स्थिति की क्वेरी करते समय रूट नेमस्पेस को बाध्य नहीं करता है। अब यह अन्य CLI कमांड के अनुरूप, <code>VAULT_NAMESPACE</code> या <code>-namespace</code> ध्वज के माध्यम से सेट किए गए नेमस्पेस का सम्मान करता है।</li>
+<li>कोर/एसीएल: अनुगामी स्लैश के साथ LIST अनुरोध अब अधिक विशिष्ट अस्वीकार नीतियों का सही ढंग से सम्मान करते हैं। पहले, <code>path &quot;kv/*&quot; { deny }</code> पर एक इनकार को <code>LIST kv/private/</code> के लिए बायपास किया जा सकता था यदि एक व्यापक अनुमति <code>path &quot;kv/*&quot;</code> भी मौजूद थी। पिछले (गलत) व्यवहार पर निर्भर नीतियों को अब अस्वीकार किया जा सकता है।</li>
+<li>कोर/प्रबंधित-कुंजियाँ (एंटरप्राइज़): API एंडपॉइंट की प्रतिक्रिया अब sys/managed-keys/:type/:name प्राप्त करें
+पूर्णांक मानों की सरणी के बजाय मुख्य उपयोगों के लिए स्ट्रिंग मानों की एक सरणी लौटाता है। प्रयुक्त स्ट्रिंग्स हैं 'एन्क्रिप्ट' (1), 'डिक्रिप्ट' (2), 'साइन' (3), 'वेरीफाई' (4), 'रैप' (5), 'अनरैप' (6), 'जेनरेट_रैंडम' (7), और 'मैक' (8)।</li>
+<li>कोर/ओथ-रिसोर्स-सर्वर (एंटरप्राइज़): <code>sys/config/oauth-resource-server/:name</code> के लिए लेखन प्रतिक्रिया अब खाली बॉडी वाले HTTP 204 के बजाय पूर्ण प्रोफ़ाइल ऑब्जेक्ट के साथ HTTP 200 लौटाती है। सत्यापन चेतावनियाँ प्रोफ़ाइल डेटा के स्थान पर नहीं बल्कि उसके साथ लौटाई जाती हैं।</li>
+<li>कोर/प्लगइन: प्लगइन कैटलॉग प्रविष्टियों को अब केवल पंजीकरण के समय ही नहीं, बल्कि जब भी उपयोग किया जाता है तो उन्हें <code>plugin_directory</code> के विरुद्ध जांचा जाता है। एक प्रविष्टि जिसका कमांड निर्देशिका के बाहर, एक सिम्लिंक के माध्यम से, हल करता है, <code>plugin command is outside of configured plugin directory</code> के साथ अस्वीकार कर दिया जाता है, और इसका उपयोग करने वाले माउंट को अपना डेटा रखते समय स्टार्टअप पर छोड़ दिया जाता है। ऐसे प्लगइन्स को <code>plugin_directory</code> के अंदर उनकी बाइनरी के साथ फिर से पंजीकृत किया जाना चाहिए।</li>
+<li>कोर/पॉलिसी: वॉल्ट अब खंड-जागरूक जांच के साथ पॉलिसी नामों को मान्य करता है। खाली नाम और <code>.</code> या <code>..</code> पथ खंड वाले नाम नई नीति लिखने और असाइनमेंट के लिए अस्वीकार कर दिए जाते हैं, जबकि <code>/</code> और <code>\</code> वाले नाम समर्थित रहते हैं। अनुरोध-समय एसीएल निर्माण के दौरान, विरासत ट्रैवर्सल-शैली नीति संदर्भ लागू नहीं किए जाते हैं (अमान्य और अनसुलझा माना जाता है), जो प्रभावी टोकन अनुमतियों को कम कर सकता है। अपग्रेड करने से पहले ऑपरेटरों को प्रभावित नीतियों का ऑडिट और नाम बदलना चाहिए।</li>
+<li>कोर/बेड़ा: समवर्ती पुनः प्रयास-ज्वाइन श्रमिकों को 20 तक सीमित करें। जब 20 प्रगति पर हों तो किसी भी अन्य पुनः प्रयास-ज्वाइन प्रयास के परिणामस्वरूप एक त्रुटि (<code>too many concurrent raft retry joins in progress</code>) होगी।</li>
+<li>कोर: एक विशिष्ट AppRole, AWS, Azure, GCP, Kubernetes, SCEP, या TPM भूमिका, GitHub टीम या उपयोगकर्ता नीति मैपिंग कुंजी, प्रमाणपत्र या CRL नाम, ACL/RGP/EGP नीति नाम, या उपयोगकर्तापास उपयोगकर्ता नाम को लक्षित करने वाले ACL और सेंटिनल EGP नियम पथ अब लोअरकेस संसाधन नाम के विरुद्ध मेल खाते हैं, क्योंकि ये बैकएंड उन नामों को केस-असंवेदनशील रूप से हल करते हैं। मिश्रित-केस संसाधन नाम (उदाहरण के लिए <code>auth/approle/role/MyRole</code>) के साथ लिखा गया नियम अब उस संसाधन के अनुरोधों से मेल नहीं खाता है और इसे लोअरकेस नाम (<code>auth/approle/role/myrole</code>) का उपयोग करके फिर से लिखा जाना चाहिए। लोअरकेस फॉर्म वह भी है जिसे सेंटिनल आरजीपी और ईजीपी नीतियां <code>request.path</code> के रूप में देखती हैं, इसलिए मिश्रित-केस पथ (उदाहरण के लिए <code>request.path is &quot;auth/approle/role/MyRole&quot;</code>) के विरुद्ध उस मान की तुलना करने वाले नीति नियमों को भी अद्यतन किया जाना चाहिए। बाहरी प्रमाणीकरण और गुप्त प्लगइन्स इस सामान्यीकरण से प्रभावित नहीं होते हैं और अपने मूल आवरण के साथ अनुरोध प्राप्त करना जारी रखते हैं। मिश्रित-केस संसाधन नामों का उपयोग करने वाले मौजूदा इनकार नियम अपग्रेड के बाद खुले नहीं रहेंगे (सभी को अनुमति दें) जब तक कि लोअरकेस नामों के साथ दोबारा नहीं लिखा जाएगा।</li>
+<li>कोर: बम्प गो संस्करण 1.27.1 तक।</li>
+<li>कोर: <code>sys/auth/&lt;path&gt;/tune</code> से मेल खाते <code>sys/mounts/auth/&lt;path&gt;/tune</code> के लिए sudo क्षमता की आवश्यकता है।</li>
+<li>कोर: वॉल्ट अब उन पथों को अस्वीकार कर देता है जो विहित नहीं हैं, जैसे डबल स्लैश वाले पथ (<code>path//to/resource</code>)</li>
+<li>कोर: वॉल्ट अब इन अनुरोधों को अस्वीकार करने के बजाय, गैर-विहित पथों (<code>/./</code>, <code>/../</code>, या <code>//</code> युक्त) को एक साफ पथ पर पुनर्निर्देशित करेगा।</li>
+<li>कोर: बम्प github.com/hashicorp/cap से v0.12.0</li>
+<li>कोर: एचसीएल कॉन्फ़िगरेशन फ़ाइलों और नीति परिभाषाओं में डुप्लिकेट विशेषताओं के लिए समर्थन हटा दें। डुप्लिकेट विशेषताओं के साथ एचसीएल को पार्स करना अब हमेशा विफल रहता है, और VAULT_ALLOW_PENDING_REMOVAL_DUPLICATE_HCL_ATTRIBUTES पर्यावरण चर जो पहले विरासत व्यवहार को पुनर्स्थापित करता था उसे हटा दिया गया है।</li>
+<li>कोर: द्वितीयक डीआर अनुरोधों को अब प्राथमिक पर उत्पन्न रूट टोकन का उपयोग करके प्रमाणित किया जा सकता है।</li>
+<li>कोर: sys/जनरेट-रूट और sys/रेप्लिकेशन/dr/सेकेंडरी/जेनरेट-ऑपरेशन-टोकन एंडपॉइंट अब डिफ़ॉल्ट रूप से प्रमाणित हैं, पुराने अप्रमाणित व्यवहार को क्रमशः &quot;जेनरेट-रूट&quot; या &quot;जेनरेट-ऑपरेशन-टोकन&quot; मान शामिल करने के लिए नई HCL कॉन्फिग कुंजी Enable_uauthenticated_access सेट करके सक्षम किया गया है।</li>
+<li>कोर: sys/rekey समापन बिंदु अब डिफ़ॉल्ट रूप से प्रमाणित हो गए हैं, पुराने अप्रमाणित व्यवहार को &quot;rekey&quot; मान को शामिल करने के लिए नई HCL कॉन्फ़िगरेशन कुंजी Enable_uauthenticated_access सेट करके सक्षम किया गया है।</li>
+<li>कोर: एचसीपी लिंक के लिए समर्थन हटा दिया गया, जो स्व-प्रबंधित वॉल्ट क्लस्टर को हाशीकॉर्प क्लाउड प्लेटफ़ॉर्म (एचसीपी) से जोड़ता था। वॉल्ट अब HCP लिंक कनेक्शन प्रारंभ नहीं करता है, और सर्वर कॉन्फ़िगरेशन में <code>cloud</code> श्लोक का अब कोई प्रभाव नहीं पड़ेगा और वह पहचाना नहीं जाएगा।</li>
+<li>डेटाबेस/काउचबेस: प्लगइन को <a href="https://github.com/hashicorp/vault-plugin-database-couchbase/releases/tag/v0.17.0">v0.17.0</a> पर अपडेट करें</li>
+<li>डेटाबेस/elasticsearch: प्लगइन को <a href="https://github.com/hashicorp/vault-plugin-database-elasticsearch/releases/tag/v0.21.0">v0.21.0</a> पर अपडेट करें</li>
+<li>डेटाबेस/मोंगोडबैटलास: प्लगइन को <a href="https://github.com/hashicorp/vault-plugin-database-mongodbatlas/releases/tag/v0.18.0">v0.18.0</a> पर अपडेट करें</li>
+<li>डेटाबेस/redis-elasticache: प्लगइन को <a href="https://github.com/hashicorp/vault-plugin-database-redis-elasticache/releases/tag/v0.9.1">v0.9.1</a> पर अपडेट करें</li>
+<li>डेटाबेस/redis: प्लगइन को <a href="https://github.com/hashicorp/vault-plugin-database-redis/releases/tag/v0.9.0">v0.9.0</a> पर अपडेट करें</li>
+<li>डेटाबेस/स्नोफ्लेक: प्लगइन को <a href="https://github.com/hashicorp/vault-plugin-database-snowflake/releases/tag/v0.17.0">v0.17.0</a> पर अपडेट करें</li>
+<li>http: टोकन हेडर आकार सत्यापन विफल होने पर 400 के बजाय 431 स्थिति कोड लौटाएँ।</li>
+<li>पहचान/स्किम (उद्यम): SCIM client को समूहों को अपनाने की अनुमति देने या प्रतिबंधित करने के लिए &quot;allow_group_adoption&quot; टॉगल जोड़ा गया।</li>
+<li>पहचान/स्किम (एंटरप्राइज़): केस-डुप्लिकेट पहचान संसाधनों के लिए एक चेक जोड़ा गया, जिसका पता चलने पर एक त्रुटि संदेश के साथ एससीआईएम ऑपरेशन विफल हो जाएगा। पहचान हटाने के लिए, कृपया <code>force-identity-deduplication</code> सक्रियण ध्वज का उपयोग करें।</li>
+<li>पहचान/स्किम (उद्यम): SCIM clients को लोड करने पर अब डुप्लिकेट cliZents नामों का परीक्षण किया जाएगा और उन्हें हटा दिया जाएगा। SCIM clients अब उचित रूप से केस असंवेदनशील हैं।</li>
+<li>पहचान/स्किम: एससीआईएम सक्रियण ध्वज हटाएं; SCIM v2 समापन बिंदु अब पूर्व सक्रियण के बिना हमेशा उपलब्ध हैं</li>
+<li>पहचान: पहचान इकाई मर्ज API एंडपॉइंट (<code>identity/entity/merge</code>) को लागू करने के लिए <code>sudo</code> क्षमता की आवश्यकता है।</li>
+<li>लाइसेंस उपयोग रिपोर्टिंग (उद्यम): <code>vault operator utilization</code> द्वारा उत्पन्न मैन्युअल रिपोर्टिंग बंडलों का प्रारूप बदल गया है। उल्लेखनीय रूप से उनमें <code>snapshots</code> के बजाय <code>snapshot_records</code> की एक सरणी होती है। प्रत्येक रिकॉर्ड में <code>decoded_snapshot</code> फ़ील्ड में मानव-पठनीय डेटा होता है जो पहले <code>snapshots</code> सरणी में था।</li>
+<li>एमएफए/डुओ: नए डुओ प्रमाणपत्र प्राधिकारियों को शामिल करने के लिए डुओ_api_golang client को 0.2.0 में अपग्रेड करें</li>
+<li>OAuth-संसाधन-सर्वर: OAuth संसाधन सर्वर प्रोफ़ाइल निर्माण के बाद जारीकर्ता_आईडी को परिवर्तित होने से रोकें। जारीकर्ता_आईडी बदलने के लिए ऑपरेटरों को प्रोफ़ाइल हटानी होगी और फिर से बनानी होगी।</li>
+<li>OAuth-संसाधन-सर्वर: OAuth संसाधन सर्वर प्रोफ़ाइल निर्माण के बाद अद्वितीय_आईडी_दावे को उत्परिवर्तित होने से रोकें। यूनिक_आईडी_क्लेम को बदलने के लिए ऑपरेटरों को प्रोफाइल को हटाना और दोबारा बनाना होगा।</li>
+<li>OAuth-संसाधन-सर्वर: OAuth संसाधन सर्वर सुविधा को अब <code>sys/activation-flags/oauth-resource-server/activate</code> एंडपॉइंट के माध्यम से सक्रियण की आवश्यकता नहीं है।</li>
+<li>OAuth-संसाधन-सर्वर: टोकन के विशिष्ट पहचानकर्ता और अभिनेता के लिए कस्टम दावा विकल्प शामिल करने के लिए OAuth संसाधन सर्वर कॉन्फ़िगरेशन को अपडेट करें।</li>
+<li>पैकेजिंग: कंटेनर छवियां अब संपीड़ित ओसीआई छवि लेआउट का उपयोग करके निर्यात की जाती हैं।</li>
+<li>पैकेजिंग: यूबीआई कंटेनर छवियां अब यूबीआई 10 न्यूनतम छवि पर बनाई गई हैं।</li>
+<li>रहस्य/विज्ञापन: प्लगइन को <a href="https://github.com/hashicorp/vault-plugin-secrets-ad/releases/tag/v0.23.0">v0.23.0</a> पर अपडेट करें</li>
+<li>रहस्य/एलीक्लाउड: प्लगइन को <a href="https://github.com/hashicorp/vault-plugin-secrets-alicloud/releases/tag/v0.23.0">v0.23.0</a> पर अपडेट करें</li>
+<li>रहस्य/नीला: स्थिर भूमिकाओं को शामिल करने के लिए नीला एंटरप्राइज़ रहस्य प्लगइन को अपडेट करें।</li>
+<li>रहस्य/नीला: प्लगइन को <a href="https://github.com/hashicorp/vault-plugin-secrets-azure/releases/tag/v0.28.3+ent">v0.28.3+ent</a> पर अपडेट करें</li>
+<li>रहस्य/जीसीपी: प्लगइन को <a href="https://github.com/hashicorp/vault-plugin-secrets-gcp/releases/tag/v0.25.0">v0.25.0</a> पर अपडेट करें</li>
+<li>रहस्य/gcpkms: प्लगइन को <a href="https://github.com/hashicorp/vault-plugin-secrets-gcpkms/releases/tag/v0.25.0">v0.25.0</a> पर अपडेट करें</li>
+<li>रहस्य/कुंजीएमजीएमटी: प्लगइन को <a href="https://github.com/hashicorp/vault-plugin-secrets-keymgmt/releases/tag/v0.20.1+ent">v0.20.1+ent</a> पर अपडेट करें</li>
+<li>रहस्य/kmip: प्लगइन को v0.20.0 पर अपडेट करें</li>
+<li>रहस्य/kubernetes: प्लगइन को <a href="https://github.com/hashicorp/vault-plugin-secrets-kubernetes/releases/tag/v0.14.0">v0.14.0</a> में अपडेट करें</li>
+<li>रहस्य/केवी: प्लगइन को <a href="https://github.com/hashicorp/vault-plugin-secrets-kv/releases/tag/v0.27.0">v0.27.0</a> पर अपडेट करें</li>
+<li>रहस्य/एलडीएपी (उद्यम): स्थिर भूमिकाओं को प्लगइन-प्रबंधित कतार से वॉल्ट एंटरप्राइज रोटेशन मैनेजर सिस्टम में स्थानांतरित कर दिया जाएगा। स्थैतिक भूमिका माइग्रेशन प्रगति की जाँच और प्रबंधन एक नए स्थैतिक-माइग्रेशन समापन बिंदु के माध्यम से किया जा सकता है। इस प्रक्रिया पर अधिक विवरण के लिए <a href="https://developer.hashicorp.com/vault/docs/secrets/ldap#static-role-migration-to-rotation-manager">एलडीएपी दस्तावेज़</a> देखें।</li>
+<li>रहस्य/मोंगोडबैटलस: प्लगइन को <a href="https://github.com/hashicorp/vault-plugin-secrets-mongodbatlas/releases/tag/v0.18.0">v0.18.0</a> पर अपडेट करें</li>
+<li>रहस्य/ओपनल्डैप: प्लगइन को <a href="https://github.com/hashicorp/vault-plugin-secrets-openldap/releases/tag/v0.19.3+ent">v0.19.3+ent</a> पर अपडेट करें</li>
+<li>रहस्य/पीकी: साइन-वर्बैटिम एंडपॉइंट अब सीएसआर में बुनियादी बाधाओं के विस्तार को नजरअंदाज नहीं करते हैं, यदि isCA=गलत है तो जेनरेट किए गए प्रमाणपत्रों में उनका उपयोग करते हैं या यदि CA=सत्य है तो त्रुटि लौटाते हैं</li>
+<li>रहस्य/एसएसएच: आरएसए कुंजी आकार अब सीवीई-2026-39829 को संबोधित करते हुए 8192 बिट्स के अधिकतम आकार तक सीमित हैं।</li>
+<li>रहस्य/टेराफॉर्म: प्लगइन को <a href="https://github.com/hashicorp/vault-plugin-secrets-terraform/releases/tag/v0.15.0">v0.15.0</a> पर अपडेट करें</li>
+<li>सिक्योर-प्लगइन-api: v0.2.0 पर अपडेट करें</li>
+<li>भंडारण: एयरोस्पाइक client लाइब्रेरी को v8 में अपग्रेड करें।</li>
+<li>यूआई/सीक्रेट्स: सीक्रेट्स इंजन यूआरएल पथ का नाम बदलकर '/सीक्रेट्स' से '/सीक्रेट्स-इंजन' कर दिया गया है।</li>
+<li>यूआई: एचसीपी लिंक के बहिष्करण के बाद एचसीपी लिंक स्थिति संकेतक को हटा दें।</li>
+<li>यूआई: सूची दृश्य से रहस्य इंजनों को थोक में हटाने की क्षमता निकालें।
+विशेषताएं:</li>
+<li><strong>ट्रांसफ़ॉर्म FF1 सपोर्ट (एंटरप्राइज़)</strong>: NIST अनुमोदित FF1 फॉर्मेट प्रिजर्विंग एन्क्रिप्शन (FPE) एल्गोरिदम के लिए समर्थन जोड़ें, और ट्रांज़िशनिंग में सहायता के लिए एक नया रीरैप ऑपरेशन जोड़ें
+FF3-1 से FF1 तक.</li>
+<li><strong>पीकेआई एक्सटर्नल सीए (एंटरप्राइज)</strong>: एक नया प्लगइन जो एसीएमई प्रोटोकॉल के माध्यम से सार्वजनिक सीए प्रदाताओं से पीकेआई प्रमाणपत्र प्राप्त करने की क्षमता प्रदान करता है।</li>
+<li><strong>एआई एजेंट समर्थन (बीटा/एंटरप्राइज़)</strong>: प्रथम श्रेणी एआई एजेंटों के लिए बीटा समर्थन जोड़ता है। एजेंटों को पंजीकृत करने के लिए एक एजेंट रजिस्ट्री जोड़ता है, और पंजीकृत एजेंट संस्थाओं के लिए OAuth संसाधन सर्वर के रूप में वॉल्ट का उपयोग करने के लिए समर्थन जोड़ता है। कॉन्फ़िगर होने पर, OAuth 2.0 JWTs को वॉल्ट टोकन की आवश्यकता के बिना सीधे वॉल्ट के अनुरोधों को अधिकृत करने के लिए उपयोग करने की अनुमति देता है।</li>
+<li><strong>एआई एजेंट सपोर्ट (एंटरप्राइज़)</strong>: प्रथम श्रेणी एआई एजेंटों के लिए वॉल्ट का समर्थन अब आम तौर पर उपलब्ध है। एजेंटों को पंजीकृत करने के लिए एक एजेंट रजिस्ट्री जोड़ता है, और पंजीकृत एजेंट संस्थाओं के लिए OAuth संसाधन सर्वर के रूप में वॉल्ट का उपयोग करने के लिए समर्थन जोड़ता है। कॉन्फ़िगर होने पर, वॉल्ट टोकन की आवश्यकता के बिना, वॉल्ट के अनुरोधों को सीधे अधिकृत करने के लिए OAuth 2.0 JWTs का उपयोग करने की अनुमति देता है।</li>
+<li><strong>एजेंट रजिस्ट्री यूआई (एंटरप्राइज़)</strong>: एजेंट रजिस्ट्री पेज के साथ प्राथमिक नेविगेशन में एक नया एजेंट सुरक्षा अनुभाग जोड़ता है जहां ऑपरेटर पंजीकृत एआई एजेंटों, उनके संबंधित वॉल्ट इकाइयों और उपनामों, निर्दिष्ट नीतियों और परिचालन स्थिति को देख, खोज और प्रबंधित कर सकते हैं।</li>
+<li>** PKI बाहरी CA के लिए स्वचालित DNS-01 चुनौती पूर्ति**: स्वचालित DNS-01 चुनौती पूर्ति के लिए निम्नलिखित DNS प्रदाताओं के साथ एकीकृत करें: AWS रूट53, Azure DNS, Google क्लाउड DNS, और BIND और अन्य RFC2136-अनुपालक सर्वर।</li>
+<li><strong>स्वचालित टीएलएस प्रमाणपत्र पुनः लोड करना</strong>: टीसीपी श्रोता एक नया <code>tls_reload_interval</code> विकल्प स्वीकार करते हैं। सेट होने पर, वॉल्ट समय-समय पर परिवर्तनों के लिए <code>tls_cert_file</code> और <code>tls_key_file</code> की जांच करता है और प्रमाणपत्र को स्वचालित रूप से पुनः लोड करता है, इसलिए घुमाए गए प्रमाणपत्र नोड को पुनरारंभ किए बिना या SIGHUP भेजे बिना उठाए जाते हैं।</li>
+<li><strong>बिलिंग मेट्रिक्स डैशबोर्ड</strong>: मीट्रिक डेटा प्रदर्शित करने के लिए उत्तरदायी लेआउट के साथ एक नया बिलिंग डैशबोर्ड बनाएं।</li>
+<li><strong>डार्क मोड (बीटा)</strong>: वॉल्ट यूआई में डार्क मोड सपोर्ट जोड़ा गया। उपयोगकर्ता अब उपयोगकर्ता प्राथमिकताओं में उपस्थिति अनुभाग से प्रकाश, अंधेरे या सिस्टम-पसंदीदा थीम के बीच चयन कर सकते हैं।</li>
+<li><strong>स्वास्थ्य जांच प्रबंधक</strong>: वॉल्ट एंटरप्राइज प्लगइन्स के स्वास्थ्य को प्रबंधित और मॉनिटर करने के लिए एक समर्पित प्रणाली जोड़ता है। यह ऑपरेटरों और प्लेटफ़ॉर्म इंजीनियरों को बाहरी सिस्टम के विरुद्ध कनेक्टिविटी और प्रमाणीकरण को सत्यापित करने के लिए एक स्पष्ट तंत्र प्रदान करता है।</li>
+<li><strong>आईबीएम पीएओ लाइसेंस एकीकरण</strong>: आईबीएम पीएओ लाइसेंस समर्थन जोड़ा गया, जो आईबीएम पीएओ लाइसेंस कुंजी के साथ वॉल्ट एंटरप्राइज के उपयोग की अनुमति देता है। आईबीएम लाइसेंस का उपयोग करने के लिए वॉल्ट कॉन्फ़िगरेशन में एक नया कॉन्फ़िगरेशन श्लोक <code>license_entitlement</code> आवश्यक है। अधिक विवरण के लिए, <a href="https://developer.hashicorp.com/vault/docs/license#ibm-pao-license-keys">लाइसेंस दस्तावेज़</a> देखें।</li>
+<li><strong>KMIP अपना स्वयं का CA लाएँ</strong>: client सत्यापन के लिए एकाधिक CA को प्रबंधित करने के लिए नया API जोड़ें और बाहरी CA को आयात करना संभव बनाएं।</li>
+<li><strong>एलडीएपी सीक्रेट्स इंजन एंटरप्राइज प्लगइन</strong>: नया एलडीएपी सीक्रेट्स इंजन एंटरप्राइज प्लगइन जोड़ें। यह एंटरप्राइज़ संस्करण स्व-प्रबंधित स्थैतिक भूमिकाओं के लिए समर्थन और स्वचालित स्थैतिक भूमिका रोटेशन के लिए रोटेशन प्रबंधक समर्थन जोड़ता है। नए प्लगइन कॉन्फ़िगरेशन को &quot;स्वयं प्रबंधित&quot; के रूप में सेट किया जा सकता है, एक बाइंडपास फ़ील्ड की आवश्यकता को छोड़ दिया जा सकता है और स्थिर भूमिकाओं को अपने क्रेडेंशियल को घुमाने के लिए अपने स्वयं के पासवर्ड का उपयोग करने की अनुमति दी जा सकती है। स्वचालित स्थैतिक भूमिका क्रेडेंशियल रोटेशन वॉल्ट एंटरप्राइज़ के माध्यम से सुव्यवस्थित अनुसूचित रोटेशन और पुनः प्रयास नीतियों का समर्थन करता है।</li>
+<li><strong>एलडीएपी सीक्रेट इंजन रोटेट ऑन रीड (एंटरप्राइज)</strong>: एलडीएपी सीक्रेट इंजन में स्थिर भूमिकाओं के लिए रोटेट-ऑन-रीड समर्थन जोड़ें, एक कॉन्फ़िगर करने योग्य कूलडाउन अवधि और प्रति-रोल ओवरराइड के साथ, रीड पर तत्काल क्रेडेंशियल रोटेशन ट्रिगर करें।</li>
+<li><strong>लॉगिन एमएफए टीओटीपी स्व-नामांकन (उद्यम)</strong>: उपयोगकर्ताओं के लिए लॉगिन एमएफए टीओटीपी क्रेडेंशियल के निर्माण को सरल बनाएं, जिससे उन्हें लॉगिन के दौरान उत्पन्न क्यूआर कोड (टीओटीपी रहस्य) का उपयोग करके एमएफए टीओटीपी को स्वयं-नामांकित करने की अनुमति मिल सके। नई कार्यक्षमता TOTP लॉगिन एमएफए विधि कॉन्फ़िगरेशन स्क्रीन पर और API में <code>enable_self_enrollment</code> पैरामीटर के माध्यम से कॉन्फ़िगर करने योग्य है।</li>
+<li><strong>पीकेआई में एमएल-डीएसए समर्थन</strong>: पीकेआई रहस्य इंजन में एमएल-डीएसए कुंजियों के साथ पोस्ट-क्वांटम हस्ताक्षर के लिए समर्थन जोड़ें।</li>
+<li><strong>नेमस्पेस (एंटरप्राइज़)</strong>: एक विशिष्ट नेमस्पेस सबट्री तक HTTP पहुंच को प्रतिबंधित करने के लिए श्रोता कॉन्फ़िगरेशन में <code>operator_namespace_path</code> जोड़ें, जिससे प्रति-श्रोता नेमस्पेस अलगाव सक्षम हो सके।</li>
+<li><strong>PKI BYOK CA कुंजी माइग्रेशन (उद्यम)</strong>: एक नया sudo-संरक्षित <code>POST /pki/keys/:uuid/export</code> एंडपॉइंट RSA-OAEP-SHA256, ECDH-ES, या ML-KEM का उपयोग करके कॉलर द्वारा प्रदत्त सार्वजनिक कुंजी के साथ CA निजी कुंजी को लपेटता है। गंतव्य वॉल्ट उदाहरण <code>wrapped_key</code> और <code>export_key_hmac</code> का उपयोग करके <code>POST /pki/keys/import</code> के माध्यम से ब्लॉब आयात कर सकता है। निर्यात की घटनाओं को सीए कुंजी के एसपीकेआई फिंगरप्रिंट पर अंकित छेड़छाड़-स्पष्ट ऑडिट रिकॉर्ड के रूप में दर्ज किया जाता है, जो डिलीट-एंड-रीइम्पोर्ट चक्र से बचता है और जारीकर्ता पर चेतावनी के रूप में सामने आता है।</li>
+<li><strong>पीकेआई पीकेसीएस#12 और जेकेएस समर्थन</strong>: प्रासंगिक पीकेआई एंडपॉइंट पर पीकेसीएस#12 (पीएफएक्स) और जावा कीटूल (जेकेएस) प्रमाणपत्र बंडलों के लिए समर्थन जोड़ता है। बंडलों को बेस64-एन्कोडेड, पासवर्ड-सुरक्षित फ़ाइलों के रूप में लौटाया जाता है।</li>
+<li><strong>पीकेआई सुरक्षित कुंजी निर्यात (एंटरप्राइज)</strong>: पीकेआई माउंट के बीच सुरक्षित सीए निजी कुंजी माइग्रेशन का समर्थन करने के लिए निर्यात कुंजी प्रबंधन सीआरयूडी एंडपॉइंट (सूची/लिखें/पढ़ें/हटाएं /पीकी/निर्यात) जोड़ें।</li>
+<li><strong>प्लगइन्स (एंटरप्राइज़)</strong>: डेटाबेस इंजन बनाते और अपडेट करते समय पिन किए गए संस्करण को ओवरराइड करने की अनुमति दें</li>
+<li><strong>प्लगइन्स (एंटरप्राइज़)</strong>: ऑथ और सीक्रेट्स बैकएंड को सक्षम और ट्यून करते समय पिन किए गए संस्करण को ओवरराइड करने की अनुमति दें</li>
+<li><strong>रोटेशन नीतियां</strong>: रोटेशन नीतियों में स्वचालित रोटेशन पैरामीटर के लिए समर्थन जोड़ें</li>
+<li><strong>SCIM 2.0 आइडेंटिटी प्रोविजनिंग बीटा (बीटा/एंटरप्राइज)</strong>: SCIM 2.0 सर्वर के रूप में कार्य करने के लिए वॉल्ट के लिए बीटा समर्थन जोड़ता है, जिससे वॉल्ट इकाइयों, उपनामों और समूहों के बाहरी प्रबंधन की अनुमति मिलती है।</li>
+<li><strong>SCIM टोकन समर्थन (एंटरप्राइज़)</strong>: प्रति-client सक्रिय टोकन सीमा और अधिकतम TTL सीमा के साथ <code>token_type=scim</code> के माध्यम से SCIM टोकन के लिए समर्थन जोड़ें।</li>
+<li><strong>ट्रांजिट इंजन (एंटरप्राइज़) में हाइब्रिड साइन/सत्यापन के लिए एसएलएच-डीएसए समर्थन</strong>: हाइब्रिड साइन/सत्यापित संचालन के लिए पीक्यूसी घटक के रूप में एसएलएच-डीएसए के लिए समर्थन जोड़ें। यह ECDSA (p-256, P-384, P-521) और Ed25519 दोनों के साथ संगत है।</li>
+<li><strong>सीक्रेट सिंक यूआई</strong>: एडब्ल्यूएस, एज़्योर और जीसीपी सिंक गंतव्यों के लिए यूआई में वर्कलोड आइडेंटिटी फेडरेशन (डब्ल्यूआईएफ) समर्थन जोड़ा गया</li>
+<li><strong>सीक्रेट सिंक यूआई</strong>: डेटाबेस स्थिर भूमिकाओं को सिंक करने के लिए समर्थन जोड़ता है</li>
+<li><strong>सीक्रेट सिंक यूआई</strong>: एडब्ल्यूएस केएमएस कुंजी आईडी और क्षेत्रीय केएमएस कुंजी समर्थन लागू करता है</li>
+<li><strong>सीक्रेट सिंक यूआई</strong>: जीसीपी प्रतिकृति क्षेत्र और एन्क्रिप्शन समर्थन लागू करता है</li>
+<li><strong>सीक्रेट इंजन यूआई कैटलॉग में सुधार</strong>: किसी इंजन को सक्षम करते समय सीक्रेट इंजन कैटलॉग का पुन: डिज़ाइन किया गया दृश्य, अधिक इंजन डिस्क्रिप्टर जोड़ना और उपयोग के लिए आदर्श इंजन के लिए कैटलॉग खोजने की क्षमता।</li>
+<li><strong>टेलीमेट्री सहमति बैनर</strong>: एक सहमति बैनर जोड़ें जो उपयोगकर्ताओं को वॉल्ट को बेहतर बनाने में मदद करने के लिए गुमनाम उपयोग डेटा संग्रह को स्वीकार करने या हटाने की अनुमति देता है।</li>
+<li><strong>पब्लिकपीकेआईसीए के लिए टेम्प्लेट एकीकरण</strong>: पीकेआई बाहरी सीए प्रमाणपत्र जारी या नवीनीकृत होने पर वॉल्ट एजेंट टेम्प्लेट अब स्वचालित रूप से पुन: प्रस्तुत किए जाते हैं।</li>
+<li><strong>टेराफॉर्म कोड जेनरेटर</strong>: वॉल्ट API पेलोड से एचसीएल उत्पन्न करने के लिए एक नए पुन: प्रयोज्य मैपिंग इंजन द्वारा संचालित, एसीएल पॉलिसी सतहों (शो, फ्लाईआउट और फॉर्म) में टीएफवीपी कोड स्निपेट जोड़ता है।</li>
+<li><strong>ट्रांजिट क्रिप्टो चपलता</strong>: ग्राहकों को ट्रांजिट इंजन में क्रिप्टोग्राफ़िक प्रिमिटिव को बदलने की अनुमति देता है। यह नए समापन बिंदु <code>/transit/keys/:name/algorithm</code> और <code>/transit/keys/:name/import_version</code> जोड़ता है।</li>
+<li><strong>यूआई एसीएल नीतियां परिचय</strong>: ऑनबोर्डिंग परिचय जो उपयोगकर्ताओं को सुविधा संदर्भ प्रदान करता है।</li>
+<li><strong>यूआई प्रमाणीकरण विधियों का परिचय</strong>: ऑनबोर्डिंग परिचय जो उपयोगकर्ताओं को सुविधा संदर्भ प्रदान करता है।</li>
+<li><strong>यूआई नेमस्पेस विज़ार्ड (एंटरप्राइज़)</strong>: ऑनबोर्डिंग विज़ार्ड जो उपयोगकर्ताओं को उनके इच्छित उपयोग के आधार पर सलाह प्रदान करता है और नेमस्पेस निर्माण के माध्यम से उनका मार्गदर्शन करता है।</li>
+<li><strong>यूआई पॉलिसी जेनरेटर (एंटरप्राइज)</strong>: प्रत्येक पृष्ठ के लिए प्रासंगिक API अनुरोधों के साथ पहले से तैयार केवी वी2 और पीकेआई सीक्रेट इंजनों में पॉलिसी जेनरेटर फ्लाईआउट जोड़ता है।</li>
+<li><strong>यूआई सीक्रेट इंजन परिचय</strong>: ऑनबोर्डिंग परिचय जो उपयोगकर्ताओं को सुविधा संदर्भ प्रदान करता है।</li>
+<li><strong>यूआई टीएलएस प्रमाणपत्र लॉगिन</strong>: टीएलएस प्रमाणपत्र (प्रमाणपत्र) प्रमाणीकरण के लिए यूआई लॉगिन समर्थन जोड़ें।</li>
+<li><strong>यूआई: हाशी-निर्मित बाहरी प्लगइन समर्थन</strong>: बाहरी बायनेरिज़ के रूप में चलाने पर हाशी-निर्मित प्लगइन्स को पहचानें और समर्थन करें</li>
+<li><strong>यूआई: हाशी-निर्मित बाहरी प्लगइन समर्थन</strong>: जीयूआई के माध्यम से बाहरी प्लगइन संस्करण अपडेट का समर्थन करें।</li>
+<li><strong>यूआई: वर्जन वाले बाहरी प्लगइन्स को माउंट करें</strong>: सीक्रेट इंजन को सक्षम करते समय पहले से पंजीकृत, बाहरी प्लगइन्स को माउंट करने और एक संस्करण निर्दिष्ट करने की क्षमता जोड़ता है।</li>
+<li><strong>यूआई: पीकेआई बाहरी सीए</strong>: एसीएमई ऑर्डर (भूमिका के अनुसार सक्रिय ऑर्डर, ऑर्डर आईडी या प्रमाणपत्र द्वारा लुकअप), एसीएमई खाता, डीएनएस प्रदाता और भूमिका कॉन्फ़िगरेशन का निरीक्षण करने और कैश्ड प्रमाणपत्र पुनर्प्राप्त करने के लिए दृश्य जोड़ता है।</li>
+<li><strong>उपयोगकर्ता प्राथमिकता सेटिंग</strong>: खाता मेनू से पहुंच योग्य एक उपयोगकर्ता प्राथमिकता पृष्ठ (<code>/vault/&lt;cluster&gt;/user-preferences</code>) जोड़ा गया। टेलीमेट्री सहमति टॉगल के साथ एक डेटा और गोपनीयता अनुभाग शामिल है जो लोकलस्टोरेज में प्रति-ब्राउज़र पर बना रहता है।</li>
+<li><strong>वॉल्ट एजेंट: एसीएमई प्रोटोकॉल समर्थन</strong>: सार्वजनिक सीए एसीएमई वर्कफ़्लो को मूल रूप से समर्थन देने के लिए समर्थन जोड़ें</li>
+<li><strong>वॉल्ट Client (एंटरप्राइज़)</strong>: <code>vault-client</code> का परिचय दें, एक छोटा बाइनरी जिसमें वॉल्ट एजेंट, वॉल्ट प्रॉक्सी और वॉल्ट सर्वर के साथ इंटरैक्ट करने के लिए CLI कमांड शामिल हैं, लेकिन सर्वर ही नहीं। यह ज़िप बंडलों और अल्पाइन कंटेनर छवियों के रूप में उपलब्ध है।</li>
+<li><strong>oauth-resource-server</strong>: सक्रिय OAuth टोकन अस्वीकृत सूची प्रविष्टियों की निगरानी के लिए <code>oauth_denylist.entries.gauge</code> मीट्रिक जोड़ा गया।</li>
+<li><strong>सीक्रेट-सिंक (एंटरप्राइज़)</strong>: एक सिंक स्रोत के रूप में डेटाबेस सीक्रेट्स इंजन के लिए समर्थन जोड़ा गया, जिससे स्थिर-भूमिका क्रेडेंशियल्स को बाहरी गंतव्यों के साथ सिंक करने की अनुमति मिलती है।</li>
+<li>OAuth-संसाधन-सर्वर: प्राधिकरण_विवरण प्रकारों को प्रकाशित करने और /.well-known/oauth-protected-resource के माध्यम से प्राधिकरण सर्वर द्वारा स्वचालित खोज को सक्षम करने के लिए OAuth संरक्षित संसाधन मेटाडेटा एंडपॉइंट (RFC 9728) जोड़ा गया</li>
+<li>सीक्रेट्स-सिंक: सीक्रेट्स सिंक फ्लो के लिए कार्यान्वित वर्कलोड आइडेंटिटी फेडरेशन समर्थन।</li>
+<li>रहस्य: YAML प्रारूप में रहस्य देखने की क्षमता जोड़ी गई
+सुधार:</li>
+<li><strong>सीक्रेट इंजन यूआई सुधार</strong>: अद्यतन कॉन्फ़िगरेशन दृश्य और सभी संगत सीक्रेट इंजनों में कॉन्फ़िगरेशन के लिए ट्यून समर्थन जोड़ा गया।</li>
+<li><strong>साइडबार यूआई सुधार</strong>: शीर्ष नेवबार जोड़ें, साइडबार नेविगेशन संरचना अपडेट करें और पेज हेडर अपडेट करें।</li>
+<li>सुरक्षा भेद्यता CVE-2025-63811 को ठीक करने के लिए github.com/dvsekhvalnov/jose2go को अपडेट करें।</li>
+<li>गतिविधि (उद्यम): <code>sys/internal/counters/activity/cumulative</code> पर एक संचयी नामस्थान client गिनती API जोड़ें। प्रतिक्रिया में प्रत्येक नामस्थान के लिए यह उसकी अपनी client गणनाओं और उसके सभी चाइल्ड नामस्थानों का योग लौटाता है।</li>
+<li>एजेंट-रजिस्ट्री (उद्यम): एजेंट पंजीकरण में एक <code>local</code> ध्वज जोड़ें। जब <code>local=true</code>, पंजीकरण को अन्य प्रदर्शन प्रतिकृति क्लस्टर में दोहराया नहीं जाता है और वर्तमान क्लस्टर में स्थानीय रखा जाता है।</li>
+<li>एजेंट-रजिस्ट्री (उद्यम): उस प्रतिबंध को हटा दिया गया जो सीलिंग पॉलिसियों में 'अस्वीकार' के उपयोग की अनुमति नहीं देता था, जिसके परिणामस्वरूप अनुरोध त्रुटियाँ होती थीं।</li>
+<li>एजेंट/पीकीएक्सटर्नलका: पीकीएक्सटर्नलका पैकेज में परमाणु बूलियन संचालन के लिए go.uber.org/atomic को sync/atomic (stdlib) से बदलें।</li>
+<li>api: विशिष्ट समय सीमा के लिए बिलिंग डेटा को क्वेरी करने की अनुमति देने के लिए <code>/sys/billing/overview</code> एंडपॉइंट पर <code>start_month</code> और <code>end_month</code> पैरामीटर जोड़ें।</li>
+<li>api: बाहरी प्लगइन्स के लिए json सूची प्रतिक्रिया में एक SHA256 योग फ़ील्ड जोड़ें।</li>
+<li>api: sys/seal-status प्रतिक्रिया में माइग्रेशन_done_at_epoch जोड़ें।</li>
+<li>api: sudo-अनुमत <code>sys/reporting/scan</code> एंडपॉइंट जोड़ा गया जो <code>reporting_scan_directory</code> कॉन्फ़िगरेशन आइटम द्वारा निर्दिष्ट स्थान पर वॉल्ट स्थिति के बारे में जानकारी वाली फ़ाइलों का एक सेट आउटपुट करेगा।</li>
+<li>auth/aws: aws auth एंडपॉइंट के लिए गुम OpenAPI मेटाडेटा जोड़ा गया</li>
+<li>ऑथ/aws: AWS ऑथ विधि, इसके सार्वजनिक API client (<code>api/auth/aws</code>), और साझा लॉगिन-डेटा सहायक (<code>internal/awsutil/v2</code>) को AWS SDK से Go v1 से v2 पर माइग्रेट करें।</li>
+<li>ऑथ/सर्टिफिकेट: वॉल्ट श्रोता पर टीएलएस अक्षम होने पर भी एक्स-फॉरवर्डेड सर्टिफिकेट हेडर के माध्यम से लॉगिन का समर्थन करें।</li>
+<li>auth/jwt (OAuth RS): OAuth संसाधन सर्वर JWT सत्यापन पथ में EdDSA/Ed25519 समर्थन जोड़ें। Ed25519 सार्वजनिक कुंजियाँ अब <code>public_keys</code> के माध्यम से पंजीकृत की जा सकती हैं और <code>supported_algorithms = [&quot;EdDSA&quot;]</code> अब कॉन्फ़िगरेशन समय और रनटाइम पर स्वीकार की जाती है।</li>
+<li>auth/jwt: संपूर्ण OAuth संसाधन प्राधिकरण अनुरोध समर्थन के लिए वॉल्ट:path_access RAR प्रकार स्कीमा और मेटाडेटा में पैरामीटर बाधा फ़ील्ड (अनुमत_पैरामीटर, अस्वीकृत_पैरामीटर, आवश्यक_पैरामीटर) जोड़ें</li>
+<li>ऑथ/एलडीएपी: वॉल्ट तक अप्रमाणित पहुंच को रोकने के लिए लॉगिन कमांड पर गैर-रिक्त पासवर्ड की आवश्यकता होती है।</li>
+<li>auth/okta: /auth/{okta_mount_path}/verify/{nonce} पथ के लिए अनुपलब्ध OpenAPI पथ विवरण जोड़ें।</li>
+<li>ऑथ/ओक्टा: ऑथ ऑक्टा प्लगइन एंडपॉइंट के लिए गायब OpenAPI मेटाडेटा जोड़ा गया</li>
+<li>ऑथ/स्पिफ़ (उद्यम): SPIFFE लॉगिन cli हैंडलर जोड़ें।</li>
+<li>प्रमाणीकरण/टोकन: सभी नामस्थानों में विशिष्ट टोकन के प्राधिकरण को रोकने के लिए OAuth JWTs को रद्द करने के लिए वैश्विक अस्वीकरण सूची जोड़ें।</li>
+<li>ऑथ/टोकन: किसी बाहरी OAuth टोकन को उसके जारीकर्ता और अद्वितीय आईडी द्वारा रद्द करने के लिए <code>revoke-oauth</code> एंडपॉइंट जोड़ें।</li>
+<li>ऑथ/टोकन: ऑथ/टोकन/रिवोक-एक्सेसर अब एक्सेसर द्वारा जेडब्ल्यूटी टोकन को रद्द करने का समर्थन करता है</li>
+<li>सीआई (उद्यम): सीआई अवलोकन के लिए इंस्टाना पर बिल्ड स्टेज अवधि मेट्रिक्स अपलोड करें।</li>
+<li>cli: स्पिफ और टीपीएम CLI लॉगिन तरीकों को CE पर ले जाएं।</li>
+<li>कमांड/एजेंट: AWS client को aws-sdk-go v1 से aws-sdk-go-v2 पर माइग्रेट करें।</li>
+<li>कॉन्फ़िगरेशन/श्रोता: अमान्य x-फ़ॉरवर्डेड-फॉर कॉन्फ़िगरेशन पर चेतावनियाँ लॉग करता है।</li>
+<li>उपभोग-बिलिंग: बिलिंग डेटा प्रतिधारण (न्यूनतम 13 महीने, अधिकतम 6 वर्ष) के कॉन्फ़िगरेशन की अनुमति देने के लिए एक नया <code>sys/billing/config</code> एंडपॉइंट जोड़ें।</li>
+<li>उपभोग-बिलिंग: एलडीएपी और ओपनएलडीएपी सेवा खाते के लिए बिलिंग ट्रैकिंग जोड़ें
+लाइब्रेरी HWM भूमिका मेट्रिक्स और रनिंग-काउंट उत्पाद उपयोग मीट्रिक दोनों के भाग के रूप में सेट होती है।</li>
+<li>उपभोग-बिलिंग: उपभोग-आधारित बिलिंग मेट्रिक्स और हाई-वॉटर मार्क (एचडब्ल्यूएम) ट्रैकिंग का समर्थन करने के लिए ओएस स्थानीय खाता स्थिर भूमिकाओं के लिए बिलिंग ट्रैकिंग जोड़ें।</li>
+<li>खपत-बिलिंग: जीसीपी केएमएस डेटा सुरक्षा संचालन के लिए खपत बिलिंग मेट्रिक्स जोड़ा गया।</li>
+<li>खपत-बिलिंग: ओआईडीसी टोकन के लिए खपत बिलिंग मेट्रिक्स जोड़े गए।</li>
+<li>उपभोग-बिलिंग: पीकेआई बाहरी सीए प्रमाणपत्रों के लिए उपभोग बिलिंग मेट्रिक्स जोड़े गए।</li>
+<li>उपभोग-बिलिंग: SPIFFE JWT टोकन के लिए उपभोग बिलिंग मेट्रिक्स जोड़े गए।</li>
+<li>उपभोग-बिलिंग: एक नया <code>sys/billing/overview</code> एंडपॉइंट जोड़ता है जो वर्तमान और पिछले महीने की खपत बिलिंग मेट्रिक्स लौटाता है। API client विधि <code>client.Sys().BillingOverview()</code> के माध्यम से पहुंच योग्य।</li>
+<li>उपभोग-बिलिंग: व्यवस्थापक नामस्थान में सक्षम <code>sys/billing/overview</code> समापन बिंदु।</li>
+<li>उपभोग-बिलिंग: <code>sys/billing/overview</code> द्वारा लौटाए गए फ़्लोट64 मान अब 4 दशमलव स्थानों पर पूर्णांकित किए गए हैं।</li>
+<li>उपभोग-बिलिंग: बिलिंग डेटा प्रतिधारण को 2 महीने से बढ़ाकर 37 महीने कर दिया गया है। <code>/sys/internal/billing/overview</code> API एंडपॉइंट अब डिफ़ॉल्ट रूप से 37 महीने का ऐतिहासिक उपभोग बिलिंग डेटा लौटाता है।</li>
+<li>उपभोग-बिलिंग: माउंट एट्रिब्यूशन डेटा अब उपभोग बिलिंग मेट्रिक्स के लिए संग्रहीत किया जाता है। अवधारण अवधि को <code>sys/billing/config</code> (0-72 महीने, डिफ़ॉल्ट 37) पर नए <code>attribution_retention_months</code> पैरामीटर के माध्यम से कॉन्फ़िगर किया जा सकता है। 0 पर सेट करने से एट्रिब्यूशन स्टोरेज अक्षम हो जाता है और सभी मौजूदा एट्रिब्यूशन डेटा तुरंत मिट जाता है।</li>
+<li>उपभोग-बिलिंग: <code>/sys/internal/billing/overview</code> API समापन बिंदु अब हमेशा प्रतिक्रिया में सभी मीट्रिक प्रकार लौटाता है, भले ही उनका मान शून्य हो। यह आसान client-साइड पार्सिंग के लिए लगातार प्रतिक्रिया संरचना सुनिश्चित करता है।</li>
+<li>कोर (एंटरप्राइज़): मौजूदा कॉन्फ़िगरेशन डिटेक्ट_डेडलॉक में &quot;सीलव्रैप&quot; जोड़कर सीलव्रैप में गतिरोध का पता लगाने को कॉन्फ़िगर करने योग्य बनाएं।</li>
+<li>कोर (एंटरप्राइज़): सेनिटाइज़्ड कॉन्फिगरेशन अब km_library कॉन्फिगरेशन दिखाता है।</li>
+<li>कोर (उद्यम): OAuth संसाधन सर्वर प्राधिकरण_विवरण टाइप डिस्कवरी एंडपॉइंट जोड़ें और वॉल्ट संरेखित करें: पथ/क्षमताओं के मूल्यांकन के साथ पथ_एक्सेस दावा मिलान शब्दार्थ; खोज समापनबिंदु अप्रमाणित हैं।</li>
+<li>कोर (उद्यम): आरएसए एन्क्रिप्शन एल्गोरिथ्म के लिए प्रति कुंजी कॉन्फ़िगरेशन की अनुमति देने के लिए PKCS#11 में <code>disallow_env_vars</code> जोड़ें।</li>
+<li>कोर (उद्यम): ऑनबोर्डिंग चेकलिस्ट प्रगति को जारी रखने और पुनः प्राप्त करने के लिए <code>sys/config/ui/checklist-state</code> एंडपॉइंट जोड़ें।</li>
+<li>कोर (उद्यम): <code>config_id</code> द्वारा OAuth संसाधन सर्वर प्रोफाइल पढ़ने के लिए <code>sys/config/oauth-resource-server/id/:config_id</code> पर एक समापन बिंदु जोड़ें</li>
+<li>कोर (उद्यम): सामान्य_मानदंड_मोड फीचर_फ्लैग सेटिंग जोड़ें जो श्रोता टीएलएस सिफर सुइट्स को सीमित करता है।</li>
+<li>कोर (उद्यम): एक नया टेलीमेट्री मीट्रिक <code>vault.core.license.termination_time_epoch</code> जोड़ा गया।</li>
+<li>कोर (उद्यम): एक लापता <code>typ</code> हेडर की अनुमति देकर OAuth संसाधन सर्वर JWT <code>typ</code> सत्यापन को Okta जैसे IdP से टोकन के लिए अधिक स्वीकार्य बनाएं, जबकि वर्तमान <code>typ</code> मानों को <code>at+jwt</code>, <code>application/at+jwt</code>, और <code>JWT</code> तक सीमित रखें।</li>
+<li>कोर (उद्यम): सीक्रेटमाउंट्स के सील रैप कॉन्फ़िगरेशन को केवल माउंट निर्माण के बजाय ऑथ और/या माउंट ट्यून के माध्यम से बदलने की अनुमति दें।</li>
+<li>कोर (उद्यम): पंजीकरण और रोटेशन संचालन के दौरान प्लगइन बैकएंड द्वारा आवश्यक रोटेशन जानकारी भेजने के लिए रोटेशन प्रबंधक को सक्षम करें। यह प्लगइन बैकएंड को उनकी रोटेशन स्थिति को प्रभावी ढंग से प्रबंधित करने के लिए आवश्यक संदर्भ प्रदान करने की अनुमति देता है।</li>
+<li>कोर (उद्यम): रोटेशन प्रविष्टियों के लिए पुनः प्रयास व्यवहार को सीमित करने के लिए कॉन्फ़िगर करने योग्य पुनः प्रयास नीतियों का उपयोग करने के लिए रोटेशन प्रबंधक को सक्षम करें और अधिकतम पुनः प्रयास प्रयासों से अधिक प्रविष्टियों को संभालने के लिए एक अनाथिंग तंत्र शामिल करें।</li>
+<li>कोर (एंटरप्राइज़): विफल रोटेशन को पुन: कतारबद्ध करने पर बैकऑफ़ लागू करके रोटेशन प्रबंधक त्रुटि प्रबंधन में सुधार करें</li>
+<li>कोर (उद्यम): कोर पथों के लिए अमेरिओलेट सीलरैप लॉक विवाद।</li>
+<li>कोर/एसीएल: नीतियों में प्रदान किए गए पहचान टेम्पलेट्स में स्लैश की उपस्थिति को अस्वीकार करने के लिए एक वैश्विक <code>deny_slash_in_templated_path</code> कॉन्फ़िगरेशन विकल्प जोड़ता है, जो डिफ़ॉल्ट रूप से <code>false</code> है।</li>
+<li>कोर/जनगणना: ट्रांसफॉर्म गुप्त इंजन भूमिकाओं की संख्या की रिपोर्ट करते हुए <code>vault.secret.engine.transform.role.count</code> उत्पाद उपयोग मीट्रिक जोड़ें।</li>
+<li>कोर/जनगणना: उत्पाद उपयोग मेट्रिक्स <code>vault.auth.method.cert.role.count</code>, <code>vault.auth.method.cert.crl.count</code>, <code>vault.auth.method.spiffe.role.count</code>, और <code>vault.auth.method.scep.role.count</code> जोड़ें, जो सभी नामस्थानों और माउंटों में प्रमाणित प्रमाणीकरण भूमिकाओं और सीआरएल, SPIFFE प्रमाणीकरण भूमिकाओं और SCEP प्रमाणीकरण भूमिकाओं की संख्या की रिपोर्ट करता है, और <code>vault.auth.method.spiffe_enabled</code> रिपोर्ट करता है कि SPIFFE प्रमाणीकरण विधि सक्षम है या नहीं।</li>
+<li>कोर/जनगणना: ट्रांसफॉर्म सीक्रेट इंजन ट्रांसफॉर्मेशन, टेम्प्लेट, अक्षर और स्टोर, और केएमआईपी सीक्रेट इंजन स्कोप, स्कोप रोल और सीए की संख्या की रिपोर्ट करने वाले उत्पाद उपयोग मेट्रिक्स जोड़ें।</li>
+<li>कोर/पहचान: उपनाम API, external_id और जारीकर्ता में दो नए फ़ील्ड जोड़ें। ये क्षेत्र स्वाभाविक रूप से कुछ भी सार्थक नहीं करते हैं, और भविष्य की विशेषता का हिस्सा हैं।</li>
+<li>कोर/पहचान: नीतियों में प्रदान किए गए पहचान टेम्पलेट्स में स्लैश की उपस्थिति को अस्वीकार करने के लिए एक वैश्विक <code>deny_slash_in_templated_path</code> कॉन्फ़िगरेशन विकल्प जोड़ता है, जो डिफ़ॉल्ट रूप से <code>false</code> है।</li>
+<li>कोर/प्रबंधित-कुंजियाँ (एंटरप्राइज़): GCP प्रबंधित कुंजियों को कार्यभार पहचान फ़ेडरेशन क्रेडेंशियल का लाभ उठाने की अनुमति दें</li>
+<li>कोर/प्रबंधित-कुंजियाँ/पीकेसीएस#11 (उद्यम): सीकेएम_आरएसए_पीकेसीएस_ओएईपी तंत्र के साथ आरएसए-ओएईपी एन्क्रिप्शन के लिए उपयोग करने के लिए पीकेसीएस#11 बैकएंड पैरामीटर <code>rsa_oaep_hash</code> जोड़ें।</li>
+<li>कोर/प्रबंधित-कुंजियाँ/पीकेसीएस#11 (उद्यम): एक फ़ील्ड के लिए गैर-रिक्त मान प्रदान करना जबकि दूसरा पहले से ही सहेजा गया है, अस्वीकार कर दिया गया है। एड्रेसिंग मोड स्विच करने के लिए, आपको पुराने फ़ील्ड को नए मान के साथ उसी अनुरोध में एक खाली स्ट्रिंग (&quot;&quot;) के रूप में भेजकर स्पष्ट रूप से साफ़ करना होगा।</li>
+<li>कोर/प्रबंधित-कुंजियाँ/पीकेसीएस#11 (एंटरप्राइज़): स्लॉट और टोकन_लेबल को अब एचएसएम टोकन के लिए परस्पर अनन्य पहचानकर्ताओं के रूप में सख्ती से लागू किया गया है</li>
+<li>कोर/मेट्रिक्स: स्नैपशॉट से पढ़ना और सूचीबद्ध करना अब <code>vault.route.read-snapshot.{mount_point}</code> और <code>vault.route.list-snapshot.{mount_point}</code> मेट्रिक्स के माध्यम से ट्रैक किया जाता है।</li>
+<li>कोर/ओथ-रिसोर्स-सर्वर (एंटरप्राइज़): <code>sys/config/oauth-resource-server</code> के लिए प्रतिक्रियाओं को पढ़ें और सूचीबद्ध करें, अब एक <code>mount_accessor</code> फ़ील्ड शामिल करें जिसमें प्री-असेंबल सिंथेटिक एक्सेसर स्ट्रिंग (<code>oauth-resource-server_&lt;namespace_id&gt;_&lt;config_id&gt;</code>) शामिल है। यह पहचान और ऑडिट आउटपुट में प्रोफ़ाइल-समर्थित उपनामों के लिए रिपोर्ट किया गया एक्सेसर है, और टेम्पलेट नीतियों में उन उपनामों का चयन करने के लिए उपयोग किया जाने वाला मान है।</li>
+<li>कोर/ओथ-संसाधन-सर्वर (उद्यम): OAuth संसाधन कॉन्फ़िगरेशन में एक वैकल्पिक दावा नाम सेट करने का समर्थन करें जो निर्दिष्ट करता है कि प्रस्तुत JWT में प्राधिकरण विवरण कहां पढ़ा जाए। नया विकल्प &quot;प्राधिकरण_विवरण_दावा&quot; डिफ़ॉल्ट रूप से &quot;प्राधिकरण_विवरण&quot; पर आ जाता है।</li>
+<li>कोर/ओथ-रिसोर्स-सर्वर (उद्यम): <code>sys/config/oauth-resource-server</code> के लिए सूची प्रतिक्रिया में अब प्रोफ़ाइल नाम से कुंजीबद्ध एक <code>key_info</code> मानचित्र शामिल है, प्रत्येक प्रविष्टि में <code>config_id</code> और <code>mount_accessor</code> शामिल है। सूचीबद्ध प्रोफ़ाइल नाम अब क्रमबद्ध कर दिए गए हैं, और जिन प्रोफ़ाइलों का विवरण पढ़ा नहीं जा सकता, उन्हें प्रतिक्रिया चेतावनी में रिपोर्ट किया गया है।</li>
+<li>कोर/ओथ-संसाधन-सर्वर: OAuth संसाधन सर्वर कॉन्फ़िगरेशन प्रोफ़ाइल (गैर-प्रतिकृति प्रोफ़ाइल) के लिए डेटा इलाके का समर्थन करें।</li>
+<li>कोर/सील (उद्यम): सील उच्च उपलब्धता के साथ कॉन्फ़िगर किए गए क्लस्टर में नए नोड्स को शामिल करना संभव बनाएं।</li>
+<li>कोर/सील (उद्यम): नए क्षेत्रों के साथ सील एकीकरण को सक्षम करने के लिए ओरेकल क्लाउड लाइब्रेरी को अपडेट करें।</li>
+<li>कोर/सील: सील बैकएंड के बारे में अधिक जानकारी प्रदान करने के लिए sys/seal-backend-status को बढ़ाएं।</li>
+<li>कोर: <code>ui_telemetry</code> विकल्प के साथ एक <code>ui_settings</code> कॉन्फ़िगरेशन श्लोक जोड़ें, <code>sys/internal/ui/settings</code> एंडपॉइंट के माध्यम से यूआई पर सामने आया, जो अनाम यूआई उपयोग टेलीमेट्री को गेट करता है।</li>
+<li>कोर: शटडाउन (SIGTERM/SIGINT) पर स्वचालित रूप से एक अस्थायी निर्देशिका में एक गोरोइन डंप लिखें। आउटपुट निर्देशिका को <code>VAULT_STACKTRACE_FILE_PATH</code> के साथ ओवरराइड किया जा सकता है, और डंप को कॉन्फ़िगरेशन फ़ील्ड <code>disable_goroutine_trace_dump</code> के साथ दबाया जा सकता है।</li>
+<li>कोर: सख्त पथ/क्षमताओं और पैरामीटर-स्तर नियंत्रणों के साथ OAuth प्राधिकरण_विवरण वॉल्ट:path_access बाधाओं को लागू करें।</li>
+<li>कोर: प्रीसील के दौरान गोरोइन समाप्ति में सुधार करें।</li>
+<li>कोर: जवाबदेही में सुधार के लिए रोटेशन मैनेजर कतार को 10 सेकंड के बजाय हर 5 सेकंड में जांचें</li>
+<li>dockerफ़ाइल: कंटेनर अब डिफ़ॉल्ट रूप से वॉल्ट उपयोगकर्ता के रूप में चलेगा</li>
+<li>इवेंट (एंटरप्राइज़): लीज़ इवेंट के लिए इवेंट नोटिफिकेशन समर्थन जोड़ें।</li>
+<li>ईवेंट (एंटरप्राइज़): प्राथमिक से द्वितीयक क्लस्टर तक ईवेंट सूचनाएं अग्रेषित करें</li>
+<li>ईवेंट: ईवेंट अधिसूचना ग्राहकों के लिए बाउंडेड ईवेंट कतारों को कॉन्फ़िगर करने के लिए <code>VAULT_EVENT_NOTIFICATIONS_BOUNDED_QUEUE_SIZE</code> पर्यावरण चर जोड़ें। उस आकार (अधिकतम 1000) के बफ़र किए गए चैनलों को सक्षम करने के लिए एक सकारात्मक पूर्णांक (उदाहरण के लिए, 16) पर सेट करें। यह उच्च ग्राहक संख्या वाले परिनियोजन में संसाधन की कमी को रोकता है, लेकिन ग्राहकों के लिए ईवेंट चूकने की संभावना की कीमत पर आता है। पश्चगामी संगतता के लिए डिफ़ॉल्ट 0 (अनबफ़र्ड)।</li>
+<li>इवेंट/वर्ग: SQS इवेंट सब्सक्रिप्शन प्लगइन को aws-sdk-go v1 से aws-sdk-go-v2 पर माइग्रेट करें।</li>
+<li>जाएं: GHSA-f6x5-jh6r-wrfv, GHSA-j5w8-q4qc-rx2x, GO-2025-4134 और GO-2025-4135 को हल करने के लिए गोलांग/x/क्रिप्टो को v0.45.0 पर अपडेट करें।</li>
+<li>पहचान/इकाई-उपनाम: <code>mount_accessor</code> की आवश्यकता के बिना, इकाई उपनाम बनाते समय OAuth संसाधन सर्वर प्रोफ़ाइल को हल करने के लिए <code>profile_name</code> और <code>config_id</code> फ़ील्ड को शॉर्टकट के रूप में जोड़ा गया। किसी प्रोफ़ाइल को हल करने से उपनाम भी उस प्रोफ़ाइल के जारीकर्ता से जुड़ जाता है, जिसके लिए OAuth रिसोर्स सर्वर प्रमाणीकरण की आवश्यकता होती है। फ़ील्ड एक-दूसरे के साथ और <code>mount_accessor</code> के साथ परस्पर अनन्य हैं।</li>
+<li>पहचान/स्किम (उद्यम): एक अप्रबंधित इकाई पर SCIM स्वामित्व को फिर से स्थापित करने, प्रबंधित उपनाम और समूह सदस्यता को बहाल करने के लिए <code>POST identity/scim/client/&lt;client-name&gt;/link-entity</code> एंडपॉइंट जोड़ें।</li>
+<li>पहचान/एससीआईएम (उद्यम): <code>POST identity/scim/client/&lt;client-name&gt;/link-group</code> और <code>POST identity/scim/client/&lt;client-name&gt;/unlink-group</code> व्यवस्थापक समापन बिंदु जोड़ें। <code>link-group</code> मौजूदा अप्रबंधित वॉल्ट पहचान समूह के स्वामित्व को SCIM client नाम से स्थानांतरित करता है; सभी मौजूदा समूह सदस्यों के पास पहले से ही उस client का स्वामित्व होना चाहिए। <code>unlink-group</code> उस समूह से SCIM स्वामित्व को हटा देता है जो वर्तमान में client के स्वामित्व में है, और इसे अप्रबंधित स्थिति में लौटा देता है।</li>
+<li>पहचान/एससीआईएम (उद्यम): किसी इकाई से एससीआईएम स्वामित्व लिंक को हटाए बिना हटाने के लिए <code>POST identity/scim/client/&lt;client-name&gt;/unlink-entity</code> एंडपॉइंट जोड़ें।</li>
+<li>पहचान/स्किम (उद्यम): SCIM client कॉन्फ़िगरेशन में <code>allow_user_adoption</code> फ़ील्ड जोड़ें। जब <code>true</code> पर सेट किया जाता है, तो एक <code>POST /Users</code> अनुरोध जिसका <code>userName</code> मौजूदा लॉगिन उपनाम से मेल खाता है, विरोध वापस करने के बजाय पहले से मौजूद इकाई को अपनाएगा। <code>false</code> पर डिफ़ॉल्ट।</li>
+<li>पहचान/स्किम (उद्यम): SCIM उपयोगकर्ता और समूह एंडपॉइंट पर <code>attributes</code> और <code>excludedAttributes</code> क्वेरी पैरामीटर के लिए समर्थन जोड़ें, जिससे कॉल करने वालों को RFC 7644 के अनुसार प्रतिक्रियाओं में विशेषताओं के सबसेट या बहिष्करण का अनुरोध करने की अनुमति मिलती है।</li>
+<li>पहचान/स्किम (उद्यम): RFC 7644 के अनुसार <code>GET /scim/v2/Users</code> और <code>GET /scim/v2/Groups</code> एंडपॉइंट पर फ़िल्टरिंग समर्थन जोड़ा गया। समर्थित फ़िल्टर: उपयोगकर्ताओं के लिए <code>userName eq</code>, <code>externalId eq</code>, <code>active eq</code>, और <code>meta.lastModified gt/ge/lt/le</code>; समूहों के लिए <code>displayName eq</code> और <code>meta.lastModified gt/ge/lt/le</code>। असमर्थित फ़िल्टर एक्सप्रेशन HTTP 400 लौटाते हैं। <code>ServiceProviderConfig</code> अब <code>filter.supported: true</code> का विज्ञापन करता है।</li>
+<li>पहचान/स्किम (उद्यम): <code>add</code> और <code>replace</code> संचालन के लिए <code>members[value eq &quot;uuid&quot;]</code> फॉर्म के फ़िल्टर किए गए सदस्य पथों का समर्थन करने के लिए समूह पैच को ठीक करें, जो <code>remove</code> के लिए पहले से समर्थित पथ प्रारूप से मेल खाता है। यह ग्रुप पुश सदस्यता अद्यतन के दौरान एक ओक्टा त्रुटि (&quot;असमर्थित पथ&quot;) का समाधान करता है। समूह स्वामित्व बेमेल अब 403 निषिद्ध लौटाता है (पहले 404 नहीं मिला); किसी भिन्न SCIM client के स्वामित्व वाले सदस्यों को जोड़ने/प्रतिस्थापित करने का प्रयास अब 403 लौटाता है (पहले 400 एक अज्ञात-शैली विवरण के साथ)।</li>
+<li>पहचान/स्किम (उद्यम): एक अलग सॉर्ट पास के बजाय उपसर्ग सॉर्ट का उपयोग करके एससीआईएम उपयोगकर्ता और समूह लिस्टिंग एंडपॉइंट प्रदर्शन में सुधार करें।</li>
+<li>पहचान/स्किम (उद्यम): <code>unlink_aliases</code> सहमति पैरामीटर का नाम बदलकर <code>unlink_secondary_aliases</code> कर दिया और प्रतिक्रिया पेलोड को <code>unlinked_main_alias_id</code> और <code>unlinked_secondary_alias_ids</code> में अलग कर दिया।</li>
+<li>पहचान/स्किम (उद्यम): 2.1 उपयोगकर्ता एक्सटेंशन अब client-प्रबंधित <code>aliases</code> विशेषता का समर्थन करता है। SCIM clients <code>alias_mount_accessor</code> द्वारा नियंत्रित प्राथमिक उपनाम से परे किसी इकाई पर द्वितीयक उपनाम बनाने, नाम बदलने या हटाने के लिए <code>POST</code>, <code>PUT</code> और <code>PATCH /Users</code> पर <code>{mount_accessor, name}</code> प्रविष्टियों की एक श्रृंखला को पुश कर सकते हैं।</li>
+<li>पहचान/स्किम (उद्यम): एक ही पैच कॉल में कई संशोधनों की अनुमति देने के लिए स्किम/v2/उपयोगकर्ताओं पर पैच संचालन को अपडेट करें, सक्रिय स्थिति के अलावा उपयोगकर्ता मेटाडेटा और नाम पर पैच संचालन के लिए समर्थन, और पैच संचालन में <code>path</code> मान निर्दिष्ट करने की अनुमति दें</li>
+<li>पहचान/स्किम: उपयोगकर्ताओं और समूहों के लिए नए SCIM एक्सटेंशन समर्थित हैं, लेकिन उपयोगकर्ता मेटाडेटा एक्सटेंशन के साथ परस्पर अनन्य हैं।</li>
+<li>पहचान/स्किम: उपनाम_माउंट_एक्सेसर के साथ client के लिए पोस्ट/उपयोगकर्ता अब एक पूर्व-मौजूदा इकाई को अपनाता है जब उपयोगकर्ता नाम किसी विरोध के साथ विफल होने के बजाय, लक्ष्य माउंट पर मौजूदा लॉगिन उपनाम से मेल खाता है।</li>
+<li>पहचान/स्किम: अप्रबंधित समूह (कोई SCIM स्वामी नहीं) अब GET /Groups और GET /Groups/&lt;id&gt; के माध्यम से सभी SCIM clients के लिए दृश्यमान हैं। एक अलग client के स्वामित्व वाले समूह छिपे रहते हैं (प्रत्यक्ष पढ़ने पर 403)। अप्रबंधित समूहों के लिए, सदस्य सरणी को केवल अनुरोध करने वाले client के स्वामित्व वाले सदस्यों के लिए पढ़ने पर फ़िल्टर किया जाता है।</li>
+<li>पहचान/स्किम: <code>externalId</code> अब <code>POST /Users</code> पर वैकल्पिक है और अब नामस्थान के भीतर अद्वितीय होने की आवश्यकता नहीं है। एकाधिक उपयोगकर्ता समान <code>externalId</code> मान साझा कर सकते हैं।</li>
+<li>पहचान/स्किम: केवल PUT या PATCH SCIM अनुरोधों पर अप्रबंधित वॉल्ट समूहों को अपनाने की अनुमति।</li>
+<li>पहचान: इकाई सूची key_info प्रतिक्रियाओं में इकाई स्थिति और इकाई/उपनाम टाइमस्टैम्प विवरण शामिल करें।</li>
+<li>jwt/oauth-resource-server: प्रोफ़ाइल रिज़ॉल्यूशन अब नेमस्पेस पूर्वज श्रृंखला पर चलता है, जिससे JWT को अनुमति मिलती है जिसका OAuth रिसोर्स सर्वर कॉन्फ़िगरेशन प्रोफ़ाइल चाइल्ड नेमस्पेस में संसाधनों को लक्षित करने वाले अनुरोधों को प्रमाणित करने के लिए पैरेंट नेमस्पेस में पंजीकृत है।</li>
+<li>kmip (उद्यम): KMIP अनुरोधों को निष्पादित करने के लिए प्रयोगात्मक API जोड़ें।</li>
+<li>लाइसेंस उपयोग रिपोर्टिंग (उद्यम): जारी किए गए PKI प्रमाणपत्रों की संख्या के लिए मेट्रिक्स जोड़ें।</li>
+<li>लाइसेंस उपयोग रिपोर्टिंग (उद्यम): उपयोग रिपोर्ट में अब नए लाइसेंस मेटाडेटा फ़ील्ड <code>issuer</code>, <code>edition</code>, <code>add_ons</code>, <code>license_start_time</code>, <code>license_expiration_time</code> और <code>license_termination_time</code> शामिल हैं।</li>
+<li>लाइसेंस उपयोग रिपोर्टिंग: जोड़ा गया उपभोग बिलिंग मेट्रिक्स।</li>
+<li>ओथ-संसाधन-सर्वर: <code>authorization_details</code> के अंदर <code>allowed_parameters</code>, <code>denied_parameters</code>, और <code>required_parameters</code> सहित रिच ऑथराइजेशन रिक्वेस्ट (RAR) में सूक्ष्म नीति नियंत्रण विकल्पों (पैरामीटर बाधाओं) के लिए समर्थन जोड़ें।</li>
+<li>ओथ-रिसोर्स-सर्वर: रिच ऑथराइजेशन रिक्वेस्ट (आरएआर) में पहचान टेम्पलेट अभिव्यक्तियों (जैसे <code>{{identity.entity.id}}</code>) के लिए समर्थन जोड़ें।</li>
+<li>OAuth-संसाधन-सर्वर: जब सीलिंग नीतियों द्वारा अनुमति अस्वीकार कर दी जाती है तो बेहतर त्रुटि निकाय लौटाया जाता है, यह इंगित करने के लिए कि सीलिंग नीतियों ने अनुरोध को अस्वीकार कर दिया है (<code>CEILING_POLICY_DENIED</code>)।</li>
+<li>pki: ACME HTTP-01 और TLS-ALPN-01 चुनौती सत्यापन के दौरान स्पष्ट रूप से असुरक्षित सत्यापन लक्ष्यों को अस्वीकार करें</li>
+<li>नीतियां: अनुमत_पैरामीटर या अस्वीकृत_पैरामीटर का उपयोग करते समय सूची तुलना के बारे में चेतावनी जोड़ें</li>
+<li>उत्पाद उपयोग रिपोर्टिंग (उद्यम): रिपोर्ट करने के लिए <code>vault.secure_hub_connected</code> जनगणना उत्पाद उपयोग मीट्रिक जोड़ें कि क्लस्टर सुरक्षित हब से जुड़ा है या नहीं।</li>
+<li>रोटेशन: सुनिश्चित करें कि साझा पथों के लिए रोटेशन केवल प्राथमिक क्लस्टर के सक्रिय नोड पर निष्पादित हों। सुनिश्चित करें कि स्थानीय पथों के लिए रोटेशन क्लस्टर-स्थानीय सक्रिय नोड पर निष्पादित हो।</li>
+<li>स्किम: एससीआईएम ग्रुप पैच हैंडलर अब रिमूव ऑपरेशंस पर फॉर्म मेंबर्स [वैल्यू ईक &quot;आईडी&quot;] में पथ फ़ील्ड का समर्थन करता है।</li>
+<li>scim: उपयोगकर्ता संसाधनों में अब RFC 7643 के अनुसार अनुरोध करने वाले SCIM client द्वारा प्रबंधित प्रत्यक्ष समूह सदस्यता को सूचीबद्ध करने वाला केवल-पढ़ने योग्य <code>groups</code> फ़ील्ड शामिल है।</li>
+<li>sdk/helper/keysutil: लॉक मैनेजर का GetPolicy फ़ंक्शन अब हमेशा एक लॉक पॉलिसी लौटाता है, भले ही कैशिंग सक्षम हो। पॉलिसी रिक्वेस्ट संरचना में यह इंगित करने के लिए एक नया फ़ील्ड है कि कॉल करने वाले को पॉलिसी पर राइट लॉक की आवश्यकता है या नहीं।</li>
+<li>sdk/रोटेशन: रीड-ओनली स्टोरेज पर रोटेशन के प्रयासों को रोकें</li>
+<li>sdk: सर्वर के समान कंटेनर में बाहरी प्लगइन चलाने के लिए NewTestDockerCluster समर्थन जोड़ें।  अपने स्वयं के श्रोताओं को उजागर करने के लिए उन प्लगइन्स के लिए समर्थन भी जोड़ें, जैसा कि KMIP करता है।</li>
+<li>sdk: प्रमाणीकरण विधि भूमिकाओं द्वारा उपयोग किए जाने वाले टोकनयूटिल फ़ील्ड में उपनाम_मेटाडेटा जोड़ें।</li>
+<li>sdk: docker परीक्षण क्लस्टर विकल्पों जैसे सील्स, किलोमीटर लाइब्रेरी और एन्ट्रापी वृद्धि के लिए समर्थन का विस्तार करें। DockerClusterNode.UpdateConfig अब केवल नोड कॉन्फ़िगरेशन के बजाय क्लस्टर विकल्पों का एक पूरा सेट लेता है।</li>
+<li>sdk: यह जांचने के लिए WIF और रोटेशन हेल्पर्स जोड़ें कि क्या पैरामीटर अपडेट किए गए थे ताकि उपभोक्ता को यह पता चल सके कि स्टोरेज में बदलाव कब जारी रखने की जरूरत है</li>
+<li>सीक्रेट-सिंक (एंटरप्राइज़): सुलह लूप संचालन के लिए टेलीमेट्री काउंटर जोड़े गए, जिसमें पाए गए सुधारों की संख्या, पुनः प्रयास करने के प्रयास और ऑपरेशन परिणाम (आंतरिक/बाह्य कारण लेबल के साथ सफलता या विफलता) शामिल हैं।</li>
+<li>सीक्रेट-सिंक (उद्यम): गंतव्य प्रकार के आधार पर स्थिति विश्लेषण के साथ सिंक/अनसिंक संचालन के लिए टेलीमेट्री काउंटर जोड़े गए, और गंतव्य सूची API प्रतिक्रिया में उजागर ऑपरेशन काउंटर।</li>
+<li>सीक्रेट-सिंक: सीक्रेट-कुंजी ग्रैन्युलैरिटी एसोसिएशन के लिए सिंक और अनसिंक ऑपरेशंस में समानांतरीकरण समर्थन जोड़ें</li>
+<li>रहस्य आयात: स्पष्ट रूप से अनुमत निजी IPv4 श्रेणियों के लिए कनेक्शन की अनुमति देने के लिए <code>source_aws</code> और <code>source_azure</code> कॉन्फ़िगरेशन ब्लॉक में <code>allowed_ipv4_cidrs</code> के लिए समर्थन जोड़ें।</li>
+<li>सीक्रेट्स-पीकेआई (उद्यम): नामांकन प्रोटोकॉल के लिए ऑडिट लॉग में पार्स किए गए प्रारूप में प्रतिक्रिया डेटा जोड़ें।</li>
+<li>सीक्रेट-सिंक (एंटरप्राइज़): बूलियन फ़ोर्स_डिलीट फ़्लैग के लिए जोड़ा गया समर्थन (डिफ़ॉल्ट: ग़लत)। जब सत्य पर सेट किया जाता है, तो यह ध्वज किसी गंतव्य को हटाने की अनुमति देता है, भले ही उसके जुड़ाव को अनसिंक नहीं किया जा सके। इस विकल्प का उपयोग केवल अंतिम उपाय विलोपन तंत्र के रूप में किया जाना चाहिए, क्योंकि बाहरी प्रदाता के साथ पहले से समन्वयित कोई भी रहस्य अनाथ रहेगा और मैन्युअल सफाई की आवश्यकता होगी।</li>
+<li>सीक्रेट्स-सिंक (उद्यम): सीक्रेट इंजन माउंट को हटाए जाने या अक्षम होने पर बाहरी रहस्यों की तत्काल अनसिंकिंग को ट्रिगर करके माउंट जीवनचक्र परिवर्तनों के दौरान उपयोगकर्ता अनुभव को बेहतर बनाया गया है। इस तर्क को पृष्ठभूमि समाधान लूप से सीधे कॉलबैक में ले जाकर, सिस्टम कथित &quot;लीक&quot; को रोकता है और यह सुनिश्चित करता है कि बाहरी गुप्त संसाधनों को वॉल्ट अनमाउंट के साथ सिंक्रोनाइज़ किया जाए।</li>
+<li>सीक्रेट-सिंक: AWS गंतव्य के लिए सीक्रेट सिंक प्रवाह में ग्राहक-नियंत्रित (सीएसपी प्रबंधित) एन्क्रिप्शन के लिए समर्थन जोड़ता है।</li>
+<li>रहस्य/एडब्ल्यूएस: एडब्ल्यूएस गुप्त इंजन समापन बिंदुओं के लिए लापता ओपनजेडजेडपीएच562जेडजेड मेटाडेटा जोड़ा गया</li>
+<li>रहस्य/aws: AWS client को aws-sdk-go v1 से aws-sdk-go-v2 पर माइग्रेट करें।</li>
+<li>रहस्य/डेटाबेस: कुंजी-जोड़ी क्रेडेंशियल का उपयोग करके स्नोफ्लेक डेटाबेस रहस्य इंजनों के लिए रूट रोटेशन समर्थन जोड़ें।</li>
+<li>रहस्य/कुंजीएमजीएमटी (उद्यम): बहु-क्षेत्रीय एडब्ल्यूएस केएमएस कुंजियों के लिए समर्थन जोड़ें।</li>
+<li>रहस्य/kmip (उद्यम): kmip अनुरोध अग्रेषित करते समय कॉन्फ़िगर किए गए best_effort_wal_wait_duration का पालन करें।</li>
+<li>सीक्रेट्स/केवी (एंटरप्राइज़): लोड किए गए स्नैपशॉट से केवीवी2 सीक्रेट्स को पढ़ने और पुनर्प्राप्त करने में सहायता करें, जिसमें एक ही माउंट और नेमस्पेस के भीतर इन-प्लेस रिकवरी और कॉपी-फ्रॉम-पाथ शामिल है।</li>
+<li>रहस्य/एलडीएपी: उपयोगकर्ता अब एलडीएपी रहस्य इंजन को पूरी तरह से प्रबंधित और ट्यून कर सकते हैं। इसमें एलडीएपी इंजन को देखने, संपादित करने और कॉन्फ़िगर करने की क्षमता शामिल है।</li>
+<li>रहस्य/पीकेआई (उद्यम): एससीईपी को एक जारीकर्ता का उपयोग करने की अनुमति दें जो आरएसए आधारित पीकेसीएस#11 प्रबंधित कुंजी द्वारा समर्थित है</li>
+<li>रहस्य/पीकेआई (उद्यम): बेहतर विरासत client समर्थन के लिए SCEP GetCACaps एंडपॉइंट के भीतर POSTPKIOperation क्षमता लौटाएं।</li>
+<li>रहस्य/पीकेआई (उद्यम): सामान्य मानदंड मोड में संपूर्ण श्रृंखला को मान्य करें; सत्यापन पर समय जांच सक्षम करने के लिए फ़ील्ड जोड़ें</li>
+<li>रहस्य/पीकेआई (उद्यम): जब सामान्य_मानदंड_मोड सुविधा ध्वज सक्षम किया जाता है, तो NotBefore को हमेशा शून्य माना जाएगा।</li>
+<li>रहस्य/पीकेआई (उद्यम): जब सामान्य_मानदंड_मोड सुविधा ध्वज सक्षम होता है, तो पीकेआई भूमिका अपडेट के दौरान आरएफसी 5280 अनुभाग 4.2.1.12 के आधार पर प्रत्येक अतिरिक्त कुंजी उपयोग सेट के लिए कुंजी उपयोग का न्यूनतम सेट लागू करें।</li>
+<li>रहस्य/पीकी: चुनौती सत्यापन के लिए कौन से आईपी पते की अनुमति है या अस्वीकार है, इसे नियंत्रित करने के लिए एसीएमई कॉन्फ़िगरेशन फ़ील्ड चैलेंज_परमिटेड_आईपी_रेंज और चैलेंज_एक्सक्लूड_आईपी_रेंज कॉन्फ़िगरेशन जोड़ें।</li>
+<li>रहस्य/पीकेआई: आधार सीआरएल में नवीनतम सीआरएल एक्सटेंशन (डेल्टा सीआरएल वितरण बिंदु) जोड़ें</li>
+<li>रहस्य/pki: अतिरिक्त OID विषय नाम घटकों को निर्दिष्ट करने की अनुमति देने के लिए भूमिकाओं में <code>extra_subject_names_oids</code> फ़ील्ड जोड़ें।</li>
+<li>रहस्य/पीकेआई: प्रमाण पत्र पर हस्ताक्षर करने के लिए जारीकर्ता की जानकारी को कई बार लोड करने से बचें</li>
+<li>रहस्य/पीकेआई: प्रमाणपत्र जारी करने, हस्ताक्षर करने या लाने वाले API एंडपॉइंट के लिए प्रतिक्रिया फ़ील्ड में प्रमाणपत्र का अथॉरिटीकीआईडी शामिल करें।</li>
+<li>रहस्य/पीकेआई: ओसीएसपी ऑडिट लॉग प्रतिक्रिया प्रविष्टियों के नए <code>supplemental_audit_data</code> अनुभाग के भीतर प्रतिक्रिया का विवरण भरता है। जारीकर्ता_आईडी, नेक्स्ट_अपडेट, ओसीएसपी_स्टैटस, सीरियल_नंबर, रिवोक्ड_एट जैसे विवरण डिफ़ॉल्ट रूप से एचएमएसी मान के रूप में दिखाई देंगे जब तक कि माउंट के <code>audit-non-hmac-response-keys</code> कुंजी सेट में नहीं जोड़ा जाता।</li>
+<li>रहस्य/pki: (/pki/revoke) और (/pki/revoke-with-key) के लिए RFC 5280 निरस्तीकरण कारण को शामिल करने के लिए एक अतिरिक्त फ़ील्ड जोड़ें।</li>
+<li>रहस्य/पीकेआई: सामान्य मानदंड मोड में होने पर, trust की श्रृंखला के बिना प्रमाणपत्र अपलोड करने की अनुमति न दें।</li>
+<li>रहस्य/पारगमन (उद्यम): प्रबंधित कुंजियों के लिए एन्क्रिप्ट/डिक्रिप्ट संचालन के लिए OAEP/PKCS1v15 पैडिंग समर्थन लागू करें।</li>
+<li>रहस्य/पारगमन, कोर: यादृच्छिक बाइट APIs के माध्यम से पुनर्प्राप्त करने योग्य यादृच्छिक बाइट्स की सीमा को बढ़ाएं।  और यादृच्छिक स्रोतों द्वारा पीआरएनजी यादृच्छिक बाइट्स प्राप्त करने का विकल्प जोड़ें। ध्यान दें कि बड़ी संख्या में बाइट्स के अनुरोध से वॉल्ट मेमोरी का उपयोग तदनुसार बढ़ जाएगा।</li>
+<li>रहस्य/पारगमन: आरएसए कुंजी के लिए एन्क्रिप्ट/डिक्रिप्ट संचालन में हैश_एल्गोरिदम पैरामीटर जोड़ें।</li>
+<li>रहस्य/ट्रांजिट: ट्रांजिट में पीक्यूसी हस्ताक्षर कार्यान्वयन के लिए ट्रेल ऑफ बिट्स लाइब्रेरी का उपयोग करने में परिवर्तन</li>
+<li>रहस्य/पारगमन: स्पष्ट रूप से PKCS#8 की आवश्यकता के लिए गैर-PKCS#8 कुंजियों के लिए आयात त्रुटियों में सुधार करें।</li>
+<li>स्टोरेज/डायनेमोडब: DynamoDB स्टोरेज बैकएंड को aws-sdk-go v1 से aws-sdk-go-v2 पर माइग्रेट करें।</li>
+<li>स्टोरेज/s3: S3 भौतिक स्टोरेज बैकएंड और ऑटोस्नैपशॉट परीक्षणों को AWS SDK v1 से AWS SDK v2 पर माइग्रेट करें।</li>
+<li>sys (उद्यम): जारी किए गए PKI प्रमाणपत्रों की संख्या पुनः प्राप्त करने के लिए sys/बिलिंग/प्रमाणपत्र API एंडपॉइंट जोड़ें।</li>
+<li>टोकन: विदेशी सर्वर साइड लगातार टोकन हैंडलिंग के लिए डिबग लॉगिंग जोड़ें</li>
+<li>ट्रांज़िट (एंटरप्राइज़): DEKs के व्युत्पन्न कुंजी एन्क्रिप्शन की अनुमति देने के लिए, डेटाकीज़ और व्युत्पन्न-कुंजी एंडपॉइंट में संदर्भ पैरामीटर जोड़ें।</li>
+<li>ट्रांज़िट (उद्यम): एन्क्रिप्शन/डिक्रिप्शन अब सभी के लिए प्रबंधित कुंजियों के लिए समर्थित है
+समर्थित प्रबंधित कुंजी बैकएंड।</li>
+<li>यूआई (उद्यम): डैशबोर्ड पर ऑनबोर्डिंग चेकलिस्ट विजेट जोड़ें जो प्रगति ट्रैकिंग और चरण-स्तरीय पूर्णता स्थिति के साथ प्रारंभिक वॉल्ट सेटअप चरणों के माध्यम से नए ऑपरेटरों का मार्गदर्शन करता है।</li>
+<li>यूआई (उद्यम): लाइसेंस मॉड्यूल मौजूद होने के आधार पर एजेंट रजिस्ट्री नेविगेशन आइटम अब छिपा हुआ है।</li>
+<li>यूआई (उद्यम): Client उपयोग अवलोकन और वॉल्ट उपयोग डैशबोर्ड में चार्ट को लाइनल से कार्बन चार्ट में माइग्रेट करें।</li>
+<li>यूआई/गतिविधि (उद्यम): &quot;प्रारंभिक उपयोग&quot; कॉलम को समझाने के लिए स्पष्ट पाठ जोड़ें, इसमें केवल clients के लिए टाइमस्टैम्प होंगे जो संस्करण 1.21 में अपग्रेड करने के बाद शुरू में उपयोग किए गए थे।</li>
+<li>यूआई/गतिविधि (उद्यम): यदि लाइसेंस प्रारंभ समय पुनर्प्राप्त करने में कोई समस्या है तो client उपयोग की मैन्युअल क्वेरी की अनुमति दें।</li>
+<li>यूआई/गतिविधि (उद्यम): डैशबोर्ड प्रारंभ में लोड होने या मैन्युअल रूप से रीफ्रेश होने पर केवल नया डेटा लाकर गतिविधि निर्यात API के अनुरोधों को कम करें।</li>
+<li>यूआई/गतिविधि (उद्यम): आईएसओ टाइमस्टैम्प या डिस्प्ले वैल्यू द्वारा फ़िल्टरिंग महीनों के ड्रॉपडाउन का समर्थन करें।</li>
+<li>यूआई/गतिविधि: एचसीपी प्रबंधित क्लस्टर के लिए नए मासिक clients के बजाय कुल प्रदर्शित करें</li>
+<li>यूआई/डैशबोर्ड: लेआउट और प्रयोज्य में सुधार के लिए पुनर्गठित डैशबोर्ड विजेट। बेहतर स्थिरता के लिए एचडीएस तालिका घटकों का उपयोग करने के लिए अद्यतन विजेट। मौजूदा कार्रवाइयों के साथ-साथ अक्सर उपयोग किए जाने वाले लिंक के साथ त्वरित कार्रवाई कार्ड को उन्नत किया गया।</li>
+<li>ui/pki: भूमिका बनाने/अद्यतन करने के लिए <code>server_flag</code>, <code>client_flag</code>, <code>code_signing_flag</code>, और <code>email_protection_flag</code> मापदंडों को कॉन्फ़िगर करने के लिए समर्थन जोड़ता है।</li>
+<li>यूआई/सीक्रेट्स-सिंक: टाइप किए गए रोल नामों को &quot;स्टैटिक-रोल्स/&quot; के साथ जोड़कर और सिंक की गई भूमिकाओं को उनके सही माउंट पथ से जोड़कर डेटाबेस स्टैटिक भूमिकाओं को सिंक करने में सुधार करें।</li>
+<li>यूआई/सीक्रेट्स-सिंक: सीक्रेट्स सिंक पेज हेडर से खाली उपशीर्षक और ब्रेडक्रंब तत्वों को हटा दें।</li>
+<li>यूआई: केवी, एडब्ल्यूएस, एज़्योर, जीसीपी और डेटाबेस इंजन के लिए सीक्रेट इंजन माउंट फॉर्म में &quot;इस इंजन के बारे में&quot; अनुभाग जोड़ें।</li>
+<li>यूआई: केवी वी2 गुप्त पथ पृष्ठ पर &quot;कॉन्फ़िगरेशन पथ&quot; और &quot;कॉन्फ़िगरेशन मेटाडेटा पथ&quot; फ़ील्ड जोड़ें, जो नीतियों, वॉल्ट एजेंट कॉन्फ़िगरेशन और तार्किक पथ को संदर्भित करने वाले अन्य उपकरणों में उपयोग के लिए /v1/ उपसर्ग के बिना पथ दिखाता है।</li>
+<li>यूआई: बाएं नेविगेशन साइडबार और सहायता मेनू ड्रॉपडाउन में एक &quot;फीडबैक सबमिट करें&quot; बटन जोड़ें जो एक नए टैब में फीडबैक सर्वेक्षण खोलता है। समुदाय, उद्यम और एचवीडी में उपलब्ध है।</li>
+<li>यूआई: मौजूदा यूआई और JSON दृश्यों के साथ, KV v2 गुप्त विवरण पृष्ठ पर केवल पढ़ने के लिए YAML दृश्य विकल्प जोड़ें।</li>
+<li>यूआई: यूआई टेलीमेट्री सक्षम होने और उपयोगकर्ता की सहमति होने पर सेगमेंट में उत्सर्जित इवेंट ऑप्ट-इन ब्राउज़र टेलीमेट्री जोड़ें। नेमस्पेस विज़ार्ड, संसाधन निर्माण (गुप्त इंजन, प्रमाणीकरण विधियां और नीतियां), डैशबोर्ड त्वरित कार्रवाई, रहस्य इंजन विजेट और परिचय पृष्ठ शामिल हैं।</li>
+<li>यूआई: स्नैपशॉट से केवी वी2 रहस्यों को पढ़ने और पुनर्प्राप्त करने के लिए समर्थन जोड़ें। स्नैपशॉट से पढ़ते समय YAML व्यू फॉर्मेट विकल्प जोड़ें।</li>
+<li>यूआई: स्व-प्रबंधित एलडीएपी स्थिर भूमिकाओं के लिए समर्थन जोड़ें, जिसमें पेज बनाने और संपादित करने पर खाता पासवर्ड सेट करना और भूमिका विवरण पृष्ठ से इसे देखना शामिल है।</li>
+<li>यूआई: परीक्षण कवरेज जोड़ें और दावा करें कि मौजूदा एसीएल नीति को संपादित करते समय स्वचालन स्निपेट दिखाई देते रहेंगे</li>
+<li>यूआई: पेज::टैब घटक जोड़ा गया और सभी एचडीएस::टैब उपयोगों को इसमें स्थानांतरित कर दिया गया</li>
+<li>यूआई: संस्थाओं के लिए एक ऑनबोर्डिंग परिचय जोड़ता है जो उपयोगकर्ताओं को सुविधा संदर्भ प्रदान करता है।</li>
+<li>यूआई: समूहों के लिए एक ऑनबोर्डिंग परिचय जोड़ता है जो उपयोगकर्ताओं को सुविधा संदर्भ प्रदान करता है।</li>
+<li>यूआई: ओआईडीसी प्रदाता के लिए एक ऑनबोर्डिंग परिचय जोड़ता है जो उपयोगकर्ताओं को सुविधा संदर्भ प्रदान करता है।</li>
+<li>यूआई: बिना सहेजे गए परिवर्तन मोडल में clicking सेव या डिस्कार्ड के बाद, उपयोगकर्ता अब इच्छित गंतव्य लिंक पर नेविगेट करेगा।</li>
+<li>यूआई: जब उपयोगकर्ता सहमति बैनर स्वीकार करता है तो एनालिटिक्स पहचान को कैश किया जाता है और लागू किया जाता है, यह सुनिश्चित करते हुए कि क्लस्टर रूट लोड के बाद सहमति दिए जाने पर भी सत्र सही ढंग से पहचाने जाते हैं।</li>
+<li>यूआई: 4.24.1 से 5.2.0 तक बंप <code>@hashicorp/design-system-components</code> और अप्रचलित साइड-एनएवी एससीएसएस टोकन को माइग्रेट करें।</li>
+<li>यूआई: <code>3.4.6</code> से <code>3.4.13</code> तक बम्प <code>dompurify</code>।</li>
+<li>यूआई: SECVULN सलाह को संबोधित करने के लिए 3.4.15 पर बम्प डोमप्यूरीफाई करें</li>
+<li>ui: 5.2.1 से 5.4.1 तक बम्प js-yaml</li>
+<li>यूआई: बम्प pnpm.<code>tmp</code> के लिए 0.2.6 से 0.2.7 तक प्रविष्टि को ओवरराइड करता है।</li>
+<li>यूआई: बम्प pnpm.<code>ws</code> के लिए 8.20.1 से 8.21.0 तक प्रविष्टि को ओवरराइड करता है।</li>
+<li>यूआई: 1.8.4 से 1.9.0 तक बम्प शेल-उद्धरण।</li>
+<li>यूआई: एलडीएपी भूमिका या लाइब्रेरी संपादन को रद्द करना अब सूची के बजाय उसके विवरण पृष्ठ पर वापस आ जाता है।</li>
+<li>यूआई: डैशबोर्ड सुविधा स्पॉटलाइट विजेट अब यादृच्छिक प्रारंभ स्थिति और बैक/नेक्स्ट पेजिनेशन के साथ कई &quot;नया क्या है&quot; कार्ड के माध्यम से चक्र करता है।</li>
+<li>यूआई: पूरे एप्लिकेशन में त्रुटियों को लगातार प्रदर्शित करें और जहां उपलब्ध हो वहां API संदेश दिखाएं।</li>
+<li>यूआई: उत्पादन में स्व-प्रबंधित वॉल्ट क्लस्टर के लिए सेगमेंट एनालिटिक्स सक्षम करें</li>
+<li>यूआई: स्नोफ्लेक डेटाबेस सीक्रेट्स इंजन के साथ क्रेडेंशियल उत्पन्न करते समय यूआई में आरएसए निजी कुंजी फ़ील्ड को उजागर करना। पहले, यह फ़ील्ड केवल cli में दिखाया गया था।</li>
+<li>यूआई: लंबे नाम प्रदर्शित करने के लिए समूहों या संस्थाओं में नीतियां जोड़ते समय सूची आइटम की चौड़ाई बढ़ाएं और पूर्ण लेबल दिखाने के लिए टूलटिप जोड़ें।</li>
+<li>यूआई: एक्सटर्नललिंक घटक को एचडीएस लिंक में स्थानांतरित किया गया।</li>
+<li>यूआई: इवेंट पेलोड में पर्सोना पास करें और कोई पर्सोना सेट न होने पर 'अज्ञात' उत्सर्जित करें।</li>
+<li>यूआई: क्लस्टर आईडी को इंस्टेंसआईडी के रूप में उपयोग करने के लिए सेगमेंट एनालिटिक्स प्रदाता को परिष्कृत करें, सामुदायिक क्लस्टर के लिए सब्सक्रिप्शनआईडी को छोड़ दें। ईवेंट ट्रैकिंग जोड़ें और अप्रयुक्त ईवेंट संपत्तियों को छाँटें।</li>
+<li>यूआई: 2022 में स्टोरीबुक हटाने से बचे अप्रयुक्त वर्सेल स्टोरीबुक कलाकृतियों (<code>vercel.json</code>, <code>metadata.json</code>) को हटा दें</li>
+<li>यूआई: स्थिरता के लिए उपयोगकर्ता-प्राथमिकताओं के मार्ग, घटकों और स्थैतिक परिसंपत्तियों का नाम बदलकर प्राथमिकताओं में बदलें</li>
+<li>यूआई: एचवीडी क्लस्टर के लिए एकमात्र टेलीमेट्री प्रदाता के रूप में पोस्टहॉग को सेगमेंट से बदलें, और सेगमेंट एनालिटिक्स लक्षणों में एचवीडी बनाम स्व-प्रबंधित तैनाती को अलग करें।</li>
+<li>यूआई: कॉपी सीक्रेट ड्रॉपडाउन में लीगेसी ड्रॉपडाउन घटक को एचडीएस ड्रॉपडाउन से बदलें।</li>
+<li>यूआई: पीकेआई जारीकर्ता पृष्ठों में पुराने ड्रॉपडाउन घटकों को एचडीएस ड्रॉपडाउन से बदलें।</li>
+<li>यूआई: नेमस्पेस निर्माण विज़ार्ड के चरण 3 को लोड करते समय पृष्ठ के शीर्ष पर स्क्रॉल करें</li>
+<li>यूआई: सीक्रेट इंजन डिलीट कन्फर्मेशन मोडल को अब पुष्टि करने के लिए <code>delete-engine</code> टाइप करने की आवश्यकता है, इंजन का नाम, गुप्त गणना (केवल केवी इंजन), और जो स्थायी रूप से हटा दिया जाएगा उसकी एक सूची प्रदर्शित करता है। कन्फर्ममोडल को अब वैकल्पिक प्रकार-से-पुष्टि शामिल करने के लिए अद्यतन किया गया है।</li>
+<li>यूआई: कस्टम संदेश सूची दृश्य के लिए पेजिनेशन आकार को 10 पर सेट करें और फ़िल्टर चयन के आधार पर &quot;फ़िल्टर लागू करें&quot; बटन दृश्यता को टॉगल करें।</li>
+<li>यूआई: जब कोई उपयोगकर्ता पॉलिसी फ़्लाईआउट में किसी भी क्षमता के बिना पॉलिसी बना रहा हो तो एक चेतावनी दिखाएं।</li>
+<li>यूआई: यूआई टेलीमेट्री सहमति बैनर में यूआई टेलीमेट्री ईवेंट दस्तावेज़ीकरण के लिए आपूर्ति लिंक</li>
+<li>यूआई: जब उपयोगकर्ता अपनी रंग योजना प्राथमिकता बदलता है तो विश्लेषणात्मक घटना को ट्रैक करें</li>
+<li>यूआई: एसीएल/ईजीपी/आरजीपी नीति, पहचान समूह, समूह उपनाम, नामस्थान और गुप्त इंजन सूची दृश्य अपडेट करें।</li>
+<li>यूआई: नए टेबल घटक और फ्लाईआउट विवरण पैनल के साथ पहचान इकाई सूची पृष्ठ को अपडेट करें।</li>
+<li>यूआई: एचडीएस घटकों का उपयोग करने के लिए केवी संस्करण ड्रॉपडाउन अपडेट करें।</li>
+<li>यूआई: एचडीएस ड्रॉपडाउन घटक का उपयोग करने के लिए स्वत: पूर्ण-इनपुट ड्रॉपडाउन अपडेट करें।</li>
+<li>यूआई: उपयोगकर्ता प्राथमिकता पृष्ठ पर कॉपी और शैलियों को अपडेट करें</li>
+<li>यूआई: इकाइयों को मर्ज करते समय इकाई आईडी को निर्दिष्ट करने के लिए मर्ज इकाइयों के पेज पर अपडेट कॉपी आवश्यक डेटा इनपुट है।</li>
+<li>यूआई: साइडनेव डिज़ाइन को अपडेट करें और शीर्ष नेवबार जोड़ें।</li>
+<li>यूआई: बड़े व्यूपोर्ट में रिक्त स्थान को कम करने के लिए अद्यतन पृष्ठ कंटेनर संरेखण और अधिकतम-चौड़ाई</li>
+<li>ui: HashiCorp डिज़ाइन सिस्टम (HDS) को 6.5.0 में अपग्रेड करें और टोकन को 5.1.0 पर डिज़ाइन करें।</li>
+<li>यूआई: अपग्रेड पाथ एनालाइज़र डिफ़ॉल्ट रूप से नवीनतम उपलब्ध संस्करण का चयन करता है और उपयोगकर्ता के पहले से ही अपडेट होने पर स्थिति संदेश दिखाता है।</li>
+<li>यूआई: अपग्रेड पथ विश्लेषक API त्रुटियों को सामने लाता है</li>
+<li>यूआई: उपयोगकर्ता प्राथमिकताएं पृष्ठ में अब &quot;आपकी भूमिका&quot; व्यक्तित्व चयनकर्ता शामिल है ताकि उपयोगकर्ता डेवलपर, प्लेटफ़ॉर्म इंजीनियर / वॉल्ट प्रशासक, सुरक्षा विश्लेषक, या अन्य के रूप में स्वयं की पहचान कर सकें।</li>
+<li>यूआई: उपयोगकर्ता प्राथमिकताएं पृष्ठ अब एचवीडी-प्रबंधित क्लस्टर के लिए डेटा और गोपनीयता (टेलीमेट्री) अनुभाग नहीं दिखाता है, जहां सेगमेंट टॉगल लागू नहीं है।</li>
+<li>ui: <code>unsafe-inline</code> अब <code>style-src</code> CSP निर्देश में शामिल नहीं है।</li>
+<li>यूआई: खाली पथों या क्षमताओं के साथ नीतियों को सहेजने से रोकने के लिए एसीएल विज़ुअल नीति संपादक में सत्यापन जोड़ें।</li>
+<li>यूआई: साइड नेवबार को कोलैप्सेबल होने दें</li>
+<li>विभिन्न: आइटम समाप्ति को संभालने वाले जेनिटर गोरोइन पर अधिक नियंत्रण पाने के लिए पैट्रिकएमएन/गो-कैश के उपयोग को जेलिडेटर/टीटीएलसीचे से बदलें।</li>
+<li>vault/acl_util_ent vault/policy_util_ent vault/ological_system_helpers_ent: aws-sdk-go v1 से aws-sdk-go-v2 पर माइग्रेट करने के लिए github.com/hashicorp/sentinel को v0.26.3 से नवीनतम में अपडेट किया जा रहा है।</li>
+<li>वॉल्ट/प्रबंधित_कुंजी: AWS client को aws-sdk-go v1 से aws-sdk-go-v2 पर माइग्रेट करें।
+बग समाधान:</li>
+<li>प्रॉक्सी/एजेंट: एक बग को ठीक किया गया जहां री-ऑथ चक्रों के दौरान साझा API client पर ऑथ विधि हेडर जमा हो गए।</li>
+<li>प्रॉक्सी: एक बग को ठीक किया गया जहां वॉल्ट टोकन हेडर वेबसॉकेट में डुप्लिकेट मानों को स्थिर गुप्त कैश अपडेटर में पुन: कनेक्ट करता है।</li>
+<li>रहस्य पुनर्प्राप्ति (उद्यम): <code>sys/storage/raft/snapshot-load</code> पर सूची अनुरोधों के लिए सक्रिय नोड पर रीडायरेक्ट न करें या <code>sys/storage/raft/snapshot-load/{id}</code> पर अनुरोधों को पढ़ें/हटाएं नहीं। यदि संभव हो, तो इन अनुरोधों को प्रदर्शन स्टैंडबाय पर संभालें, अन्यथा अनुरोधों को सक्रिय नोड पर अग्रेषित करें।</li>
+<li>रहस्य पुनर्प्राप्ति (उद्यम): बिना पथ के <code>vault recover</code> चलाने पर cli में वॉल्ट पैनिक को ठीक करना।</li>
+<li>गतिविधि (एंटरप्राइज़): गैर रूट नेमस्पेस से कॉल करने पर sys/आंतरिक/काउंटर/गतिविधि सही माउंट प्रकार का आउटपुट देती है</li>
+<li>एजेंट/जीसीपी: जब <code>service_account</code> स्पष्ट रूप से कॉन्फ़िगर नहीं किया गया है तो हार्डकोडिंग <code>&quot;default&quot;</code> के बजाय <code>GOOGLE_APPLICATION_CREDENTIALS</code> से सेवा खाता प्राप्त करें, गैर-डिफ़ॉल्ट सेवा खातों के साथ क्लाउड रन और जीसीई पर <code>Error 400: Invalid form of account ID</code> को ठीक करें</li>
+<li>एजेंट/पीकी-एक्सटर्नल-सीए: वॉल्ट पीकेआई API प्रतिक्रियाओं से सीए श्रृंखला निष्कर्षण को ठीक करें जहां सरणी प्रतिक्रियाओं के गलत प्रकार के प्रबंधन के कारण <code>ca_chain</code> फ़ील्ड हमेशा टेम्पलेट्स में खाली था।</li>
+<li>एजेंट/पीकीएक्सटर्नलका: पीकेआई सिस्टम में टोकन वितरण को ठीक करें और HTTP-01 चुनौती सर्वर शटडाउन प्रमाणपत्र अधिग्रहण और पुनः प्रयास को रोकें</li>
+<li>एजेंट: पुन: प्रयास करने के बजाय अस्थायी सर्वर त्रुटियों पर कैश्ड टोकन को हटाने वाले वॉल्ट एजेंट को ठीक करें</li>
+<li>एजेंट: <code>pki_external_ca</code> कॉन्फ़िगर होने पर <code>AuthHandler.Run</code> में एक स्थायी गतिरोध को ठीक किया गया है, जहां टोकन चैनल पुन: प्रमाणीकरण के बाद अनिश्चित काल तक ब्लॉक कर सकता है, सभी प्रमाणपत्र नवीनीकरण और टेम्पलेट रेंडरिंग को चुपचाप रोक सकता है।</li>
+<li>api: पट्टे के शेष जीवनकाल की गणना करते समय HTTP आयु हेडर का ध्यान रखें, ताकि वॉल्ट एजेंट जैसे कैशिंग प्रॉक्सी के माध्यम से पढ़े या नवीनीकृत किए गए पट्टे समाप्त होने से पहले नवीनीकृत हो जाएं।</li>
+<li>ऑडिट/फ़ाइल: ऑडिट उपकरणों पर निष्पादन योग्य बिट्स की सेटिंग को रोकने वाले तर्क को केवल नए ऑडिट डिवाइस निर्माण के बजाय अनसील पर लागू किया गया था, जिससे मौजूदा ऑडिट डिवाइस के पास निष्पादन अनुमतियाँ होने पर अनसील में त्रुटि उत्पन्न हुई।  तर्क अब चेतावनी देता है और अनसील त्रुटियों को रोकने के लिए निष्पादन बिट्स को साफ़ करता है।</li>
+<li>ऑडिट: CVE-2025-6000 से एक रिग्रेशन को ठीक करें जो प्लगइन निर्देशिका कॉन्फ़िगर होने पर विंडोज़ पर ऑडिट डिवाइस को सक्षम करने में टूट गया।</li>
+<li>ऑडिट: फ़ाइल और सॉकेट ऑडिट सिंक क्रमबद्धता को संदर्भ-जागरूक बनाएं ताकि रद्द किए गए या समाप्त हो चुके अनुरोध अवरुद्ध ऑडिट लेखन के पीछे इंतजार करना बंद कर दें, ऑडिट सिंक विवाद के दौरान गोरआउट्स, मेमोरी, कनेक्शन और फ़ाइल डिस्क्रिप्टर के निर्माण को कम करें</li>
+<li>ऑथ/एप्रोल (एंटरप्राइज़): उस बग को ठीक किया गया जो समय-समय पर निष्पादन माध्यमिक पर चलने से रोकता था</li>
+<li>ऑथ/एप्रोल (उद्यम): भूमिका पैरामीटर <code>alias_metadata</code> अब उपनाम मेटाडेटा के बजाय उपनाम कस्टम मेटाडेटा फ़ील्ड को पॉप्युलेट करता है।</li>
+<li>ऑथ/एप्रोल: भूमिका और गुप्त आईडी के लिए /128 ब्लॉक का उपयोग करते समय <code>token_bound_cidrs</code> सत्यापन को ठीक करें</li>
+<li>auth/aws (उद्यम): भूमिका पैरामीटर <code>alias_metadata</code> अब उपनाम मेटाडेटा के बजाय उपनाम कस्टम मेटाडेटा फ़ील्ड को पॉप्युलेट करता है।</li>
+<li>auth/aws: कुछ मामलों को ठीक करें जहां रोल कैश का उपयोग नहीं किया गया था, और इसके बजाय हम सीधे स्टोरेज में चले गए।</li>
+<li>ऑथ/एडब्ल्यूएस: उस बग को ठीक करें जहां रोटेशन और वाईएफ कॉन्फिग अपडेट स्टोरेज में जारी नहीं थे</li>
+<li>प्रमाणीकरण/प्रमाणपत्र (उद्यम): भूमिका पैरामीटर <code>alias_metadata</code> अब उपनाम मेटाडेटा के बजाय उपनाम कस्टम मेटाडेटा फ़ील्ड को पॉप्युलेट करता है।</li>
+<li>प्रमाणीकरण/प्रमाणपत्र: एडब्ल्यूएस एएलबी से आने वाले एक्स-फ़ॉरवर्डेड प्रमाणपत्र हेडर के लिए समर्थन जोड़ें।</li>
+<li>ऑथ/जीसीपी: वर्कलोड आइडेंटिटी फेडरेशन (डब्ल्यूआईएफ) प्रमाणीकरण के लिए रुक-रुक कर रद्द किए गए संदर्भ विफलताओं को ठीक करें</li>
+<li>auth/github (उद्यम): भूमिका पैरामीटर <code>alias_metadata</code> अब उपनाम मेटाडेटा के बजाय उपनाम कस्टम मेटाडेटा फ़ील्ड को पॉप्युलेट करता है।</li>
+<li>ऑथ/जेडब्ल्यूटी: तीन महत्वपूर्ण ओएथ/आरएआर मुद्दों को ठीक करें: ऑडिट लॉग के ऑथ सेक्शन में ऑथराइजेशन_डिटेल लॉग नहीं किया जा रहा है, आरएआर अनिवार्य तर्क के लिए गलत तरीके से प्रोफ़ाइल और पंजीकरण दोनों की आवश्यकता होती है, और ओएथ संरक्षित संसाधन मेटाडेटा में rar_types_metadata_endpoint पथ</li>
+<li>ऑथ/जेडब्ल्यूटी: एजेंट सीलिंग नीति मूल्यांकन के दौरान लौटाए गए गलत HTTP स्थिति कोड को ठीक किया गया।</li>
+<li>auth/jwt: JWT <code>typ</code> को केवल JOSE हेडर से मान्य करें, इसलिए JWT पेलोड में दिखने वाले विशिष्ट हेडर दावे (जैसे <code>typ</code>) को JWT सत्यापन से अनदेखा कर दिया जाता है।</li>
+<li>ऑथ/एलडीएपी (उद्यम): भूमिका पैरामीटर <code>alias_metadata</code> अब उपनाम मेटाडेटा के बजाय उपनाम कस्टम मेटाडेटा फ़ील्ड को पॉप्युलेट करता है।</li>
+<li>ऑथ/ओक्टा (उद्यम): भूमिका पैरामीटर <code>alias_metadata</code> अब उपनाम मेटाडेटा के बजाय उपनाम कस्टम मेटाडेटा फ़ील्ड को पॉप्युलेट करता है।</li>
+<li>ऑथ/रेडियस (उद्यम): भूमिका पैरामीटर <code>alias_metadata</code> अब उपनाम मेटाडेटा के बजाय उपनाम कस्टम मेटाडेटा फ़ील्ड को पॉप्युलेट करता है।</li>
+<li>auth/scep (उद्यम): भूमिका पैरामीटर <code>alias_metadata</code> अब उपनाम मेटाडेटा के बजाय उपनाम कस्टम मेटाडेटा फ़ील्ड को पॉप्युलेट करता है।</li>
+<li>ऑथ/स्पिफ़ (उद्यम): प्रमाणपत्रों का सत्यापन करते समय पूर्ण सहकर्मी प्रमाणपत्र श्रृंखला का उपयोग करें।</li>
+<li>ऑथ/स्पिफ़: किसी भूमिका को पहले से मौजूद वर्कलोड_आईडी_पैटर्न मानों को ओवरलैप करके अपडेट करने में समस्या का समाधान करें।</li>
+<li>प्रमाणीकरण/टोकन: उस बग को ठीक करें जो स्थानीय टोकन स्थिति को छोड़ देता है, जेडब्ल्यूटी निरस्तीकरण के बाद पीआर माध्यमिक क्लस्टर पर सफाई करें</li>
+<li>ऑथ/टोकन: एक बग को ठीक किया गया जहां <code>auth/token/lookup</code> और <code>auth/token/lookup-self</code> ने गैर-रूट नेमस्पेस में JWT टोकन के लिए 403 लौटाए।</li>
+<li>प्रमाणीकरण/टोकन: प्रदर्शन द्वितीयक नोड को OAuth JWT अस्वीकरण सूची में लिखने से रोकें।</li>
+<li>ऑथ/टीपीएम: एलियास-लुकहेड और रिज़ॉल्व-रोल ऑपरेशंस के टूटे हुए कार्यान्वयन को ठीक करें।</li>
+<li>प्रमाणीकरण/टीपीएम: लॉगिन परिचालन के दौरान लॉकिंग में सुधार करें।  अमान्य भूमिका के साथ लॉगिन नवीनीकरण के लिए वापसी की अनुमति अस्वीकार कर दी गई।  लॉगिन एंडपॉइंट पर असंगत केस हैंडलिंग को ठीक करें।</li>
+<li>प्रमाणीकरण/टीपीएम: भंडारण में सीए के लिए सीलरैप का उपयोग करें।</li>
+<li>ऑथ/यूज़रपास (एंटरप्राइज़): भूमिका पैरामीटर <code>alias_metadata</code> अब उपनाम मेटाडेटा के बजाय उपनाम कस्टम मेटाडेटा फ़ील्ड को पॉप्युलेट करता है।</li>
+<li>प्रमाणीकरण: नवीकरण में लीज_आईडी के रूप में पूर्णांक की आपूर्ति करते समय घबराहट को ठीक किया गया।</li>
+<li>aws/auth: AWS प्रामाणिक त्रुटि संदेशों से EC2 इंस्टेंस मेटाडेटा मानों को संशोधित करें।</li>
+<li>cli/लॉगिन: /dev/tpm0 जैसे रॉ टीपीएम डिवाइस का उपयोग करते समय <code>vault login -method=tpm</code> में हैंडल लीक को ठीक करें।</li>
+<li>client/ocsp: OCSP प्रतिक्रिया के लिए कैश्ड प्रविष्टि को नवीनीकृत करने के लिए एक छूट अवधि जोड़ता है।</li>
+<li>उपभोग-बिलिंग: आवधिक फ्लश चक्रों में गलत तरीके से गणना की जा रही ओआईडीसी पहचान टोकन बिलिंग इकाइयों को ठीक करें। बिलिंग स्केलर अब प्रति-टोकन अवधि समायोजन लागू करता है, इसलिए रिपोर्ट किए गए स्केलर और प्रति-माउंट एट्रिब्यूशन ब्रेकडाउन हमेशा सुसंगत होते हैं।</li>
+<li>उपभोग-बिलिंग: बग को ठीक करें जहां प्रदर्शन स्टैंडबाय नोड्स से पीकेआई, एसएसएच और एसएसएच ओटीपी प्रमाणपत्र बिलिंग इकाइयों को भंडारण के लिए सक्रिय नोड्स पर अग्रेषित नहीं किया जा रहा था, जिससे स्टैंडबाय नोड्स पर बिलिंग घटनाएं खो गईं।</li>
+<li>उपभोग-बिलिंग: बग को ठीक करें जहां प्रदर्शन स्टैंडबाय नोड्स से SPIFFE JWT टोकन बिलिंग इकाइयों को भंडारण के लिए सक्रिय नोड्स में अग्रेषित नहीं किया जा रहा था, जिससे स्टैंडबाय नोड्स पर बिलिंग ईवेंट खो गए थे।</li>
+<li>उपभोग-बिलिंग: एक बग को ठीक किया गया जहां एसएसएच अवधि-समायोजित प्रमाणपत्र गणना और ओटीपी गणना होती है जिसका दशमलव प्रतिनिधित्व '4' से शुरू होता है जिसे स्टोरेज से वापस नहीं पढ़ा जा सकता है, जिससे <code>sys/billing/overview</code> &quot;lz4: खराब मैजिक नंबर&quot; के साथ 500 त्रुटि लौटाता है। स्टोरेज एन्कोडिंग अब अन्य बिलिंग मेट्रिक्स के अनुरूप सादे दशमलव स्ट्रिंग का उपयोग करती है, जिससे एलजेड4-संपीड़ित डेटा के रूप में गलत पहचान से बचा जा सकता है।</li>
+<li>उपभोग-बिलिंग: बग को ठीक किया गया जहां प्रदर्शन स्टैंडबाय नोड्स से ओआईडीसी टोकन अवधि की गणना को भंडारण के लिए सक्रिय नोड्स में अग्रेषित नहीं किया गया था, जिससे स्टैंडबाय नोड्स पर बिलिंग घटनाएं खो गईं।</li>
+<li>उपभोग-बिलिंग: माउंट और प्लगइन गणना के दौरान नेस्टेड लॉक अधिग्रहण से बचकर केएमआईपी और माउंट-स्कैनिंग बिलिंग पथों में निश्चित गतिरोध।</li>
+<li>उपभोग-बिलिंग: LIST-आधारित गिनती के बजाय समर्पित गिनती समापन बिंदुओं (भूमिका-गणना, स्थैतिक-भूमिका-गणना) का उपयोग करने के लिए उपयोग-मामले बिलिंग में एलडीएपी और ओपनएलडीएपी गतिशील और स्थैतिक भूमिका गिनती को ठीक करता है, जो भूमिकाओं को कम कर रहा था।</li>
+<li>उपभोग-बिलिंग: उस बग को ठीक करता है जहां पुनर्प्राप्त गणनाओं में न्यूलाइन वर्णों को डिसेरिएलाइज़ करने से घबराहट होती है। अब पुनर्प्राप्त गणनाओं से अग्रणी और अनुगामी रिक्त स्थान को हटा दें।</li>
+<li>कोर (उद्यम): 32-बिट प्लेटफ़ॉर्म पर प्रतिकृति कोड में असंरेखित परमाणु आतंक को ठीक करें।</li>
+<li>कोर (उद्यम): डुप्लिकेट सील रीरैपिंग से बचें, और सुनिश्चित करें कि सील माइग्रेशन के बाद क्लस्टर सेकेंडरी रीरैपिंग हो।</li>
+<li>कोर (उद्यम): गैर-तार्किक अग्रेषण प्रयासों पर पुनः पढ़ने की अनुमति देने के लिए बाइनरी पथ पर POST बॉडी को बफर करें। संस्थाओं की धीमी प्रतिकृति के साथ SCEP, EST और CMPv2 प्रमाणपत्र जारी करने की समस्या का समाधान करता है</li>
+<li>कोर (उद्यम): उस बग को ठीक करें जो अनावश्यक सील रीरैपिंग का कारण बनता है।</li>
+<li>कोर (उद्यम): सील/अनसील के दौरान डेटा दौड़ और संभावित घबराहट को ठीक करें</li>
+<li>कोर (उद्यम): सील/अनसील के दौरान डेटा दौड़ और संभावित घबराहट को ठीक करें</li>
+<li>कोर (उद्यम): सील एचएसएम डिस्कनेक्ट होने पर क्रैश को ठीक करें</li>
+<li>कोर (उद्यम): <code>collectOperatorImportMetrics</code> में घबराहट को ठीक करें जब <code>router.Route</code> प्रदर्शन माध्यमिक नोड्स पर KVv2 मेटाडेटा पढ़ने के दौरान बिना किसी त्रुटि के शून्य प्रतिक्रिया देता है। यह स्थिति प्रारंभिक जुड़ाव के वाल-स्ट्रीम आंशिक-सिंक चरण के दौरान होती है।</li>
+<li>कोर (उद्यम): जब नियंत्रण समूह अनरैप एक स्वीकृत अनुरोध को दोबारा चलाता है जो एक लपेटा हुआ प्रतिक्रिया देता है तो रैपिंग मेटाडेटा को संरक्षित करें।</li>
+<li>कोर (उद्यम): प्रदर्शन माध्यमिक क्लस्टर पर उपयोग किए जाने पर सेवर-साइड कंसिस्टेंट टोकन (एसएससीटी) की अद्यतन स्थिति जाँच। द्वितीयक सक्रिय नोड्स के लिए अमान्य, क्रॉस क्लस्टर टोकन अनुरोधों के लिए 412 से अधिक 403 प्रतिक्रिया कोड को प्राथमिकता दी जाएगी।</li>
+<li>कोर/एक्टिविटीलॉग (उद्यम): नीतियां बदलते समय क्षणिक गुम नीतियों और शून्य नीति पथ/अनुमति डेटा को सुरक्षित रूप से संभालकर जनगणना रिपोर्ट एसीएल नीति मेट्रिक्स संग्रह में घबराहट को ठीक करें।</li>
+<li>कोर/एक्टिविटीलॉग (एंटरप्राइज़): एक स्थिरता समस्या का समाधान करें जहां वॉल्ट एंटरप्राइज को महीने के अंत में बिलिंग गतिविधि रोलओवर के दौरान घबराहट का सामना करना पड़ सकता है।</li>
+<li>कोर/पहचान (उद्यम): मौजूदा उपनामों को अपडेट करते समय अत्यधिक लॉगिंग को ठीक करें</li>
+<li>कोर/लॉगिन: विकृत लॉगिन अनुरोधों पर होने वाली घबराहट को ठीक करें। वॉल्ट अब client कनेक्शन (कोई डेटा हानि नहीं) को छोड़ने के बजाय विकृत लॉगिन पेलोड के लिए एक त्रुटि देता है।</li>
+<li>कोर/प्रबंधित-कुंजियाँ (एंटरप्राइज़): PKCS#11 प्रबंधित कुंजियों में 32 बिट से ऊपर स्लॉट संख्या की अनुमति दें।</li>
+<li>कोर/प्रबंधित-कुंजियाँ (एंटरप्राइज़): उस बग को ठीक करें जो PKCS#11 प्रबंधित कुंजियों के max_parallel फ़ील्ड को अद्यतन होने से रोकता है।</li>
+<li>कोर/प्रबंधित-कुंजियाँ (उद्यम): उस समस्या को ठीक करें जो 'मैक' और 'जेनरेट_रैंडम' कुंजी उपयोग को सेट होने से रोकती है।</li>
+<li>कोर/प्रबंधित-कुंजियाँ (उद्यम): प्रबंधित कुंजियों में Azure प्रबंधित पहचान का उपयोग करते समय client क्रेडेंशियल की आवश्यकता नहीं होनी चाहिए।</li>
+<li>कोर/मेट्रिक्स: एक बग को ठीक किया गया जहां log_format = &quot;json&quot; का स्टेट्सडी और स्टेटसाइट बैकएंड से टेलीमेट्री सिंक त्रुटियों पर कोई प्रभाव नहीं पड़ा।</li>
+<li>कोर/माउंट: गंतव्य पथ में लीडिंग स्लैश होने पर <code>vault secrets move</code> (और <code>vault auth move</code>) को गलत तरीके से रूट नेमस्पेस में माउंट करने को ठीक किया गया।</li>
+<li>कोर/रोटेशन: cron.SpecSchedule को अनदेखा करके समयक्षेत्र बदलने से बचें</li>
+<li>कोर/रोटेशनएमजीआर: मेटाडेटा प्रतिकृति को रोकने और जीडीपीआर अनुपालन सुनिश्चित करने के लिए नेमस्पेस में स्थानीय माउंट के लिए स्टोरेज रूटिंग को ठीक करें।</li>
+<li>कोर/सील: एन्क्रिप्शन और डिक्रिप्शन फ़ंक्शन के समय समाप्त होने पर होने वाले गोरआउटिन रिसाव को ठीक किया गया।</li>
+<li>कोर/स्नैपशॉट: एकल आइटम स्नैपशॉट पुनर्स्थापना संचालन के दौरान समस्या को ठीक करें जहां प्रमाणीकरण से पहले स्नैपशॉट लॉक की जांच की जा रही थी, जिसके परिणामस्वरूप कुछ विफल अनुरोधों का ऑडिट नहीं किया जा सका।</li>
+<li>कोर/रैपिंग: sys/रैपिंग/रैप अब यूयूआईडी-प्रारूप रैपिंग टोकन को लागू करता है, किसी भी कॉलर द्वारा अनुरोधित रैपिंग प्रारूप को अनदेखा करता है।</li>
+<li>कोर: राफ्ट इंटीग्रेटेड स्टोरेज में माइग्रेट करते समय <code>vault operator migrate -start</code> कमांड को ठीक करें।</li>
+<li>कोर: बग को ठीक करें जहां एमएफए प्रतिक्रिया प्रमाणीकरण कतार को साफ करने के लिए पृष्ठभूमि थ्रेड पीआर और डीआर सेकेंडरी पर चलता है।</li>
+<li>कोर: टोटपी कुंजियों के भंडारण लेखन के दौरान त्रुटियों का पता लगाने में विफलता को ठीक करें।</li>
+<li>कोर: डुप्लिकेट स्लैश वाले API अनुरोधों को उनके कैनोनिकल पथ पर पुनर्निर्देशित करते समय यूआरएल क्वेरी पैरामीटर को सुरक्षित रखें। पहले, रीडायरेक्ट ने <code>?list=true</code> जैसे पैरामीटर को हटा दिया था, जिससे संभावित रूप से अनुरोध का परिणाम बदल गया था।</li>
+<li>कोर: <code>sys/metrics</code> को कॉल करने पर स्टैंडबाय क्लस्टर अब <code>cluster:</code> फ़ील्ड को पॉप्युलेट करते हैं।</li>
+<li>कोर: टीजेड-लोकल के अनजाने उपयोग से बचने के लिए सभी नए रोटेशन मैनेजर रोटेशन_शेड्यूल को यूटीसी के रूप में समझें</li>
+<li>कोर: वॉल्ट केवी पुट/गेट नाउ बाहरी OAuth टोकन के साथ काम करता है।</li>
+<li>क्यूबीहोल: गैर-रूट नेमस्पेस में जेडब्ल्यूटी टोकन के लिए क्यूबीहोल राइट्स को ठीक करें</li>
+<li>डेटाबेस/mssql: गैर-दस्तावेजी <code>sp_msloginmappings</code> प्रक्रिया को एक दानेदार मेटाडेटा क्वेरी के साथ बदलकर पट्टा निरस्तीकरण के दौरान &quot;sysadmin&quot; आवश्यकता को ठीक करें। यह प्लगइन को पूर्ण <code>sysadmin</code> विशेषाधिकारों के बजाय <code>VIEW ANY DEFINITION</code> के साथ कार्य करने की अनुमति देता है।</li>
+<li>डेटाबेस/mssql: अर्धविरामों पर विभाजित होने के बजाय कस्टम स्टेटमेंट को एकल बैच के रूप में निष्पादित करके गतिशील गुप्त निरस्तीकरण को ठीक करें</li>
+<li>डेटाबेस/स्नोफ्लेक: की-पेयर रूट क्रेडेंशियल रोटेशन के लिए वाल रोलबैक समस्या को ठीक करें।</li>
+<li>डेटाबेस: अपडेटयूज़र और इनिशियलाइज़ के आसपास टाइमआउट जोड़कर डेटाबेस कॉल ब्लॉक होने पर स्थिर भूमिका रोटेशन और कनेक्शन इनिट को अनिश्चित काल तक लटकने से रोकें।</li>
+<li>डिफॉल्ट-ऑथ: डिफॉल्ट ऑथेंटिक यूआई में स्पष्ट रूप से &quot;रूट&quot; निर्दिष्ट करते समय समस्या को ठीक करें</li>
+<li>डिफॉल्ट-ऑथ: लीगेसी डिफॉल्ट-ऑथ कॉन्फ़िगरेशन के साथ समस्या को ठीक करें जो वॉल्ट के नए संस्करण में अपग्रेड करने के हिस्से के रूप में टूट जाएगा।</li>
+<li>ईवेंट (एंटरप्राइज़): उस बग को ठीक करें जहां सक्रिय नोड के पुनरारंभ होने या परिवर्तन ईवेंट (सील/अनसील, आदि) के बाद ईवेंट को प्रदर्शन द्वितीयक को अग्रेषित किया जाना बंद हो गया।</li>
+<li>ईवेंट (एंटरप्राइज़): छूटे हुए ईवेंट को ठीक करें जब एकाधिक ईवेंट clients समान नेमस्पेस और ईवेंट प्रकार फ़िल्टर निर्दिष्ट करते हैं और एक client डिस्कनेक्ट हो जाता है।</li>
+<li>घटनाएँ (उद्यम): लीज घटनाओं की नकल करते समय घबराहट को ठीक करें।</li>
+<li>निर्यात API: दस्तावेज़ में बताए गए व्यवहार से मेल खाने के लिए महीने के अंत तक गतिविधि निर्यात API में एंड_टाइम पैरामीटर को सामान्य करें।</li>
+<li>गो-प्लगइन: उस बग को ठीक करने के लिए गो-प्लगइन को अपग्रेड करें जहां बाहरी प्लगइन्स उत्पन्न करते समय फ़ाइल डिस्क्रिप्टर लीक हो सकते हैं</li>
+<li>http: क्लस्टर श्रोता पर JSON सीमा पार्सिंग छोड़ें</li>
+<li>पहचान/इकाई-उपनाम (उद्यम): जब एक स्पष्ट <code>mount_accessor</code> एक OAuth संसाधन सर्वर प्रोफ़ाइल का नाम देता है जिसका जारीकर्ता आपूर्ति किए गए <code>issuer</code> से भिन्न होता है, तो उपनाम निर्माण को अस्वीकार करें। इस तरह के उपनाम को पहले बिना किसी शिकायत के संग्रहीत किया गया था और फिर एक्सेसर द्वारा इंगित प्रोफ़ाइल के बजाय इसे जारीकर्ता को बाध्य किया गया था। उस विरोधाभास के साथ पहले से ही संग्रहित उपनाम काम करते रहते हैं और उन्हें दोबारा मान्य नहीं किया जाता है, लेकिन <code>identity/entity-alias</code> में किसी को दोबारा सबमिट करने से अब इनकार कर दिया गया है; इसके बजाय इसे <code>identity/entity-alias/id/{id}</code> के माध्यम से अपडेट करें, जो अप्रभावित है।</li>
+<li>पहचान/इकाई: उस समस्या को ठीक किया गया जहां इकाई विलय के दौरान <code>from_entity</code> की इकाई उपनाम ठीक से नहीं हटाए गए थे।</li>
+<li>पहचान/स्किम (उद्यम): समूह प्रतिक्रियाओं को ठीक करें ताकि 2.1 एक्सटेंशन स्कीमा client के डिफ़ॉल्ट स्कीमा संस्करण या स्पष्ट रूप से अनुरोधित स्कीमा के अनुसार वापस आ जाए।</li>
+<li>पहचान/स्किम (उद्यम): client द्वारा उपयोग किए गए पते के बजाय आंतरिक क्लस्टर पता लौटाने वाले SCIM <code>meta.location</code> और <code>Location</code> प्रतिक्रिया हेडर को ठीक करें। स्थान URL अब आने वाले अनुरोध के <code>Host</code> हेडर से प्राप्त होते हैं, जो लोड बैलेंसर या HVD जैसे रिवर्स प्रॉक्सी के माध्यम से वॉल्ट तक पहुंचने पर सही मान सुनिश्चित करते हैं।</li>
+<li>पहचान: जब JWT/OIDC लॉगिन टोकन समूह के दावे में बार-बार समूह-नाम प्रविष्टियाँ करता है, तो बाहरी समूहों में डुप्लिकेट member_entity_ids प्रविष्टियों को ठीक करें।</li>
+<li>पहचान: उस समस्या को ठीक करें जहां भारी प्रमाणीकरण लोड के तहत वॉल्ट इच्छित से अधिक मेमोरी का उपभोग कर सकता है।</li>
+<li>पहचान: उस समस्या को ठीक किया गया जहां प्रदर्शन प्रतिकृति द्वितीयक क्लस्टर के माध्यम से संस्थाओं को विलय करने से स्रोत इकाई को प्राथमिक क्लस्टर पर एक भूत के रूप में छोड़ दिया गया।</li>
+<li>पहचान: नामस्थान संदर्भ में सिंथेटिक माउंट एक्सेसर का उपयोग करते समय निश्चित इकाई उपनाम निर्माण &quot;माउंट एक्सेसर नेमस्पेस अनुरोध नेमस्पेस से मेल नहीं खाता&quot; के साथ विफल हो रहा है</li>
+<li>पहचान: केस वेरिएशन के माध्यम से अस्वीकृत नीति बाईपास को रोकने के लिए एसीएल मूल्यांकन से पहले समूह और इकाई नाम पथ को लोअरकेस में सामान्यीकृत करें</li>
+<li>पहचान: डुप्लिकेट और/या लटकते इकाई उपनामों की अखंडता की मरम्मत करें।</li>
+<li>पहचान: पहचान के साथ एक दुर्लभ लेकिन संभावित डेटा रेस समस्या को ठीक किया गया।</li>
+<li>पहचान: बाहरी_आईडी या जारीकर्ता के बिना उपनाम बनाने/अद्यतन करने का काम संभालें</li>
+<li>jwt/oauth-resource-server: टोकन क्षमता जांच अब OAuth JWTs का समर्थन करती है और टोकन की अनुमत पहुंच के आधार पर अनुमतियाँ लौटाती है।</li>
+<li>kmip (एंटरप्राइज़): उस बग को ठीक करें जो लीगेसी CA को नामित श्रोता पर काम करने से रोकता है।</li>
+<li>kmip (उद्यम): उस बग को ठीक करें जो कुंजी जोड़ी बनाने के संचालन पर घबराहट पैदा करेगा जो निजी या सार्वजनिक कुंजी के लिए कोई विशेषता निर्दिष्ट नहीं करता है।</li>
+<li>ldap auth (एंटरप्राइज़): UTF-16LE एन्कोडिंग और स्कीमा-विशिष्ट हैंडलिंग लागू करके सक्रिय निर्देशिका के लिए रूट पासवर्ड रोटेशन को ठीक करें। नया 'स्कीमा' कॉन्फ़िगरेशन फ़ील्ड जोड़ता है (बैकवर्ड संगतता के लिए 'ओपनल्डैप' पर डिफ़ॉल्ट)।</li>
+<li>लॉगिंग: उस समस्या को ठीक किया गया जहां <code>log_requests_level</code> कॉन्फ़िगरेशन को &quot;ऑफ&quot; पर सेट करने या कॉन्फ़िगरेशन फ़ाइल से हटाए जाने पर SIGHUP रीलोड पर सम्मान नहीं दिया गया था।</li>
+<li>OAuth-संसाधन-सर्वर (उद्यम): उस समस्या को ठीक करें जहां RAR प्रवर्तन को छोड़ दिया गया था जब टोकन के <code>iss</code> दावे में संसाधन सर्वर प्रोफ़ाइल में संग्रहीत जारीकर्ता की तुलना में कॉस्मेटिक अंतर (उदाहरण के लिए अलग आवरण या अनुगामी स्लैश) था।</li>
+<li>OAuth-संसाधन-सर्वर (उद्यम): उस समस्या को ठीक करें जहां विषय के पास कोई एजेंट पंजीकरण नहीं होने पर <code>optional_authorization_details</code> को प्रत्यायोजित (OBO) वर्कफ़्लो के लिए गलत तरीके से अनदेखा किया गया था, जिसके परिणामस्वरूप उन अनुरोधों में RAR अनिवार्य नहीं था।</li>
+<li>OAuth-संसाधन-सर्वर (उद्यम): OAuth संसाधन सर्वर प्राधिकरण अब एक खाली <code>authorization_details</code> सरणी को एक अनुपस्थित दावे की तरह मानता है जब प्राधिकरण विवरण वैकल्पिक होते हैं। पहले, खाली सरणी वाले टोकन को सामान्य पहचान और नीति प्राधिकरण के माध्यम से जारी रखने के बजाय <code>RAR_NO_MATCH</code> के साथ अस्वीकार कर दिया गया था।</li>
+<li>OAuth-संसाधन-सर्वर (उद्यम): गैर-रूट नामस्थानों में <code>RAR_NO_MATCH</code> के साथ अनुमत अनुरोधों को अस्वीकार करने और <code>*</code> और <code>+</code> वाइल्डकार्ड को शाब्दिक वर्णों के रूप में मानने वाले <code>vault:path_access</code> प्राधिकरण विवरण को ठीक करें। पथों का मिलान अब OAuth संसाधन सर्वर प्रोफ़ाइल के नामस्थान में ACL नीति पथों की तरह किया जाता है, जो टोकन को मान्य करता है, जिसमें चाइल्ड नेमस्पेस में टोकन का उपयोग शामिल है।</li>
+<li>प्लगइन्स (एंटरप्राइज़): उस बग को ठीक करें जहां स्टोरेज को संशोधित करने वाले बाहरी प्लगइन्स के अनुरोध एक्स-वॉल्ट-इंडेक्स प्रतिक्रिया हेडर को पॉप्युलेट नहीं कर रहे थे।</li>
+<li>प्लगइन्स/डेटाबेस/हाना: ALTER USER और DROP USER कथनों से पहले SQL पहचानकर्ताओं के रूप में उपयोगकर्ता नामों को सुरक्षित रूप से उद्धृत करके डिफ़ॉल्ट DeleteUser निरस्त पथ में SQL इंजेक्शन जोखिम को ठीक किया गया।</li>
+<li>प्लगइन्स/डेटाबेस/रेडशिफ्ट: टर्मिनेटलूप (...) को लागू करते समय उपयोगकर्ता नाम को SQL स्ट्रिंग अक्षर के रूप में सुरक्षित रूप से उद्धृत करके डिफ़ॉल्ट DeleteUser निरस्त पथ में SQL इंजेक्शन जोखिम को ठीक किया गया, जिससे स्टेटमेंट-स्ट्रक्चर हेरफेर को रोका जा सके।</li>
+<li>प्लगइन्स: रूट नेमस्पेस में चलने पर <code>vault plugin reload -mounts</code> कमांड के साथ समस्या ठीक करें</li>
+<li>प्लगइन्स: प्लगइन पंजीकृत करते समय समाप्त पीजीपी कुंजी के साथ प्लगइन हस्ताक्षर सत्यापन विफलता को ठीक करें।</li>
+<li>प्लगइन्स: प्लगइन sdk में रिग्रेशन को ठीक करें जहां स्टोरेज राइट/डिलीट करते समय बाहरी प्लगइन्स घबरा सकते हैं।</li>
+<li>प्लगइन्स: <code>-version</code> को निर्दिष्ट किए बिना केवल संस्करण वाले प्लगइन को पढ़ना अब केवल एक संस्करण मौजूद होने पर इसे स्वचालित रूप से चुनता है, या साइलेंट 404 के बजाय उपलब्ध संस्करणों की एक त्रुटि सूची देता है।</li>
+<li>प्रॉक्सी/कैश (उद्यम): स्थिर गुप्त कैश में एक बग को ठीक किया गया जहां <code>?list=true</code> के साथ <code>GET</code> अनुरोध गलत तरीके से कैश किए गए थे और बासी परोसे गए थे।</li>
+<li>कोटा: वॉल्ट अब ResolveRole ऑपरेशंस वाले प्लगइन्स को घबराने से बचाता है
+कोटा निर्माण पर.</li>
+<li>प्रतिकृति (एंटरप्राइज़): ऑपरेटरों को डीआर ऑपरेशन टोकन का उपयोग करके डीआर सेकेंडरी नोड पर स्वचालित स्नैपशॉट कॉन्फ़िगरेशन प्रबंधित करने की अनुमति दें।</li>
+<li>प्रतिकृति (उद्यम): कॉन्सल स्टोरेज के साथ सेकेंडरी को सक्षम करते समय दौड़ के कारण होने वाली दुर्लभ घबराहट को ठीक करें।</li>
+<li>रोटेशन: उस बग को ठीक करें जहां स्थानीय माउंट पर लिखने पर प्रदर्शन सेकेंडरी घबरा जाएगा</li>
+<li>sdk/ldaputil: शाब्दिक <code>{{err}}</code> प्लेसहोल्डर और <code>%!(EXTRA ...)</code> मार्कर को एम्बेड करने वाले विकृत त्रुटि संदेशों को ठीक करें, और अंतर्निहित त्रुटि को लपेटें ताकि <code>errors.Is</code>/<code>errors.As</code> काम करे।</li>
+<li>sdk/रोटेशन: बाद की कॉलें अब <code>rotation_period</code> और <code>rotation_schedule</code> दोनों फ़ील्ड को एक साथ सेट करने की अनुमति नहीं देंगी। SDK अब पारस्परिक-बहिष्करण की गारंटी के लिए विरोधी क्षेत्र को स्पष्ट रूप से खाली कर देता है।</li>
+<li>sdk/टेस्टक्लस्टर: Docker टेस्ट क्लस्टर हेल्पर में ट्रेस-लेवल लॉग संदेशों से रूट टोकन मान को रिडक्ट करें।</li>
+<li>sdk: docker परीक्षण कंटेनर सफाई और छवि निर्माण से संबंधित छोटे बग फिक्स।</li>
+<li>गुप्त सिंक (उद्यम): टोकन-बाउंड सीआईडीआर के साथ वॉल्ट प्रॉक्सी का उपयोग करते समय सेट-एसोसिएशन API में घबराहट को ठीक करें। सीआईडीआर सत्यापन के दौरान कनेक्शन की जानकारी गायब होने के कारण घबराहट हुई।</li>
+<li>गुप्त सिंक (उद्यम): संघों का मिलान करते समय शून्य सूचक विचलन के कारण निश्चित घबराहट। शून्य संदर्भों तक पहुंच को रोकने के लिए गार्ड चेक जोड़े गए, जिससे एसोसिएशन प्रबंधन अधिक मजबूत हो गया।</li>
+<li>सीक्रेट-सिंक (एंटरप्राइज़): वॉल्ट पुनरारंभ के दौरान GCP सीक्रेट मैनेजर प्रतिकृति नीति की दृढ़ता को ठीक करें।</li>
+<li>सीक्रेट-सिंक (उद्यम): मेमडीबी लेनदेन पहुंच को क्रमबद्ध करके SecretsSetRemoveHandler में दौड़ की स्थिति को ठीक करें।</li>
+<li>सीक्रेट-सिंक (एंटरप्राइज़): उन मामलों का इलाज करके बेहतर अनसिंक त्रुटि प्रबंधन, जहां गंतव्य अब सफल नहीं है।</li>
+<li>गुप्त/पीकेआई: एसीएमई ऑर्डर को ठीक करें, दौड़ की स्थिति को अंतिम रूप दें जहां समवर्ती अनुरोध प्रमाणपत्रों को दोगुना कर सकते हैं और ऑर्डर-कुंजी ट्रैकिंग से एक को अनाथ कर सकते हैं</li>
+<li>गुप्त/पीकेआई: कुंजी नाम बदलने को किसी भिन्न कुंजी द्वारा पहले से रखे गए नाम को स्वीकार करने से रोकें।</li>
+<li>रहस्य (पीकेआई): SCEP, EST और CMPV2 प्रोटोकॉल से सर्वर_फ्लैग कुंजी के उपयोग के बिना प्रमाणपत्र जारी करने की अनुमति दें।</li>
+<li>सीक्रेट्स-सिंक (एंटरप्राइज़): उस बग को ठीक किया गया जहां नवीनतम KV-V2 सीक्रेट वर्जन को हटाने से संबंधित बाहरी सीक्रेट पूरी तरह से डिलीट हो गया। सिंक कार्य अब उच्चतम उपलब्ध सक्रिय संस्करण को खोजने और सिंक करने, निरंतरता सुनिश्चित करने और बाहरी गुप्त संसाधन के अनपेक्षित विलोपन को रोकने के लिए एक संस्करण फ़ॉलबैक तंत्र लागू करता है।</li>
+<li>सीक्रेट्स-सिंक (उद्यम): प्रदर्शन स्टैंडबाय या परफॉर्मेंस सेकेंडरी द्वारा स्थानीय रूप से सेवा प्रदान करने की अनुमति देने के बजाय सक्रिय नोड पर अनुरोध को अग्रेषित करके <code>LIST /v1/sys/sync/associations</code> को रुक-रुक कर शून्य एसोसिएशन/रहस्य लौटाने को ठीक करें।</li>
+<li>सीक्रेट-सिंक (उद्यम): WIF पहचान_टोकन_टीटीएल सामान्यीकरण और जीसीपी सेवा_अकाउंट_ईमेल डिकोडिंग के लिए गंतव्य पैच हैंडलिंग को ठीक करें।</li>
+<li>सीक्रेट्स-सिंक (उद्यम): नेतृत्व परिवर्तन के बाद <code>allowed_ipv4_addresses</code> या <code>allowed_ipv6_addresses</code> के साथ कॉन्फ़िगर किए गए गंतव्यों के <code>INTERNAL_VAULT_ERROR</code> के साथ विफल होने को ठीक करें, जब तक कि गंतव्य कॉन्फ़िगरेशन दोबारा लागू न हो जाए।</li>
+<li>सीक्रेट्स-सिंक (एंटरप्राइज़): उस समस्या को ठीक करें जहां डेस्टिनेशन कॉन्फ़िगरेशन में बदलाव के बाद सीक्रेट्स ठीक से अन-सिंक नहीं हुए थे।</li>
+<li>सीक्रेट्स-सिंक (एंटरप्राइज़): उस समस्या को ठीक करें जहां सिंक अक्षम होने पर सिंक स्टोर को हटाने का प्रयास किया जा सकता है।</li>
+<li>सीक्रेट्स-सिंक (एंटरप्राइज़): जीसीपी सीक्रेट्स सिंक ग्राहक नियंत्रित एन्क्रिप्शन सत्यापन के लिए गलत त्रुटि प्रतिक्रिया कोड मैपिंग को ठीक किया गया, जो 400 खराब अनुरोध के बजाय 500 आंतरिक सर्वर त्रुटि के रूप में लौटाए गए थे।</li>
+<li>सीक्रेट-सिंक: वॉल्ट रीस्टार्ट पर GCP सीक्रेट मैनेजर गंतव्यों की प्रति-क्षेत्र KMS कुंजी खोने को ठीक करें।</li>
+<li>सीक्रेट-सिंक: खाली मान वाली कुंजियाँ प्रदर्शित करने के लिए विवरण दृश्य में कस्टम टैग फ़ील्ड को ठीक करता है</li>
+<li>सीक्रेट्स-सिंक: सीक्रेट्स-सिंक API अनुरोध अमान्य होने पर उचित cliZent साइड त्रुटि कोड लौटाता है।</li>
+<li>रहस्य/aws: AWS SDK v2 माइग्रेशन के बाद STS HTTP कनेक्शन का पुन: उपयोग ठीक करें</li>
+<li>रहस्य/नीला: Azure एंटरप्राइज़ रहस्य प्लगइन की उचित स्थापना सुनिश्चित करें।</li>
+<li>रहस्य/डेटाबेस (उद्यम): डेटाबेस कनेक्शन का आरंभ विफल होने पर डेटाबेस प्लगइन उप प्रक्रियाओं और संसाधनों की सफाई को ठीक करें।</li>
+<li>रहस्य/डेटाबेस/mssql: जब MySQL कनेक्शन TLS सेटिंग बदल जाती है या कनेक्शन बंद हो जाता है, तो पुराने TLS कॉन्फ़िगरेशन को अपंजीकृत करें, जिससे बनाए गए प्रमाणपत्र पूल को जमा होने से रोका जा सके।</li>
+<li>रहस्य/डेटाबेस: rsa_private_key स्थिर भूमिकाओं के लिए वाल बायोडाटा ठीक करें; एक बाधित रोटेशन इन-फ़्लाइट की जोड़ी को आगे की ओर घुमाने के बजाय हटा देगा।</li>
+<li>रहस्य/डेटाबेस: स्व-प्रबंधित समर्थन के बिना गलत तरीके से स्व-प्रबंधित विकल्प का सुझाव देने वाले डेटाबेस प्रकारों के लिए लापता-क्रेडेंशियल त्रुटि को ठीक करें।</li>
+<li>रहस्य/डेटाबेस: उपयोगकर्ता नाम टेम्पलेट्स के माध्यम से एसक्यूएल इंजेक्शन को रोकने के लिए जेनरेट किए गए उपयोगकर्ता नाम में उपयोग करने से पहले कॉलर-नियंत्रित डिस्प्लेनाम को साफ करें। जब कोई उपयोगकर्ता नाम_टेम्प्लेट ट्रंकेट फ़ंक्शन के बिना डिस्प्लेनाम का संदर्भ देता है तो कॉन्फ़िगरेशन चेतावनी जोड़ता है।</li>
+<li>रहस्य/किमीप (उद्यम): प्रबंधित वस्तुओं के लिए अमान्यकरण हैंडलर के भीतर एक शून्य सूचक को संबोधित करें।</li>
+<li>रहस्य/एलडीएपी: 'ओपनएलडीएपी' प्लगइन उपनाम पर उचित लाइसेंस जांच सक्षम करें। यह 'ओपनल्डैप' उपनाम के साथ माउंट को कॉन्फ़िगर करते समय एंटरप्राइज़ सुविधाओं को सक्षम करता है।</li>
+<li>रहस्य/एलडीएपी (उद्यम): मैनुअल स्टैटिक रोल रोटेशन <code>TTL</code> और <code>next_vault_rotation</code> टाइमस्टैम्प को सही ढंग से रीसेट करता है और तदनुसार इसके स्वचालित रोटेशन ताल को समायोजित करता है</li>
+<li>रहस्य/घुमंतू: प्रति-होस्ट कनेक्शन कैप के साथ एक साझा, पूल किए गए HTTP client को शुरू करके उच्च संगामिति के तहत कनेक्शन थकावट को ठीक करें। पहले, प्रत्येक क्रेडेंशियल अनुरोध के लिए एक नया टीसीपी कनेक्शन खोला जाता था, जिससे 100 से अधिक पट्टे एक साथ उत्पन्न होने पर नोमैड HTTP 429 &quot;बहुत अधिक समवर्ती कनेक्शन&quot; त्रुटियों को लौटाता था।</li>
+<li>रहस्य/पीकेआई (उद्यम): प्रदर्शन स्टैंडबाय नोड्स पर सीएमपीवी2 के साथ कैश अमान्यता समस्याओं का समाधान करें।</li>
+<li>सीक्रेट्स/पीकेआई (एंटरप्राइज़): स्टोरेज में लिखने में त्रुटियों के साथ-साथ कॉन्फ़िगरेशन अमान्यता के मुद्दों के कारण प्रदर्शन स्टैंडबाय नोड्स पर एससीईपी का उपयोग करके समस्याओं का समाधान</li>
+<li>रहस्य/पीकेआई (उद्यम): ऑडिट डेटा में एससीईपी नॉन लॉगिंग को ठीक करें।</li>
+<li>सीक्रेट्स/पीकेआई (उद्यम): जब अनुरोधों में कंपाउंड ऑक्टेट स्ट्रिंग्स हों तो एससीईपी से संबंधित डाइजेस्ट त्रुटियों को ठीक करें</li>
+<li>रहस्य/पीकेआई (उद्यम): प्रमाणित अनुरोध संदेश खाली होने पर सीएमपीवी2 सेंटिनल फ़ील्ड पार्सिंग में घबराहट को ठीक करें।</li>
+<li>रहस्य/पीकेआई (उद्यम): स्थानीय रूप से निरस्त प्रमाणपत्रों को पृष्ठभूमि स्थानांतरण के बाद एकीकृत भंडारण में कॉपी नहीं किए जाने वाले एकीकृत सीआरएल को ठीक करें।</li>
+<li>रहस्य/पीकेआई (उद्यम): सीआईईपीएस एंडपॉइंट के लिए श्रृंखला में रूट सीए शामिल करें जब रूट प्रत्यक्ष जारीकर्ता हो, जब तक कि <code>remove_roots_from_chain</code> सत्य न हो।</li>
+<li>रहस्य/पीकेआई (उद्यम): कॉन्फ़िगर किए गए एन्क्रिप्शन और डाइजेस्ट एल्गोरिदम को गतिशील रूप से प्रतिबिंबित करने के लिए SCEP GetCACaps एंडपॉइंट को संशोधित करें।</li>
+<li>रहस्य/पीकेआई: अधिकतम टीटीएल का सम्मान करने के लिए समय के बाद पीकेआई प्रमाणपत्र जारी करने की समस्या को ठीक करें।</li>
+<li>रहस्य/पीकेआई: एसीएमई एल्गोरिदम की समर्थित सूची से अमान्य मान हटाएं।</li>
+<li>रहस्य/पीकेआई: प्रमाणपत्र जारी/हस्ताक्षर करते समय त्रुटि लौटाएं जिसका नोटआफ्टर नोटबिफोर से पहले है या जिसकी वैधता अवधि सीए द्वारा शामिल नहीं है।</li>
+<li>रहस्य/पीकी: रूट/साइन-इंटरमीडिएट एंडपॉइंट max_path_length पैरामीटर अब सेट होने पर CA के max_path_length पर हस्ताक्षर करने से प्रतिबंधित है।</li>
+<li>रहस्य/पीकी: रूट/साइन-इंटरमीडिएट एंडपॉइंट विफल नहीं होना चाहिए जब सीएसआर को बुनियादी बाधा विस्तार के साथ प्रदान किया जाता है जिसमें आईसीए सत्य पर सेट होता है</li>
+<li>रहस्य/पीकेआई: यदि देश फ़ील्ड भूमिकाओं पर और सीए उत्पन्न करते समय आईएसओ 3166 के अनुरूप नहीं है तो चेतावनी दें</li>
+<li>रहस्य/pki: alt_names में ग्लोब-शैली DNS नामों की अनुमति दें।</li>
+<li>रहस्य/पारगमन (उद्यम): सीएसआर साइन में प्रबंधित कुंजी समर्थन जोड़ें और प्रमाणपत्र श्रृंखला समापन बिंदु सेट करें।</li>
+<li>रहस्य/पारगमन (उद्यम): एन्क्रिप्ट और डिक्रिप्ट संचालन के लिए Azure प्रबंधित कुंजियों का उपयोग करते समय घबराहट को दूर करें।</li>
+<li>रहस्य/पारगमन (उद्यम): भंडारण से नीति पढ़ने के बाद एमएल-डीएसए और एसएलएच-डीएसए कुंजियों का उपयोग करने से रोकने वाले बग को ठीक करें।</li>
+<li>रहस्य/ट्रांज़िट: ट्रांज़िट रीरैप एंडपॉइंट में प्रबंधित कुंजी समर्थन जोड़ें।</li>
+<li>रहस्य/पारगमन: विकृत बैकअप डेटा को पुनर्स्थापित करते समय शून्य पॉइंटर पैनिक को ठीक करें।</li>
+<li>रहस्य/पारगमन: एक्सटेंशन क्रिटिकल फ़्लैग को संरक्षित करने के लिए सीएसआर पुन: हस्ताक्षर को ठीक करें और विषय वैकल्पिक नाम और अतिरिक्त एक्सटेंशन दोनों मौजूद होने पर विकृत ASN.1 आउटपुट को रोकें।</li>
+<li>सर्विसरजिस्ट्रेशन/कौंसल: उस समस्या को ठीक किया गया जहां SIGHUP/रीलोड सिग्नल भेजे जाने पर वॉल्ट खुद को कॉन्सल सेवा कैटलॉग से स्थायी रूप से अपंजीकृत कर लेता था और कॉन्फ़िगरेशन स्पष्ट <code>service_registration</code> श्लोक के बिना स्टोरेज बैकएंड के रूप में कॉन्सल का उपयोग करता था।</li>
+<li>भंडारण/बेड़ा: शून्य से कम या उसके बराबर <code>performance_multiplier</code> मान अस्वीकार करें</li>
+<li>tpm cli: एक स्पष्ट -tpm-डिवाइस-पथ का उपयोग करते समय त्रुटियों को ठीक करें जो <code>vault tpm</code> और <code>vault login -method=tpm</code> कमांड वाला सॉकेट नहीं है।</li>
+<li>यूआई (उद्यम): नामस्थानों में रहस्य प्रदर्शित न करने वाले केवी वी2 को ठीक करें।</li>
+<li>यूआई (एंटरप्राइज़): सीक्रेट सिंक लैंडिंग पेज निर्देशों को ठीक करें जो गलत तरीके से समर्थित सीक्रेट इंजन को केवी वी2 तक सीमित कर देता है</li>
+<li>यूआई (एंटरप्राइज़): लॉगिन फॉर्म को ठीक करता है ताकि जब टोकन नेमस्पेस के लिए पसंदीदा लॉगिन विधि हो तो इनपुट सही ढंग से प्रस्तुत हो।</li>
+<li>यूआई (एंटरप्राइज़): चेकलिस्टस्टेटमैनेजर में शून्य स्टोरेज के कारण प्रारंभिक लोड पर डैशबोर्ड हैंग को ठीक करें</li>
+<li>यूआई/पीकेआई: <code>key_usage</code> एक्सटेंशन के प्रमाणपत्र पार्सिंग को ठीक करता है ताकि विवरण प्रमाणपत्र मानों को सटीक रूप से प्रतिबिंबित कर सकें।</li>
+<li>ui/pki: भूमिका बनाने और अपडेट करने को ठीक करता है ताकि <code>basic_constraints_valid_for_non_ca</code> सही ढंग से सेट हो।</li>
+<li>यूआई/सीक्रेट्स/पीकेआई: जारीकर्ता की संख्या 10 से अधिक होने पर जारीकर्ता सूची पृष्ठ के लोड न होने को ठीक करें</li>
+<li>यूआई/ट्रांजिट: ट्रांजिट कुंजी को संपादित करते समय कुंजी संस्करण ड्रॉपडाउन चयनित स्थिति को ठीक करें।</li>
+<li>यूआई: एलडीएपी में नाम फ़ील्ड सत्यापन जोड़ें और भूमिका प्रपत्र बनाएं और संपादित करें।</li>
+<li>यूआई: क्लस्टर कॉन्फ़िगरेशन विजेट में टीएलएस स्थिति प्रदर्शित करते समय <code>tls_disable</code> के लिए स्ट्रिंग मान (&quot;सही&quot;/&quot;गलत&quot;) को सही ढंग से संभालें।</li>
+<li>यूआई: ऑथ विधि पर 403 त्रुटि को ठीक करें उन नीतियों के लिए पेज कॉन्फ़िगर करें जो sys/auth* पर पढ़ने की अनुमति देते हैं लेकिन sys/auth/* पर नहीं।</li>
+<li>यूआई: प्राथमिक रूट टोकन को एक्स-वॉल्ट-टोकन हेडर के रूप में भेजकर 403 त्रुटि के साथ विफल होने वाले डीआर ऑपरेशन टोकन जेनरेशन को ठीक करें।</li>
+<li>यूआई: पथ में अनुगामी स्लैश के बिना नीतियों के लिए विफल केवी वी2 मेटाडेटा सूची अनुरोध को ठीक करें।</li>
+<li>यूआई: <code>token_reviewer_jwt</code> को सेव न करने वाली Kubernetes ऑथ विधि को ठीक करें - <code>KubernetesConfigureAuthRequest</code> के बजाय गलत OpenAPI स्कीमा कुंजी (<code>KubernetesConfigureRequest</code>) का उपयोग किया गया था, जिसके कारण JWT फ़ील्ड को फॉर्म से हटा दिया गया और सेव पर API पेलोड को हटा दिया गया।</li>
+<li>यूआई: यूआई में एलडीएपी पदानुक्रमित भूमिका नेविगेशन को ठीक करें</li>
+<li>यूआई: गलत संपत्ति नाम के कारण प्रदर्शित नहीं होने वाली एजेंट रजिस्ट्री सीलिंग नीतियों को ठीक करें</li>
+<li>यूआई: ओवरफ्लो-हिडन स्टाइलिंग लागू करके डैशबोर्ड विजेट टेबल पर बॉर्डर clipping को ठीक करें।</li>
+<li>यूआई: किसी इकाई को सफलतापूर्वक संपादित करने के बाद सफलता संदेश दिखाने के लिए इकाई पृष्ठ को ठीक करें।</li>
+<li>यूआई: ओआईडीसी प्रदाता रूट में ओपन रीडायरेक्ट बग को ठीक करें।</li>
+<li>यूआई: विज़ुअल एडिटर से कोड एडिटर पर स्विच करते समय अपडेट न होने वाले नीति निर्माण स्वचालन स्निपेट को ठीक करें</li>
+<li>यूआई: किसी नियम के लिए कोई क्षमता नहीं चुने जाने पर सेव को अस्वीकार करने वाले नीति जनरेटर फ़्लाईआउट को ठीक करें।</li>
+<li>यूआई: रिग्रेशन को ठीक करें जहां client काउंट बिलिंग कॉन्फ़िगरेशन अनुरोध ने रूट-नेमस्पेस हेडर को छोड़ दिया, जिससे चाइल्ड नेमस्पेस से देखने पर मॉनिटरिंग&gt; Client काउंट पर 404s हो गए।</li>
+<li>यूआई: पेज का आकार बदलते समय सीक्रेट टेबल पेजिनेशन को ठीक करें।</li>
+<li>यूआई: बुकमार्क किए गए यूआरएल के लिए सीक्रेट्स-इंजन रीडायरेक्ट के रहस्यों को ठीक करें।</li>
+<li>यूआई: क्रेडेंशियल्स को मैन्युअल रूप से घुमाने के बाद एक खाली पासवर्ड दिखाने वाले स्व-प्रबंधित एलडीएपी स्थिर भूमिका विवरण पृष्ठ को ठीक करें।</li>
+<li>यूआई: API प्रतिक्रिया कुंजी से मिलान करने के लिए सीक्रेट सिंक ओवरव्यू पेज पर कुल सीक्रेट काउंट बाइंडिंग को ठीक करें।</li>
+<li>यूआई: उस समस्या को ठीक किया गया जहां प्रदर्शन स्टैंडबाय या प्रदर्शन सेकेंडरी से केवी सीक्रेट्स इंजन को सक्षम करने से एक त्रुटि प्रदर्शित हुई, भले ही माउंट सफलतापूर्वक बनाया गया हो। यूआई अब नए इंजन को लोड करने से पहले अनुरोध के अग्रेषित होने और माउंट के उपलब्ध होने की प्रतीक्षा कर रहा है।</li>
+<li>यूआई: सेगमेंट प्रदाता पर रीसेट कॉल करके लॉगआउट के दौरान बनी रहने वाली निश्चित एनालिटिक्स पहचान।</li>
+<li>यूआई: निष्क्रिय संदेश बैज पर समाप्ति समय प्रदर्शित करने के लिए निश्चित कस्टम संदेश सूची।</li>
+<li>यूआई: उपयोगकर्ता नीति इनपुट के साथ समन्वयित करने के लिए निश्चित संपादन नीति कोड ब्लॉक।</li>
+<li>यूआई: साइडबार नेविगेशन एनीमेशन समस्याओं को ठीक किया गया</li>
+<li>यूआई: पीकेआई जनरेट रूट को ठीक करता है इसलिए प्रमाणित समाप्ति इनपुट को सही ढंग से नियंत्रित करने के बाद मान्य नहीं होता है।</li>
+<li>यूआई: लॉगिन फॉर्म को ठीक करता है ताकि <code>?with=&lt;path&gt;</code> क्वेरी पैरामीटर केवल निर्दिष्ट माउंट को सही ढंग से प्रदर्शित करे जब एक ही प्रमाणीकरण प्रकार के कई माउंट <code>listing_visibility=&quot;unauth&quot;</code> के साथ कॉन्फ़िगर किए गए हों</li>
+<li>यूआई: जब टोकन में कोई अनुमत कार्रवाई न हो तो एलडीएपी भूमिका और लाइब्रेरी विवरण पृष्ठों पर प्रबंधन मेनू छुपाएं, और रोटेट क्रेडेंशियल केवल तभी दिखाएं जब टोकन रोटेट-रोल पथ को अपडेट कर सकता है।</li>
+<li>यूआई: जब एनालिटिक्स सहमति declined होती है तो सेगमेंट लोकलस्टोरेज कुंजियों को पर्ज करें, इसलिए उपयोगकर्ता द्वारा ऑप्ट आउट करने के बाद ट्रैक किया गया डेटा कभी भी बरकरार नहीं रखा जाता है।</li>
+<li>यूआई: लाइसेंस आईडी से अनुमान लगाने के बजाय संस्करण सेवा से एंटरप्राइज़ योजना का नाम रिपोर्ट करें</li>
+<li>यूआई: जब फ़ील्ड में नेमस्पेस में एक पिछला स्लैश जोड़ा जाता है तो लॉगिन पेज पर झिलमिलाहट का समाधान करें।</li>
+<li>यूआई: एक प्रतिगमन का समाधान किया गया जो केवी v1 रहस्यों पर निर्माण और अद्यतन अनुमति वाले उपयोगकर्ताओं को संपादन दृश्य खोलने से रोकता था। यूआई अब इन क्षमताओं को सही ढंग से पहचानता है और पूर्ण पढ़ने की पहुंच की आवश्यकता के बिना संपादन की अनुमति देता है।</li>
+<li>यूआई: रहस्यों और नामस्थान तालिकाओं के लिए पुन: आकार योग्य कॉलम पुनर्स्थापित करें।</li>
+<li>यूआई: Kubernetes CA सर्टिफिकेट ऑथ विधि कॉन्फ़िगरेशन फॉर्म फ़ील्ड प्रकार को फ़ाइल चयनकर्ता में वापस लाता है</li>
+<li>यूआई: प्रमाणीकरण के लिए प्राथमिक रूट टोकन स्वीकार करने के लिए डीआर ऑपरेशन टोकन जेनरेशन को अपडेट करें।</li>
+<li>यूआई: नकारात्मक मानों को अस्वीकार करने के लिए केवी मैक्स_वर्जन सत्यापन को अपडेट करें।</li>
+<li>यूआई: पदानुक्रमित एलडीएपी पुस्तकालयों को प्रदर्शित करने के लिए चेक-इन तालिका में एलडीएपी खातों को अपडेट करें</li>
+<li>यूआई: निर्देशिकाओं की संख्या के बजाय नोड्स की कुल संख्या को प्रतिबिंबित करने के लिए एलडीएपी लाइब्रेरी गिनती को अपडेट करें</li>
+<li>यूआई: जब टोकन इंजन कॉन्फ़िगरेशन को नहीं पढ़ पाता है तो एलडीएपी क्रिएट रोल पेज पर चेतावनी दें, जब टोकन रोल नहीं बना पाता है तो क्रिएट रोल छुपाएं और जब इसे एडिट रोल पेज पर खाली छोड़ दिया जाए तो संग्रहीत पासवर्ड रखें।</li>
+<li>यूआई: गलत कुल पेज गिनती दिखाने वाले फ़िल्टर किए गए सूची पेजिनेशन को ठीक करने के लिए totalItems प्रॉपर्टी जोड़ें</li>
+<li>यूआई: अस्वीकृत नवीनीकरण-स्वयं के लिए नवीनीकरण टोकन बटन रेंडरिंग को ठीक करें।</li>
+<li>यूआई: यूआरएल में <code>?namespace=root</code> के साथ वॉल्ट यूआई पर नेविगेट करते समय नकली &quot;नो एक्सेस&quot; बैनर को ठीक करें</li>
+<li>यूआई: केवल व्हाइटस्पेस नाम वाली पॉलिसी बनाने से रोकें और पॉलिसी नामों से आगे/पीछे वाले व्हाइटस्पेस को ट्रिम करें।</li>
+<li>यूआई: एडब्ल्यूएस रहस्य उत्पन्न करते समय अनावश्यक 'क्रेडेंशियल प्रकार' फॉर्म इनपुट हटा दें</li>
+</ul>
+<hr />
+<blockquote>
+<p><strong>स्रोत</strong> <a href="https://github.com/hashicorp/vault">हैशिकॉर्प/वॉल्ट</a> · <code>v2.2.0</code> · 2026-10-15 · <a href="https://github.com/hashicorp/vault/releases/tag/v2.2.0">अपस्ट्रीम रिलीज</a>
+<em>अनुक्रमण के लिए शब्दशः प्रतिबिंबित। सभी अधिकार अपस्ट्रीम प्रोजेक्ट के हैं।</em></p>
+</blockquote></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release note अपस्ट्रीम प्रोजेक्ट से आते हैं और नीचे पूरी तरह रखे जाते हैं। इस पृष्ठ पर अपग्रेड निर्णय, आरेख और विश्लेषण STAGS द्वारा लिखे गए हैं। कॉपीराइट अपस्ट्रीम लेखकों के पास रहता है। </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/vault/2.2.1"> <span class="k">← अगला</span> <span class="t">v2.2.1</span> </a> <a href="/releases/vault/2.1.2"> <span class="k">पहले का →</span> <span class="t">v2.1.2</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/hashicorp/vault/releases/tag/v2.2.0" target="_blank" rel="noopener"> <span>GitHub पर मूल</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/hashicorp/vault" target="_blank" rel="noopener"> <span>hashicorp/vault</span> <span class="d">↗</span> </a> </li> </ul> </div>  <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">संस्करण इतिहास</summary> <ul class="rail-list"> <li> <a href="/releases/vault/2.2.2"> <span class="v">v2.2.2</span> <span class="d">26-11-12</span> </a> </li><li> <a href="/releases/vault/2.2.1"> <span class="v">v2.2.1</span> <span class="d">26-10-22</span> </a> </li><li> <a href="/releases/vault/2.2.0" aria-current="true"> <span class="v">v2.2.0</span> <span class="d">26-10-15</span> </a> </li><li> <a href="/releases/vault/2.1.2"> <span class="v">v2.1.2</span> <span class="d">26-10-07</span> </a> </li><li> <a href="/releases/vault/2.1.1"> <span class="v">v2.1.1</span> <span class="d">26-09-16</span> </a> </li><li> <a href="/releases/vault/2.1.0"> <span class="v">v2.1.0</span> <span class="d">26-09-01</span> </a> </li><li> <a href="/releases/vault/2.0.4"> <span class="v">v2.0.4</span> <span class="d">26-08-04</span> </a> </li><li> <a href="/releases/vault/2.0.3"> <span class="v">v2.0.3</span> <span class="d">26-06-17</span> </a> </li> </ul> <a href="/hi/releases/vault" class="mono rail-all"> सभी 20 देखें →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/hi/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>ओपन-सोर्स रिलीज़ इंटेलिजेंस, दैनिक प्रकाशित।</p> </div> <div class="footer-col"> <h3>रास्ता</h3> <ul> <li><a href="/hi/releases">विज्ञप्ति</a></li> <li><a href="/hi/projects">परियोजनाओं</a></li> <li><a href="/hi/releases.xml">आरएसएस फीड</a></li> </ul> </div> <div class="footer-col"> <h3>पुरालेख</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">चीनी पुरालेख</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">तकनीकी नोट्स</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>मेटा</h3> <ul> <li><a href="/privacy">गोपनीयता नीति</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release notes उनकी अपस्ट्रीम परियोजनाओं से संबंधित हैं।</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="खोज विज्ञप्ति"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="रिलीज़, प्रोजेक्ट, संस्करण खोजें..." autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

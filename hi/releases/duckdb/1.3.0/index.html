@@ -1,0 +1,590 @@
+<!DOCTYPE html><html lang="hi" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>duckdb v1.3.0 — STAGS NextStack</title><meta name="description" content="This release of DuckDB is named 'Ossivalis' after Bucephala Ossivalis, an ancestor of the Goldeneye duck that lived Millions of years ago."><meta name="keywords" content="ओपन सोर्स release notes, रिलीज ट्रैकर, changelog एग्रीगेटर, ब्रेकिंग चेंजेस, डेप्रिकेशन ट्रैकर, काफ्का रिलीज, Spring Boot रिलीज, Kubernetes रिलीज"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/hi/releases/duckdb/1.3.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/hi/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="duckdb v1.3.0 — STAGS NextStack"><meta property="og:description" content="This release of DuckDB is named 'Ossivalis' after Bucephala Ossivalis, an ancestor of the Goldeneye duck that lived Millions of years ago."><meta property="og:url" content="https://www.stags.cn/hi/releases/duckdb/1.3.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="hi"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"hi","description":"STAGS बुनियादी ढांचे और AI परियोजनाओं से release note को अनुक्रमित करता है - परिवर्तन, बहिष्करण और माइग्रेशन को तोड़कर - एक अंग्रेजी-प्रथम फ़ीड में।","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/hi/releases/duckdb/1.3.0/#article","headline":"duckdb v1.3.0 release notes","datePublished":"2025-05-21","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/duckdb/duckdb"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">सामग्री पर जाएं</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/hi/" class="brand" aria-label="STAGS NextStack — ओपन-सोर्स रिलीज़ इंटेलिजेंस"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/hi/releases">विज्ञप्ति</a><a href="/hi/projects">परियोजनाओं</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/hi/releases" class="navmenu-item">विज्ञप्ति</a><a href="/hi/projects" class="navmenu-item">परियोजनाओं</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="खोज विज्ञप्ति"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Search</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="भाषा"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">HI</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="भाषा"> <p class="langmenu-head">भाषा</p> <a class="langmenu-item" href="/releases/duckdb/1.3.0/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/duckdb/duckdb_v1.3.0" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/duckdb/1.3.0/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/duckdb/1.3.0/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/duckdb/1.3.0/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/duckdb/1.3.0/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/duckdb/1.3.0/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/duckdb/1.3.0/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/duckdb/1.3.0/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/duckdb/1.3.0/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/duckdb/1.3.0/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/duckdb/1.3.0/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/duckdb/1.3.0/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/duckdb/1.3.0/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/duckdb/1.3.0/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/duckdb/1.3.0/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/duckdb/1.3.0/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/duckdb/1.3.0/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/duckdb/1.3.0/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/duckdb/1.3.0/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/duckdb/1.3.0/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/duckdb/1.3.0/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/duckdb/1.3.0/" hreflang="hi" lang="hi" aria-current="true" data-on="true"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/duckdb/1.3.0/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/duckdb/1.3.0/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/duckdb/1.3.0/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/duckdb/1.3.0/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/duckdb/1.3.0/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/duckdb/1.3.0/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/duckdb/1.3.0/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/duckdb/1.3.0/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/duckdb/1.3.0/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/duckdb/1.3.0/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/duckdb/1.3.0/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/duckdb/1.3.0/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/hi/">घर</a> <span class="sep">/</span> <a href="/hi/releases">विज्ञप्ति</a> <span class="sep">/</span> <a href="/hi/releases/duckdb">duckdb</a> </nav> <h1 class="detail-title"> <span class="p">duckdb</span> v1.3.0 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">संपादकीय</span>  <span class="sep" aria-hidden="true"></span> <span>7883 शब्द · 36 मिनट पढ़ा</span>  <span class="by-mode mode-mirror">शब्दशः दर्पण</span> </div> <div class="detail-meta"> <span class="chip chip--minor">नाबालिग</span> <span><span class="k">प्रकाशित</span>May 21, 2025</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/duckdb/duckdb" target="_blank" rel="noopener"> <span class="k">स्रोत</span>duckdb/duckdb </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/duckdb/1.3.0/"> अंग्रेजी मूल </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/hi/releases/duckdb/1.3.0/">लिंक की प्रतिलिपि करें</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">यह पृष्ठ मशीनी अनुवादित है। अंग्रेज़ी मूल पाठ ही प्रामाणिक है।</p>      <section data-strength="weak" class="prose analysis-body"><h1>duckdb v1.3.0</h1>
+<p>डकडीबी की इस रिलीज को लाखों साल पहले रहने वाले [गोल्डनआई डक] (https://en.wikipedia.org/wiki/Common_goldeneye) के पूर्वज ब्यूसेफला ओस्सिवलिस के नाम पर &quot;ओसिवलिस&quot; नाम दिया गया है।
+कृपया घोषणा ब्लॉग पोस्ट भी देखें: https://duckdb.org/2025/05/21/announcing-duckdb-130</p>
+<h2>क्या बदला है</h2>
+<ul>
+<li>https://github.com/duckdb/duckdb/pull/16070 में @Mytherin द्वारा V1.2 हिस्ट्रियोनिकस</li>
+<li>https://github.com/duckdb/duckdb/pull/16072 में @Mytherin द्वारा V1.2 हिस्ट्रिओनिकस</li>
+<li>Unittests: https://github.com/duckdb/duckdb/pull/16053 में @Mytherin द्वारा प्रत्येक परीक्षण के बाद स्पष्ट परीक्षण निर्देशिका</li>
+<li>बेंचमार्क रनर: त्रुटियों को पकड़ें और लॉग करें + https://github.com/duckdb/duckdb/pull/16054 में @Mytherin द्वारा <code>retry load N</code> सिंटैक्स के लिए समर्थन जोड़ें</li>
+<li>जब https://github.com/duckdb/duckdb/pull/16009 में @Mytherin द्वारा समवर्ती लूप में असमर्थित कमांड का उपयोग किया जाता है तो एक त्रुटि उत्पन्न होती है</li>
+<li>https://github.com/duckdb/duckdb/pull/15955 में @Mytherin द्वारा प्रतिबद्ध पूरे सिस्टम के पुन: संकलन को रोकने के लिए एक्सटेंशन परिभाषाएँ हटाएँ</li>
+<li>वर्तमान में चयनित डेटाबेस की स्कीमा जानकारी केवल @ashvaniYDV द्वारा https://github.com/duckdb/duckdb/pull/15815 में प्रदर्शित करें</li>
+<li>अंक #14366: https://github.com/duckdb/duckdb/pull/15864 में @hawkfish द्वारा औसत अंतराल</li>
+<li>आंतरिक #2176: https://github.com/duckdb/duckdb/pull/15661 में @hawkfish द्वारा टेम्पोरल AVG</li>
+<li>चर्चा #15981: https://github.com/duckdb/duckdb/pull/15984 में @komainu8 द्वारा &quot;duckdb/tools/shell/shell.cpp&quot; में भ्रामक टिप्पणी हटाएं</li>
+<li>https://github.com/duckdb/duckdb/pull/15484 में @ashvaniYDV द्वारा तैयार स्टेटमेंट में निर्दिष्ट आदेश के आधार पर पहले #15466 ट्रांसफॉर्म लिमिट या ऑफसेट को ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/15623 में @arjenpdevries द्वारा बिटपैकिंग मोड की जानकारी</li>
+<li>https://github.com/duckdb/duckdb/pull/15730 में @pdet द्वारा CSV फ़ाइलों से स्निफ़ टाइमस्टैम्प_TZ</li>
+<li>[नो-ऑप] https://github.com/duckdb/duckdb/pull/15937 में @dentiny द्वारा फ़ाइल सिस्टम पढ़ने के व्यवहार के लिए दस्तावेज़ जोड़ें</li>
+<li>https://github.com/duckdb/duckdb/pull/15808 में @pdet द्वारा &quot;ऑटो&quot; को दिनांक/टाइमस्टैम्प प्रारूप के रूप में स्वीकार करें</li>
+<li>पैराक्वेट रीडर क्लीनअप: https://github.com/duckdb/duckdb/pull/16092 में @Mytherin द्वारा कॉलमरीडर्स को अलग-अलग फाइलों में ले जाएं</li>
+<li>लकड़ी की छत रीडर: https://github.com/duckdb/duckdb/pull/16100 में @Mytherin द्वारा डिकोडिंग तर्क को अलग-अलग डिकोडर कक्षाओं में ले जाएं</li>
+<li>बंडलस्टैटीcLibs को https://github.com/duckdb/duckdb/pull/16107 में @carlopi द्वारा InvokeCI द्वारा भी ट्रिगर किया जाएगा</li>
+<li>पैराक्वेट रीडर: DeltaByteArray से DeltaLengthByteArray डिकोडर को विभाजित करें, और https://github.com/duckdb/duckdb/pull/16105 में @Mytherin द्वारा स्ट्रिंग्स को स्ट्रीमिंग तरीके से पढ़ें।</li>
+<li>Parquet डिक्शनरी रीडर: https://github.com/duckdb/duckdb/pull/16106 में @Mytherin द्वारा डिक्शनरी में अंतिम मान के रूप में NULL मान सेट करें</li>
+<li>लकड़ी की छत रीडर: डिकोडर्स में आकार बदलने योग्य बफ़र्स साझा करें, और https://github.com/duckdb/duckdb/pull/16113 में @Mytherin द्वारा प्लेन/प्लेनरेफरेंस को एकीकृत करें</li>
+<li>Linux के लिए GitHub ARM रनर का उपयोग करना https://github.com/duckdb/duckdb/pull/16119 में @hannes द्वारा निर्मित CLI</li>
+<li>लकड़ी की छत रीडर: https://github.com/duckdb/duckdb/pull/16117 में @Mytherin द्वारा समर्पित स्किप विधि लागू करें</li>
+<li>https://github.com/duckdb/duckdb/pull/16126 में @Mytherin द्वारा Parquet स्कैन में फ़िल्टर करने के लिए ColumnSegment::FilterSelection और CollectionVector का उपयोग करें</li>
+<li>[डेव] https://github.com/duckdb/duckdb/pull/16128 में @Tishj द्वारा शेल में काटे जा रहे आउटपुट (लंबी लाइनें&gt; 333 अक्षर) को ठीक करें</li>
+<li>अनुकूली तालिका फ़िल्टर: https://github.com/duckdb/duckdb/pull/16127 में @Mytherin द्वारा अनुमान के आधार पर फ़िल्टर क्रम प्रारंभ करें</li>
+<li>फ़ीचर #16044: https://github.com/duckdb/duckdb/pull/16048 में @hawkfish द्वारा टाइमज़ोन ऑफ़सेट सेकंड्स</li>
+<li>नए डेटा की अदला-बदली की अनुमति देने के लिए डेटाबेस संलग्न करें या बदलें। https://github.com/duckdb/duckdb/pull/15355 में @xevix द्वारा</li>
+<li>[देव] https://github.com/duckdb/duckdb/pull/15980 में @Tishj द्वारा <code>upsert_conflict_in_different_chunk.test</code> निकालें</li>
+<li>[डेव] https://github.com/duckdb/duckdb/pull/15534 में @Tishj द्वारा अनपैक्ड कॉलम और NOT ऑपरेटर से संबंधित समस्या को ठीक करें</li>
+<li>[जूलिया] https://github.com/duckdb/duckdb/pull/15621 में @tqml द्वारा तैयार कथनों में नामित पैरामीटर के लिए समर्थन जोड़ें</li>
+<li>https://github.com/duckdb/duckdb/pull/16133 में @Mytherin द्वारा Parquet रीडर में अनुकूली फ़िल्टर का उपयोग करें</li>
+<li>लकड़ी की छत रीडर: https://github.com/duckdb/duckdb/pull/16136 में @Mytherin द्वारा सीधे शब्दकोशों में पुश टेबल फ़िल्टर</li>
+<li>लकड़ी की छत रीडर: सादा टेम्पलेट्स - चेक किए गए टेम्पलेट पैरामीटर बनाएं, और https://github.com/duckdb/duckdb/pull/16141 में @Mytherin द्वारा परिभाषित किए बिना पढ़ने/छोड़ने पर memcpy/बल्क स्किप का उपयोग करें</li>
+<li>लकड़ी की छत रीडर: केवल तभी शब्दकोश में अमान्य प्रविष्टि सेट करें जब कॉलम https://github.com/duckdb/duckdb/pull/16144 में @Mytherin द्वारा परिभाषित किया गया हो</li>
+<li>व्याख्या किए गए बेंचमार्क के लिए uniq_ptr_cast जोड़ें। https://github.com/duckdb/duckdb/pull/16151 में @Tmonster द्वारा</li>
+<li>उम्मीद है कि @hannes द्वारा https://github.com/duckdb/duckdb/pull/16150 में सीआई रन को ठीक कर दिया जाएगा</li>
+<li>https://github.com/duckdb/duckdb/pull/16155 में @hannes द्वारा Ubuntu 18 सेटअप का उपयोग करने वाले अंतिम CI कार्य को हटा दिया गया</li>
+<li>लकड़ी की छत रीडर: <code>CreateReader</code> को दो अलग-अलग चरणों में विभाजित करें - <code>ParseSchema</code> और <code>CreateReader</code> @Mytherin द्वारा https://github.com/duckdb/duckdb/pull/16161 में</li>
+<li>https://github.com/duckdb/duckdb/pull/16164 में @pdet द्वारा CI पर फिर से CSV पैरेलल परीक्षण कराएं</li>
+<li>[Python][Dev] https://github.com/duckdb/duckdb/pull/16159 में @Tishj द्वारा न्यूनतम pybind11 संस्करण को <code>2.6</code> से <code>2.9</code> तक बढ़ाएं</li>
+<li>https://github.com/duckdb/duckdb/pull/16158 में @NiclasHaderer द्वारा FatalExceptions में StackTraces जोड़ें
+*https://github.com/duckdb/duckdb/pull/16108 में @carlopi द्वारा पुनः कार्य प्रारंभ</li>
+<li>https://github.com/duckdb/duckdb/pull/16115 में @NiclasHaderer द्वारा DuckDB के लिए प्री-ऑप्टिमाइज़ेशन हुक जोड़ता है</li>
+<li>https://github.com/duckdb/duckdb/pull/15935 में @kryonix द्वारा <code>range</code>/<code>generate_series</code> के व्यवहार को PostgreSQL के साथ एकीकृत करें</li>
+<li>[सीआई] https://github.com/duckdb/duckdb/pull/16173 में @carlopi द्वारा लिनक्स CLI नौकरियों को तेजी से विफल करने से बचें</li>
+<li>लकड़ी की छत: समर्पित चयन विधि जोड़ें जिसका उपयोग https://github.com/duckdb/duckdb/pull/16174 में @Mytherin द्वारा पढ़ने के लिए चयन वैक्टर को पुश करने के लिए किया जा सकता है</li>
+<li>https://github.com/duckdb/duckdb/pull/16176 में @m-kuhn द्वारा अनवेंडर आईसीयू</li>
+<li>पैराक्वेट रीडर: बैच जांच करें कि https://github.com/duckdb/duckdb/pull/16185 में @Mytherin द्वारा RLEBpDecoder में बफर उपलब्ध है या नहीं</li>
+<li>पैराक्वेट रीडर: DeltaLengthByteArray एन्कोडिंग के लिए, https://github.com/duckdb/duckdb/pull/16186 में @Mytherin द्वारा कॉपी किए बिना सीधे ब्लॉक से स्ट्रिंग्स को देखें</li>
+<li>https://github.com/duckdb/duckdb/pull/16179 में @hmeriann द्वारा duckdb-एक्सटेंशन के लिए एकीकृत नाम</li>
+<li>केवल तभी परीक्षण निर्देशिका हटाएं जब https://github.com/duckdb/duckdb/pull/16192 में @Mytherin द्वारा <code>--test-temp-dir</code> निर्दिष्ट नहीं किया गया हो</li>
+<li>#16163 ठीक करें: https://github.com/duckdb/duckdb/pull/16193 में @Mytherin द्वारा COLUMNS को पहचानकर्ताओं को स्ट्रिंग के रूप में नहीं माना जाना चाहिए</li>
+<li>लकड़ी की छत रीडर: यदि हम https://github.com/duckdb/duckdb/pull/16194 में @Mytherin द्वारा कॉलम कास्टिंग कर रहे हैं तो ब्लूम फिल्टर लगाने से बचें</li>
+<li>https://github.com/duckdb/duckdb/pull/16182 में @pdet द्वारा सुंदर प्रिंट स्निफ़र मान</li>
+<li>https://github.com/duckdb/duckdb/pull/16191 में @Mytherin द्वारा V1.2 हिस्ट्रिओनिकस</li>
+<li>https://github.com/duckdb/duckdb/pull/16199 में @Mytherin द्वारा बम्प जूलिया</li>
+<li>सुनिश्चित करें कि आश्रित लक्ष्य find_package के बाद मौजूद हैं। https://github.com/duckdb/duckdb/pull/16197 में @BillyONeal द्वारा</li>
+<li>https://github.com/duckdb/duckdb/pull/16201 में @hmeriann द्वारा R और Wasm के लिए समवर्ती समूह</li>
+<li>पैराक्वेट राइटर क्लीनअप: https://github.com/duckdb/duckdb/pull/16202 में @Mytherin द्वारा कॉलम राइटर्स को अलग-अलग फाइलों में ले जाएं</li>
+<li>[ठीक करें] https://github.com/duckdb/duckdb/pull/16200 में @m-kuhn द्वारा MSVC के साथ निर्माण करते समय bigobj का उपयोग करें</li>
+<li>https://github.com/duckdb/duckdb/pull/16210 में @Mytherin द्वारा एक साथ कई सूचियों को अननेस्ट करने के लिए चयन वैक्टर का उपयोग करके <code>UNNEST/UNPIVOT</code> के प्रदर्शन में सुधार करें</li>
+<li>https://github.com/duckdb/duckdb/pull/15939 में @Tishj द्वारा <code>TRY</code> एक्सप्रेशन जोड़ें</li>
+<li>[Python][Dev] https://github.com/duckdb/duckdb/pull/16160 में @Tishj द्वारा बंद होने पर डिफ़ॉल्ट कनेक्शन बदलें</li>
+<li>https://github.com/duckdb/duckdb/pull/16198 में @dentiny द्वारा प्रोफाइलर के लिए स्थिर घड़ी का उपयोग करें</li>
+<li>https://github.com/duckdb/duckdb/pull/16172 में @hehezhou द्वारा हैश जॉइन टेबल बनाते समय समानांतर मेमसेट जोड़ें</li>
+<li>https://github.com/duckdb/duckdb/pull/16221 में @Mytherin द्वारा UNNEST में UNPIVOT ऑपरेटर के इनपुट कॉलम को अनावश्यक रूप से प्रोजेक्ट करने से बचें</li>
+<li>https://github.com/duckdb/duckdb/pull/15881 में @Damon07 द्वारा लेफ्ट जॉइन पुश डाउन ऑप्टिमाइज़ेशन</li>
+<li>https://github.com/duckdb/duckdb/pull/16224 में @pdet द्वारा PyArrow में इन-फ़िल्टर पुशडाउन करें</li>
+<li>https://github.com/duckdb/duckdb/pull/16235 में @cfis द्वारा MSVC के साथ _win32 का उपयोग करें</li>
+<li>https://github.com/duckdb/duckdb/pull/16236 में @cfis द्वारा विंडोज़ पर Python 3 निष्पादन योग्य नाम ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/16237 में @cfis द्वारा -std=c++11 ठीक करें</li>
+<li>अंक #8265: https://github.com/duckdb/duckdb/pull/16218 में @hawkfish द्वारा AsOf नेस्टेड लूप</li>
+<li>https://github.com/duckdb/duckdb/pull/16255 में @mlafeldt द्वारा libduckdb में एक्सटेंशन_util.hpp शामिल करें</li>
+<li>वर्चुअल कॉलम की अवधारणा में <code>rowid</code> को सामान्यीकृत करें, और https://github.com/duckdb/duckdb/pull/16248 में @Mytherin द्वारा Parquet/CSV/JSON रीडर्स में <code>filename</code> को एक वर्चुअल कॉलम बनाएं।</li>
+<li>सीमाओं की अधिक अस्पष्ट जांच के लिए हिस्टोग्राम परीक्षण को संशोधित करें क्योंकि परीक्षण https://github.com/duckdb/duckdb/pull/16261 में @Mytherin द्वारा विभिन्न प्लेटफार्मों पर असंगत हो सकता है</li>
+<li>[देव] https://github.com/duckdb/duckdb/pull/16262 में @Tishj द्वारा <code>dictionary_expression</code> वेक्टर सत्यापन के साथ <code>TRY</code> अभिव्यक्ति में समस्या को ठीक करें</li>
+<li>[Python देव] https://github.com/duckdb/duckdb/pull/16267 में @Tishj द्वारा कंपाइलर (MSVC या नहीं) के आधार पर <code>-std=c++11</code> ध्वज का सही संस्करण जोड़ें</li>
+<li>https://github.com/duckdb/duckdb/pull/16268 में @samansmink द्वारा एक्सटेंशन इंस्टॉल मोड नल को ठीक करें
+*थोड़ी सी सफाई. https://github.com/duckdb/duckdb/pull/16028 में @JasonPunyon द्वारा</li>
+<li>https://github.com/duckdb/duckdb/pull/16243 में @lnkuiper द्वारा Parquet लेखक के प्रदर्शन में सुधार करें</li>
+<li>https://github.com/duckdb/duckdb/pull/16284 में @Mytherin द्वारा v1.2-histrionicus को मुख्य में मर्ज करें</li>
+<li>https://github.com/duckdb/duckdb/pull/15825 में @taniabogatsch द्वारा कई पुनः प्राप्त स्टोरेज फिक्स</li>
+<li><code>MinMaxN</code> के लिए एरिना एलोकेटर और https://github.com/duckdb/duckdb/pull/16246 में @lnkuiper द्वारा एनम बनाते समय <code>NULL</code>s को छोड़ें</li>
+<li>https://github.com/duckdb/duckdb/pull/16274 में @samansmink द्वारा duckdb लॉग स्टोरेज को छोटा करने के लिए प्राग्मा जोड़ें</li>
+<li>https://github.com/duckdb/duckdb/pull/16287 में @lnkuiper द्वारा कुछ और लकड़ी के लेखक के प्रदर्शन में सुधार</li>
+<li>https://github.com/duckdb/duckdb/pull/16162 में @pdet द्वारा ADBC में पिवट निष्पादित करने में सक्षम होने के लिए duckdb_extract_statements करें</li>
+<li>[डेव] VARCHAR में एस्केप की हैंडलिंग को सुधारें/जोड़ें -&gt; https://github.com/duckdb/duckdb/pull/15944 में @Tishj द्वारा सूची/संरचना/मानचित्र और व्यवहार को संरेखित करें</li>
+<li>https://github.com/duckdb/duckdb/pull/16302 में @xuke-hat द्वारा ValidityMask::RowIsValidUnsafe को वास्तव में असुरक्षित बनाएं</li>
+<li>मल्टी फाइल रीडर रीवर्क: <code>MultiFileReaderFunction</code> जोड़ें जिसका उपयोग सिंगल-फाइल रीडर को लपेटने के लिए किया जाता है, और इसे https://github.com/duckdb/duckdb/pull/16299 में @Mytherin द्वारा Parquet रीडर के लिए उपयोग किया जाता है।</li>
+<li>[Python देव] https://github.com/duckdb/duckdb/pull/16291 में @Tishj द्वारा <code>.table(...)</code> विधि में पूरी तरह से योग्य संदर्भों के लिए समर्थन जोड़ें</li>
+<li>[डेव] मल्टीफाइलरीडर - <code>file_row_number</code> में @Tishj द्वारा <code>file_row_number</code> के लिए <code>column_indexes</code> में जोड़ें</li>
+<li>https://github.com/duckdb/duckdb/pull/16315 में @lnkuiper द्वारा लकड़ी की छत रीडर का प्रदर्शन</li>
+<li>https://github.com/duckdb/duckdb/pull/16323 में @mbarbar द्वारा बम्प जूलिया फिक्स्डप्वाइंटडेसीमल निर्भरता संस्करण</li>
+<li>https://github.com/duckdb/duckdb/pull/16324 में @Mytherin द्वारा V1.2 हिस्ट्रिओनिकस को मुख्य में मर्ज करें</li>
+<li>https://github.com/duckdb/duckdb/pull/12430 में @cryoEncryp द्वारा नया पुनरावर्ती शब्दार्थ (<code>USING KEY</code>) जोड़ें</li>
+<li>ठीक करें: https://github.com/duckdb/duckdb/pull/16326 में @rustyconover द्वारा StringStats::SetMaxStringLength जोड़ें</li>
+<li>https://github.com/duckdb/duckdb/pull/16330 में @kryonix द्वारा कुंजी का उपयोग करने के साथ के संबंध को ठीक करें</li>
+<li>अंक #16250: https://github.com/duckdb/duckdb/pull/16320 में @hawkfish द्वारा विंडो रेंज प्रदर्शन</li>
+<li><code>DeltaLengthByteArrayDecoder</code> में UTF-8 सत्यापित करें और https://github.com/duckdb/duckdb/pull/16328 में @lnkuiper द्वारा इसे तेज़ करें</li>
+<li>https://github.com/duckdb/duckdb/pull/16342 में @Mytherin द्वारा अनुपलब्ध शामिल जोड़ें</li>
+<li>[कार्य] https://github.com/duckdb/duckdb/pull/16348 में @carlopi द्वारा OSX Python के लिए कोई ccache नहीं</li>
+<li>लिनक्स CLI: https://github.com/duckdb/duckdb/pull/16347 में @carlopi द्वारा ARM मैनीलिनक्स के लिए ओवरराइड प्लेटफॉर्म</li>
+<li>दस्तावेज़: https://github.com/duckdb/duckdb/pull/13726 में @NickCrews द्वारा सम कार्डिनैलिटी इनपुट के लिए माध्यिका की संक्षिप्त व्याख्या</li>
+<li>[पैरक्वेट] https://github.com/duckdb/duckdb/pull/16368 में @carlopi द्वारा clang-tidy द्वारा चिह्नित अंतर्निहित idx_t से int64_t रूपांतरण को ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/16371 में @carlopi द्वारा स्थानीय एक्सटेंशन स्थापित करने में विफलता पर त्रुटि संदेश में सुधार करें</li>
+<li>MAIN_BRANCH_VERSIONING: मुख्य शाखा को https://github.com/duckdb/duckdb/pull/16366 में @carlopi द्वारा v1.2.1-dev1234 के बजाय v1.3.0-dev1234 जैसे डिस्क्रिप्टर मिलेंगे</li>
+<li>समानांतर HT ज़ीरोइंग: Entry_per_task सेट करें ताकि https://github.com/duckdb/duckdb/pull/16301 में @gropaul द्वारा थ्रेड की तुलना में 4x अधिक कार्य हों</li>
+<li>आंतरिक #2176: https://github.com/duckdb/duckdb/pull/16095 में @hawkfish द्वारा अस्थायी प्रकारों का सारांश</li>
+<li>[स्विफ्टरिलीज़ सीआई] जांचने से पहले टैग प्राप्त करें, https://github.com/duckdb/duckdb/pull/16376 में @hmeriann द्वारा पहले से ही समान नाम वाला एक टैग है</li>
+<li>https://github.com/duckdb/duckdb/pull/16356 में @Mytherin द्वारा क्वेरी के लिए आवश्यक नहीं होने वाले सरणियों को स्कैन करने से बचने के लिए ArrayColumnData में चयन को पुश करें</li>
+<li>https://github.com/duckdb/duckdb/pull/16374 में @carlopi द्वारा &quot;लिनक्स CLI: ARM मैनीलिनक्स के लिए ओवरराइड प्लेटफॉर्म&quot; को वापस लाएं</li>
+<li>CSV रीडर पर दोबारा काम करें: https://github.com/duckdb/duckdb/pull/16349 में @Mytherin द्वारा नए मल्टीफ़ाइलरीडरफ़ंक्शन इंटरफ़ेस का उपयोग करें</li>
+<li>https://github.com/duckdb/duckdb/pull/16296 में @samansmink द्वारा कनेक्शन और लेनदेन पहचानकर्ता जोड़ें</li>
+<li>https://github.com/duckdb/duckdb/pull/16378 में @hannes द्वारा लकड़ी की छत 'अज्ञात' तार्किक प्रकार जोड़ें</li>
+<li>आंतरिक #4287: https://github.com/duckdb/duckdb/pull/16386 में @hawkfish द्वारा इंटरवल टाइम्स डबल</li>
+<li>https://github.com/duckdb/duckdb/pull/16066 में @peterboncz द्वारा pb/संपीड़ित वेक्टर क्रमबद्धता</li>
+<li>https://github.com/duckdb/duckdb/pull/16391 में @kryonix द्वारा समस्या #16377 ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/16395 में @hannes द्वारा Parquet Float16 के लिए समर्थन पढ़ें</li>
+<li>MAIN_BRANCH_VERSIONING: https://github.com/duckdb/duckdb/pull/16400 में @carlopi द्वारा Python निर्माण और समामेलन के लिए भी अपनाएं</li>
+<li>फ़ज़र फिक्स: https://github.com/duckdb/duckdb/pull/16394 में @Tmonster द्वारा टाइमस्टैम्प पर शून्य कास्ट के लिए औसत फिक्स करें</li>
+<li>[FriendlySQL] https://github.com/duckdb/duckdb/pull/16290 में @Tishj द्वारा अनपैक्ड COLUMNS एक्सप्रेशन की कार्यक्षमता का विस्तार करें</li>
+<li>Python Client: https://github.com/duckdb/duckdb/pull/16431 में @Mytherin द्वारा तेज़ Python ऑब्जेक्ट रूपांतरण</li>
+<li>https://github.com/duckdb/duckdb/pull/16435 में @carlopi द्वारा SETUPTOOLS_SCM_PRETEND_VERSION को सही ढंग से पास करके फिक्सअप #16400</li>
+<li>अंक #16250: https://github.com/duckdb/duckdb/pull/16438 में @hawkfish द्वारा विंडो रेंज प्रदर्शन</li>
+<li>https://github.com/duckdb/duckdb/pull/16439 में @Mytherin द्वारा v1.2-histrionicus को मुख्य में मर्ज करें</li>
+<li>MAIN_BRANCH_VERSIONING: https://github.com/duckdb/duckdb/pull/16441 में @carlopi द्वारा prefix_version भी जोड़ें</li>
+<li>[नो-ऑप] https://github.com/duckdb/duckdb/pull/16440 में @dentiny द्वारा अप्रयुक्त फ़ंक्शन <code>GetValueRefUnsafe</code> को हटा दें</li>
+<li>फिल्टर कंबाइनर क्लीन-अप: फिल्टर पुशडाउन को अलग-अलग कार्यों में ले जाएं, https://github.com/duckdb/duckdb/pull/16443 में @Mytherin द्वारा पुराने टिप्पणी किए गए कोड को हटा दें</li>
+<li>[Python] https://github.com/duckdb/duckdb/pull/16424 में @Tishj द्वारा एक्सप्रेशन API में SQLExpression विधि जोड़ें</li>
+<li>[देव] https://github.com/duckdb/duckdb/pull/16429 में @Tishj द्वारा UNNEST BinderException में समस्याग्रस्त प्रकार का उल्लेख करें</li>
+<li>https://github.com/duckdb/duckdb/pull/16447 में @Mytherin द्वारा v1.2 को फिर से मुख्य में मर्ज करें</li>
+<li>फ़िल्टर कंबाइनर: https://github.com/duckdb/duckdb/pull/16450 में @Mytherin द्वारा IN/OR फ़िल्टर के लिए पंक्तिबद्ध पुशडाउन और अस्थायी प्रकारों के लिए पुशडाउन की अनुमति दें</li>
+<li>Parquet: यदि हम https://github.com/duckdb/duckdb/pull/16457 में @Mytherin द्वारा एकाधिक फ़ाइलों को स्कैन कर रहे हैं तो हमेशा अधिकतम थ्रेड लॉन्च करें</li>
+<li>https://github.com/duckdb/duckdb/pull/16357 में @yiyuanliu द्वारा C फ़ंक्शंस के दस्तावेज़ ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/16461 में @Mytherin द्वारा तालिका फ़िल्टर के निष्पादन के लिए एक TableFilterState जोड़ें</li>
+<li>https://github.com/duckdb/duckdb/pull/16464 में @szarnyasg द्वारा आंतरिक रिपॉजिटरी में मिरर चर्चाएँ</li>
+<li>JSON रीडर को फिर से काम करें: https://github.com/duckdb/duckdb/pull/16477 में @Mytherin द्वारा नए मल्टीफाइलरीडरफंक्शन इंटरफ़ेस का उपयोग करें</li>
+<li>https://github.com/duckdb/duckdb/pull/16484 में @Mytherin द्वारा प्रत्येक पुनरावृत्ति पर <code>memchr</code> का उपयोग करके स्पीड-अप शामिल है</li>
+<li>https://github.com/duckdb/duckdb/pull/16494 में त्रुटि मामलों को @Y-- द्वारा ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/16430 में @lnkuiper द्वारा बाहरी जुड़ाव (यदि संभव हो) को रोकें</li>
+<li>https://github.com/duckdb/duckdb/pull/16517 में @Mytherin द्वारा v1.2 को मुख्य में मर्ज करें</li>
+<li>https://github.com/duckdb/duckdb/pull/16508 में @lnkuiper द्वारा FSST डिकोडिंग को अनुकूलित करें</li>
+<li>https://github.com/duckdb/duckdb/pull/16226 में @dentiny द्वारा नाम से सबसिस्टम निकालें</li>
+<li>https://github.com/duckdb/duckdb/pull/16532 में @Mytherin द्वारा निर्धारित नहीं किए गए आँकड़ों पर संपीड़ित भौतिककरण की गणना करते समय एक अपवाद फेंकने से बचें (जिसे तब निगल लिया जाता है)</li>
+<li>https://github.com/duckdb/duckdb/pull/16505 में @lnkuiper द्वारा चेकसम बैकवर्ड संगतता</li>
+<li>https://github.com/duckdb/duckdb/pull/16507 में @lnkuiper द्वारा प्रीफेच पैराक्वेट पेज हेडर</li>
+<li>GitHub को https://github.com/duckdb/duckdb/pull/16534 में @mlafeldt द्वारा *.test फ़ाइलों को SQL के रूप में प्रस्तुत करने दें</li>
+<li>https://github.com/duckdb/duckdb/pull/16526 में @CurtHagenlocher द्वारा तालिका और स्कीमा नामों को उचित रूप से उद्धृत करने के लिए ADBC को ठीक करें</li>
+<li>कैटलॉग इनिशियलाइज़ करने के लिए <code>ClientContext</code> पास करें, और https://github.com/duckdb/duckdb/pull/16536 में @Mytherin द्वारा WAL को दोबारा चलाने पर इंडेक्स बाइंडिंग को स्थगित कर दें।</li>
+<li>UNITTEST_ROOT_DIRECTORY को https://github.com/duckdb/duckdb/pull/16540 में @Mytherin द्वारा CMake के माध्यम से कॉन्फ़िगर करने की अनुमति दें</li>
+<li>आंतरिक #4347: https://github.com/duckdb/duckdb/pull/16567 में @hawkfish द्वारा ISO वर्ष सप्ताह</li>
+<li>https://github.com/duckdb/duckdb/pull/16548 में @r-barnes द्वारा स्किपलिस्ट में थ्रो() -&gt; noexcept</li>
+<li>https://github.com/duckdb/duckdb/pull/16538 में @hmeriann द्वारा Linux CLI (arm64) CI को पास करने के लिए <code>test/sql/aggregate/aggregates/histogram_table_function.test</code> को ठीक करें</li>
+<li>उपलब्धि: https://github.com/duckdb/duckdb/pull/16546 में @stephaniewang526 द्वारा GRANT को आरक्षित से अनारक्षित कीवर्ड में ले जाएं</li>
+<li>Python टेस्ट रनर: https://github.com/duckdb/duckdb/pull/16547 में @Flogex द्वारा रीस्टार्ट कमांड निष्पादित करते समय प्रोफाइलिंग सक्षम करने से बचें</li>
+<li>https://github.com/duckdb/duckdb/pull/16541 में @Tishj द्वारा <code>duckdb_prepared_statements</code> जोड़ें</li>
+<li>[मामूली] https://github.com/duckdb/duckdb/pull/16575 में @dentiny द्वारा लगातार बिट टाइप सैनिटी जांच रखें</li>
+<li>https://github.com/duckdb/duckdb/pull/16586 में @hannes द्वारा बिना किसी डेटा के ... के रूप में तालिका बनाने में सहायता करें</li>
+<li>Parquet FLOAT16 - https://github.com/duckdb/duckdb/pull/16580 में @hannes द्वारा फिक्स कास्ट</li>
+<li>https://github.com/duckdb/duckdb/pull/16577 में @हैमिल्टन द्वारा नैनोसेकंड उदाहरण से अमान्य टोकन हटाएं</li>
+<li>क्रॉसवर्जन.yml: https://github.com/duckdb/duckdb/pull/16576 में @carlopi द्वारा v1.2.1, v1.2-histrionicus और मुख्य जोड़ें</li>
+<li>#16524 ठीक करें: https://github.com/duckdb/duckdb/pull/16537 में @flashmouse द्वारा DEPENDENT_JOIN फ़्लैट नहीं हो सकता है</li>
+<li>[जूलिया] https://github.com/duckdb/duckdb/pull/16512 में @era127 द्वारा duckdb सूची प्रकारों को जोड़ने के लिए समर्थन जोड़ें</li>
+<li>[पाइस्पार्क] - https://github.com/duckdb/duckdb/pull/16468 में @mariotaddeucci द्वारा <code>expr</code> फ़ंक्शन जोड़ें</li>
+<li>regex_replace अब https://github.com/duckdb/duckdb/pull/16380 में @hannes द्वारा की गई regex त्रुटियों को स्वीकार नहीं करता है</li>
+<li>लकड़ी की छत राइटर क्लीन-अप: <code>CreateWriterRecursive</code> को दो तरीकों में विभाजित करें, और https://github.com/duckdb/duckdb/pull/16592 में @Mytherin द्वारा राइटर के लिए भी <code>ParquetColumnData</code> का उपयोग करें</li>
+<li>https://github.com/duckdb/duckdb/pull/16593 में @Mytherin द्वारा जूलिया को 1.2.1 पर उछालें</li>
+<li>https://github.com/duckdb/duckdb/pull/16599 में @NiclasHaderer द्वारा बेहतर एपेंडर त्रुटि संदेश</li>
+<li>https://github.com/duckdb/duckdb/pull/16597 में @Y-- के बजाय स्टैक पर स्थिर चर बदलें</li>
+<li>https://github.com/duckdb/duckdb/pull/16595 में @Mytherin द्वारा <code>RETURN_STATS</code> के लिए <code>COPY</code> के लिए समर्थन जोड़ें</li>
+<li>https://github.com/duckdb/duckdb/pull/16585 में @pdet द्वारा CSV स्कैनर के लिए बेहतर त्रुटि संदेश</li>
+<li>https://github.com/duckdb/duckdb/pull/15710 में @pdet द्वारा read_csv - Python में एनम प्रकारों का समर्थन करें</li>
+<li>https://github.com/duckdb/duckdb/pull/16610 में @pdet द्वारा CI Tidy को ठीक करें</li>
+<li>कुछ छोटे सहायक फ़ंक्शन जोड़ें (<code>QueryResultIterator::IsNull</code> और https://github.com/duckdb/duckdb/pull/16611 में @Mytherin द्वारा मल्टीफाइललिस्ट/रीडर पर कास्ट करें)</li>
+<li>https://github.com/duckdb/duckdb/pull/16612 में @Mytherin द्वारा व्याकरण में <code>ALTER TABLE tbl SET PARTITIONED BY (key1, key2, ...)</code> के लिए समर्थन जोड़ें</li>
+<li>इश्यू टेम्प्लेट: https://github.com/duckdb/duckdb/pull/16619 में @szarnyasg द्वारा यूआई रिपॉजिटरी में यूआई मुद्दों को निर्देशित करें</li>
+<li>[देव] https://github.com/duckdb/duckdb/pull/16596 में @Tishj द्वारा <code>MultiFileReaderData</code> टाइपसेफ में विभिन्न मैपिंग बनाएं</li>
+<li>mbedtls को 3.6.2 पर बम्प करें और https://github.com/duckdb/duckdb/pull/16485 में @hannes द्वारा पैच दोबारा लगाएं</li>
+<li>https://github.com/duckdb/duckdb/pull/16385 में @pdet द्वारा एरो टाइप्स से कॉम्प्लेक्स Json पढ़ें और लिखें</li>
+<li>https://github.com/duckdb/duckdb/pull/16549 में @mocusez द्वारा उचित बिल्ड कमांड के साथ RISC-V CI के लिए Docker समर्थन जोड़ें</li>
+<li>https://github.com/duckdb/duckdb/pull/16637 में @davlee1972 द्वारा adbc_driver_duckdb.dbapi.connect() में गुम **kwargs को ठीक करें</li>
+<li>[देव] https://github.com/duckdb/duckdb/pull/16608 में @Tishj द्वारा CGroup मेमोरी/सीपीयू सीमा खोज तर्क को साफ़ करें और ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/16471 में @mt-caret द्वारा C API में <code>Value::ToSQLString()</code> को एक्सपोज़ करें</li>
+<li>https://github.com/duckdb/duckdb/pull/16666 में @liznear द्वारा json_serialize_sql के लिए गुम बाइंडिंग जोड़ें</li>
+<li>https://github.com/duckdb/duckdb/pull/16669 में @xuke-hat द्वारा गैर-शून्य कॉन्स्ट वेक्टर के लिए वैधता मास्क न बनाएं</li>
+<li>#16665 ठीक करें: https://github.com/duckdb/duckdb/pull/16677 में @flashmouse द्वारा लकड़ी की छत मल्टी_रीडर ब्लूम_प्रोब लॉजिक त्रुटि ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/16600 में @c-herrewijn द्वारा कैटलॉग में उपनाम जोड़ें</li>
+<li>https://github.com/duckdb/duckdb/pull/16545 में @taniabogatsch द्वारा ऑपरेटरों से भौतिक ऑपरेटर स्वामित्व को अलग करें</li>
+<li>सेमेक: https://github.com/duckdb/duckdb/pull/16676 में @autoantwort द्वारा बाहरी आईसीयू को ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/16653 में @hannes द्वारा कैरेक्टर की लंबाई और दिनांक फ़ंक्शन</li>
+<li>[देव] https://github.com/duckdb/duckdb/pull/16683 में @Tishj द्वारा <code>package_build.py</code> के साथ <code>third_party/mbedtls/VERSION</code> को शामिल करने का प्रयास न करें</li>
+<li>https://github.com/duckdb/duckdb/pull/16626 में @akx द्वारा CLI सहायता टेक्स्ट में <code>-ui</code> जोड़ें</li>
+<li>https://github.com/duckdb/duckdb/pull/16686 में @Damon07 द्वारा ReplaceProjectionBindings में खोए गए कॉलम संदर्भ के उपनाम को ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/16687 में @Mytherin द्वारा v1.2-histrionicus को मुख्य में मर्ज करें</li>
+<li>https://github.com/duckdb/duckdb/pull/16690 में @Mytherin द्वारा GCC-4.8 को ठीक करें</li>
+<li>JSON रीडर: read_position को परमाणु बनाएं ताकि इसे https://github.com/duckdb/duckdb/pull/16692 में @Mytherin द्वारा JSON फ़ाइल को संसाधित करते समय प्रगति पट्टी द्वारा पढ़ा जा सके।</li>
+<li>[जूलिया] https://github.com/duckdb/duckdb/pull/16701 में @slwu89 द्वारा वैक्टर के लिए बाइंडिंग का समर्थन करता है</li>
+<li>सीएसवी पार्सर को स्ट्रिक्ट_मोड=ट्रू को नई लाइन डिलीमीटर के मिश्रण पर विफल बनाएं। https://github.com/duckdb/duckdb/pull/15959 में @pdet द्वारा</li>
+<li>[पाइपी] https://github.com/duckdb/duckdb/pull/16634 में @hmeriann द्वारा एकाधिक शाखाओं के लिए क्लीनअप तर्क को ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/16714 में @Mytherin द्वारा व्याकरण में <code>ALTER TABLE tbl SET SORTED BY (key1 DESC, key2, ...)</code> के लिए समर्थन जोड़ें</li>
+<li>RETURN_STATS: footer_offset हटाएं, और https://github.com/duckdb/duckdb/pull/16715 में @Mytherin द्वारा लिखित विभाजन कुंजियाँ उत्सर्जित करें</li>
+<li>यदि CSV बैच की सभी पंक्तियों में त्रुटियाँ हैं, तो हम https://github.com/duckdb/duckdb/pull/16713 में @pdet द्वारा प्रसंस्करण जारी रखते हैं</li>
+<li>https://github.com/duckdb/duckdb/pull/16722 में @samansmink द्वारा httpfs एक्सटेंशन को पैच करने के लिए वर्कअराउंड जोड़ें</li>
+<li>https://github.com/duckdb/duckdb/pull/15819 में @dentiny द्वारा UUID v7 लागू करें</li>
+<li>https://github.com/duckdb/duckdb/pull/16304 में @Tishj द्वारा स्ट्रिंगिफाइड नेस्टेड प्रकारों की राउंडट्रिपिंग को ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/16730 में @maiadegraaf द्वारा नोटिफाई एक्सटर्नल रिपॉजिटरीज़ वर्कफ़्लो जोड़ें</li>
+<li>https://github.com/duckdb/duckdb/pull/16696 में @joseph-isaacs द्वारा C API पर एक चयन वेक्टर और स्लाइस विधि को उजागर करें</li>
+<li>https://github.com/duckdb/duckdb/pull/16731 में @Mytherin द्वारा RETURN_STATS में <code>column_size_bytes</code> और <code>contains_nan</code> को ट्रैक करने के लिए समर्थन जोड़ें</li>
+<li><code>COPY</code> में <code>WRITE_EMPTY_FILE</code> विकल्प के लिए समर्थन जोड़ें - जो https://github.com/duckdb/duckdb/pull/16737 में @Mytherin द्वारा खाली फ़ाइलों को लिखने की अनुमति देता है</li>
+<li>पैराक्वेट राइटर: https://github.com/duckdb/duckdb/pull/16736 में @Mytherin द्वारा आँकड़े लिखने पर रोक लगाने के बजाय, बड़ी स्ट्रिंग्स के लिए स्ट्रिंग आँकड़ों को छोटा करें</li>
+<li>RLE संपीड़न - https://github.com/duckdb/duckdb/pull/16735 में @Mytherin द्वारा गिनती संरेखित करते समय मेमसेट संरेखण बाइट्स शून्य पर</li>
+<li>Parquet फ़ाइलों में UUID आँकड़े लिखें और https://github.com/duckdb/duckdb/pull/16744 में @Mytherin द्वारा uuid आँकड़े पढ़ने का समर्थन करें</li>
+<li>https://github.com/duckdb/duckdb/pull/16602 में @maiadegraaf द्वारा <code>list_reduce</code> में प्रारंभिक मान जोड़ें</li>
+<li>शेल: https://github.com/duckdb/duckdb/pull/16594 में @mlafeldt द्वारा अधिक त्रुटियों के लिए मेक-बेल कार्य करें</li>
+<li>https://github.com/duckdb/duckdb/pull/16747 में @maiadegraaf द्वारा इनवोक CI से बाहरी रिपॉजिटरी को सूचित करने के लिए कॉल करें</li>
+<li>https://github.com/duckdb/duckdb/pull/16729 में @lnkuiper द्वारा JSON बग फिक्स</li>
+<li>टेबल फ़ंक्शंस में निष्पादन के बाद अतिरिक्त जानकारी को गतिशील रूप से प्रदान करने के लिए समर्थन जोड़ें, और इसका उपयोग https://github.com/duckdb/duckdb/pull/16749 में @Mytherin द्वारा मल्टीफाइलरीडर द्वारा पढ़ी गई फ़ाइलों की कुल संख्या को उत्सर्जित करने के लिए करें।</li>
+<li>[Python देव] https://github.com/duckdb/duckdb/pull/16739 में @Tishj द्वारा रात्रिकालीन python बिल्ड के संस्करण को ठीक करें</li>
+<li>शेल: https://github.com/duckdb/duckdb/pull/16761 में @mlafeldt द्वारा कभी-कभी-अप्रारंभिक त्रुटि को ठीक करें</li>
+<li>अंक #16250: https://github.com/duckdb/duckdb/pull/16765 में @hawkfish द्वारा विंडो रेंज प्रदर्शन</li>
+<li>https://github.com/duckdb/duckdb/pull/16769 में @carlopi द्वारा लिनक्स के लिए भी Python 3.7 व्हील बनाने से बचें</li>
+<li>पायोडाइड 0.27.2: https://github.com/duckdb/duckdb/pull/16772 में @carlopi द्वारा सशर्त रूप से परीक्षण छोड़ें</li>
+<li>https://github.com/duckdb/duckdb/pull/16764 में @Mytherin द्वारा एक एक्स्टेंसिबल EntryLookupInfo संरचना के माध्यम से कैटलॉग लुकअप को पुश करें</li>
+<li>https://github.com/duckdb/duckdb/pull/16776 में @carlopi द्वारा NotifyExternalRepositories / odbc के साथ दो छोटी समस्याओं को ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/16775 में @hmeriann द्वारा <code>Fix roundtripping of stringified nested types</code> PR के साथ लाए गए परिवर्तनों को दर्शाते हुए अपेक्षित परिणाम अपडेट करें</li>
+<li>V1.2 को मर्ज करें -&gt; https://github.com/duckdb/duckdb/pull/16751 में @pdet द्वारा मुख्य</li>
+<li>https://github.com/duckdb/duckdb/pull/16774 में @Mytherin द्वारा <code>FROM</code> क्लॉज में समय यात्रा सिंटैक्स के लिए समर्थन जोड़ें</li>
+<li>Python डॉक्स: https://github.com/duckdb/duckdb/pull/16789 में @szarnyasg द्वारा सभी जॉइन प्रकारों की सूची बनाएं</li>
+<li>[कोर] NotifyExternalRepositories.yml: https://github.com/duckdb/duckdb/pull/16793 में @carlopi द्वारा पिंग किए जाने वाले एंडपॉइंट को ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/16795 में @carlopi द्वारा रात्रिकालीन आधार (बनाम मुख्य शाखा) पर बनाए गए एक्सटेंशन से डेल्टा हटाएं</li>
+<li>OSX.yml और Windows.yml: रिपॉजिटरी_डिस्पैच को हटा दें, जो पहले से ही https://github.com/duckdb/duckdb/pull/16796 में @carlopi द्वारा InvokeCI द्वारा प्रबंधित है।</li>
+<li>https://github.com/duckdb/duckdb/pull/16726 में @JAicewizard द्वारा एक्सटेंशन को duckdb में निजी तौर पर लिंक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/16801 में @lnkuiper द्वारा <code>TemporaryMemoryManager</code> में दावे की विफलता से बचने के लिए अतिरिक्त पुनरावृत्तियाँ जोड़ें</li>
+<li>टेम्पलेट प्रकार के आकार का उपयोग करने के लिए STANDARD_MASK_SIZE गणना बदलें। https://github.com/duckdb/duckdb/pull/16807 में @sebastiaan-dev द्वारा</li>
+<li>https://github.com/duckdb/duckdb/pull/16811 में @Tmonster द्वारा रात्रिकालीन टेबल नमूना त्रुटि को ठीक करें
+*https://github.com/duckdb/duckdb/pull/16805 में @pdet द्वारा साफ-सफाई ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/15654 में @c-herrewijn द्वारा फ़ंक्शन कैटलॉग में 'श्रेणियाँ' लेबल का समर्थन करें</li>
+<li>https://github.com/duckdb/duckdb/pull/16822 में @c-herrewijn द्वारा फ़ंक्शन हेडर पुन: उत्पन्न करें</li>
+<li>आंतरिक #4490: https://github.com/duckdb/duckdb/pull/16816 में @hawkfish द्वारा विंडो जंप रीसेट</li>
+<li>Regression.yml: वास्तव में https://github.com/duckdb/duckdb/pull/16824 में @carlopi द्वारा उचित बेस.शा कमिट चेकआउट करें</li>
+<li>ठीक करें: https://github.com/duckdb/duckdb/pull/16808 में @yihong0618 द्वारा बेकार python आयात को छोड़ें</li>
+<li>NightlyTests.yml: https://github.com/duckdb/duckdb/pull/16817 में @carlopi द्वारा बिल्ड कमांड में इनलाइन एनवी वेरिएबल्स</li>
+<li>https://github.com/duckdb/duckdb/pull/16759 में @hmeriann द्वारा बेंचमार्क रनर सारांश</li>
+<li>https://github.com/duckdb/duckdb/pull/16800 में @carlopi द्वारा संस्करण 1.3.0 के लिए स्टोरेज_वर्जन 66 जोड़ें</li>
+<li>https://github.com/duckdb/duckdb/pull/16834 में @Mytherin द्वारा &quot;फिक्स: ड्रॉप बेकार python आयात&quot; को वापस लाएं</li>
+<li>[मल्टीफ़ाइलरीडर] https://github.com/duckdb/duckdb/pull/16630 में @Tishj द्वारा एक्सप्रेशंस का उपयोग करने के लिए <code>MultiFileReader::FinalizeChunk</code> को फिर से काम करें</li>
+<li>https://github.com/duckdb/duckdb/pull/16832 में @Mytherin द्वारा v1.2 को मुख्य में मर्ज करें</li>
+<li>https://github.com/duckdb/duckdb/pull/16825 में @xuke-hat द्वारा मार्क जॉइन में NULL कुंजी हैंडलिंग को ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/16648 में @peterboncz द्वारा संपीड़ित वेक्टर क्रमबद्धता को ठीक किया गया
+*https://github.com/duckdb/duckdb/pull/16840 में @peterboncz द्वारा इसके लिए वास्तव में खेद है</li>
+<li>https://github.com/duckdb/duckdb/pull/16845 में @szarnyasg द्वारा अद्वितीय के लिए Python डॉकस्ट्रिंग्स को ठीक करें</li>
+<li>[मल्टीफ़ाइलरीडर] https://github.com/duckdb/duckdb/pull/16838 में @Tishj द्वारा अंतर्निहित पाठकों को सौंपने के लिए &quot;स्थानीय&quot; फ़िल्टर बनाएं</li>
+<li>https://github.com/duckdb/duckdb/pull/16860 में @Mytherin द्वारा &quot;Regression.yml: असल में चेकआउट उचित बेस.शा कमिट&quot; को वापस लाएं</li>
+<li>[ART] https://github.com/duckdb/duckdb/pull/16727 में @taniabogatsch द्वारा खाली निश्चित आकार के बफ़र्स को तुरंत मिटा दें</li>
+<li>https://github.com/duckdb/duckdb/pull/16867 में @Mytherin द्वारा एक प्रोजेक्शन (इन्सर्ट में ही निष्पादित करने के बजाय) को पुश करके डिफ़ॉल्ट और कॉलम इंडेक्स मैप को हल करें</li>
+<li>https://github.com/duckdb/duckdb/pull/16873 में @hmeriann द्वारा नवीनतम डेव संस्करणों को PyPi पर बनाए रखने के लिए pypi_cleanup.py स्क्रिप्ट में देव संस्करणों को सॉर्ट करने की समस्या को ठीक करें</li>
+<li>यदि https://github.com/duckdb/duckdb/pull/16871 में @lnkuiper द्वारा प्रक्षेपण मानचित्र हैं तो फ़िल्टर को जॉइन के माध्यम से धकेलने की अनुमति दें</li>
+<li>https://github.com/duckdb/duckdb/pull/15801 में @samansmink द्वारा क्रिएट सीक्रेट में अभिव्यक्तियाँ</li>
+<li>Python - https://github.com/duckdb/duckdb/pull/16821 में @pdet द्वारा from_arrow में एरो आईपीसी समर्थन</li>
+<li>[ART] एक नया ARTScanner पेश करें और https://github.com/duckdb/duckdb/pull/16861 में @taniabogatsch द्वारा InitMerge और Vacuum को पुनरावृत्त बनाएं।</li>
+<li>उन फ़िल्टर को पुशडाउन न करें जिनकी बाइंडिंग केवल https://github.com/duckdb/duckdb/pull/16880 में @Damon07 द्वारा बाईं ओर के दाईं ओर से मेल खाती है</li>
+<li>मल्टीफ़ाइलरीडर रीवर्क (भाग 17) - <code>MultiFileReaderData</code> हटाएं - और जितना संभव हो उतना https://github.com/duckdb/duckdb/pull/16882 में @Mytherin द्वारा फ़ाइल रीडर से बाहर ले जाएं</li>
+<li>आईसीयू: https://github.com/duckdb/duckdb/pull/16887 में @Mytherin द्वारा टाइमज़ोन एक्सेसिंग कोड को एकीकृत करें</li>
+<li>टाइमस्टैम्प में बदलने के लिए आईसीयू आयु गणना पर दोबारा काम करें और https://github.com/duckdb/duckdb/pull/16889 में @Mytherin द्वारा नियमित अंतराल आयु गणना का उपयोग करें</li>
+<li>https://github.com/duckdb/duckdb/pull/16849 में @lnkuiper द्वारा एकत्रीकरण के दौरान आवंटन कम करें</li>
+<li>सीआई: यदि मुद्दों पर https://github.com/duckdb/duckdb/pull/16903 में @szarnyasg द्वारा 'कोई पुराना नहीं' लेबल है तो उन्हें 'बासी' के रूप में चिह्नित करने से रोकें।</li>
+<li>लॉग लाइन में फ़ील्ड नाम जोड़ें जो https://github.com/duckdb/duckdb/pull/16862 में @jsbali द्वारा Parquet विनिर्देश में विफल रहता है</li>
+<li>आंतरिक #4490: https://github.com/duckdb/duckdb/pull/16879 में @hawkfish द्वारा विंडो थ्रेडिंग क्लीनअप</li>
+<li>https://github.com/duckdb/duckdb/pull/16116 में @hannes द्वारा Linux/osx इंस्टाल स्क्रिप्ट के लिए शेल का gzip संस्करण जोड़ा जा रहा है</li>
+<li>https://github.com/duckdb/duckdb/pull/16906 में @kryonix द्वारा कुंजी संदर्भ त्रुटि का उपयोग करके ठीक करें</li>
+<li>[नेस्टेड] https://github.com/duckdb/duckdb/pull/16870 में @maiadegraaf द्वारा <code>LIST_CONCAT</code> में Varargs सक्षम करें</li>
+<li>vssize=2 के साथ कई समस्याओं को ठीक करें, और vssize=2 परीक्षणों को https://github.com/duckdb/duckdb/pull/16918 में @Mytherin द्वारा <code>Main.yml</code> पर ले जाएं</li>
+<li>C API टिप्पणियाँ: https://github.com/duckdb/duckdb/pull/16925 में @szarnyasg द्वारा टाइप की गलतियाँ ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/16928 में @lnkuiper द्वारा Parquet लेखक में <code>FILE_SIZE_BYTES</code>/<code>ROW_GROUPS_PER_FILE</code> के साथ लॉकिंग कम करें</li>
+<li>[Python] <code>join</code> में <code>condition</code> तर्क के एनोटेशन को ठीक करें ताकि यह https://github.com/duckdb/duckdb/pull/16933 में @MarcoGoreli द्वारा <code>Expression</code> को स्वीकार कर सके।</li>
+<li>GCC 4.8 को ठीक करें और इसे https://github.com/duckdb/duckdb/pull/16937 में @Mytherin द्वारा <code>Main</code> वर्कफ़्लो में वापस जोड़ें</li>
+<li>https://github.com/duckdb/duckdb/pull/16939 में @Mytherin द्वारा v1.2 को फिर से मुख्य में मर्ज करें</li>
+<li>मल्टीफ़ाइलरीडर - https://github.com/duckdb/duckdb/pull/16941 में @Mytherin द्वारा कास्ट पर निर्भर होने के बजाय फ़ील्ड इंडेक्स की नेस्टेड रीमैपिंग करें</li>
+<li>आंतरिक #4552: https://github.com/duckdb/duckdb/pull/16931 में @hawkfish द्वारा शॉर्ट सर्किट सीएसई</li>
+<li>https://github.com/duckdb/duckdb/pull/16944 में @carlopi द्वारा कईlinux एक्सटेंशन वापस जोड़ें</li>
+<li>https://github.com/duckdb/duckdb/pull/16945 में @Mytherin द्वारा मर्ज ग्रुप पर CI चलाएँ</li>
+<li>आंतरिक #4516: https://github.com/duckdb/duckdb/pull/16904 में @hawkfish द्वारा अंतराल BIGINT वेरिएंट</li>
+<li>https://github.com/duckdb/duckdb/pull/16955 में @Mytherin द्वारा मल्टी-स्टेटमेंट क्वेरी के लिए स्प्लिट क्वेरी स्ट्रिंग</li>
+<li>वेक्टर सत्यापन: env वेरिएबल <code>DUCKDB_DEBUG_VERIFY_VECTOR</code> के आधार पर चलाने के लिए पुन: काम करें और https://github.com/duckdb/duckdb/pull/16957 में @Mytherin द्वारा <code>Main.yml</code> पर जाएं</li>
+<li>https://github.com/duckdb/duckdb/pull/16958 में @Mytherin द्वारा नो स्ट्रिंग इनलाइन/वैकल्पिक सत्यापित वर्कफ़्लो को Main.yml पर ले जाएं</li>
+<li>[Python] https://github.com/duckdb/duckdb/pull/16948 में @MarcoGoreli द्वारा <code>shape</code> and <code>columns</code> पर एनोटेशन को कस लें</li>
+<li>CMAKE_POLICY_VERSION_MINIMUM पास करें और https://github.com/duckdb/duckdb/pull/16953 में @carlopi द्वारा स्थानीय विकास को ठीक करें</li>
+<li>[ART] https://github.com/duckdb/duckdb/pull/16946 में @taniabogatsch द्वारा सत्यापित आवंटन के लिए ARTScanner का उपयोग करें (इसे पुनरावृत्त बनाएं)</li>
+<li>थ्रेडसैनिटाइज़र परीक्षण को रात्रिकालीन परीक्षण से मुख्य में ले जाएं, और https://github.com/duckdb/duckdb/pull/16960 में @Mytherin द्वारा लॉकिंग समस्या को ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/16961 में @Mytherin द्वारा पीआर पर चलने के लिए वर्कफ़्लो को पुनः सक्षम करें</li>
+<li>https://github.com/duckdb/duckdb/pull/16962 में @Mytherin द्वारा Parquet फ़ाइलों से NaN मानों के चयन को ठीक करें</li>
+<li>लेटेस्टस्टोरेज परीक्षणों को नाइटलीरिलीज़ पर ले जाएं - और https://github.com/duckdb/duckdb/pull/16972 में @Mytherin द्वारा ओवरफ़्लो स्ट्रिंग ब्लॉकों को सही ढंग से साफ़ नहीं किए जाने की समस्या को ठीक करें
+*https://github.com/duckdb/duckdb/pull/16911 में @taniabogatsch द्वारा एरिना-आवंटित भौतिक ऑपरेटर</li>
+<li><code>file_row_number</code> को एक वर्चुअल कॉलम बनाएं, और https://github.com/duckdb/duckdb/pull/16979 में @Mytherin द्वारा MultiFileReader में प्रति-फ़ाइल वर्चुअल कॉलम का समर्थन करें</li>
+<li>एक सेटिंग <code>scheduler_process_partial</code> जोड़ें जो https://github.com/duckdb/duckdb/pull/16973 में @Mytherin द्वारा पृष्ठभूमि थ्रेड्स में कार्यों के आंशिक शेड्यूलिंग की अनुमति देता है</li>
+<li>प्रारूप स्क्रिप्ट को साफ़ करें, सभी फ़ाइलों को इकट्ठा करें और फिर https://github.com/duckdb/duckdb/pull/16988 में @Mytherin द्वारा प्रति निर्देशिका समवर्ती चलाने के बजाय समवर्ती रूप से चलाएं</li>
+<li>https://github.com/duckdb/duckdb/pull/17003 में @Mytherin द्वारा स्ट्रक्चर कॉलम को बदलने (फ़ील्ड जोड़ने, फ़ील्ड छोड़ने, फ़ील्ड का नाम बदलने) के लिए समर्थन जोड़ें</li>
+<li>https://github.com/duckdb/duckdb/pull/16994 में @pdet द्वारा CSV फ़ज़र परीक्षण ठीक करें</li>
+<li>[ठीक करें] https://github.com/duckdb/duckdb/pull/17020 में @taniabogatsch द्वारा सबक्वेरी के साथ मैक्रो + लैम्ब्डा के लिए मूल अभिव्यक्ति रखें</li>
+<li>पता लगाएं कि टेबल कब गिराए गए या बदले गए हैं, और इस परिदृश्य में https://github.com/duckdb/duckdb/pull/17018 में @Mytherin द्वारा डिलीट को रोकें</li>
+<li>https://github.com/duckdb/duckdb/pull/16999 में @szarnyasg द्वारा duckdb.org की ओर इशारा करने वाले लिंक अपडेट करें</li>
+<li>https://github.com/duckdb/duckdb/pull/16965 में @nickzoic द्वारा फ्लोटिंग कॉलम #16901 पर जुड़ने के लिए फिक्स</li>
+<li>ठीक करें: https://github.com/duckdb/duckdb/pull/17023 में @rustyconover द्वारा ArrowScanLocalState से अप्रयुक्त स्ट्रीम स्ट्रक्चर सदस्य को हटा दें</li>
+<li>[देव] <code>UpdateSegment::Update</code> में @Tishj द्वारा https://github.com/duckdb/duckdb/pull/16974 में चपटे <code>Vector</code> के बजाय <code>UnifiedVectorFormat</code> का उपयोग करें</li>
+<li>https://github.com/duckdb/duckdb/pull/17027 में @pdet द्वारा कोर एक्सटेंशन से एरो एक्सटेंशन हटाएं</li>
+<li>https://github.com/duckdb/duckdb/pull/17026 में @ywelsch द्वारा ClientContext को TaskExecutor पर सही ढंग से प्रचारित करें</li>
+<li>अंक #17001: https://github.com/duckdb/duckdb/pull/17028 में @hawkfish द्वारा AsOf मेमोरी प्रबंधन</li>
+<li>[मल्टीफ़ाइलरीडर] मल्टी फ़ाइल रीडर के लिए https://github.com/duckdb/duckdb/pull/17032 में @Tishj द्वारा <code>BaseFileReader</code> में <code>DeleteFilter</code> जोड़ना संभव बनाएं</li>
+<li>https://github.com/duckdb/duckdb/pull/17035 में @lnkuiper द्वारा वैकल्पिक <code>OVERRIDE_NEW_DELETE</code> बिल्ड पैरामीटर जोड़ें</li>
+<li>वर्चुअल कॉलम साफ़ करें और https://github.com/duckdb/duckdb/pull/17038 में @Mytherin द्वारा MultiFileReader::InitializeReader वर्चुअल बनाएं</li>
+<li>https://github.com/duckdb/duckdb/pull/17039 में @Mytherin द्वारा तालिका को हमेशा COLUMN_IDENTIFIER_ROW_ID मानने के बजाय, हटाने/अपडेट के लिए अपने स्वयं के पंक्ति-आईडी कॉलम को परिभाषित करने की अनुमति दें</li>
+<li>https://github.com/duckdb/duckdb/pull/17031 में @EnricoMi द्वारा संपीड़ित खाली डेटापेज v2 के साथ लकड़ी की छत को संभालें</li>
+<li>https://github.com/duckdb/duckdb/pull/17036 में @lnkuiper द्वारा Parquet लेखक में छोटे पंक्ति समूहों को संयोजित करें</li>
+<li>https://github.com/duckdb/duckdb/pull/17037 में @carlopi द्वारा v1.2.2 को मुख्य में मर्ज करें</li>
+<li>फ़ंक्शन लागू करें ताकि मैं https://github.com/duckdb/duckdb/pull/17048 में @lnkuiper द्वारा httpfs को एक पैच भेज सकूं</li>
+<li>FORCE_ASYNC_SINK_SOURCE: https://github.com/duckdb/duckdb/pull/17053 में @carlopi द्वारा यूनिटटेस्टर को भी पास करें</li>
+<li>यदि सभी सीएसवी बोली उम्मीदवारों पर अधिकतम लाइन आकार त्रुटि होती है, तो अधिकतम लाइन आकार त्रुटि डालें। https://github.com/duckdb/duckdb/pull/16935 में @pdet द्वारा</li>
+<li>https://github.com/duckdb/duckdb/pull/17060 में @Mytherin द्वारा एक सार्वजनिक समारोह के रूप में बाइंडएक्स्ट्राकॉलम को उजागर करें</li>
+<li>https://github.com/duckdb/duckdb/pull/16949 में @hmeriann द्वारा बाहरी रेपो से .github/workflows/NightlyBuildsCheck.yml ट्रिगर करें</li>
+<li>माइनर पैराक्वेट क्रिप्टो क्लीन-अप: फूटर कुंजी को सीधे पास करने की अनुमति दें, और https://github.com/duckdb/duckdb/pull/17070 में @Mytherin द्वारा कॉन्फिग से कुंजी को लगातार दोबारा पढ़ने से बचें</li>
+<li>@Maxxen द्वारा https://github.com/duckdb/duckdb/pull/17074 में जूलिया को v1.2.2 में अपडेट करें</li>
+<li>मल्टीफ़ाइलरीडर रीवर्क (भाग 18): https://github.com/duckdb/duckdb/pull/17071 में @Mytherin द्वारा फ़ाइल पथ को <code>OpenFileInfo</code> संरचना से बदलें</li>
+<li>httpfs पैच ठीक करें: <code>git log</code> से बचें क्योंकि https://github.com/duckdb/duckdb/pull/17075 में @carlopi द्वारा अस्वच्छ <code>error</code> शब्द शामिल हो सकता है</li>
+<li>https://github.com/duckdb/duckdb/pull/17072 में @Tishj द्वारा कोर पर एवरो को पुनः सक्षम करें</li>
+<li>[नेस्टेड] https://github.com/duckdb/duckdb/pull/17063 में @maiadegraaf द्वारा <code>list_value</code> में ऑप्टिमाइज़ सूची प्रकार</li>
+<li>https://github.com/duckdb/duckdb/pull/17061 में @lnkuiper द्वारा Parquet लेखक में स्ट्रिंग डिक्शनरी को गतिशील रूप से विकसित करें</li>
+<li>OpenFileInfo में विस्तारित फ़ाइल जानकारी जोड़ें, और https://github.com/duckdb/duckdb/pull/17085 में @Mytherin द्वारा Parquet रीडर को एन्क्रिप्शन कुंजी और पाद आकार को पास करने के लिए इसका उपयोग करें</li>
+<li>[डेव] https://github.com/duckdb/duckdb/pull/17087 में @Tishj द्वारा पहले से ही उपभोग किए गए परिणाम पर <code>__arrow_c_stream__</code> को कॉल करते समय स्वचालित रूप से पुन: निष्पादित करें</li>
+<li>एफएसएसटी: https://github.com/duckdb/duckdb/pull/17094 में @carlopi द्वारा FSST_UNALIGNED_STORE में संरेखण जानकारी का प्रचार करने से बचें</li>
+<li>sqlite3 api रैपर लिंक को ठीक करें + R-CMD-चेक हटाएं + https://github.com/duckdb/duckdb/pull/17095 में @carlopi द्वारा अधिक रात्रिकालीन परीक्षण जोड़ें</li>
+<li>https://github.com/duckdb/duckdb/pull/17064 में @joseph-isaacs द्वारा C API में बड़े शब्दकोश मूल्य और निरंतर वेक्टर निर्माण का समर्थन करें</li>
+<li>अपडेटसेगमेंट::फ़ेचरो में गुम लॉक जोड़ें, और https://github.com/duckdb/duckdb/pull/17100 में @Mytherin द्वारा लॉक की आवश्यकता के लिए API को साफ़ करें</li>
+<li>वैलग्रिंड को https://github.com/duckdb/duckdb/pull/17101 में @carlopi द्वारा tpch की आवश्यकता है</li>
+<li>https://github.com/duckdb/duckdb/pull/16956 में @hannes द्वारा multiplelinux_2_28 पर स्विच करें</li>
+<li>https://github.com/duckdb/duckdb/pull/16196 में @ccfelius द्वारा mbedtls एन्क्रिप्शन API बदलना</li>
+<li>https://github.com/duckdb/duckdb/pull/17102 में @Mytherin द्वारा ओपनर और वर्चुअल फ़ाइल सिस्टम परतों के माध्यम से OpenFileExtensed को खींचें</li>
+<li>अप्सर्ट्स में एक समस्या को ठीक करें जहां https://github.com/duckdb/duckdb/pull/17109 में @Mytherin द्वारा स्थानीय परिशिष्ट स्थिति को सही ढंग से फ्लश नहीं किया गया था</li>
+<li>हमेशा https://github.com/duckdb/duckdb/pull/17106 में @lnkuiper द्वारा <code>read_json</code> स्कीमा डिटेक्शन को समानांतर करें</li>
+<li>https://github.com/duckdb/duckdb/pull/17034 में @taniabogatsch द्वारा लेनदेन क्लीनअप को लेनदेन लॉक के बाहर ले जाएं</li>
+<li>R_CMD_CHECK.yml को हटाएं, जिसे अब https://github.com/duckdb/duckdb/pull/17127 में @carlopi द्वारा duckdb/duckdb-r रेपो द्वारा नियंत्रित किया जाता है</li>
+<li>https://github.com/duckdb/duckdb/pull/17119 में @lnkuiper द्वारा JSON बगफिक्स</li>
+<li>https://github.com/duckdb/duckdb/pull/17104 में @carlopi द्वारा कंपाइलर/स्टैटिकली लिंक्ड एक्सटेंशन में कुछ बदलाव जोड़ते हुए, रिफैक्टर रिलेसर्ट चलता है</li>
+<li>एक्सटेंशन-अपलोड-फ्रॉम-नाइटली.श: https://github.com/duckdb/duckdb/pull/17120 में @carlopi द्वारा --region जोड़ें</li>
+<li>मल्टीफाइलरीडर: वर्चुअल कॉलम हैंडलिंग के लिए कई सुधार और https://github.com/duckdb/duckdb/pull/17123 में @Mytherin द्वारा वर्चुअल कॉलम हैंडलिंग को एक्स्टेंसिबल बनाना</li>
+<li>https://github.com/duckdb/duckdb/pull/17125 में @taniabogatsch द्वारा डेटा तालिका में भ्रामक लॉक टिप्पणी हटाएं</li>
+<li>[देव] <code>vcpkg.json</code> में &quot;रजिस्ट्रीज़&quot; जोड़ें, रजिस्ट्री के पैकेजों को सूचीबद्ध करने के लिए स्क्रिप्ट जोड़ें। https://github.com/duckdb/duckdb/pull/17124 में @Tishj द्वारा</li>
+<li>https://github.com/duckdb/duckdb/pull/16463 में @lnkuiper द्वारा बाहरी फ़ाइल कैश</li>
+<li>https://github.com/duckdb/duckdb/pull/17108 में @hmeriann द्वारा रात्रिकालीन निर्माण स्थिति को सूचित करें</li>
+<li>https://github.com/duckdb/duckdb/pull/17138 में @lnkuiper द्वारा सख्त UUID कास्ट</li>
+<li>फ़ाइल में कॉपी करें: उन थ्रेड्स के लिए कंबाइन को कॉल करने से बचें, जिनमें https://github.com/duckdb/duckdb/pull/17142 में @Mytherin द्वारा कोई पंक्ति नहीं लिखी गई है</li>
+<li>मल्टी फ़ाइल रीडर में फ़ाइल_इंडेक्स वर्चुअल कॉलम जोड़ें जो https://github.com/duckdb/duckdb/pull/17144 में @Mytherin द्वारा पढ़ी गई फ़ाइल का फ़ाइल इंडेक्स लौटाता है</li>
+<li>मल्टीफ़ाइलरीडर: निरंतर हैंडलिंग को सरल बनाएं, और मल्टी फ़ाइल रीडर द्वारा लौटाए गए वर्चुअल कॉलम को https://github.com/duckdb/duckdb/pull/17149 में @Mytherin द्वारा स्थिर रहने की अनुमति दें</li>
+<li>प्रतिस्थापन मानचित्रों के लिए उन्हें अधिक लचीला बनाने के लिए एन्कोडिंग में परिवर्तन। https://github.com/duckdb/duckdb/pull/17146 में @pdet द्वारा</li>
+<li>https://github.com/duckdb/duckdb/pull/17141 में @lnkuiper द्वारा बड़े शीर्ष N प्रश्नों को अनुकूलित करें</li>
+<li>केवल तालिका आकार की तुलना में टॉपएन को अपेक्षाकृत छोटी सीमाओं को फिर से लिखना ट्रिगर करें।  https://github.com/duckdb/duckdb/pull/17140 में @Tmonster द्वारा
+*platform.hpp: DUCKDB_EXPLICIT_PLATFORM का प्रचार करें, https://github.com/duckdb/duckdb/pull/17137 में @carlopi द्वारा शीघ्र वापसी से बचें</li>
+<li>https://github.com/duckdb/duckdb/pull/17045 में @Damon07 द्वारा NULL मान न हटाने वाले फ़िल्टर रखना</li>
+<li>https://github.com/duckdb/duckdb/pull/16893 में @dentiny द्वारा यूनिक्स प्लेटफ़ॉर्म पर <code>FileSync</code> कॉल में सुधार करें</li>
+<li>README: https://github.com/duckdb/duckdb/pull/17161 में @szarnyasg द्वारा बिल्डिंग लिंक को ठीक करें</li>
+<li>[InvokeCI] https://github.com/duckdb/duckdb/pull/17163 में @hmeriann द्वारा निर्देश चलाने के लिए लापता पाइप जोड़ें</li>
+<li>आंतरिक #4667: 2025बी टाइमज़ोन डेटा @hawkfish द्वारा https://github.com/duckdb/duckdb/pull/17160 में</li>
+<li>https://github.com/duckdb/duckdb/pull/17168 में @c-herrewijn द्वारा फ़ंक्शन सूची को एकीकृत करें</li>
+<li>[देव] https://github.com/duckdb/duckdb/pull/17183 में @Tishj द्वारा हार्डकोड करने के बजाय <code>EXTENSION_SECRET_TYPES</code> जेनरेट करें</li>
+<li>https://github.com/duckdb/duckdb/pull/17181 में @handstuyennn द्वारा अंतराल प्रकार के साथ समूहीकरण सुविधा को ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/17166 में @marcoslot द्वारा GZIP स्ट्रीम त्रुटि में फ़ाइल नाम जोड़ें</li>
+<li>अंक #17115: https://github.com/duckdb/duckdb/pull/17162 में @hawkfish द्वारा TimeTZ अनुमानित क्वांटाइल</li>
+<li>अंक #17046: https://github.com/duckdb/duckdb/pull/17159 में @hawkfish द्वारा AsOf लेफ्ट प्रेडिकेट्स</li>
+<li>[ठीक करें] https://github.com/duckdb/duckdb/pull/17176 में @taniabogatsch द्वारा अपडेट करते समय डिलीट इंडेक्स को पास करें</li>
+<li>Python.yml: https://github.com/duckdb/duckdb/pull/17107 में @carlopi द्वारा Python 3.10 पर फास्ट-फेल करने के लिए तर्क वापस जोड़ें</li>
+<li>https://github.com/duckdb/duckdb/pull/17099 में @staticlibs द्वारा Vendor.yml वर्कफ़्लो चलाने के लिए JDBC रेपो को सूचित करें</li>
+<li>अंक #17049: https://github.com/duckdb/duckdb/pull/17067 में @hawkfish द्वारा आईसीयू डेट कास्ट</li>
+<li>TableFunction में बाइंड_ऑपरेटर कॉलबैक जोड़ें - टेबल फ़ंक्शन को https://github.com/duckdb/duckdb/pull/17196 में @Mytherin द्वारा सीधे लॉजिकलऑपरेटर उत्सर्जित करने की अनुमति देता है</li>
+<li>[एन्क्रिप्शन] https://github.com/duckdb/duckdb/pull/17118 में @ccfelius द्वारा ब्लॉक हेडर आकार को अनुकूली बनाएं</li>
+<li>अंक #16839: https://github.com/duckdb/duckdb/pull/16899 में @hawkfish द्वारा टाइमस्टैम्प कास्ट अक्षम करें</li>
+<li>https://github.com/duckdb/duckdb/pull/17199 में @Mytherin द्वारा फाइल में कॉपी के लिए एक स्पष्ट PRESERVE_ORDER ध्वज के लिए समर्थन जोड़ें</li>
+<li>https://github.com/duckdb/duckdb/pull/17164 में @lnkuiper द्वारा प्रोफाइलर में <code>SYSTEM_PEAK_BUFFER_MANAGER_MEMORY</code> और <code>SYSTEM_PEAK_TEMP_DIRECTORY_SIZE</code> जोड़ें</li>
+<li>https://github.com/duckdb/duckdb/pull/17212 में @hmeriann द्वारा [InvokeCI / NotifyExternalRepository] अप्रत्याशित मान 'सही' को ठीक करें</li>
+<li>कास्ट_टू_टाइप फ़ंक्शन के लिए समर्थन जोड़ें, जो https://github.com/duckdb/duckdb/pull/17209 में @Mytherin द्वारा एक अभिव्यक्ति से दूसरे कॉलम के प्रकार में कास्ट उत्पन्न करने की अनुमति देता है।</li>
+<li>https://github.com/duckdb/duckdb/pull/17139 में @lnkuiper द्वारा असमानता जुड़ाव/समूहीकृत एकत्रीकरण के लिए बेहतर कार्डिनैलिटी अनुमान</li>
+<li>https://github.com/duckdb/duckdb/pull/17205 में @lnkuiper द्वारा <code>ExtendedOpenFileInfo</code> के लिए विकल्प के रूप में <code>ExternalFileCache</code> सत्यापन जोड़ें</li>
+<li>https://github.com/duckdb/duckdb/pull/17214 में @Mytherin द्वारा अंतिम रूप दिए जाने पर थ्रेड-स्थानीय आशावादी लेखक को <code>PhysicalBatchInsert</code> में स्पष्ट रूप से फ्लश करें</li>
+<li>https://github.com/duckdb/duckdb/pull/17213 में @Mytherin द्वारा मनमाने भावों को स्कैन में पुशडाउन करें</li>
+<li>#17170 ठीक करें: चयन परिणाम को https://github.com/duckdb/duckdb/pull/17180 में @flashmouse द्वारा OR अभिव्यक्ति में क्रमबद्ध करें</li>
+<li>[डेव] आइसबर्ग, बम्प एवरो को पुनः सक्षम करें, https://github.com/duckdb/duckdb/pull/17204 में @Tishj द्वारा एक्सटेंशन के बीच निर्भरता के लिए <code>generate_extension_functions.py</code> को ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/17208 में @pdet द्वारा अमान्य यूनिकोड त्रुटि को अमान्य एन्कोडिंग में बदलें</li>
+<li>https://github.com/duckdb/duckdb/pull/17219 में @lnkuiper द्वारा अस्थायी फ़ाइलों के लिए डायरेक्ट IO</li>
+<li>अपना काम चलाते समय [InvokeCI / NotifyExternalRepository] GitHub Actions में आंतरिक त्रुटि आई है, उसे ठीक करें। https://github.com/duckdb/duckdb/pull/17218 में @hmeriann द्वारा</li>
+<li>https://github.com/duckdb/duckdb/pull/17220 में @pdet द्वारा CSV रीडर में &quot;हजारों&quot; विकल्प जोड़ें</li>
+<li>https://github.com/duckdb/duckdb/pull/17227 में @jraymakers द्वारा मानचित्र और यूनियन मान बनाने के लिए capi फ़ंक्शन जोड़ें</li>
+<li>https://github.com/duckdb/duckdb/pull/17233 में @staticlibs द्वारा सभी रन सफल होने पर ही JDBC को सूचित करें</li>
+<li>https://github.com/duckdb/duckdb/pull/17248 में @hfrifkin द्वारा फ्रेंडलीयर SQL link.md को अपडेट करें</li>
+<li>https://github.com/duckdb/duckdb/pull/17255 में @lnkuiper द्वारा संयोजित GZIP सदस्यों को पढ़ना लागू करें</li>
+<li>https://github.com/duckdb/duckdb/pull/17249 में @lnkuiper द्वारा नष्ट किए गए <code>BlockHandle</code> को लोड करने पर अमान्य <code>BufferHandle</code> लौटाएं</li>
+<li>आंतरिक #4772: https://github.com/duckdb/duckdb/pull/17283 में @hawkfish द्वारा टाइमस्टैम्प त्रुटि पैरामीटर</li>
+<li>बगफिक्स: https://github.com/duckdb/duckdb/pull/17259 में @Tmonster द्वारा एकाधिक ग्रुपिंग सेट की उपस्थिति में अप्रयुक्त कॉलम अनुकूलन न करें</li>
+<li>आंतरिक #4532: https://github.com/duckdb/duckdb/pull/17303 में @hawkfish द्वारा 13 महीने का अंतराल</li>
+<li>यदि स्टोरेज प्रकार पहले से ही @Maxxen द्वारा https://github.com/duckdb/duckdb/pull/17241 में पंजीकृत है तो एक्सटेंशन लोड करने का प्रयास न करें</li>
+<li>https://github.com/duckdb/duckdb/pull/17236 में @lnkuiper द्वारा हाइपरलॉगलॉग का उपयोग करके एकत्रीकरण के दौरान हैश तालिका का आकार अनुकूलित करें</li>
+<li>https://github.com/duckdb/duckdb/pull/17242 में @J-Meyers द्वारा सरणी के बजाय हमेशा सूची पहचानकर्ता का उपयोग करने पर स्विच करें</li>
+<li>https://github.com/duckdb/duckdb/pull/17271 में @carlopi द्वारा ट्रांसफॉर्मइंटरवल में रूट का क्वेरी_लोकेशन भी जोड़ें</li>
+<li>https://github.com/duckdb/duckdb/pull/17276 में @hmeriann द्वारा हिस्टोग्राम टेबल फ़ंक्शन परीक्षण</li>
+<li>https://github.com/duckdb/duckdb/pull/17300 में @lnkuiper द्वारा लकड़ी के फुटर के आकार का अनुमान लगाएं</li>
+<li>अंक #16563: https://github.com/duckdb/duckdb/pull/17302 में @hawkfish द्वारा दशमलव तक फ़्लोट करें</li>
+<li>फ़ीचर #15873: https://github.com/duckdb/duckdb/pull/17304 में @hawkfish द्वारा विंडोड ऑर्डर BYs</li>
+<li>https://github.com/duckdb/duckdb/pull/17294 में @kryonix द्वारा बॉटम-अप से टॉप-डाउन सजावट रणनीति पर स्विच करें</li>
+<li>https://github.com/duckdb/duckdb/pull/17309 में @ccfelius द्वारा कुंजी के बिना mbedtls के लिए यादृच्छिक डेटा उत्पन्न करना</li>
+<li>https://github.com/duckdb/duckdb/pull/17319 में @Mytherin द्वारा CI ठीक करें</li>
+<li>[तीर] दशमलव 32 और 64 के उपभोग और उत्पादन के लिए समर्थन लागू करें। https://github.com/duckdb/duckdb/pull/17314 में @pdet द्वारा।</li>
+<li>कॉलम आईडी को लॉजिकल गेट से लें, लॉजिकल गेट की आवश्यकता नहीं है... @Tishj द्वारा https://github.com/duckdb/duckdb/pull/17315 में</li>
+<li>https://github.com/duckdb/duckdb/pull/17316 में @samansmink द्वारा बाहरी एक्सेस अनुमति सूची के साथ एक्सटेंशन इंस्टॉल करने की अनुमति दें</li>
+<li>https://github.com/duckdb/duckdb/pull/17243 में @taniabogatsch द्वारा पुनरावर्ती ART मर्ज एल्गोरिदम की जगह ARTMerger लागू करें</li>
+<li>https://github.com/duckdb/duckdb/pull/17234 में @iceTTTT द्वारा निरंतर नल आर्ग वेक्टर के साथ नल मास्क साझा करें</li>
+<li>#17311 ठीक करें: https://github.com/duckdb/duckdb/pull/17320 में @Mytherin द्वारा ट्रांसफार्मर में पुनरावर्ती कुंजियों की उपस्थिति की सही जांच करें</li>
+<li>[सीएसवी रीडर] उद्धरण/एस्केप डिटेक्शन कोड को सरल बनाएं, इसे और अधिक मजबूत बनाएं और टिप्पणी और स्किप_रो विकल्प को अलग करें। https://github.com/duckdb/duckdb/pull/17284 में @pdet द्वारा</li>
+<li>https://github.com/duckdb/duckdb/pull/17322 में @lnkuiper द्वारा <code>try_cast</code> को NaN <code>double</code> से <code>decimal</code> तक ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/17321 में @Mytherin द्वारा नए TableColumn प्रकार के लिए क्रमबद्धता जोड़ें</li>
+<li>नेस्टेड संयोजन से अभिव्यक्ति निकालें और https://github.com/duckdb/duckdb/pull/17297 में @lnkuiper द्वारा इंडेक्स स्कैन के लिए</li>
+<li>Parquet रीडर में देर से भौतिकीकरण का समर्थन करें, और https://github.com/duckdb/duckdb/pull/17325 में @Mytherin द्वारा सीधे मल्टी फ़ाइल रीडर में <code>COUNT(*)</code> को संभालें</li>
+<li>https://github.com/duckdb/duckdb/pull/17327 में @taniabogatsch द्वारा लुकअप और रिकर्सिव इंसर्ट की जगह ARTOperator लागू करें</li>
+<li>आंतरिक #4723: https://github.com/duckdb/duckdb/pull/17317 में @hawkfish द्वारा असमानता की स्थिति को धक्का</li>
+<li>https://github.com/duckdb/duckdb/pull/17331 में @lnkuiper द्वारा JSON त्रुटियों को फेंकने पर स्ट्रिंग को उचित रूप से प्रारूपित करें</li>
+<li>https://github.com/duckdb/duckdb/pull/17340 में @npt-1707 द्वारा संभावित कमजोर क्लोन फ़ंक्शन को ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/17339 में @npt-1707 द्वारा संभावित कमजोर क्लोन फ़ंक्शन को ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/17342 में @carlopi द्वारा &quot;मिनजीडब्ल्यू छोड़ें, वर्तमान में मुख्य पर विफल हो रहा है&quot; को वापस लाएं</li>
+<li>https://github.com/duckdb/duckdb/pull/17334 में @Mytherin द्वारा कैश्ड फ़ाइल सिस्टम कैश अमान्यकरण के साथ Parquet मेटाडेटा कैश अमान्यकरण तर्क को एकीकृत करें</li>
+<li>https://github.com/duckdb/duckdb/pull/17332 में @kryonix द्वारा खाली श्रेणियों की समस्या ठीक करें</li>
+<li>आंतरिक #4797: https://github.com/duckdb/duckdb/pull/17330 में @hawkfish द्वारा टाइमस्टैम्प रेंज कार्डिनैलिटी
+*https://github.com/duckdb/duckdb/pull/17337 में @szarnyasg द्वारा कुछ नाइटपिकिंग फिक्स</li>
+<li>अंक #17299: https://github.com/duckdb/duckdb/pull/17328 में @hawkfish द्वारा पूर्णांक पूर्णांकन</li>
+<li>Parquet Reader: कैश्ड मेटाडेटा वाली किसी भी फ़ाइल के लिए विभाजन आँकड़े उत्सर्जित करें, और <code>ListFilesExtended</code> लागू करें जो https://github.com/duckdb/duckdb/pull/17344 में @Mytherin द्वारा ग्लोब की गई फ़ाइलों में अतिरिक्त जानकारी जोड़ता है</li>
+<li>फ़ाइल नाम पैटर्न में UUID v7 के लिए समर्थन जोड़ें - और इसे साफ़ करें ताकि यह https://github.com/duckdb/duckdb/pull/17345 में @Mytherin द्वारा मिश्रित पैटर्न का सही ढंग से समर्थन कर सके।</li>
+<li>HIVE_FILE_PATTERN विकल्प के लिए समर्थन जोड़ें - जो विभाजित फ़ाइलों को https://github.com/duckdb/duckdb/pull/17346 में @Mytherin द्वारा हाइव-शैली निर्देशिका संरचना में लिखे बिना लिखने की अनुमति देता है</li>
+<li>कैटलॉग में एक ऑनडिटैच कॉलबैक जोड़ें जो तब ट्रिगर होता है जब उपयोगकर्ता https://github.com/duckdb/duckdb/pull/17347 में @Mytherin द्वारा कैटलॉग को अलग करता है</li>
+<li>https://github.com/duckdb/duckdb/pull/17333 में @staticlibs द्वारा NotifyExternalRepositories.yml पर कमिट आईडी पास करें</li>
+<li>बेंचमार्क रनर रूट डायरेक्टरी को बदलने के लिए BENCHMARK_ROOT_DIRECTORY cmake विकल्प के लिए समर्थन जोड़ें, और https://github.com/duckdb/duckdb/pull/17355 में @Mytherin द्वारा गैर-DuckDB डेटाबेस के लिए बेहतर कैशिंग सक्षम करने के लिए कैश_फ़ाइल और पुनः लोड विकल्पों के लिए समर्थन जोड़ें।</li>
+<li>https://github.com/duckdb/duckdb/pull/17354 में @Mytherin द्वारा format.py में समर्थन --निर्देशिका विकल्प</li>
+<li>https://github.com/duckdb/duckdb/pull/17357 में @carlopi द्वारा विकल्प के रूप में पारित ENCRYPTION_KEY और STORAGE_VERSION दोनों को संभालें</li>
+<li>https://github.com/duckdb/duckdb/pull/17359 में @Tishj द्वारा <code>optional_idx query_id;</code> को अमान्य इंडेक्स निर्दिष्ट करने से आंतरिक अपवाद को ठीक करें</li>
+<li>फिक्सअप समामेलन: रेकलेन का उपयोग केवल https://github.com/duckdb/duckdb/pull/17361 में @carlopi द्वारा सक्षम किए गए एस्टर के साथ किया जाता है</li>
+<li>md5_number: https://github.com/duckdb/duckdb/pull/17336 में @szarnyasg द्वारा UHUGEINT लौटाएँ</li>
+<li>यदि https://github.com/duckdb/duckdb/pull/17365 में @Mytherin द्वारा फ़ाइल जानकारी में &quot;has_deletes&quot; सेट किया गया है, तो विभाजन आँकड़े उत्सर्जित करना छोड़ें</li>
+<li>बेंचमार्क रनर: <code>argument</code>, <code>include</code> और <code>load_only</code> विकल्प जोड़ें - और https://github.com/duckdb/duckdb/pull/17367 में @Mytherin द्वारा उपसमूह के बजाय ClickBench को मूल बेंचमार्क चलाएं</li>
+<li>https://github.com/duckdb/duckdb/pull/17373 में @JelteF द्वारा रेंज और जेनरेट_सीरीज के पंक्ति अनुमान में दो-एक-एक त्रुटियों को ठीक करें</li>
+<li>[नेस्टेड] फिक्स: 16489 - https://github.com/duckdb/duckdb/pull/17080 में @maiadegraaf द्वारा <code>list_position</code> का उपयोग करके सूचियों में <code>NULL</code> खोजें</li>
+<li>#17258 ठीक करें: https://github.com/duckdb/duckdb/pull/17375 में @jjballano द्वारा cli के भीतर डेटाबेस को रीड ओनली मोड में खोलने की अनुमति दें</li>
+<li>हैश टेबल जांच अनुकूलन में शामिल हों: https://github.com/duckdb/duckdb/pull/17062 में @gropaul द्वारा वैकल्पिक जांच चयन वेक्टर</li>
+<li>https://github.com/duckdb/duckdb/pull/15923 में @carlopi द्वारा Python पहियों में बंडल किए गए TPCH और TPCDS को हटाएं</li>
+<li>[संपीड़न] https://github.com/duckdb/duckdb/pull/15637 में @Tishj द्वारा <code>DICT_FSST</code> संपीड़न विधि का परिचय दें</li>
+<li>लैम्ब्डा एरो (-&gt;) को हटाएं और इसे https://github.com/duckdb/duckdb/pull/17235 में @taniabogatsch द्वारा LAMBDA x : x + 1 से बदलें।</li>
+<li>जब https://github.com/duckdb/duckdb/pull/17379 में @Maxxen द्वारा मैप_एक्सट्रैक्ट शून्य लौटाता है तो नेस्टेड वैधता सेट न करने को ठीक करें</li>
+<li>फ़ंक्शन चेनिंग: यदि फ़ंक्शन मौजूद है तो https://github.com/duckdb/duckdb/pull/17383 में @Mytherin द्वारा गुम फ़ंक्शन के बजाय गुम कॉलम की रिपोर्ट करें</li>
+<li>https://github.com/duckdb/duckdb/pull/17384 में @Mytherin द्वारा सेट किए गए UPDATE... में त्रुटि संदेशों में सुधार करें</li>
+<li>जब COLUMNS रेगेक्स https://github.com/duckdb/duckdb/pull/17385 में @Mytherin द्वारा किसी भी कॉलम से मेल नहीं खाता है तो उम्मीदवारों का सुझाव जोड़ें</li>
+<li>https://github.com/duckdb/duckdb/pull/17390 में @hmeriann द्वारा <code>No space left on device</code> को ठीक करने के लिए डिस्क स्थान को साफ़ करने के लिए चरण जोड़ें</li>
+<li>स्ट्रिंग में समस्या ठीक करें -&gt;https://github.com/duckdb/duckdb/pull/17388 में @Mytherin द्वारा दशमलव और घातांक के साथ bigint रूपांतरण</li>
+<li>https://github.com/duckdb/duckdb/pull/17382 में @Mytherin द्वारा कास्ट विफलताओं के लिए त्रुटि संदेश रिपोर्टिंग में सुधार करें</li>
+<li>Python CI को ठीक करें: https://github.com/duckdb/duckdb/pull/17386 में @Mytherin द्वारा वर्चुअलएन्व को पिछले संस्करण में पिन करें</li>
+<li>https://github.com/duckdb/duckdb/pull/17397 में @Mytherin द्वारा गुम योग्य कॉलम के लिए त्रुटि रिपोर्टिंग में सुधार करें</li>
+<li>अंक #17266: https://github.com/duckdb/duckdb/pull/17391 में @hawkfish द्वारा लीड लैग नल्स</li>
+<li>#17266 ठीक करें: https://github.com/duckdb/duckdb/pull/17268 में @ditdb द्वारा ऑफसेट शून्य होने पर लैड/लीड का परिणाम</li>
+<li>वर्चुअलफाइलसिस्टम एक इनपुट लेने के लिए, https://github.com/duckdb/duckdb/pull/17393 में @carlopi द्वारा व्यवहार को अनुकूलित करने की अनुमति देता है</li>
+<li>[देव] <code>QualifiedName::ParseComponents</code> जोड़ें, https://github.com/duckdb/duckdb/pull/17403 में @Tishj द्वारा त्रुटि संदेशों में इनपुट जोड़ें</li>
+<li>https://github.com/duckdb/duckdb/pull/17402 में @Mytherin द्वारा OOM त्रुटियों के लिए सुझाव और दस्तावेज़ का लिंक प्रदान करें</li>
+<li>[देव] किसी भी गहरे बच्चों वाले वैक्टर को समतल करें, जब शीर्ष स्तर https://github.com/duckdb/duckdb/pull/17387 में @Tishj द्वारा एक FLAT वेक्टर हो</li>
+<li>https://github.com/duckdb/duckdb/pull/17405 में @Mytherin द्वारा CLI के लिए मामूली सुधार</li>
+<li>प्रकार बनाने या बदलने के लिए समर्थन जोड़ें, यदि मौजूद नहीं है तो प्रकार बनाएं और https://github.com/duckdb/duckdb/pull/17404 में @Mytherin द्वारा अस्थायी प्रकार बनाएं</li>
+<li>https://github.com/duckdb/duckdb/pull/17389 में @taniabogatsch द्वारा वैल्यू::एमएपी में मानचित्र को संरक्षित करने वाले सम्मिलन आदेश का उपयोग करें</li>
+<li>https://github.com/duckdb/duckdb/pull/17406 में @lnkuiper द्वारा <code>json_each</code>/<code>json_tree</code> लागू करें</li>
+<li>#16552 ठीक करें: https://github.com/duckdb/duckdb/pull/16943 में @flashmouse द्वारा जॉइन कंडीशन अनुक्रम समायोजित करें</li>
+<li>https://github.com/duckdb/duckdb/pull/17409 में @taniabogatsch द्वारा WAL रीप्ले इंडेक्स को ठीक किया गया</li>
+<li>ZSTD: https://github.com/duckdb/duckdb/pull/17412 में @Mytherin द्वारा बल संपीड़न को काम करने की अनुमति देने के लिए संपीड़न को अक्षम करने के बजाय न्यूनतम आकार से अधिक होने पर उच्च दंड का उपयोग करें</li>
+<li>आंतरिक #4723: https://github.com/duckdb/duckdb/pull/17400 में @hawkfish द्वारा PWMJ असमानता पुशडाउन</li>
+<li>https://github.com/duckdb/duckdb/pull/17420 में @Mytherin द्वारा सभी httplib कोड को HTTPUtil क्लास में ले जाएं</li>
+<li>https://github.com/duckdb/duckdb/pull/17408 में @Mytherin द्वारा अस्थायी कैटलॉग में डिफ़ॉल्ट दृश्य और मैक्रोज़ उत्पन्न करने से बचें</li>
+<li>यूनिटटेस्ट: यह पता लगाने में सुधार करें कि हम https://github.com/duckdb/duckdb/pull/17419 में @Mytherin द्वारा <code>--force-restart</code> परीक्षण चला सकते हैं या नहीं</li>
+<li>कार्यों को https://github.com/duckdb/duckdb/pull/17421 में @Mytherin नाम से <code>TaskType</code> दें</li>
+<li>https://github.com/duckdb/duckdb/pull/17360 में @adsharma द्वारा स्क्रिप्ट/format.py में argparse का उपयोग करें</li>
+<li>https://github.com/duckdb/duckdb/pull/17424 में @szarnyasg द्वारा लुप्त अल्पविराम जोड़ें</li>
+<li>आंतरिक #4830: IEhttps://github.com/duckdb/duckdb/pull/17422 में @hawkfish द्वारा असमानता पुशडाउन में शामिल हों</li>
+<li>https://github.com/duckdb/duckdb/pull/16927 में @nickzoic द्वारा conn.query_progress() विधि जोड़ें</li>
+<li>फ़िल्टर प्रूनिंग को ठीक करता है, https://github.com/duckdb/duckdb/pull/17425 में @Damon07 द्वारा उसी फ़िल्टर द्वारा अपडेट किए गए आँकड़ों का उपयोग करता है</li>
+<li>https://github.com/duckdb/duckdb/pull/17434 में @staticlibs द्वारा Ubuntu 22.04 पर JSON एक्सटेंशन संकलन को ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/16685 में @Flogex द्वारा SQLLogic Python टेस्ट रनर में पाइटेस्ट का उपयोग करें</li>
+<li>COPY TO/FROM पर बाइंडिंग के दौरान प्रारूप की जांच करें। https://github.com/duckdb/duckdb/pull/17381 में @pdet द्वारा</li>
+<li>बगफिक्स: DELIM_JOINS को https://github.com/duckdb/duckdb/pull/16910 में @Tmonster द्वारा DELIM_GETS के साथ जुड़ने पर NULL फ़िल्टरिंग स्थितियों की कार्यक्षमता को प्रतिबिंबित करना चाहिए</li>
+<li>@Mytherin द्वारा सीधे Parquet/CSV/JSON फ़ाइलों को https://github.com/duckdb/duckdb/pull/17415 में संलग्न करने की अनुमति दें</li>
+<li>https://github.com/duckdb/duckdb/pull/17427 में @pdet द्वारा यथाशीघ्र लाइनों का प्रयास करते समय त्रुटियों को बल दें</li>
+<li>https://github.com/duckdb/duckdb/pull/17407 में @lnkuiper द्वारा डिफ़ॉल्ट रूप से <code>SYSTEM_PEAK_BUFFER_MEMORY</code> और <code>SYSTEM_PEAK_TEMP_DIR_SIZE</code> प्रोफाइलिंग सक्षम करें</li>
+<li>[C API] https://github.com/duckdb/duckdb/pull/17449 में @taniabogatsch द्वारा client संदर्भ, कनेक्शन आईडी और स्केलर फ़ंक्शन बाइंड डेटा को उजागर करें</li>
+<li>[सीएसवी स्निफ़र] https://github.com/duckdb/duckdb/pull/17447 में @pdet द्वारा केवल हेडर फ़ाइलों में उचित प्रकार का प्रतिस्थापन</li>
+<li>https://github.com/duckdb/duckdb/pull/17448 में @Tishj द्वारा <code>remap_struct</code> और MFR कॉलममैपर के साथ <code>MAP</code> और <code>LIST</code> में रिकर्स करें</li>
+<li>फिक्स: pyproject.toml में https://github.com/duckdb/duckdb/pull/17443 में @YUKI2eN3e द्वारा टूल.सेटअपटूल्स_scm अनुभाग शामिल नहीं है</li>
+<li>[ठीक करें] list_has_all में अज्ञात मापदंडों के साथ मैक्रो बाइंडिंग और https://github.com/duckdb/duckdb/pull/17450 में @taniabogatsch द्वारा कुछ अन्य कोड की सफाई</li>
+<li>HTTP इंटरफ़ेस को सामान्यीकृत करें और https://github.com/duckdb/duckdb/pull/17464 में @Mytherin द्वारा <code>httpfs</code> में नए HTTP इंटरफ़ेस का उपयोग करें</li>
+<li>[ठीक करें] https://github.com/duckdb/duckdb/pull/17465 में @taniabogatsch द्वारा C API में स्थिर और फ्लैट वेक्टर के बीच स्विच करें</li>
+<li>उदाहरण के तौर पर https://github.com/duckdb/duckdb/pull/17468 में @szarnyasg द्वारा डाली गई TIMETZ को ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/17476 में @emmanuel-ferdman द्वारा डुप्लिकेट किए गए एरो फ़ेच टेस्ट को हटाएं</li>
+<li>मल्टी फाइल रीडर रीवर्क (भाग 19): <code>MultiFileReaderInterface</code> को वर्चुअल बनाएं, और https://github.com/duckdb/duckdb/pull/17475 में @Mytherin द्वारा पढ़ने के तरीकों को <code>BaseFileReader</code> पर ले जाएं।</li>
+<li>[सीरियलाइज़र] https://github.com/duckdb/duckdb/pull/17428 में @maiadegraaf द्वारा लैम्ब्डा कम्पेटिबिलिटी फिक्स</li>
+<li>https://github.com/duckdb/duckdb/pull/17460 में @ccfelius द्वारा JSON में पार्सिंग बूल मान ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/17471 में @OmidAfroozeh द्वारा असंरेखित प्रारंभ सूचकांक के साथ शब्दकोश वैक्टर उत्सर्जित करें</li>
+<li>https://github.com/duckdb/duckdb/pull/17479 में @hannes द्वारा रिलीज़ संस्करण जोड़ें</li>
+<li>GetTableNames में योग्य तालिका नामों को उजागर करें और https://github.com/duckdb/duckdb/pull/17472 में @taniabogatsch द्वारा C API में duckdb_get_table_names जोड़ें</li>
+<li>https://github.com/duckdb/duckdb/pull/17482 में @Mytherin द्वारा बम्प एवरो, httpfs, mysql, पोस्टग्रेज और स्क्लाइट</li>
+<li>https://github.com/duckdb/duckdb/pull/17481 में @Maxxen द्वारा जियोपैरक्वेट एक्सप्रेशनकॉलमरीडर स्कीमा को ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/17485 में @hmeriann द्वारा <code>regression/test_runner.py</code> में रिग्रेशन_थ्रेसहोल्ड_सेकंड तर्क जोड़ें</li>
+<li>गुम प्रविष्टि का DROP https://github.com/duckdb/duckdb/pull/17474 में @jeewonhh द्वारा बाइंडिंग में विफल होना चाहिए</li>
+<li>HTTPFS पैरामीटर्स को https://github.com/duckdb/duckdb/pull/17486 में @Mytherin द्वारा ठीक किया गया है</li>
+<li>HTTPUtil फिक्स: https://github.com/duckdb/duckdb/pull/17494 में @Mytherin द्वारा on_retry को सही ढंग से पास करें</li>
+<li>https://github.com/duckdb/duckdb/pull/17492 में @Maxxen द्वारा बम्प स्थानिक और vss</li>
+<li><code>LIST</code> और <code>MAP</code> कॉलम के अंदर संरचनाओं को बदलने (ड्रॉप, ऐड, रीनेम फ़ील्ड) के लिए समर्थन जोड़ें। https://github.com/duckdb/duckdb/pull/17462 में @Tishj द्वारा</li>
+<li>[Python देव] https://github.com/duckdb/duckdb/pull/17490 में @Tishj द्वारा <code>currentframe</code> ऑब्जेक्ट के साथ इंटरैक्ट करते समय python अपवादों से सावधान रहें</li>
+<li>यदि आंकड़ों से अलग गिनती 0 है, तो इसे https://github.com/duckdb/duckdb/pull/17466 में @Tmonster द्वारा जॉइन ऑर्डर ऑप्टिमाइज़र में उपयोग न करें</li>
+<li>एन्कोडिंग एक्सटेंशन को एक मुख्य एक्सटेंशन बनाएं, और इसे ऑटो-लोड करने योग्य बनाएं। https://github.com/duckdb/duckdb/pull/17206 में @pdet द्वारा</li>
+<li>https://github.com/duckdb/duckdb/pull/17501 में @carlopi द्वारा OVERRIDE_GIT_DESCRIBE के माध्यम से आरसी-शैली संस्करण को भी पास करने की अनुमति दें</li>
+<li>DUCKDB_EXPLICIT_VERSION को @carlopi द्वारा https://github.com/duckdb/duckdb/pull/17498 में प्रचारित करने की अनुमति दें
+*https://github.com/duckdb/duckdb/pull/17500 में @Mytherin द्वारा रात्रिकालीन मामूली सुधार</li>
+<li>FileSystem::TryRemoveFile जोड़ें - यह केवल एक फ़ाइल को हटाता है यदि यह https://github.com/duckdb/duckdb/pull/17502 में @Mytherin द्वारा मौजूद है</li>
+<li>ऑपरेटरों में ऑपरेटरफाइनलाइज़ कॉलबैक जोड़ें - जिसे https://github.com/duckdb/duckdb/pull/17503 में @Mytherin द्वारा पाइपलाइन समाप्त होने के बाद कॉल किया जाता है</li>
+<li>https://github.com/duckdb/duckdb/pull/17504 में @Mytherin द्वारा टॉपएन ऑप्टिमाइज़र के डायनामिक फ़िल्टर पुशडाउन को मौजूदा टॉपएन नोड्स पर भी लागू करें</li>
+<li>फिक्स: https://github.com/duckdb/duckdb/pull/17505 में @gropaul द्वारा वैकल्पिक जांच चयन</li>
+<li>https://github.com/duckdb/duckdb/pull/16758 में @samansmink द्वारा फाइलहैंडल लॉगिंग</li>
+<li>https://github.com/duckdb/duckdb/pull/17478 में @szarnyasg द्वारा टाइपो त्रुटियां ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/17509 में @carlopi द्वारा OSX Relassert से स्थानिक हटाएँ</li>
+<li>https://github.com/duckdb/duckdb/pull/17510 में @Maxxen द्वारा और अधिक एक्सटेंशन अपडेट करें</li>
+<li>https://github.com/duckdb/duckdb/pull/17511 में @Mytherin द्वारा HTTPFS को फिर से टक्कर दें</li>
+<li>उपलब्धि: https://github.com/duckdb/duckdb/pull/17512 में @rustyconover द्वारा फ़ंक्शन क्रमांकन में कैटलॉग और स्कीमा नाम शामिल करें</li>
+<li>https://github.com/duckdb/duckdb/pull/17514 में @carlopi द्वारा एन्कोडिंग ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/17515 में @Tishj द्वारा रात्रि निर्माण python को ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/17520 में @pdet द्वारा एन्कोडिंग एक्सटेंशन के लिए कैटलॉग::TryAutoLoad का उपयोग करें</li>
+<li>[Python देव] <code>reinterpret_steal</code> का उपयोग करने से https://github.com/duckdb/duckdb/pull/17525 में @Tishj द्वारा पारित वस्तु की पुनर्गणना टूट जाती है</li>
+<li>https://github.com/duckdb/duckdb/pull/17527 में @carlopi द्वारा अद्यतन एक्सटेंशन ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/17528 में @carlopi द्वारा अपवाद त्रुटि संदेशों में मामूली सुधार</li>
+<li>[Python देव] https://github.com/duckdb/duckdb/pull/17529 में @Tishj द्वारा Python SQLLogicTester के लिए असफल परीक्षणों को ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/17516 में @kurtmckee द्वारा GitHub वर्कफ़्लो <code>set-output</code> अवनति चेतावनियों का समाधान करें</li>
+<li>[सीएसवी रीडर] स्कीमा मर्जिंग के लिए SQLNULL प्रकारों का पता लगाएं, सीएसवी संबंधों में स्कीमा मर्जिंग का उपयोग करें, फाइल्स_टू_स्निफ विकल्प जोड़ें।  https://github.com/duckdb/duckdb/pull/17467 में @pdet द्वारा</li>
+<li>https://github.com/duckdb/duckdb/pull/17536 में @carlopi द्वारा एक्सटेंशन परीक्षण ठीक करें</li>
+<li>[डेव] https://github.com/duckdb/duckdb/pull/17544 में @Tishj द्वारा वर्चुअल कॉलम के साथ तालिका का वर्णन करते समय क्रैश को ठीक करें</li>
+<li>[HTTPUtil] <code>HTTPUtil</code> इंटरफ़ेस के माध्यम से किए गए अनुरोधों को बिना किसी योजना के URI स्वीकार करने दें। https://github.com/duckdb/duckdb/pull/17545 में @Tishj द्वारा
+*https://github.com/duckdb/duckdb/pull/17546 में @Mytherin द्वारा डेटाबेस प्रकार सेट करने के बाद संलग्न करें</li>
+<li>MultiFileGlobalState को InitializeReader में पास करें, और https://github.com/duckdb/duckdb/pull/17553 में @Mytherin द्वारा उत्सुकतापूर्वक पहली फ़ाइल प्राप्त करने के बजाय फ़ाइल सूची को CreateMapping में पास करें</li>
+<li>[देव] https://github.com/duckdb/duckdb/pull/17548 में @Tishj द्वारा <code>allowed_directories</code> क्रैश को ठीक करें</li>
+<li>[ठीक करें] https://github.com/duckdb/duckdb/pull/17547 में @taniabogatsch द्वारा इंडेक्स स्कैन के दौरान डुप्लिकेट फ़िल्टर</li>
+<li>https://github.com/duckdb/duckdb/pull/17539 में @Tmonster द्वारा चरणों में tpch sf100 के लिए डेटा जेनरेट करें</li>
+<li>अंक #17537: https://github.com/duckdb/duckdb/pull/17556 में @hawkfish द्वारा फ्रैक्शनल सेकंड पैडिंग</li>
+<li>मल्टीफ़ाइललिस्ट बनाएं::https://github.com/duckdb/duckdb/pull/17566 में @Mytherin द्वारा एक वर्चुअल विधि की प्रतिलिपि बनाएँ</li>
+<li>[देव] https://github.com/duckdb/duckdb/pull/17542 में @Tishj द्वारा अप्रचलित संपीड़न प्रकार के साथ <code>USING COMPRESSION</code> का उपयोग नहीं किया जा सकता</li>
+<li>https://github.com/duckdb/duckdb/pull/17563 में @NiclasHaderer द्वारा ExtraOperatorInfo के लिए क्रमांकन जोड़ें (डी)</li>
+<li>https://github.com/duckdb/duckdb/pull/17567 में @lnkuiper द्वारा डेटा निकाले जाने पर <code>ExternalFileCache</code> के साथ समस्या को ठीक करें</li>
+<li>रिमोट रीड्स: https://github.com/duckdb/duckdb/pull/17557 में @Mytherin द्वारा प्रीफ़ेच के लिए सही बफर आकार आवंटित करें</li>
+<li>https://github.com/duckdb/duckdb/pull/17558 में @carlopi द्वारा पैच और बम्प httpfs हटाएं</li>
+<li>[देव] https://github.com/duckdb/duckdb/pull/17573 में @Tishj द्वारा फिक्स एरो फिक्स साइज बाइनरी रीडिंग</li>
+<li>https://github.com/duckdb/duckdb/pull/17580 में @carlopi द्वारा OVERRIDE_GIT_DESCRIBE को सही ढंग से संभालने के लिए setup.py को ठीक करें
+<strong>पूर्ण Changelog</strong>: https://github.com/duckdb/duckdb/compare/v1.2.2...v1.3.0</li>
+</ul>
+<hr />
+<blockquote>
+<p><strong>स्रोत</strong> <a href="https://github.com/duckdb/duckdb">डकडीबी/डकडीबी</a> · <code>v1.3.0</code> · 2025-05-21 · <a href="https://github.com/duckdb/duckdb/releases/tag/v1.3.0">अपस्ट्रीम रिलीज</a>
+<em>अनुक्रमण के लिए शब्दशः प्रतिबिंबित। सभी अधिकार अपस्ट्रीम प्रोजेक्ट के हैं।</em></p>
+</blockquote></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release note अपस्ट्रीम प्रोजेक्ट से आते हैं और नीचे पूरी तरह रखे जाते हैं। इस पृष्ठ पर अपग्रेड निर्णय, आरेख और विश्लेषण STAGS द्वारा लिखे गए हैं। कॉपीराइट अपस्ट्रीम लेखकों के पास रहता है। </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/duckdb/1.3.1"> <span class="k">← अगला</span> <span class="t">v1.3.1</span> </a> <a href="/releases/duckdb/1.2.2"> <span class="k">पहले का →</span> <span class="t">v1.2.2</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/duckdb/duckdb/releases/tag/v1.3.0" target="_blank" rel="noopener"> <span>GitHub पर मूल</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/duckdb/duckdb" target="_blank" rel="noopener"> <span>duckdb/duckdb</span> <span class="d">↗</span> </a> </li> </ul> </div>  <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">संस्करण इतिहास</summary> <ul class="rail-list"> <li> <a href="/releases/duckdb/2.0.1"> <span class="v">v2.0.1</span> <span class="d">26-11-20</span> </a> </li><li> <a href="/releases/duckdb/2.0.0"> <span class="v">v2.0.0</span> <span class="d">26-10-21</span> </a> </li><li> <a href="/releases/duckdb/1.5.6"> <span class="v">v1.5.6</span> <span class="d">26-09-28</span> </a> </li><li> <a href="/releases/duckdb/1.5.5"> <span class="v">v1.5.5</span> <span class="d">26-07-22</span> </a> </li><li> <a href="/releases/duckdb/1.5.4"> <span class="v">v1.5.4</span> <span class="d">26-06-17</span> </a> </li><li> <a href="/releases/duckdb/1.4.5"> <span class="v">v1.4.5</span> <span class="d">26-06-17</span> </a> </li><li> <a href="/releases/duckdb/1.5.3"> <span class="v">v1.5.3</span> <span class="d">26-05-20</span> </a> </li><li> <a href="/releases/duckdb/1.5.2"> <span class="v">v1.5.2</span> <span class="d">26-04-13</span> </a> </li> </ul> <a href="/hi/releases/duckdb" class="mono rail-all"> सभी 20 देखें →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/hi/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>ओपन-सोर्स रिलीज़ इंटेलिजेंस, दैनिक प्रकाशित।</p> </div> <div class="footer-col"> <h3>रास्ता</h3> <ul> <li><a href="/hi/releases">विज्ञप्ति</a></li> <li><a href="/hi/projects">परियोजनाओं</a></li> <li><a href="/hi/releases.xml">आरएसएस फीड</a></li> </ul> </div> <div class="footer-col"> <h3>पुरालेख</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">चीनी पुरालेख</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">तकनीकी नोट्स</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>मेटा</h3> <ul> <li><a href="/privacy">गोपनीयता नीति</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release notes उनकी अपस्ट्रीम परियोजनाओं से संबंधित हैं।</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="खोज विज्ञप्ति"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="रिलीज़, प्रोजेक्ट, संस्करण खोजें..." autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

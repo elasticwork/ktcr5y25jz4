@@ -1,0 +1,673 @@
+<!DOCTYPE html><html lang="hi" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>litellm v1.109.0 — STAGS NextStack</title><meta name="description" content="Same command for litellm-database, litellm-non_root and the docker.io/litellm/ images"><meta name="keywords" content="ओपन सोर्स release notes, रिलीज ट्रैकर, changelog एग्रीगेटर, ब्रेकिंग चेंजेस, डेप्रिकेशन ट्रैकर, काफ्का रिलीज, Spring Boot रिलीज, Kubernetes रिलीज"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/hi/releases/litellm/1.109.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/hi/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="litellm v1.109.0 — STAGS NextStack"><meta property="og:description" content="Same command for litellm-database, litellm-non_root and the docker.io/litellm/ images"><meta property="og:url" content="https://www.stags.cn/hi/releases/litellm/1.109.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="hi"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"hi","description":"STAGS बुनियादी ढांचे और AI परियोजनाओं से release note को अनुक्रमित करता है - परिवर्तन, बहिष्करण और माइग्रेशन को तोड़कर - एक अंग्रेजी-प्रथम फ़ीड में।","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/hi/releases/litellm/1.109.0/#article","headline":"litellm v1.109.0 release notes","datePublished":"2026-11-11","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/BerriAI/litellm"},"opinion":"升级前得处理 5 项行动变更；要工具调用修复的可升，其余可等"}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">सामग्री पर जाएं</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/hi/" class="brand" aria-label="STAGS NextStack — ओपन-सोर्स रिलीज़ इंटेलिजेंस"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/hi/releases">विज्ञप्ति</a><a href="/hi/projects">परियोजनाओं</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/hi/releases" class="navmenu-item">विज्ञप्ति</a><a href="/hi/projects" class="navmenu-item">परियोजनाओं</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="खोज विज्ञप्ति"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Search</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="भाषा"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">HI</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="भाषा"> <p class="langmenu-head">भाषा</p> <a class="langmenu-item" href="/releases/litellm/1.109.0/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/litellm/litellm_v1.109.0" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/litellm/1.109.0/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/litellm/1.109.0/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/litellm/1.109.0/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/litellm/1.109.0/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/litellm/1.109.0/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/litellm/1.109.0/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/litellm/1.109.0/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/litellm/1.109.0/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/litellm/1.109.0/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/litellm/1.109.0/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/litellm/1.109.0/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/litellm/1.109.0/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/litellm/1.109.0/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/litellm/1.109.0/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/litellm/1.109.0/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/litellm/1.109.0/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/litellm/1.109.0/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/litellm/1.109.0/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/litellm/1.109.0/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/litellm/1.109.0/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/litellm/1.109.0/" hreflang="hi" lang="hi" aria-current="true" data-on="true"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/litellm/1.109.0/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/litellm/1.109.0/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/litellm/1.109.0/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/litellm/1.109.0/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/litellm/1.109.0/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/litellm/1.109.0/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/litellm/1.109.0/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/litellm/1.109.0/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/litellm/1.109.0/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/litellm/1.109.0/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/litellm/1.109.0/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/litellm/1.109.0/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/hi/">घर</a> <span class="sep">/</span> <a href="/hi/releases">विज्ञप्ति</a> <span class="sep">/</span> <a href="/hi/releases/litellm">litellm</a> </nav> <h1 class="detail-title"> <span class="p">litellm</span> v1.109.0 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">संपादकीय</span>  <span class="sep" aria-hidden="true"></span> <span>10802 शब्द · 50 मिनट पढ़ा</span>  <span class="by-mode mode-analysis">STAGS विश्लेषण</span> </div> <div class="detail-meta"> <span class="chip chip--minor">नाबालिग</span> <span><span class="k">प्रकाशित</span>Nov 11, 2026</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/BerriAI/litellm" target="_blank" rel="noopener"> <span class="k">स्रोत</span>BerriAI/litellm </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/litellm/1.109.0/"> अंग्रेजी मूल </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/hi/releases/litellm/1.109.0/">लिंक की प्रतिलिपि करें</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">यह पृष्ठ मशीनी अनुवादित है। अंग्रेज़ी मूल पाठ ही प्रामाणिक है।</p>  <section aria-labelledby="verdict-h" data-strength="strong" class="verdict surface-raised"> <p class="verdict-eyebrow">स्टैग्स विश्लेषण</p> <div class="verdict-hd"> <h2 id="verdict-h">अपग्रेड का फैसला</h2> <span class="verdict-level level-upgrade">अनुशंसित उन्नयन</span> </div> <p class="verdict-text">升级前得处理 5 项行动变更；要工具调用修复的可升，其余可等</p> <div class="verdict-row"> <span class="verdict-k">किसे परवाह करनी चाहिए</span> <span class="verdict-tags"> <span class="tag">SDK工具调用</span><span class="tag">聊天UI</span><span class="tag">TTS</span><span class="tag">定价</span> </span> </div> <div class="verdict-row verdict-risk"> <span class="verdict-k">जोखिम नोट</span> <span>磁盘缓存移除、后备目标格式、限流预检、Gemini参数与Lens部署要处理</span> </div>  </section>    <section data-strength="strong" class="prose analysis-body"><h1>लाइटलम v1.109.0</h1>
+<h2>इस रिलीज़ को सत्यापित करें</h2>
+<pre><code class="language-bash">cosign verify \
+  --key https://raw.githubusercontent.com/BerriAI/litellm/e82a3c646908ba0a6ee0beddc4310d7a6cac4065/cosign.pub \
+  ghcr.io/berriai/litellm:v1.109.0
+</code></pre>
+<p><code>litellm-database</code>, <code>litellm-non_root</code> और <code>docker.io/litellm/*</code> छवियों के लिए समान आदेश</p>
+<h2>1.109.0 में नया क्या है</h2>
+<p>982 पीआर. 144 जोड़े गए, 424 ठीक किए गए, 60 बदले गए, 17 सुधार किए गए, 9 हटाए गए। 5 पर कार्रवाई की जरूरत है</p>
+<h3>कार्रवाई आवश्यक</h3>
+<ul>
+<li><strong>रूटिंग और फ़ॉलबैक:</strong> स्ट्रिंग फ़ॉलबैक लक्ष्य को मॉडल नामों की सूची में बदलें (#48943)</li>
+<li><strong>कैशिंग:</strong> <code>cache_params.type</code> को <code>disk</code> से <code>local</code> या <code>redis</code> पर स्विच करें, क्योंकि <code>disk</code> कैश बैकएंड (डिस्ककैश) हटा दिया गया है (#48114)</li>
+<li><strong>रूटिंग और फ़ॉलबैक:</strong> तैनाती पर एक सख्त <code>rpm</code> सीमा बनाए रखने के लिए <code>optional_pre_call_checks: [&quot;enforce_model_rate_limits&quot;]</code> जोड़ें (#48873)</li>
+<li><strong>वर्टेक्स एआई और जेमिनी:</strong> <code>drop_params: true</code> सेट करें या जेमिनी 3.6 फ्लैश, 3.5 फ्लैश-लाइट और नए (#47645) पर <code>temperature</code>, <code>top_p</code> और <code>top_k</code> भेजना बंद करें।</li>
+<li><strong>परिनियोजन:</strong> अपने स्वयं के चार्ट से लेंस तैनात करें और अपने मानों में <code>lens.*</code> सेट करें (#49169)</li>
+</ul>
+<h3>हाइलाइट्स</h3>
+<ul>
+<li><strong>एडमिन यूआई:</strong> मॉडल हब, इमेज जेनरेशन और उपयोग मेट्रिक्स के साथ एक चैट यूआई जोड़ा गया (#48108)</li>
+<li><strong>रूटिंग और फ़ॉलबैक:</strong> मध्य-स्ट्रीम फ़ॉलबैक निरंतरता जोड़ी गई ताकि स्ट्रीमिंग चैट मध्य-उत्तर में कट ऑफ हो, कॉन्फ़िगर किए गए फ़ॉलबैक पर जारी रहे (#41127)</li>
+<li><strong>परिनियोजन:</strong> एक स्विच के साथ लाइटएलएलएम द्वारा स्वयं किए जाने वाले प्रत्येक फ़ेच को बंद करने के लिए <code>LITELLM_OFFLINE_MODE</code> जोड़ा गया (#48096)</li>
+<li><strong>लागत ट्रैकिंग और मूल्य निर्धारण:</strong> $0 (#47620) के बजाय किसी अन्य प्रदाता की कैटलॉग दरों से तैनाती की कीमत तय करने के लिए <code>model_info.pricing_provider</code> जोड़ा गया</li>
+<li><strong>वर्टेक्स एआई और जेमिनी:</strong> जेमिनी 3.1 फ्लैश टीटीएस सपोर्ट जोड़ा गया, जिसमें मल्टी-स्पीकर आवाजें और <code>mp3</code>, <code>opus</code>, <code>alaw</code> और <code>mulaw</code> आउटपुट (#31915) शामिल हैं।</li>
+<li><strong>SDK:</strong> <code>completion()</code> और <code>responses()</code> पर फिक्स्ड टूल कॉल बेस SDK इंस्टॉल पर <code>No module named 'mcp'</code> के साथ विफल हो रहे हैं (#45961) &lt;sup&gt;<a href="https://github.com/BerriAI/litellm/releases/tag/v1.108.4">1.108.4</a>&lt;/sup&gt; में भी</li>
+</ul>
+<h3>सभी परिवर्तन</h3>
+<p>&lt;विवरण&gt;&lt;सारांश&gt;&lt;b&gt;ओपनएआई&lt;/b&gt; (19)&lt;/सारांश&gt;</p>
+<ul>
+<li>गैर-चैट मार्गों, रीयलटाइम और मॉडरेशन रेलिंग पर प्रति-तैनाती कार्यभार पहचान जोड़ी गई (#39966)</li>
+<li><code>gpt-5.6-cyber</code> (#48246) के लिए 12 घंटे की कैश लेखन दर जोड़ी गई</li>
+<li>मूल्य निर्धारण के साथ OpenAI <code>gpt-6.1-terra</code> जोड़ा गया (#48429)</li>
+<li>ओपनएआई मॉडल के लिए बैच और अल्ट्राफास्ट 12 घंटे की कैश लेखन दरें जोड़ी गईं (#48433)</li>
+<li>प्रकाशित कीमतों के साथ मॉडल लागत मानचित्र में <code>gpt-6-rosalind</code> जोड़ा गया (#49268)</li>
+<li>OpenAI मूल्य निर्धारण पृष्ठ से मूल्य निर्धारण के साथ <code>gpt-6-astra-law</code> जोड़ा गया (#49444)</li>
+<li><code>response_format</code> के बिना <code>gpt-transcribe</code> कॉल पर 400 त्रुटियों और $0 व्यय लॉग को ठीक किया गया (#44021)</li>
+<li>नॉनस्ट्रीमिंग <code>aiohttp_openai</code> प्रतिक्रियाओं को <code>service_tier</code> छोड़ने को ठीक किया गया (#47263)</li>
+<li><code>prompt_cache_retention</code> को ठीक किया गया जैसे कि <code>24h</code> को अपस्ट्रीम में भेजने के बजाय चुपचाप छोड़ा जा रहा है (#47480)</li>
+<li>OpenAI और Azure ऑडियो चैट मॉडल को अस्वस्थ बताने वाले <code>/health</code> को ठीक किया गया (#47730)</li>
+<li><code>ContextWindowExceededError</code> के बजाय <code>BadRequestError</code> बढ़ाने वाली OpenAI <code>context_length_exceeded</code> त्रुटियों को ठीक किया गया (#47954)</li>
+<li><code>openai/gpt-5.6</code> पर 12-घंटे का त्वरित कैश लेखन और 30-मिनट की दर पर नई बिलिंग तय की गई (#48088)</li>
+<li>असमर्थित चैट पूर्णता समापन बिंदु (#48244) पर पहुंचने वाले अनकैटलॉग्ड चैटजीपीटी मॉडल को ठीक किया गया</li>
+<li>चैट को रिस्पॉन्स में ब्रिज करने पर नहीं भेजे जाने वाले संपूर्ण <code>reasoning_effort</code> निर्देश को ठीक किया गया (#48807)</li>
+<li>एजेंटों API कॉल पर OpenAI पासथ्रू (#49009) के माध्यम से 400 <code>invalid_beta</code> तय किया गया</li>
+<li>OpenAI और Azure त्रुटियों पर खाली <code>e.response.text</code> को ठीक किया गया ताकि अपस्ट्रीम त्रुटि निकाय पढ़ने योग्य हो (#49079)</li>
+<li>मिलान अपवाद बढ़ाने के लिए OpenAI 401 और 404 <code>invalid_request_error</code> को बदला, <code>BadRequestError</code> को नहीं (#32537)</li>
+<li>स्थिर कैश एफ़िनिटी के लिए चैटजीपीटी सत्र आईडी को <code>prompt_cache_key</code> से प्राप्त करने के लिए बदल दिया गया (#42014)</li>
+<li><code>gpt-6-luna</code> निर्णय कैश दरों को मानक कैश्ड और लिखने की दरों में बदल दिया गया (#48066)
+&lt;/विवरण&gt;
+&lt;विवरण&gt;&lt;सारांश&gt;&lt;b&gt;Azure&lt;/b&gt; (18)&lt;/सारांश&gt;</li>
+<li><code>/v1/decisions</code> और <code>/v1/systemone</code> (#46539, #48529) पर एज़्योर निर्णयों के लिए बिना चाबी के प्रमाणीकरण सहित एंट्रा आईडी प्रमाणीकरण जोड़ा गया</li>
+<li><code>azure_ai/agents/&lt;name&gt;</code> (#47717) के लिए प्रोजेक्ट रिस्पॉन्स API के माध्यम से फाउंड्री एजेंटों तक पहुंच जोड़ी गई</li>
+<li><code>azure_ai/MAI-Code-1.1-Flash</code> जोड़ा गया (#47779)</li>
+<li><code>azure_ai/Microsoft-Decision-1</code> के लिए 32768 में से <code>max_input_tokens</code> जोड़ा गया (#48434)</li>
+<li>Azure दस्तावेज़ इंटेलिजेंस के लिए <code>/ocr</code> पर <code>outputContentFormat=markdown</code> समर्थन जोड़ा गया (#48926)</li>
+<li>ओपनएआई प्रॉम्प्ट कैश ब्रेकप्वाइंट खोने वाले फाउंड्री चैट अनुरोधों को ठीक किया गया (#45299)</li>
+<li>दिनांकित <code>api_version</code> परिनियोजन और <code>azure_ai</code> ग्रोक रीजनिंग टोकन बिलिंग पर <code>/v1/responses</code> 404 को ठीक किया गया (#46377)</li>
+<li>जब परिनियोजन नाम में &quot;ग्रोक&quot; का अभाव हो तो <code>azure_ai</code> पर अंडर-बिल्ड ग्रोक रीज़निंग टोकन को ठीक किया गया (#46969)</li>
+<li><code>client_secrets</code> पर 404 और SDP एक्सचेंज पर एक अमान्य टोकन (#47316) के साथ WebRTC पर Azure रीयलटाइम की विफलता को ठीक किया गया</li>
+<li>टूल के नतीजों में चैट पर <code>tool_reference</code> भाग शामिल होने पर फाउंड्री से 400 को ठीक किया गया (#48032)</li>
+<li><code>thinking.block_binding</code> (#48033) का उपयोग करते समय <code>azure_ai/claude-*</code> पर 400 फिक्स किया गया</li>
+<li>निश्चित प्रतिक्रियाएँ API कॉल जो स्पष्ट v1 Azure बेस URL (#48118) का उपयोग करती हैं</li>
+<li>एज़्योर वेक्टर स्टोर पर 404 को ठीक किया गया, पुनर्प्राप्त करें, अपडेट करें और हटाएं (#48224)</li>
+<li>दो एज़्योर ऑडियो स्नैपशॉट मॉडल पर शून्य ऑडियो क्षमता मेटाडेटा को ठीक किया गया (#48475)</li>
+<li>Azure <code>context_length_exceeded</code> को <code>BadRequestError</code> बढ़ाने को ठीक किया गया ताकि <code>context_window_fallbacks</code> कभी न चले (#48616)</li>
+<li>मानक दर पर अपरिवर्तित <code>azure/</code> o3, o4-mini, o3-mini, gpt-4o और gpt-4o-मिनी बिलिंग पर निश्चित बैच कॉल (#49182)</li>
+<li>Azure पर <code>gpt-chat-latest</code> के लिए <code>max_input_tokens</code> को 128000 में बदला गया (#48252)</li>
+<li>सभी अनुरोधों में क्रेडेंशियल्स और टोकन का पुन: उपयोग करके और उन्हें इवेंट लूप से रीफ्रेश करके एंट्रा प्रमाणीकरण में सुधार किया गया (#46421, #47348, #48769)
+&lt;/विवरण&gt;
+&lt;विवरण&gt;&lt;सारांश&gt;&lt;b&gt;मानवशास्त्र&lt;/b&gt; (16)&lt;/सारांश&gt;</li>
+<li>टूल-कॉल-ओनली असिस्टेंट में जोड़े जा रहे एक नकली <code>[System: ...]</code> संदेश को ठीक किया गया, जो एंथ्रोपिक को भेजा गया (#34822)</li>
+<li>चैट <code>image_url</code> के रूप में भेजे गए निश्चित पीडीएफ को दस्तावेज़ ब्लॉक के रूप में भेजकर 400 के साथ अस्वीकार कर दिया गया (#46984)</li>
+<li>फिक्स्ड क्लाउड <code>json_schema</code> केवल <code>required</code> और escaping गैर-ASCII वर्णों में सूचीबद्ध कुंजी खोने का उत्तर देता है (#47478)</li>
+<li>हटाए जाने वाले रीप्ले किए गए <code>redacted_thinking</code> ब्लॉकों को ठीक किया गया, और दो बार भेजे जाने पर बेडरॉक कन्वर्स 400s (#47489)</li>
+<li>सिस्टम प्रॉम्प्ट को अनदेखा करते हुए <code>clear_tool_uses</code> <code>input_tokens</code> ट्रिगर को ठीक किया गया, जिससे क्लियरिंग में देरी हुई (#47857)</li>
+<li>एक शून्य <code>stop_sequence</code> (#47987) को छोड़कर मूल मानवशास्त्रीय प्रतिक्रियाओं को ठीक किया गया</li>
+<li>मूल वेब खोज शुल्क को पुनर्निर्मित उपयोग लागत से बाहर रखते हुए निश्चित स्ट्रीम की गई प्रतिक्रियाएं (#48528)</li>
+<li>फिक्स्ड <code>drop_params</code>, <code>claude-opus-4-7</code> पर <code>speed</code> को नहीं गिरा रहा है, जिसे एन्थ्रोपिक 400 (#48764) के साथ अस्वीकार कर देता है।</li>
+<li><code>drop_params: true</code> होने पर बीटा-गेटेड बॉडी फ़ील्ड से 400 तय किया गया, जिसमें क्लाउड कोड और कोडेक्स ट्रैफ़िक शामिल है (#48793)</li>
+<li>फिक्स्ड <code>model_context_window_exceeded</code> को <code>length</code> (#48874) के बजाय <code>stop</code> के रूप में रिपोर्ट किया जा रहा है</li>
+<li><code>strict</code> के बिना पुनः प्रयास करके <code>drop_params</code> के तहत कई सख्त उपकरणों के साथ <code>/v1/messages</code> पर 400 को ठीक किया गया (#49102)</li>
+<li>फिक्स्ड क्लाउड <code>pause_turn</code> को समाप्त होने की सूचना दी गई और इनकार के स्पष्टीकरण चैट और प्रतिक्रियाओं पर डाल दिए गए (#49192)</li>
+<li>नॉन-स्ट्रिंग रोल या टूल कॉल आईडी पर 500 को ठीक किया गया, अब 400 जो फ़ील्ड को नाम देता है (#49237)</li>
+<li>फिक्स्ड <code>metadata.user_id</code> को एन्थ्रोपिक <code>/v1/messages</code> पास-थ्रू मार्गों पर गिराया जा रहा है (#49333)</li>
+<li>अनमैप्ड एंथ्रोपिक मॉडल के लिए डिफ़ॉल्ट <code>max_tokens</code> को 4096 से 128000 में बदल दिया गया (#48502)</li>
+<li>चैट कंप्लीशन एडॉप्टर में ओपनिंग प्रॉम्प्ट उपयोग अनुमान को डिफ़ॉल्ट रूप से बंद कर दिया गया (#48633)
+&lt;/विवरण&gt;
+&lt;विवरण&gt;&lt;सारांश&gt;&lt;b&gt;एडब्ल्यूएस बेडरॉक&lt;/b&gt; (28)&lt;/सारांश&gt;</li>
+<li>नोवा सोनिक मॉडल के लिए संदर्भ और आउटपुट टोकन सीमाएँ जोड़ी गईं (#48247)</li>
+<li>खर्च करने के लिए देशी <code>guardrailConfig</code> ट्रेस उपयोग और <code>x-litellm-response-cost</code> (#48278) के लिए मूल्य निर्धारण जोड़ा गया</li>
+<li>मूल्य निर्धारण के साथ <code>global.openai.gpt-6.1-terra</code> और <code>us.openai.gpt-6.1-terra</code> बेडरॉक मॉडल जोड़े गए (#48441)</li>
+<li>तीन मेंटल-नेटिव बेडरॉक क्लाउड मॉडल के लिए टोकन गिनती जोड़ी गई (#48682)</li>
+<li>46 बेडरॉक क्षेत्रीय पंक्तियों में प्रकाशित प्राथमिकता, बैच और फ्लेक्स कीमतें जोड़ी गईं (#49113)</li>
+<li>फिक्स्ड बेडरॉक वोक्सट्रल ट्रांस्क्रिप्शन 400 लौटा रहा है, $0 खर्च लॉग कर रहा है और <code>language</code> को अनदेखा कर रहा है (#41565)</li>
+<li>लागत मानचित्र से गायब बेडरॉक मॉडल के लिए <code>Unknown provider=None</code> 404 को ठीक किया गया (#43290)</li>
+<li>16 से नीचे <code>max_tokens</code> के साथ बेडरॉक किमी K3 कन्वर्स कॉल पर 400 त्रुटियां ठीक की गईं (#43875)</li>
+<li>क्लॉड कोड ऑटो मोड अनुरोधों पर 400 <code>invalid beta flag</code> को ठीक किया गया, जिसमें कोई <code>safeguards</code> (#44471) नहीं है।</li>
+<li>एक विकृत बेडरॉक बैच JSONL लाइन को ठीक किया गया, जो 400 (#45992) के बजाय 500 के साथ अपलोड को विफल कर रहा था।</li>
+<li>फिक्स्ड <code>post_call</code> रेलिंग <code>invoke-with-response-stream</code> पासथ्रू पर क्लाउड आउटपुट को स्कैन नहीं कर रही है (#46524)</li>
+<li>फिक्स्ड क्लाउड <code>json_schema</code> स्ट्रीम तर्क और सोच के अवरोधों को समाप्त कर देती है और बिना किसी टूल कॉल के <code>tool_calls</code> पर समाप्त हो जाती है (#46863)</li>
+<li>फिक्स्ड JSON स्कीमा अनुरोध फ़ेबल 5 और सॉनेट 4.6 पर विफल हो रहे हैं और हाइकु 5.5 (#46870) पर अनुकूली सोच खो रहे हैं।</li>
+<li><code>/bedrock</code> पास-थ्रू मार्गों (#47040) पर <code>bedrock_request_metadata_fields</code> की अनदेखी को ठीक किया गया</li>
+<li>बेडरॉक ओपस 4.8 और सॉनेट 5 को पहले मूल आउटपुट आज़माकर <code>json_schema</code> अनुरोधों पर तर्क छोड़ने को ठीक किया गया (#47100)</li>
+<li>कॉन्फ़िगर किए गए कंट्रोल-प्लेन एंडपॉइंट को अनदेखा करते हुए फिक्स्ड बेडरॉक बैच जॉब्स (#47260)</li>
+<li>वॉल्ट के माध्यम से फिक्स्ड AWS क्षेत्र लुकअप, इवेंट लूप को अवरुद्ध करता है और कार्यकर्ता पर अन्य अनुरोधों को रोकता है (#47331)</li>
+<li><code>bedrock/claude_platform/&lt;id&gt;</code> कॉल के लिए निश्चित $0 खर्च और <code>ModelNotMappedError</code> (#48150)</li>
+<li>बेडरॉक जीपीटी मॉडल पर <code>max_input_tokens</code> को 922000 पर फिक्स किया गया और <code>claude-opus-5-5</code> के लिए मेंटल टोकन काउंटिंग जोड़ी गई (#48479)</li>
+<li><code>drop_params</code> के तहत <code>strict</code> के बिना पुनः प्रयास करके <code>strict</code> टूल स्कीमा को अस्वीकार करने वाला फिक्स्ड बेडरॉक (#48733)</li>
+<li>जब कोडेक्स बारी-बारी से अपनी टूल सूची दोहराता है तो बेडरॉक पर 400 फिक्स किया जाता है (#49006)</li>
+<li>निश्चित क्षेत्र-प्रीफ़िक्स्ड बेडरॉक एम्बेडिंग मॉडल जो अपने क्षेत्र में रूट नहीं कर रहे हैं या इसकी कीमत की बिलिंग नहीं कर रहे हैं (#49072)</li>
+<li>इसके मॉडल कार्ड से मिलान करने के लिए <code>bedrock_mantle/openai.gpt-5.6-cyber</code> टोकन सीमाएं और समापन बिंदु तय किए गए (#49350)</li>
+<li>बेडरॉक गॉवक्लाउड वेस्ट लामा 3 मॉडल के लिए निश्चित <code>max_output_tokens</code>, अब 8192 (#49543)</li>
+<li>उत्तर को बफ़र करने के बजाय पोस्ट_कॉल रेलिंग के माध्यम से फ़्रेम स्ट्रीम करने के लिए <code>converse-stream</code> पास-थ्रू को बदल दिया गया (#46307)</li>
+<li>मॉडल के <code>guardrailConfig</code> को लागू करने के लिए <code>/bedrock</code> पास-थ्रू मार्गों को बदला गया, यदि बेडरॉक इसका उपयोग नहीं कर सकता है तो 400 लौटाएगा (#47429)</li>
+<li>सत्र आईडी के रूप में अनुरोध मेटाडेटा का उपयोग करने के लिए बेडरॉक पास-थ्रू को बदला गया, <code>missing_session_id: reject</code> (#49193) के साथ 400 को ठीक किया गया</li>
+<li>मॉडल के अपने डिफ़ॉल्ट <code>max_tokens</code> (#49724) का उपयोग करने के लिए बेडरॉक इनवोक और मेंटल क्लाउड को बदला गया
+&lt;/विवरण&gt;
+&lt;विवरण&gt;&lt;सारांश&gt;&lt;b&gt;वर्टेक्स एआई और जेमिनी&lt;/b&gt; (34)&lt;/सारांश&gt;</li>
+<li>मल्टी-स्पीकर आवाज और <code>mp3</code>, <code>opus</code>, <code>alaw</code> और <code>mulaw</code> आउटपुट (#31915) सहित जेमिनी 3.1 फ्लैश टीटीएस समर्थन जोड़ा गया।</li>
+<li>वर्टेक्स एआई पास-थ्रू मार्गों पर चुने गए <code>anthropic-beta</code> मानों को छोड़ने के लिए एक सेटिंग जोड़ी गई (#47185)</li>
+<li>कोई भी सेट न करने वाले अनुरोधों के लिए आउटपुट सीमा निर्धारित करने के लिए <code>LITELLM_GEMINI_DEFAULT_MAX_OUTPUT_TOKENS</code> जोड़ा गया (#47542)</li>
+<li>clients के लिए जेमिनी टूल कॉल आईडी को छोटा रखने के लिए <code>thought_signature_in_tool_call_id</code> जोड़ा गया जो उन्हें कैप करता है (#47692)</li>
+<li><code>vertex_ai/veo-2.0-generate-001</code> (#47847) में 2026-06-30 बहिष्करण तिथि जोड़ी गई</li>
+<li>दो लामा 4 एमएएस मॉडलों के लिए बैच दरें जोड़ी गईं ताकि वर्टेक्स बैच की नौकरियों का बिल अब ऑन-डिमांड दरों पर न हो (#48085)</li>
+<li>जेमिनी मॉडल के लिए 200k टोकन से ऊपर वर्टेक्स बैच की कीमतें और छवि आउटपुट कीमतें जोड़ी गईं (#48945)</li>
+<li>प्रत्येक अनुरोध पर जेमिनी 3 सैंपलिंग डेप्रिसेशन चेतावनी लॉगिंग को ठीक किया गया, अब प्रति कार्यकर्ता प्रति मॉडल एक बार (#40868)</li>
+<li>फिक्स्ड <code>vertex_ai/*</code> कुंजियाँ जो पार्टनर, वीओ और एम्बेडिंग मॉडल को सूचीबद्ध नहीं करती हैं और प्रकाशक उपसर्गों को हटा देती हैं (#41959)</li>
+<li>जेमिनी टीटीएस <code>/v1/audio/speech</code> को Google को दो बार कॉल करने और खर्च में 0 टोकन लॉग करने की समस्या को ठीक किया गया (#44551)</li>
+<li>वर्टेक्स एआई और एज़्योर एआई (#44747) के माध्यम से क्लाउड पर कॉम्पैक्शन, थिंकिंग डिस्प्ले और टूल चेंज बीटा से 400 फिक्स्ड</li>
+<li>कस्टम <code>api_base</code> सेट होने पर वर्टेक्स एआई पर फिक्स्ड संदर्भ कैशिंग विफल हो रही है (#44783)</li>
+<li>फिक्स्ड स्ट्रीम किए गए वर्टेक्स एआई पास-थ्रू कॉल में क्षेत्रीय 10% उत्थान और कस्टम परिनियोजन कीमतें गायब हैं (#44795)</li>
+<li>फिक्स्ड जेमिनी को टूल पैरामीटर्स में पूर्णांक एनम मान प्राप्त नहीं हो रहा है (#44908)</li>
+<li>फिक्स्ड वर्टेक्स क्लाउड बैच क्रिएट पर 404 लौटा रहे हैं (#45715)</li>
+<li>प्रत्येक कॉल पर सभी <code>cachedContents</code> को सूचीबद्ध करने वाले और डुप्लिकेट कैश बनाने वाले कैश-चिह्नित अनुरोधों को ठीक किया गया (#46857)</li>
+<li>जब त्रुटि पाठ में 403 (#47134) होता है तो फिक्स्ड वर्टेक्स एआई दर सीमा त्रुटियाँ 403 के रूप में लौट आती हैं</li>
+<li>फिक्स्ड जेमिनी ऑडियो इनपुट और कैश्ड ऑडियो को फ्लेक्स, प्राथमिकता और बैच स्तरों पर मानक दर पर बिल किया गया (#48086)</li>
+<li><code>gemini-2.5-flash-native-audio</code> वीडियो इनपुट को ऑडियो/वीडियो दर के बजाय टेक्स्ट दर पर बिल करना ठीक किया गया (#48248)</li>
+<li>जेमिनी 2.5 को छवियों और उसके बाद आने वाले इतिहास रीप्ले के साथ टूल परिणामों को अस्वीकार करने की समस्या को ठीक किया गया (#48428)</li>
+<li>फिक्स्ड वर्टेक्स एआई साझा क्रेडेंशियल कैश क्रेडेंशियल और प्रोजेक्ट जोड़े में सीमा के बिना बढ़ रहा है (#48442)</li>
+<li>पुराने लुकअप टेबल के बाहर वर्टेक्स एआई छवि आकार को ठीक किया गया जो चुपचाप वर्गाकार आउटपुट उत्पन्न कर रहा है (#48463)</li>
+<li>क्लाउड <code>/v1/messages</code> (#48523) पर प्रॉक्सी वर्कर को ब्लॉक करने वाले धीमे Google क्रेडेंशियल अनुरोधों को ठीक किया गया</li>
+<li>स्पष्ट जेमिनी और वर्टेक्स एम्बेडिंग टाइमआउट को चुपचाप 300 सेकंड में बदल दिया गया (#48690)</li>
+<li>पैसेज के लिए केवल पहला वेब स्रोत रखते हुए जेमिनी ग्राउंडिंग को ठीक किया गया (#48745)</li>
+<li><code>vertex_ai/claude-*</code> पर <code>X-Vertex-AI-Labels</code> (#48753) के रूप में भेजकर 400 लौटाने पर <code>labels</code> को ठीक किया गया।</li>
+<li><code>countTokens</code> और <code>generateContent</code> पर 400 फिक्स किया गया जब दोहराए गए फ़ील्ड एकल ऑब्जेक्ट या शून्य हों (#48771)</li>
+<li>जब SDK हेडर के रूप में <code>anthropic-version</code> भेजता है तो फिक्स्ड वर्टेक्स क्लाउड <code>/v1/messages</code> 400 लौटाता है (#48814)</li>
+<li><code>model_info</code> (#49160) की कीमत पर वर्टेक्स एआई परिनियोजन पर प्रति अनुरोध निश्चित क्लाउड वेब खोज बिलिंग</li>
+<li><code>gemini-nano-banana-2.1</code> और <code>gemini-3.1-flash-lite-image</code> (#49317, #49358) पर मानक दर पर निश्चित बैच छवि आउटपुट बिल किया गया</li>
+<li>जेमिनी 3.6 फ्लैश, 3.5 फ्लैश-लाइट को बदला गया और <code>drop_params</code> के बिना <code>temperature</code>, <code>top_p</code> और <code>top_k</code> को अस्वीकार करने के लिए नया (#47645)</li>
+<li>प्रत्येक अनुरोध पर कैश्ड Google क्रेडेंशियल्स का पुन: उपयोग करके पुन: रैंक विलंबता में सुधार (#48430)</li>
+<li>यूआरएल मॉडल और घोषित प्रदाता को जोड़कर जेमिनी और वर्टेक्स पास-थ्रू कॉल के लिए बेहतर विफलता लॉग (#49075)</li>
+<li><code>gemini-3.1-flash-lite-image</code> (#48587) से फर्श <code>deprecation_date</code> हटा दिया गया
+&lt;/विवरण&gt;
+&lt;विवरण&gt;&lt;सारांश&gt;&lt;b&gt;अन्य प्रदाता&lt;/b&gt; (3)&lt;/सारांश&gt;</li>
+<li>11 नए प्रदाता जोड़े गए: ai&amp;, BigModel, CLF AI गेटवे, होस्टिंगर राउटर, Kyma API, Nace, OpenCode Go, OpenInfer, Refuseless, StreamLake और ZeroGPU (#38958, #39324, #41006, #41034, #43874, #44863, #46523, #48140, #48497, #48563, #48756)</li>
+<li>छोटे प्रदाताओं (31 पीआर) के लिए मॉडल, समापन बिंदु और विकल्प जोड़े गए (#41021, #41522, #46156, #46875, #47401, #47473, #47610, #47690, #47785, #47812, #48158, #48251, #48335, #48448, #48450, #48453, #48498, #48621, #48651, #48676, #48677, #48735, #48871, #48998, #49252, #49280, #49281, #49282, #49287, #49297, #49542)</li>
+<li>छोटे प्रदाताओं (41 पीआर) पर समस्याएँ ठीक की गईं और अद्यतन व्यवहार (#38736, #40152, #43390, #44723, #45092, #45567, #46091, #46861, #46945, #46959, #47091, #47423, #47424, #47432, #47495, #47784, #47794, #48121, #48254, #48265, #48268, #48270, #48455, #48522, #48527, #48668, #48684, #48706, #48707, #48778, #48820, #48837, #49068, #49158, #49278, #49344, #49458, #49462, #49498, #49502, #49616)
+&lt;/विवरण&gt;
+&lt;विवरण&gt;&lt;सारांश&gt;&lt;b&gt;चैट पूर्णता&lt;/b&gt; (17)&lt;/सारांश&gt;</li>
+<li><code>logprobs</code> के साथ फिक्स्ड स्ट्रीम, फिनिश चंक से पहले 500 त्रुटि फ्रेम में समाप्त होती हैं (#33549)</li>
+<li>जब प्रॉम्प्ट टेम्प्लेट <code>initial_prompt_value</code> या <code>final_prompt_value</code> (#39762) को छोड़ देता है तो 500 त्रुटियां ठीक की गईं</li>
+<li>शून्य <code>finish_reason</code> और शून्य <code>prompt_tokens</code> (#44349) लौटाने वाले पुनर्निर्मित स्ट्रीम किए गए पाठ पूर्णता को ठीक किया गया</li>
+<li>फिक्स्ड फाउंड्री परिनियोजन और क्लाउड फ़ॉलबैक में गलत कैश विकल्प मिल रहे थे, जिसके कारण 400s (#45295) हुए</li>
+<li><code>bedrock_mantle/</code> और अन्य OpenAI जैसे प्रदाताओं पर गैर-स्ट्रीमिंग चैट ड्रॉपिंग अपस्ट्रीम रिस्पॉन्स हेडर को ठीक किया गया (#46928)</li>
+<li>प्रगति खंडों के पास कोई विकल्प सूचकांक नहीं होने पर प्रॉक्सी त्रुटि के साथ विफल होने वाली चैट स्ट्रीम को ठीक किया गया (#46947)</li>
+<li>जब रेलिंग <code>litellm_metadata</code> (#47790) जोड़ती है तो चैट अनुरोधों पर ओवरहेड हेडर अंडर-रिपोर्टिंग को ठीक किया जाता है</li>
+<li><code>[DONE]</code> वाले निश्चित स्ट्रीम किए गए हिस्सों को स्ट्रीम के अंत के रूप में पढ़ा जा रहा है और हटा दिया गया है (#47832)</li>
+<li>जब अनुरोध नहीं किया गया था तो <code>usage</code> सहित निश्चित पूर्णता धाराएँ (#48052)</li>
+<li>स्ट्रीम की गई चैट पूर्णता पर एक अपस्ट्रीम <code>abort</code> को ठीक किया गया, जो सर्वर त्रुटि के बजाय एक साफ़ HTTP 200 लौटा रहा है (#48328)</li>
+<li>मर्ज किए गए स्ट्रीम में असंतुलित थिंक टैग और सीआर/एलएफ के अलावा अन्य वर्णों पर विभाजित होने वाली एसएसई लाइनों को ठीक किया गया (#48755)</li>
+<li>बाद में <code>developer</code> संदेश प्रकट होने पर Qwen3.5 जैसे सिस्टम-प्रथम मॉडल पर 400 फिक्स किया गया (#48897)</li>
+<li>प्रत्येक विकल्प के पुनर्निर्माण के लिए <code>n&gt;1</code> के साथ निश्चित स्ट्रीम चैट पूर्णताएं (#49002)</li>
+<li>जब OpenAI-संगत प्रदाता <code>stop</code> (#49388) के साथ टूल कॉल समाप्त करते हैं तो स्ट्रीमिंग clients के टूल निष्पादन में कमी को ठीक किया गया</li>
+<li>OpenAI की तरह एक खाली <code>choices</code> सरणी भेजने के लिए <code>include_usage</code> स्ट्रीम खंड को बदल दिया (#47109)</li>
+<li>चैट, संदेशों और प्रतिक्रियाओं पर 408 <code>litellm.Timeout</code> बढ़ाने के लिए रुकी हुई स्ट्रीम को बदला गया (#47198)</li>
+<li>परिवर्तित धाराएँ जो बिना किसी पूर्ण कारण के समाप्त हो जाती हैं, उन्हें सामान्य पूर्णता की रिपोर्ट करने के बजाय त्रुटियों के रूप में विफल कर दिया जाता है (#47665)
+&lt;/विवरण&gt;
+&lt;विवरण&gt;&lt;सारांश&gt;&lt;b&gt;प्रतिक्रियाएँ API&lt;/b&gt; (34)&lt;/सारांश&gt;</li>
+<li>स्ट्रीम किए गए एमसीपी ऑटो-एक्ज़िक्यूट राउंड कैप को 5 से ऊपर बढ़ाने के लिए <code>max_agentic_loops</code> समर्थन जोड़ा गया (#47688)</li>
+<li>पुनर्प्राप्ति पर <code>stream</code> और <code>starting_after</code> के साथ पृष्ठभूमि प्रतिक्रिया स्ट्रीम फिर से शुरू करना जोड़ा गया (#48819)</li>
+<li>एंथ्रोपिक और अन्य ब्रिज्ड प्रदाताओं पर कोडेक्स client <code>tool_search</code> समर्थन जोड़ा गया, इनपुट टोकन में कटौती (#48972)</li>
+<li>फिक्स्ड रिस्पॉन्स API लॉगिंग कार्य कचरा संग्रहण द्वारा छोड़ दिए जाते हैं और शटडाउन पर कट जाते हैं (#31074)</li>
+<li><code>/v1/responses</code> लॉगिंग और इसके दो मॉडल कॉल में से केवल एक बिलिंग पर नॉन-स्ट्रीम MCP ऑटो-निष्पादन को ठीक किया गया (#43667)</li>
+<li><code>/v1/responses</code> पर <code>drop_params: true</code> (#45330) के साथ विकृत <code>prompt_cache_breakpoint</code> से 400 को ठीक किया गया</li>
+<li>बाद में फिक्स्ड एक खुले रिस्पॉन्स वेबसॉकेट को चालू कर देता है, जिससे परिनियोजन जांच छूट जाती है और बजट की गिनती नहीं होती है (#45727)</li>
+<li>नेस्टेड <code>response.model</code> (#46662) में बैकएंड परिनियोजन नाम दिखाने वाले फिक्स्ड स्ट्रीम किए गए <code>/v1/responses</code> इवेंट</li>
+<li>क्लाउड ड्रॉपिंग पर फिक्स्ड <code>/v1/responses</code> लौटा और <code>compaction</code> आइटम दोबारा चलाए गए (#46754)</li>
+<li>फिक्स्ड रिस्पॉन्स वेबसॉकेट केवल एक टर्न पर <code>pre_call</code> रेलिंग चला रहा है और हर टर्न की लागत को रीबिलिंग कर रहा है (#47013)</li>
+<li>ओपनएआई पास-थ्रू <code>GET /responses/{id}</code> को हर कॉल पर दोबारा बिल किया जाना ठीक किया गया (#47171)</li>
+<li>निश्चित पृष्ठभूमि खर्च को कुंजी के प्रोजेक्ट या प्रति-मॉडल बजट में नहीं गिना जाएगा (#47504)</li>
+<li>कुंजी और टीम लॉगर्स तक नहीं पहुंचने वाली पृष्ठभूमि प्रतिक्रियाओं की बिल लागत तय की गई (#47506)</li>
+<li>0 टोकन की बिलिंग में विफल प्रतिक्रिया स्ट्रीम को ठीक किया गया और ब्रिजित <code>/v1/messages</code> स्ट्रीम विफलताओं की रिपोर्ट नहीं की गई (#47537)</li>
+<li>प्रतिक्रिया API (#47861) पर <code>openai/</code> मॉडल के लिए चुपचाप <code>clear_tool_uses_20250919</code> को हटा दिया जा रहा है।</li>
+<li>प्रति-कॉल <code>input_cost_per_token</code> और <code>output_cost_per_token</code> को <code>responses()</code> द्वारा अनदेखा किया जाना तय (#48119)</li>
+<li><code>web_search_call</code> इनपुट आइटम को दोबारा चलाने पर 500 फिक्स किया गया जिसमें कोई <code>action</code> नहीं है (#48417)</li>
+<li>रिस्पॉन्स और जेमिनी रूपांतरणों में हटाए जा रहे ऑडियो, पीडीएफ और छवि टूल परिणाम और इतिहास मीडिया को ठीक किया गया (#48484)</li>
+<li><code>previous_response_id</code> से निश्चित पुनः प्रयास, असफल मोड़ के बाद बेडरॉक पर 400 लौटाना (#48647)</li>
+<li>फिक्स्ड रिस्पॉन्स पैरामीटर्स चैट ब्रिज का अनुवाद नहीं किया जा सकता है, जिससे बेडरॉक क्लाउड पर <code>max_tool_calls</code> जैसे 400 उत्पन्न हो सकते हैं (#48655)</li>
+<li><code>logprobs</code> छोड़े जाने पर <code>/v1/responses</code> पर टाइप किए गए स्ट्रीमिंग टेक्स्ट एक्सेस ब्रेकिंग को ठीक किया गया (#48686)</li>
+<li>ओपनएआई कॉल (#48708) से पहले <code>/v1/responses</code> पर <code>moderation</code> को हटाया जाना ठीक किया गया</li>
+<li>प्रतिक्रियाएँ स्ट्रीम करते समय बाद के उद्धरण बैचों और लंबित उद्धरणों को हटाए जाने को ठीक किया गया (#48747)</li>
+<li>शून्य <code>created_by</code> (#48783) के कारण ओपनएआई द्वारा अस्वीकार किए जा रहे रीप्ले किए गए रिस्पॉन्स आउटपुट आइटम को ठीक किया गया</li>
+<li>खाली टूल परिणाम (#48845) के बजाय क्रमबद्ध JSON के रूप में मॉडल तक पहुंचने वाले एक खाली <code>function_call_output</code> को ठीक किया गया</li>
+<li>इसके द्वारा अस्वीकृत किए गए पैरामीटर्स को हटाकर और Azure कॉम्पैक्शन को v1 रूट पर भेजकर रिस्पॉन्स कॉम्पैक्शन को ठीक किया गया (#48876)</li>
+<li>निश्चित प्रतिक्रियाएँ आइटम क्रम, चरण और सीमाएँ अगले चैट मोड़ पर दोबारा नहीं दोहराई जाएंगी (#48912)</li>
+<li>फिक्स्ड ब्रिजेड रिस्पॉन्स अनुरोध, चैट पूर्णता पर भेजे जाने पर अनुरोधित टेक्स्ट शब्दाडंबर खो देते हैं (#49049)</li>
+<li>निश्चित परिनियोजन <code>itpm</code> और <code>otpm</code> सीमाओं की जांच नहीं की जा रही है या बाद के रिस्पॉन्स वेबसॉकेट टर्न पर गिनती नहीं की जा रही है (#49069)</li>
+<li><code>litellm_proxy/</code> के माध्यम से <code>litellm.responses()</code> को ठीक किया गया, त्रुटियों पर <code>e.body</code>, <code>e.code</code> और <code>e.type</code> को खाली छोड़ दिया गया (#49073)</li>
+<li>Azure, ChatGPT, Perplexity, xAI, Fireworks और Copilot (#49082) पर <code>mode</code> और <code>context</code> को खोने के निर्देश <code>reasoning_effort</code> को ठीक किया गया</li>
+<li>सभी कॉल करने वालों के लिए फिक्स्ड रिपीटेड कोडेक्स टूल्स को मर्ज किया जा रहा है, अब केवल तभी मर्ज किया जाएगा जब <code>drop_params</code> चालू हो (#49112)</li>
+<li>फिक्स्ड नेटिव <code>/v1/responses</code> वेबसॉकेट कुंजी और टैग <code>tpm_limit</code> (#49257) की ओर गिनती नहीं करता है</li>
+<li>टोकन गिनती से पहले 400 लौटाने के लिए क्लाउड पर एक अकेले रिस्पॉन्स बिल्ट-इन टूल को बदल दिया गया (#48798)
+&lt;/विवरण&gt;
+&lt;विवरण&gt;&lt;सारांश&gt;&lt;b&gt;संदेश API&lt;/b&gt; (14)&lt;/सारांश&gt;</li>
+<li>स्ट्रीम किए गए उत्तरों पर मूल खोज ब्लॉक के बिना वापस आने वाले केवल-वेब-खोज अनुरोधों को ठीक किया गया (#40967)</li>
+<li>पुनः प्रयास किए गए <code>/v1/messages</code> उपयोग और खर्च लॉग को मिश्रित करने के प्रयासों को ठीक किया गया, और केवल अंतिम बिलिंग के लिए पुनः प्रयास किए गए (#45194)</li>
+<li>स्ट्रीम किए गए <code>/v1/messages</code> <code>message_delta</code> इवेंट से गायब <code>safeguard_results</code> और <code>stop_details</code> को ठीक किया गया (#46096)</li>
+<li><code>clear_at_least</code>, <code>exclude_tools</code> और <code>clear_tool_inputs</code> (#47123) को नजरअंदाज करते हुए <code>clear_tool_uses</code> पॉलीफ़िल को ठीक किया गया</li>
+<li><code>/v1/messages</code> PDF दस्तावेज़ों को Azure OpenAI मॉडल में फ़ाइल भागों के बजाय छवियों के रूप में भेजे जाने को ठीक किया गया (#47166)</li>
+<li><code>/v1/messages</code> पर 500 तय किया गया और शून्य या संख्यात्मक <code>tool_result</code> टेक्स्ट के लिए count_tokens, अब 400 (#47347)</li>
+<li>जब रेलिंग <code>/v1/messages</code> (#47434) को फिर से लिखती है तो 64 वर्णों से अधिक के टूल नामों के लिए 400 <code>Tool reference not found</code> तय किया गया</li>
+<li>अपस्ट्रीम अनुरोध को बंद न करने वाली रद्द की गई <code>/v1/messages</code> स्ट्रीम को ठीक किया गया (#48220)</li>
+<li><code>/v1/messages</code> (#48534) पर OpenAI मॉडल के लिए <code>stop_sequences</code> को नजरअंदाज किए जाने की समस्या को ठीक किया गया</li>
+<li>client के <code>anthropic-beta</code> को <code>/v1/messages</code> पर परिनियोजन के स्थान पर ठीक किया गया (#48594)</li>
+<li>चैट पूर्णता पर ब्रिज किए जाने पर <code>message_start</code> में शून्य <code>input_tokens</code> रिपोर्ट करने वाली <code>/v1/messages</code> स्ट्रीम को ठीक किया गया (#48618)</li>
+<li>एंथ्रोपिक-फॉर्मेट <code>tool_choice</code> को ठीक किया गया, जिससे इनपुट टोकन काउंटिंग क्रैश हो रही है और गलत बजट अस्वीकृति हो रही है (#48624)</li>
+<li>टूल परिभाषाओं में एक गैर-विशिष्ट <code>custom</code> ऑब्जेक्ट के कारण <code>/v1/messages</code> पर 400 को ठीक किया गया (#48893)</li>
+<li>स्ट्रीमिंग <code>/v1/messages</code> (#49059) पर मिस्ट्रल थिंकिंग टेक्स्ट का खो जाना ठीक किया गया
+&lt;/विवरण&gt;
+&lt;विवरण&gt;&lt;सारांश&gt;&lt;b&gt;वास्तविक समय&lt;/b&gt; (4)&lt;/सारांश&gt;</li>
+<li><code>stt-rt-v5</code> (#44822) के साथ <code>/v1/realtime</code> पर SONIOX रीयलटाइम स्पीच-टू-टेक्स्ट जोड़ा गया</li>
+<li>फिक्स्ड जेमिनी लाइव <code>session.update</code> निर्देशों और टूल को अनदेखा कर रहा है, और ऑडियो के साथ टेक्स्ट clients का उत्तर दे रहा है (#39864)</li>
+<li><code>/health</code> गुम या अमान्य कुंजी के साथ OpenAI रीयलटाइम परिनियोजन को स्वस्थ के रूप में रिपोर्ट करना ठीक किया गया (#41233)</li>
+<li>जब एक प्रतिलेख रेलिंग ने बिना <code>type</code> के <code>turn_detection</code> को OpenAI (#44939) पर भेजा तो निश्चित सत्र शांत हो गए
+&lt;/विवरण&gt;
+&lt;विवरण&gt;&lt;सारांश&gt;&lt;b&gt;एंबेडिंग, चित्र और ऑडियो&lt;/b&gt; (8)&lt;/सारांश&gt;</li>
+<li>एक कॉल कितने इनपुट भेज सकती है, इसकी सीमा तय करने के लिए <code>/v1/embeddings</code> पर प्रति-अनुरोध इनपुट बैच सीमा जोड़ी गई (#44574)</li>
+<li>वीडियो आईडी (#44614) में <code>model_id</code> रखकर प्रति-मॉडल कुंजियों के साथ विफल होने वाली वीडियो स्थिति और सामग्री मतदान को ठीक किया गया</li>
+<li>फिक्स्ड <code>aws_polly/standard</code>, <code>long-form</code> और <code>generative</code> को <code>neural</code> इंजन (#47963) के साथ भेजा जा रहा है।</li>
+<li><code>max_retries</code> और राउटर द्वारा अपस्ट्रीम प्रयासों को गुणा करके पुनर्प्रयासों को अनदेखा करते हुए छवि निर्माण को ठीक किया गया (#48705)</li>
+<li>400 के बजाय HTTP 500 लौटाने वाली बिना किसी छवि के एसिंक छवि संपादन को ठीक किया गया (#48872)</li>
+<li>फिक्स कुंजी और टीम <code>router_settings</code> को <code>/v1/images/generations</code> (#49286) पर नजरअंदाज किया जा रहा है</li>
+<li>असमर्थित प्रतिलेखन प्रदाताओं को 500 के बजाय प्रदाता और मॉडल का नामकरण करते हुए 400 लौटाने के लिए बदल दिया गया (#47971)</li>
+<li><code>dall-e-2</code> और <code>dall-e-3</code> समर्थन हटा दिया गया है, और मॉडल के बिना छवि निर्माण अब 400 (#48703) लौटाता है
+&lt;/विवरण&gt;
+&lt;विवरण&gt;&lt;सारांश&gt;&lt;b&gt;बैच और फ़ाइलें&lt;/b&gt; (8)&lt;/सारांश&gt;</li>
+<li>बैच परिनियोजन में <code>POST /v1/batches</code> और <code>/model_group/info</code> पर <code>supported_endpoints</code> की रूटिंग जोड़ी गई (#47376)</li>
+<li>अप्रबंधित वर्टेक्स बैच प्रवाह से कच्ची <code>gs://</code> फ़ाइल आईडी के साथ <code>GET /files/{id}/content</code> पर 400 फिक्स्ड (#40621)</li>
+<li><code>target_model_names</code> (#46552) के साथ अपलोड की गई फ़ाइलों के लिए 400 के साथ विफल होने वाली फिक्स्ड फाइन-ट्यूनिंग नौकरियां</li>
+<li>पूर्ण किए गए बैचों को सफलता कॉलबैक छोड़ने और रिडक्शन के तहत उपयोग खोने को ठीक किया गया (#47192)</li>
+<li>साझा कुंजी पर प्रत्येक फ़ाइल को दिखाने वाली निश्चित फ़ाइल सूचियाँ और <code>require_managed_files</code> के साथ <code>limit</code> और <code>after</code> को अनदेखा करना (#47682)</li>
+<li>फिक्स्ड बैच पुनर्प्राप्ति शून्य प्रॉम्प्ट और पूर्णता टोकन दिखा रहा है (#47740)</li>
+<li>फाइल डिलीट और नए बैच पोलिंग को रोकने वाले बिल न करने योग्य बैचों को ठीक किया गया (#48752)</li>
+<li>गलत तैनाती और शून्य खर्च पढ़ने के कारण अप्रबंधित <code>gs://</code> वर्टेक्स बैचों की लागत को ठीक किया गया (#49301)
+&lt;/विवरण&gt;
+&lt;विवरण&gt;&lt;सारांश&gt;&lt;b&gt;वेक्टर स्टोर&lt;/b&gt; (5)&lt;/सारांश&gt;</li>
+<li>वेक्टर स्टोर प्रदाता के रूप में ओपनसर्च के-एनएन खोज जोड़ा गया (#47759)</li>
+<li>टीम प्रदाता क्रेडेंशियल्स की अनदेखी करने और दर्शकों और टीम JWTs को अस्वीकार करने वाले <code>/rag/ingest</code> और <code>/rag/query</code> को ठीक किया गया (#45497)</li>
+<li>टीम का पहला मॉडल किसी भिन्न प्रदाता से होने पर निश्चित टीम कुंजी वेक्टर स्टोर खोज विफल हो रही है (#46894)</li>
+<li>निश्चित टीम और कुंजी अनुमत वेक्टर स्टोर को बिना रजिस्ट्री के <code>/v1/responses</code> <code>file_search</code> पर नजरअंदाज किया जा रहा है (#48915)</li>
+<li>HTTP/2 कनेक्शन और OAuth टोकन का पुन: उपयोग करके बेहतर वर्टेक्स AI सर्च वेक्टर स्टोर खोज (#40631)
+&lt;/विवरण&gt;
+&lt;विवरण&gt;&lt;सारांश&gt;&lt;b&gt;टोकन गिनती&lt;/b&gt; (10)&lt;/सारांश&gt;</li>
+<li>प्रत्येक टोकन काउंट कॉल के लिए उसकी आईडी, मॉडल और गिनती के साथ एक लॉग लाइन जोड़ी गई (#47657)</li>
+<li>संघनन ब्लॉक (#44784) के साथ इतिहास में विफल <code>/v1/messages/count_tokens</code> और <code>/utils/token_counter</code> को ठीक किया गया</li>
+<li>डीपसीक के स्वयं के टोकननाइज़र (#47173, #47353) का उपयोग करके एज़्योर के बिल किए गए टोकन के गायब डीपसीक वी4 टोकन की गिनती को ठीक किया गया</li>
+<li>OpenAI और Azure मॉडल के लिए <code>count_tokens</code> PDF की लगभग 12x ओवरकाउंटिंग को ठीक किया गया (#47554)</li>
+<li>विफल हगिंगफेस टोकनाइज़र डाउनलोड को पुनः प्रयास करने और प्रति अनुरोध लगभग 23 जोड़ने पर निश्चित टोकन गणना (#47586)</li>
+<li>एंथ्रोपिक खोज परिणामों और असमर्थित ब्लॉकों के लिए टोकन की गिनती करते समय HTTP 500 को ठीक किया गया (#48699)</li>
+<li><code>o200k_base</code> (#48728) का उपयोग करके टिकटोकन तालिका की तुलना में नए OpenAI मॉडल के लिए निश्चित टोकन गणना</li>
+<li>बाद में डाउनलोड विफल होने पर लोड किए गए हगिंग फेस टोकननाइज़र को छिपाए जाने की समस्या को ठीक किया गया (#48916)</li>
+<li>अनुमान से मेल खाने के लिए रिस्पॉन्स इनपुट टोकन काउंट को बदला, टूल और <code>text.format</code> (#47363) के साथ क्लाउड काउंट को ठीक किया गया</li>
+<li>इनलाइन <code>auto</code> छवियों के लिए बेहतर <code>token_counter</code>, जिसमें 768 पिक्सेल से कम की छवियां शामिल हैं, बिना किसी HTTP अनुरोध के (#48526)
+&lt;/विवरण&gt;
+&lt;विवरण&gt;&lt;सारांश&gt;&lt;b&gt;एमसीपी&lt;/b&gt; (27)&lt;/सारांश&gt;</li>
+<li>एमसीपी स्वास्थ्य जांच विफल होने पर लॉग में अपस्ट्रीम स्थिति और प्रतिक्रिया निकाय जोड़ा गया (#44125)</li>
+<li>गेटवे टोकन एंडपॉइंट पर RFC 7523 <code>jwt-bearer</code> अनुदान के रूप में ID-JAG को भुनाने के लिए समर्थन जोड़ा गया (#46748)</li>
+<li>OAuth प्रतिनिधि और ट्रू पासथ्रू सर्वर फॉर्म में प्राधिकरण URL, टोकन URL और स्कोप फ़ील्ड जोड़े गए (#46941)</li>
+<li>एडमिन यूआई में एमसीपी टूलसेट संपादक में टूल खोज और बहु-चयन जोड़ा गया (#48601)</li>
+<li>MCP SDK अनुरोध अस्वीकृति के लिए विफलता लॉगिंग जोड़ी गई, जिसे <code>MCP: request_rejected</code> (#49184) के रूप में दिखाया गया है</li>
+<li>फिक्स्ड <code>LITELLM_MCP_TOOL_LISTING_TIMEOUT</code>, <code>/mcp</code> (#46513) पर पृष्ठांकित <code>tools/list</code> पर लागू नहीं होता</li>
+<li>जब सर्वर 429 का उत्तर देते हैं तो एक खाली सूची लौटाने वाले <code>tools/list</code> को ठीक किया गया, अब सभी विफल होने पर एक त्रुटि के साथ पुनः प्रयास किया गया (#46649)</li>
+<li>ओक्टा OIDC लॉगिन के बाद <code>id_jag_subject_source: refresh_token</code> के साथ MCP कॉल पर 412 को ठीक किया गया (#46745, #46747, #47004)</li>
+<li>जब <code>Authorization</code> <code>extra_headers</code> (#46932) में हो तो कॉलर की लाइटएलएलएम कुंजी को अपस्ट्रीम एमसीपी सर्वर पर अग्रेषित किया जाना ठीक किया गया।</li>
+<li>जब अपस्ट्रीम लूपबैक रीडायरेक्ट यूआरआई को अस्वीकार कर देता है तो डीसीआर ब्रिज एमसीपी सर्वर पर वीएस कोड साइन-इन फिक्स किया जाता है (#46940)</li>
+<li>403 को ठीक किया गया जब <code>proxy_admin_viewer</code> अपने स्वयं के एमसीपी क्रेडेंशियल संग्रहीत करता है (#46994)</li>
+<li>फिक्स्ड बड़े एमसीपी एसएसई टूल परिणाम विफल हो रहे हैं, और एमसीपी खोज और टूल कॉल को तोड़ने वाली अमान्य आकार सीमाएं (#47034)</li>
+<li>इसके दो मॉडल कॉलों में से केवल पहले स्ट्रीम एमसीपी ऑटो-एक्ज़िक्यूट बिलिंग को ठीक किया गया (#47422, #47445, #48899)</li>
+<li>सत्र हैंडशेक पर आंतरिक त्रुटि के रूप में रिपोर्ट किए जा रहे अपस्ट्रीम एमसीपी 429 को ठीक किया गया (#47569)</li>
+<li>फिक्स्ड MCP OAuth साइन-इन कॉलबैक <code>litellm_cp_return_to</code> कुकी को सील करके AWS WAF के पीछे 403 लौटाता है (#47595)</li>
+<li><code>/mcp-rest/tools/list</code> और <code>/mcp</code> <code>tools/list</code> (#47677) से गायब प्रति-उपयोगकर्ता प्रमाणीकरण MCP सर्वर को ठीक किया गया</li>
+<li>नवीनतम टूल राउंड (#47698) को छोड़कर सभी को छोड़कर <code>/v1/responses</code> पर स्ट्रीमिंग एमसीपी फॉलो-अप को ठीक किया गया</li>
+<li>एसएसई पिंग (#47897) तक प्रतिक्रिया हेडर में देरी करने वाली धीमी एमसीपी टूल कॉल को ठीक किया गया</li>
+<li>गेटवे के मौजूदा एक्सेस नियमों का पालन करने के लिए निश्चित एमसीपी प्रबंधन मार्ग (#48080)</li>
+<li>केवल टूलसेट के टूल के बजाय प्रत्येक टूल को लौटाने वाले रीड-ओनली एमसीपी टूलसेट यूआरएल को ठीक किया गया (#48095)</li>
+<li>आकार सीमा और पेजिनेशन सलाह के साथ सामान्य 500, अब 502 लौटाने वाले बड़े आकार के एसएसई टूल कैटलॉग को ठीक किया गया (#48424)</li>
+<li>फिक्स्ड MCP टूलसेट OAuth लॉगिन एक संसाधन URL का विज्ञापन करता है जिसे clients अस्वीकार करते हैं (#48474)</li>
+<li>गेटवे प्राधिकरण के दौरान निश्चित निरस्त या समाप्त ब्राउज़र सत्र अभी भी स्वीकार किए जा रहे हैं (#48494)</li>
+<li>वैध YAML विनिर्देशों को स्वीकार करने के लिए फिक्स्ड MCP OpenAPI लोडिंग (#48622)</li>
+<li><code>allowed_tools</code> और <code>disallowed_tools</code> दोनों में फिक्स्ड MCP टूल अभी भी कॉल करने योग्य हैं (#48625)</li>
+<li>डिस्कवरी रेलिंग द्वारा छिपाए गए निश्चित एमसीपी उपकरण अभी भी नाम से कॉल करने योग्य हैं (#48669)</li>
+<li>केवल उनकी टीम के एमसीपी सर्वर और टूलसेट तक पहुंचने के लिए व्यवस्थापक-स्वामित्व वाली टीम कुंजियाँ बदल दीं (#49161)
+&lt;/विवरण&gt;
+&lt;विवरण&gt;&lt;सारांश&gt;&lt;b&gt;एजेंट&lt;/b&gt; (10)&lt;/सारांश&gt;</li>
+<li><code>litellm.agent()</code> में पीआई हार्नेस जोड़ा गया और त्वरित कैश कीमतों को अनदेखा करते हुए हार्नेस टर्न <code>cost</code> को ठीक किया गया (#45467)</li>
+<li>निषिद्ध या अज्ञात एजेंटों को अस्वीकृत A2A कॉल के लिए अनुरोध लॉग प्रविष्टियाँ जोड़ी गईं (#49492)</li>
+<li>सैंडबॉक्स के बजाय स्क्रिप्ट के फ़ोल्डर का उपयोग करके <code>litellm.agent()</code> के माध्यम से ओपनकोड को ठीक किया गया, और बायोडाटा पर लटका दिया गया (#47530)</li>
+<li>फिक्स्ड जेमिनी मैनेज्ड एजेंट्स <code>name</code> के लिए रिटर्निंग 400 बनाते हैं और इनलाइन <code>agent_config</code> (#48750) में इंटरेक्शन ड्रॉप करते हैं।</li>
+<li>समापन-ब्रिज एजेंटों को <code>/a2a</code> कॉल को ठीक किया गया, भेजने पर $0 लॉग करना और स्ट्रीम पर कोई खर्च पंक्ति नहीं (#49150)</li>
+<li><code>/a2a/{agent_id}/message/stream</code> और <code>/v1/a2a/{agent_id}/message/stream</code> (#49471) पर 404 फिक्स किया गया</li>
+<li>फिक्स्ड एजेंट <code>litellm_params.api_key</code> को A2A कॉल पर वाहक प्राधिकरण के रूप में नहीं भेजा जा रहा है (#49474)</li>
+<li>फिक्स्ड एजेंट सूची और विवरण प्रतिक्रियाएं गैर-व्यवस्थापकों को प्रॉक्सी यूआरएल के बजाय बैकएंड यूआरएल दिखाती हैं (#49483)</li>
+<li>एजेंट और कौशल खोज पर <code>*_not_configured</code> 400 के बजाय 503 लौटाने वाले एक रिक्त खोज एम्बेडिंग मॉडल को ठीक किया गया (#49485)</li>
+<li>JSON-RPC त्रुटियों को वापस करने के लिए <code>/a2a</code> POST मार्गों पर प्रॉक्सी इनकार को बदला गया (#49476)
+&lt;/विवरण&gt;
+&lt;विवरण&gt;&lt;सारांश&gt;&lt;b&gt;रेलिंग&lt;/b&gt; (21)&lt;/सारांश&gt;</li>
+<li>PANW प्रिज्मा एयर्स <code>post_call</code> ब्लॉक पर ऑप्ट-इन <code>response_masked_data</code> जोड़ा गया (#46219)</li>
+<li>कनेक्ट करने के बाद खो गए चेक के लिए <code>num_retries</code> को <code>generic_guardrail_api</code> में जोड़ा गया (#46965)</li>
+<li>एक देशी रेको रेलिंग जोड़ा गया जो <code>fail_on_error: false</code> (#48243) तक रेको त्रुटियों पर अनुरोधों को रोकता है</li>
+<li>फ़ाइलों, टूल कॉल और टूल परिणामों की ओवलिक्स रेलिंग स्कैनिंग जोड़ी गई (#49309)</li>
+<li>कॉन्फ़िगर रेलिंग शुरू करने और मूल निष्कर्ष प्राप्त करने के लिए <code>litellm.guardrails.apply</code> SDK सहायक जोड़ा गया (#49460, #49469, #49470)</li>
+<li>बेडरॉक कन्वर्स अनुरोधों तक नहीं पहुंचने वाले संदेशों और उपकरणों पर रेलिंग मास्क को ठीक किया गया (#45874)</li>
+<li>फिक्स्ड <code>generic_guardrail_api</code> जेमिनी नेटिव टूल को अस्वीकार कर रहा है जिसमें कोई <code>type</code> कुंजी नहीं है (#46338)</li>
+<li>जब एक मान <code>output_parse_pii</code> (#47024) के साथ कई संस्थाओं से मेल खाता है तो प्रेसिडियो में दूषित क्रमांकित पीआईआई टोकन को ठीक किया गया</li>
+<li>टूल परिणामों, टूल इनपुट, <code>tool_calls</code> तर्कों और सिस्टम संकेतों में गायब <code>hide-secrets</code> रहस्यों को ठीक किया गया (#47122)</li>
+<li><code>mode: pre_mcp_call</code> के साथ फिक्स्ड जेनेरिक रेलिंग को स्टार्टअप पर अस्वीकार कर दिया गया, इसलिए MCP कॉल अनियंत्रित हो गईं (#48060)</li>
+<li>लाइटएलएलएम द्वारा जोड़े गए <code>litellm_metadata</code> फ़ील्ड को स्कैन करने वाली फिक्स्ड पास-थ्रू रेलिंग, जिसके कारण गलत मिलान हुआ (#48276)</li>
+<li><code>skip_tool_message_in_guardrail</code> को अनदेखा करते हुए <code>hide-secrets</code> को ठीक किया गया (#48689)</li>
+<li>रिस्पॉन्स वेबसॉकेट फ़्रेम में चुनी गई निश्चित रेलिंग नहीं चल रही है, और अन्य रेलिंग सेटिंग्स के साथ 500 (#48725)</li>
+<li>फिक्स्ड रिस्पॉन्स टूल के परिणाम <code>texts</code> रेलिंग तक नहीं पहुंच रहे हैं (#48827)</li>
+<li>फिक्स्ड <code>google_text_moderation</code> स्कैनिंग एम्बेडिंग इनपुट (#48934)</li>
+<li>स्ट्रीम किए गए <code>/v1/messages</code> पर निश्चित रेलिंग ब्लॉक एंथ्रोपिक घटनाओं को वापस नहीं कर रहे हैं (#49010)</li>
+<li>मास्किंग और ब्लॉकिंग के लिए फिक्स्ड स्ट्रीमेड <code>/v1/completions</code> स्किपिंग <code>post_call</code> रेलिंग (#49035)</li>
+<li><code>/v1/messages</code> को रेलिंग 400 (#49088) में बदलने पर मध्य-धारा अपस्ट्रीम त्रुटियों को ठीक किया गया</li>
+<li>बदली हुई रेलिंग एक त्रुटि घटना के साथ चैट पूर्णता स्ट्रीम को समाप्त करने के लिए मध्य-धारा को अवरुद्ध करती है, कट कनेक्शन नहीं (#46953)</li>
+<li>केवल PII पहचान को अस्वीकार करने के लिए <code>lakera_v2</code> <code>on_flagged: block</code> को बदला गया और <code>on_flagged: mask</code> (#48944) जोड़ा गया</li>
+<li>पृष्ठभूमि में नमूना रेलिंग स्कैन चलाकर बेहतर स्ट्रीमिंग ताकि भाग अब रुकें नहीं (#48952)
+&lt;/विवरण&gt;
+&lt;विवरण&gt;&lt;सारांश&gt;&lt;b&gt;कैशिंग&lt;/b&gt; (4)&lt;/सारांश&gt;</li>
+<li>तर्क, उद्धरण और ऑडियो और पुन: व्यवस्थित करने वाले टूल कॉल को छोड़ने वाले स्ट्रीम किए गए कैश हिट को ठीक किया गया (#32096)</li>
+<li>कॉलर संदेशों और टूल से <code>cache_control</code> को हटाए जाने को ठीक किया गया, जिससे क्लाउड फ़ॉलबैक पर कैशिंग टूट गई (#35602)</li>
+<li>राउटर के मेटाडेटा के बजाय कॉलर मेटाडेटा से पढ़े जाने वाले कैश कुंजी के मॉडल समूह को ठीक किया गया (#48917)</li>
+<li>डिस्क कैश बैकएंड हटा दिया गया है, इसलिए <code>cache_params.type: disk</code> अब प्रॉक्सी स्टार्टअप बंद कर देता है (#48114)
+&lt;/विवरण&gt;
+&lt;विवरण&gt;&lt;सारांश&gt;&lt;b&gt;रूटिंग और फ़ॉलबैक&lt;/b&gt; (44)&lt;/सारांश&gt;</li>
+<li>मध्य-स्ट्रीम फ़ॉलबैक निरंतरता को जोड़ा गया ताकि कॉन्फ़िगर किए गए फ़ॉलबैक पर मध्य-उत्तर में कटी हुई स्ट्रीमिंग चैट जारी रहे (#41127)</li>
+<li>हेडलेस सेवा <code>api_base</code> के पीछे पॉड्स में लोड फैलाने के लिए Kubernetes पॉड डिस्कवरी को जोड़ा गया (#44342, #44393, #44666)</li>
+<li>ऑप्ट-इन फ़िल्टरिंग जोड़ा गया जो चैट अनुरोधों को गैर-चैट के रूप में फ़्लैग किए गए परिनियोजन से दूर रखता है (#46257)</li>
+<li>अनुरोध प्राथमिकता निर्धारित करने के लिए <code>x-litellm-priority</code> हेडर जोड़ा गया (#47618)</li>
+<li>सफल विफलता के बाद प्रतिस्थापन परिनियोजन में पुनः पिन करने के लिए ऑप्ट-इन सत्र जोड़ा गया (#48206)</li>
+<li>जटिलता रूटिंग के लिए एक <code>clamp</code> मोड जोड़ा गया है जो कॉलर की छोटी आउटपुट टोकन सीमा रखता है (#48632)</li>
+<li><code>enforce_model_rate_limits</code> में तैनाती <code>rpd</code> और <code>tpd</code> दैनिक सीमाएं जोड़ी गईं (#48875, #48957)</li>
+<li>मॉडल मैपिंग से अनुमानित कस्टम क्लासिफायर टियर जोड़ा गया, और प्लान-मोड अनुरोधों पर क्रैश को ठीक किया गया (#48987)</li>
+<li>एफ़िनिटी के अंतर्गत स्वस्थ समान-समूह परिनियोजन को छोड़कर निश्चित भारित फ़ेलओवर (#32309)</li>
+<li><code>POST /fallback</code> या <code>/config/update</code> परिवर्तनों के बाद लागू नहीं होने वाले <code>content_policy_fallbacks</code> को ठीक किया गया (#45428)</li>
+<li>एक स्पष्ट <code>allowed_fails: 3</code> को ठीक किया गया, जिसमें विफलताओं और फ़ॉलबैक की गणना नहीं की गई, जिससे स्वस्थ तैनाती कम हो गई (#46183)</li>
+<li>चैट पूर्णताओं और प्रतिक्रियाओं के बीच <code>bedrock_mantle</code> परिनियोजन के <code>mode</code> स्विचिंग सिबलिंग परिनियोजन को ठीक किया गया (#46263)</li>
+<li>परिनियोजन चुनते समय टूल और <code>/v1/messages</code> सिस्टम प्रॉम्प्ट को अनदेखा करते हुए प्रॉम्प्ट कैशिंग एफ़िनिटी को ठीक किया गया (#46411)</li>
+<li>स्पेंडलॉग्स में ऑल-कूल्ड राउटर 429 पंक्तियों को ठीक किया गया जो यह रिकॉर्ड नहीं कर रहे थे कि कौन सी तैनाती कूलिंग कर रही थी (#47120)</li>
+<li>जब बेडरॉक बिना स्ट्रीमिंग के <code>stream=True</code> कॉल करता है तो धीमे उत्तरों को काटने वाले <code>stream_timeout</code> को ठीक किया गया (#47162)</li>
+<li>निश्चित कुंजी और टीम <code>router_settings</code> प्रदाता तक पहुंच रही है और पुनः प्रयास, फ़ॉलबैक और टाइमआउट छोड़ रही है (#47257)</li>
+<li><code>router_settings.default_priority</code> या पूर्णांक <code>priority</code> से 500 को ठीक किया गया, और अब विकृत <code>priority</code> (#47498) को अस्वीकार कर दिया गया है।</li>
+<li>फिक्स्ड फ़ॉलबैक रिट्रीज़ एक नकारात्मक पूर्णता समय लॉगिंग और विलंबता-रूटेड समूहों को हटा रहा है (#47541)</li>
+<li>प्रदाता के 400 (#47565) को वापस करने के बजाय गैर-तानाशाही <code>tools</code> प्रविष्टियों पर शीघ्र कैशिंग एफ़िनिटी बढ़ाने को ठीक किया गया</li>
+<li>प्रीफ़िल के बिना फ़ॉलबैक जारी रखने के बजाय फिक्स्ड कट रिस्पॉन्स स्ट्रीम <code>server_error</code> लौटाती हैं (#47672)</li>
+<li>तैनाती हटाए जाने या समवर्ती रूप से जोड़े जाने पर <code>IndexError</code> और गलत तैनाती लुकअप को ठीक किया गया (#47680)</li>
+<li>विलंबता-आधारित रूटिंग में ब्रिजित प्रतिक्रियाओं की तुलना में विभिन्न इकाइयों का उपयोग करके मूल प्रतिक्रिया विलंबता को ठीक किया गया (#47727)</li>
+<li>मिश्रित मॉडल समूहों में <code>supports_vision: false</code> परिनियोजन के लिए छवि अनुरोध भेजने वाले राउटर को ठीक किया गया (#48149, #48152, #48241)</li>
+<li>फिक्स्ड डिसीजन उन तैनाती के लिए रूटिंग कॉल करता है जिसका प्रदाता उनका समर्थन नहीं करता है (#48175)</li>
+<li>विलंबता रूटिंग (#48216) के तहत एक नकारात्मक या NaN विलंबता नमूने के बाद मॉडल समूह के प्रत्येक अनुरोध पर 500 निश्चित</li>
+<li>फिक्स्ड टैग फेल-ओपन समूह, एफ़िनिटी या कूलडाउन फ़िल्टरिंग के बाद बेजोड़ टैग को अस्वीकार कर देते हैं (#48470)</li>
+<li>एक कॉलर की समाप्त हो चुकी अग्रेषित क्लाउड सदस्यता को ठीक किया गया, जिससे साझा मॉडल को दूसरों के लिए कूलडाउन में डाल दिया गया (#48485)</li>
+<li>उस टीम की कुंजियों के लिए टीम की अपनी वाइल्डकार्ड तैनाती को छाया देने वाली फिक्स्ड प्रॉक्सी-वाइड वाइल्डकार्ड तैनाती (#48490)</li>
+<li>कोडेक्स कॉम्पैक्शन अनुरोधों पर आयोजित <code>user_turn</code> रूट की जगह फिक्स्ड जटिलता राउटर (#48627)</li>
+<li>Redis (#48645) का उपयोग करते समय प्रॉक्सी कार्यकर्ताओं के बीच फिक्स्ड सेशन टियर पिन का विचलन</li>
+<li>राउटर क्लासिफायर कनेक्शन में निश्चित नेस्टेड पर्यावरण संदर्भ शाब्दिक रूप से भेजे जा रहे हैं (#48717)</li>
+<li>निश्चित जीवनचक्र घटनाएँ पृष्ठभूमि पर नहीं चल रही हैं OpenAI प्रतिक्रिया धाराएँ जो वापस नहीं आ सकती हैं (#48817)</li>
+<li>जब Redis <code>DEL</code> से इनकार करता है तो पुराने फ़ॉलबैक नियमों को मिटाकर नए फ़ॉलबैक नियम तय किए गए (#48999)</li>
+<li>परिनियोजन के स्वयं के <code>model_id</code> को अनुरोध निकाय द्वारा ओवरराइड किए जाने को ठीक किया गया (#49045)</li>
+<li><code>max_tokens</code> के बिना अनुरोधों पर 429 को ठीक किया गया और टोकन काउंटर कॉल के बाद वास्तविक उपयोग में नहीं आते (#49054)</li>
+<li>किसी भी आउटपुट से पहले होने पर स्ट्रीम किए गए संदर्भ विंडो त्रुटियों को छोड़कर फ़ॉलबैक को ठीक किया गया (#49293)</li>
+<li>क्लासिफायर की इनपुट सीमा (#49306) से अधिक होने पर बड़े अनुरोधों को चुपचाप ह्यूरिस्टिक रूटिंग पर वापस आने को ठीक किया गया</li>
+<li>निश्चित कतारबद्ध अनुरोध 408 तक प्रतीक्षा करते हैं जब एक मृत प्रतिकृति समाप्त शेड्यूलर कतार प्रविष्टियाँ छोड़ देती है (#49387)</li>
+<li><code>azure_ai</code> (#46601) सहित हर प्रदाता और रूट पर लागू करने के लिए प्रति-तैनाती <code>reasoning_effort_levels</code> को बदला गया</li>
+<li><code>tag_routing_prefix</code> सेट होने के बाद केवल उपसर्ग वाले कॉलर टैग का उपयोग करने के लिए टैग रूटिंग को बदल दिया गया (#47428)</li>
+<li>429 (#48644) लौटाने के बजाय रोटेशन में बिना किसी फ़ॉलबैक के एक अकेली तैनाती रखने के लिए राउटर <code>allowed_fails</code> को बदला गया</li>
+<li><code>user_turn</code> रूटिंग बदल दी गई है ताकि चाइल्ड एजेंट अनुरोध अपना स्वयं का टियर पिन रखें (#48701)</li>
+<li>स्ट्रिंग फ़ॉलबैक लक्ष्यों को अस्वीकार करने के लिए राउटर इनिट को बदला गया जो कभी रूट नहीं किए गए (#48943)</li>
+<li><code>enable_pre_call_checks</code> से परिनियोजन <code>rpm</code> फ़िल्टर हटा दिया गया (#48873)
+&lt;/विवरण&gt;
+&lt;विवरण&gt;&lt;सारांश&gt;&lt;b&gt;लागत ट्रैकिंग और मूल्य निर्धारण&lt;/b&gt; (36)&lt;/सारांश&gt;</li>
+<li><code>LITELLM_MODEL_COST_MAP_URL</code> के लिए <code>s3://</code> URI समर्थन जोड़ा गया (#46972)</li>
+<li>$0 (#47620) के बजाय किसी अन्य प्रदाता की कैटलॉग दरों से तैनाती की कीमत तय करने के लिए <code>model_info.pricing_provider</code> जोड़ा गया</li>
+<li><code>x-litellm-upstream-model</code> हेडर जोड़ा गया ताकि पास-थ्रू अपस्ट्रीम खर्च के लिए मॉडल नाम की रिपोर्ट कर सके (#48275)</li>
+<li>उपयोगकर्ता, टीम और संगठन की दैनिक गतिविधि में प्रति-रेलिंग व्यय विवरण जोड़ा गया (#48702)</li>
+<li><code>/cursor/chat/completions</code> पर भेजे गए फिक्स्ड रिस्पॉन्स-स्टाइल बॉडीज को लॉग या बिल नहीं किया जा रहा है (#30277)</li>
+<li>स्ट्रीम किए गए उपयोग से फिक्स्ड कैश्ड और रीज़निंग टोकन काउंट कम हो गए, पूर्ण इनपुट दर पर स्ट्रीम मूल्य निर्धारण (#36678)</li>
+<li>मूल <code>/v1/messages</code> (#42417) पर प्रति टोकन निश्चित प्रति सेकंड परिनियोजन दर बिलिंग</li>
+<li>बिना किसी बैकएंड उपयोग के फिक्स्ड स्ट्रीम 0 टोकन पर रिकॉर्ड किए जा रहे हैं और टोकन अनुमान के बजाय $0 (#44230)</li>
+<li>किसी दुर्घटना के बाद, देर से पुनरारंभ होने पर या अपने स्वयं के <code>api_key</code> (#45743) वाले मॉडल पर निश्चित पृष्ठभूमि इंटरैक्शन का बिल नहीं आना</li>
+<li>Redis टैग बफ़र लेखन विफल होने पर निश्चित दैनिक टैग व्यय का नुकसान (#47307)</li>
+<li><code>model_info.base_model</code> के साथ निश्चित परिनियोजन जैसे <code>azure/eu/o3</code> प्रत्येक अनुरोध पर $0 बिलिंग (#47497)</li>
+<li>$0 की बिलिंग वाले अमूल्य निर्णय मॉडल संस्करण और अस्पष्ट त्रुटि के साथ विफल होने वाले विकृत उत्तरों को ठीक किया गया (#47508)</li>
+<li>गैर-स्ट्रीम किए गए अनुरोधों को ठीक करके उनकी रिकॉर्ड की गई लागत को मुख्य व्यय में दोगुना कर दिया गया (#47510)</li>
+<li>अदिनांकित <code>azure/eu/*</code> और <code>azure/us/*</code> मॉडल के लिए $0 बिलिंग तय की गई और वोल्सेंगाइन <code>doubao-seed-2-1</code> पंक्तियाँ जोड़ी गईं (#47561)</li>
+<li>फिक्स्ड लाइव बजट काउंटरों में उन स्ट्रीम की आंशिक लागत गायब है जो मध्य-उड़ान में विफल हो जाती हैं (#47741)</li>
+<li>अनुरोध के तुरंत बाद प्रॉक्सी बंद होने पर निश्चित कुंजी, टीम, उपयोगकर्ता और दैनिक व्यय पंक्तियाँ हटा दी जाती हैं (#48131)</li>
+<li>एज़्योर एआई सॉनेट 5.5 कैश रीड मूल्य निर्धारण, एज़्योर वेब खोज लागत और लागत मानचित्र में सेवानिवृत्त मॉडल तिथियां तय की गईं (#48188)</li>
+<li>निश्चित बैच लागत, सादे बैच लेखन दर पर 12-घंटे कैश लेखन की बिलिंग (#48259)</li>
+<li>डीबी मॉडल के कस्टम मूल्य निर्धारण को मिटाते हुए निश्चित मूल्य डेटा रीलोड, जिसने <code>/v1/messages</code> पर $0 खर्च दर्ज किया (#48486)</li>
+<li>मिश्रित-केस हेडर नामों से मेल न खाने वाले <code>extra_spend_tag_headers</code> को ठीक किया गया (#48620)</li>
+<li>इनपुट मूल्य का उपयोग करके <code>gpt-5-nano</code> प्राथमिकता मूल्य तय किया गया, OpenAI नहीं बेचता (#48763)</li>
+<li>एक NaN या अनंत लागत तय की गई, जिससे दैनिक व्यय लिखना बंद हो गया और गैर-स्ट्रीमिंग कॉल पर 500 लौटाए गए (#48829)</li>
+<li>एक <code>metadata</code> डिक्ट को साझा करने वाली SDK कॉल को पहले की कॉल के लिए बिल किया जा रहा है 'बेडरॉक रेलिंग निशान (# 48923)</li>
+<li>गेटवे के <code>usage.cost</code> को चैट, प्रतिक्रियाओं और स्ट्रीम किए गए कॉल पर 0 के रूप में बिल किए जाने को ठीक किया गया (#48953)</li>
+<li>प्रॉक्सी द्वारा लिखी गई व्यय पंक्ति से असहमत स्ट्रीम किए गए <code>usage.cost</code> को ठीक किया गया (#48955)</li>
+<li>हेडर, व्यय लॉग और बजट काउंटरों के बीच निश्चित प्रतिक्रिया लागत भिन्न होती है (#48993)</li>
+<li>लॉन्ग-प्रॉम्प्ट जेमिनी प्रो बैच और लॉन्ग-कन्टेक्स्ट Azure GPT-6 एस्ट्रा फ्लेक्स अनुरोधों के लिए गलत दरें तय की गईं (#49114)</li>
+<li>बैच कैश, स्पीच और पर्प्लेक्सिटी खोज लागतों में निश्चित स्पष्ट शून्य कीमतों को छोड़ दिया जा रहा है (#49294)</li>
+<li>व्यय लॉग से फिक्स्ड रीरैंक टोकन उपयोग गायब है (#49308)</li>
+<li>आउटपुट पर सभी खर्चों की निश्चित प्रदाता-रिपोर्ट की गई बुकिंग, अब लागत मानचित्र दर अनुपात से विभाजित (#49357)</li>
+<li>फिक्स्ड स्ट्रीमेड ब्रिजेड <code>/v1/messages</code> खर्च इनपुट 0 के रूप में बुक किया गया और छूट दो बार लागू की गई (#49365)</li>
+<li>फिक्स्ड <code>/openai</code> पास-थ्रू <code>/v1/decisions</code> कॉल बिना किसी टोकन के $0 पर लॉग इन की गईं (#49392)</li>
+<li><code>stream_options</code> के बिना स्ट्रीम किए गए <code>/v1/completions</code> को चैट जैसे प्रदाता के उपयोग से बिल में बदल दिया गया (#45366)</li>
+<li>फ़ॉलबैक बकेट के अंतर्गत गुम मॉडल और मुख्य मान दिखाने के लिए दैनिक गतिविधि रिपोर्ट और निर्यात को बदला गया (#48925)</li>
+<li><code>max_input_tokens</code> और <code>max_output_tokens</code> (#48471) के पक्ष में विरासत <code>max_tokens</code> लागत मानचित्र फ़ील्ड को हटा दिया गया</li>
+<li>छोटे प्रदाताओं (17 पीआर) पर मॉडलों के लिए अद्यतन लागत मानचित्र मूल्य (#47411, #47623, #48694, #48825, #48844, #48849, #48858, #48879, #48884, #48891, #48900, #48978, #49123, #49124, #49125, #49146, #49148)
+&lt;/विवरण&gt;
+&lt;विवरण&gt;&lt;सारांश&gt;&lt;b&gt;लॉगिंग और अवलोकन&lt;/b&gt; (39)&lt;/सारांश&gt;</li>
+<li>OTEL v2 पर लैंगफ्यूज जेनरेशन मेटाडेटा में कुंजी उपनाम, उपयोगकर्ता और अंतिम उपयोगकर्ता जोड़ा गया (#42697)</li>
+<li>आकार सीमा से अधिक होने पर सबसे पुराने खर्च लॉग को हटाने के लिए <code>maximum_spend_logs_size</code> जोड़ा गया (#47450, #47451, #47500)</li>
+<li>जब <code>drop_params</code> अनुरोधित तर्क स्तर को गिराता है तो एक चेतावनी लॉग जोड़ा जाता है (#47761, #48933)</li>
+<li>पूर्व-रूटिंग अस्वीकृतियों के लिए व्यय पंक्तियों को छोड़ने के लिए <code>disable_pre_routing_error_logs</code> जोड़ा गया (#48239)</li>
+<li>व्यय लॉग और कॉलबैक में प्रतिबिंबित <code>silent_model</code> कॉल पर <code>is_silent_experiment</code> मार्कर जोड़ा गया (#48888)</li>
+<li>जोड़े गए डायग्नोस्टिक्स जो अनुरोध टाइमआउट के पीछे aiohttp कनेक्शन पूल संतृप्ति की पहचान करते हैं (#49499)</li>
+<li><code>callbacks</code> या <code>failure_callback</code> (#42740) के तहत कॉन्फ़िगर किए गए कॉलबैक को हटाते समय 404 को ठीक किया गया</li>
+<li>संदेश लॉगिंग बंद होने पर भी निश्चित प्रतिक्रियाएँ <code>instructions</code> अनुरोध और प्रतिक्रिया लॉग तक पहुँचती हैं (#43315)</li>
+<li>फिक्स्ड ओटेल स्पैन ने कैश हिट के लिए पूरी लागत की रिपोर्टिंग की और कैश-हिट फ़्लैग जोड़ा (#43604)</li>
+<li>त्रुटि संदेश के बजाय खाली स्थिति संदेश दिखाने वाले विफल ओटेल स्पैन को ठीक किया गया (#44185)</li>
+<li><code>request_correlation_in_logs: true</code> (#44199) होने पर कॉल करने वाले के <code>litellm_session_id</code> को अनदेखा करते हुए निश्चित व्यय लॉग</li>
+<li>फिक्स्ड लैंगफ्यूज <code>langfuse_otel</code> कॉल के लिए पहले टोकन के लिए कोई समय नहीं दिखा रहा है (#45597)</li>
+<li><code>litellm_deployment_failure_responses</code> और <code>litellm_deployment_state</code> (#46668) से फिक्स्ड प्रदाता-पक्ष 401 गायब है</li>
+<li>फिक्स्ड Prometheus <code>/metrics</code> इन-मेमोरी खर्च कतार आकार के लिए मूल्य की रिपोर्ट नहीं कर रहा है (#46956)</li>
+<li><code>json_logs</code> के साथ स्टार्टअप पर प्रॉक्सी प्रिंटिंग प्लेनटेक्स्ट को ठीक किया गया, इसलिए बैनर और मॉडल सूची अब JSON (#47035) हैं</li>
+<li>फिक्स्ड मिड-स्ट्रीम विफलता अलर्ट <code>https://api.openai.com</code> की रिपोर्टिंग और तैनाती, कुंजी और टीम को छोड़ना (#47045)</li>
+<li>Async कॉल विफलताओं पर सिंक और async विफलता हुक दोनों प्राप्त करने वाले <code>CustomLogger</code> को ठीक किया गया (#47124)</li>
+<li>स्टार्टअप के दौरान <code>/metrics</code> पर 404 लौटाने वाले Prometheus-सक्षम बैकएंड को ठीक किया गया (#47129)</li>
+<li>स्ट्रीम किए गए <code>/v1/messages</code> कॉल के लिए निश्चित विरासत <code>s3</code> सफलता कॉलबैक लेखन कोई ऑब्जेक्ट नहीं (#47156)</li>
+<li>जब <code>json_logs</code> चालू होता है और <code>LITELLM_LOG</code> सेट होता है तो फिक्स्ड रूट लॉगर INFO लाइनें हटा दी जाती हैं (#47175)</li>
+<li>कई विफलता पथों पर <code>api_provider=&quot;None&quot;</code> निर्यात करने वाले Prometheus परिनियोजन विफलता मेट्रिक्स को ठीक किया गया (#47384)</li>
+<li>पोस्टग्रेज सांख्यिकी रीसेट के बाद खर्च लॉग आकार-आधारित क्लीनअप ओवर-डिलीटिंग पंक्तियों को ठीक किया गया (#47449, #47501)</li>
+<li>ट्रेस आईडी द्वारा निर्णय लेने के लिए प्रति-टीम एरिज़ सैंपलिंग तय की गई ताकि प्रत्येक पॉड समान निशान रखे या छोड़े (#47468)</li>
+<li>पहले से भेजे गए उपयोग के बजाय 0 प्रॉम्प्ट और पूर्णता टोकन के साथ फिक्स्ड ड्रॉप्ड स्ट्रीम लॉग की जा रही हैं (#47838)</li>
+<li><code>spend_logs_metadata</code> को <code>/v1beta/interactions</code> व्यय लॉग पंक्तियों पर <code>null</code> होना ठीक किया गया (#47848)</li>
+<li>वैश्विक लैंगफ्यूज कुंजियों के बिना ओटेल वी2 पर उपयोगकर्ता, टैग और सत्र खोने वाली कुंजी और टीम लैंगफ्यूज गंतव्यों को ठीक किया गया (#48718)</li>
+<li><code>/model/info</code> जैसे बहिष्कृत अनुरोधों को ठीक किया गया जो अभी भी OTEL v2 (#48720) पर प्रमाणीकरण और डेटाबेस स्पैन निर्यात कर रहे हैं</li>
+<li><code>--detailed_debug</code> (#48966) के तहत असफल अनुरोध के बाद फिक्स्ड प्रॉक्सी लॉग का लाल रहना</li>
+<li>कॉलर के OTEL ट्रेस से गायब <code>/v1/models</code> अनुरोधों को ठीक किया गया (#49141)</li>
+<li>प्रत्येक <code>BudgetExceededError</code> अस्वीकृति पर सक्रिय होने वाले <code>llm_exceptions</code> अलर्ट को ठीक किया गया (#49290)</li>
+<li>विफलता लॉगिंग से गायब राउटर द्वारा निश्चित छवि निर्माण अनुरोधों को अस्वीकार कर दिया गया (#49349)</li>
+<li>अवरुद्ध अनुरोधों और गलत सर्वर पर कॉल करने वाले ओलामा मेटाडेटा लुकअप के लिए परिनियोजन आईडी खोने वाले विफलता मेट्रिक्स को ठीक किया गया (#49727)</li>
+<li>ट्रेस पर ट्रेस-स्तरीय नाम, इनपुट, आउटपुट और टैग सेट करने के लिए <code>langfuse_otel</code> को बदला गया LiteLLM प्रारंभ होता है (#42705)</li>
+<li>जब मूल्य लुकअप 0 की रिपोर्टिंग के बजाय विफल हो गया तो लागत को हटाने के लिए ओटेल स्पैन को बदल दिया गया (#44187)</li>
+<li>मूल रूप से अनुरोधित मॉडल के तहत सफल फ़ॉलबैक की गणना करने के लिए Prometheus को बदला गया (#45555)</li>
+<li>ट्रेसबैक के बिना एक चेतावनी लाइन लॉग करने के लिए प्रॉक्सी 401 प्रमाणीकरण अस्वीकृति को बदला गया (#48613)</li>
+<li>OTel v2 या GenAI semconv (#48675) के साथ <code>chat</code> के बजाय <code>litellm.passthrough</code> के रूप में ट्रेस करने के लिए पास-थ्रू मार्गों को बदल दिया गया</li>
+<li>जब तक ऑपरेटर नहीं पूछता तब तक OTEL v2 को प्रिंटिंग स्पैन JSON को स्टडआउट करने से रोकने के लिए बदल दिया गया (#48723)</li>
+<li>अनुरोध निकाय को केवल वहीं प्रिंट करके बेहतर <code>--detailed_debug</code> लॉग जहां यह प्रॉक्सी में प्रवेश करता है और छोड़ता है (#48973)
+&lt;/विवरण&gt;
+&lt;विवरण&gt;&lt;सारांश&gt;&lt;b&gt;कुंजियाँ, टीमें और प्राधिकरण&lt;/b&gt; (33)&lt;/सारांश&gt;</li>
+<li>कुंजी को पुनर्जीवित किए बिना, <code>/key/update</code> के माध्यम से एक भी कुंजी नहीं होने पर एक प्रोजेक्ट असाइन करना जोड़ा गया (#41700)</li>
+<li><code>/key/update</code> पर <code>max_budget</code> और <code>budget_limits</code> को संपादित करने के लिए प्रमुख स्वामियों के लिए एक ऑप्ट-इन सेटिंग जोड़ी गई (#44763)</li>
+<li>बजट टैग में प्रचारित <code>baggage</code> मानों की मैपिंग जोड़ी गई (#47358)</li>
+<li><code>enforce_project_model_quota</code> के लिए प्रति-प्रदाता और प्रति-मॉडल आरपीएम/टीपीएम आवश्यकताएँ जोड़ी गईं (#47693)</li>
+<li><code>oidc/google/&lt;audience&gt;</code> <code>api_key</code> संदर्भों का प्रति-अनुरोध समाधान जोड़ा गया (#47703)</li>
+<li>क्लाउड कोड बाज़ार को एक कुंजी के पीछे रखने के लिए <code>general_settings.claude_code_marketplace_auth_required</code> जोड़ा गया (#48980)</li>
+<li>क्लाउड कोड गेटवे उपयोगकर्ताओं के लिए सत्र टीम का चयन जोड़ा गया (#49001)</li>
+<li>कैश समाप्त होने तक कैश्ड टीमों पर लागू न होने वाले <code>/team/block</code> और <code>/team/unblock</code> को ठीक किया गया (#35643)</li>
+<li>कुंजी पीढ़ी पर अनदेखा किए जा रहे <code>default_key_generate_params.allowed_routes</code> को ठीक किया गया (#41236)</li>
+<li>एससीआईएम पैच ड्रॉपिंग एंटरप्राइज़ एक्सटेंशन विशेषताओं को ठीक किया गया, जो अब <code>metadata.scim_enterprise</code> (#46738) में संग्रहीत है</li>
+<li>जब व्यवस्थापक द्वारा कॉन्फ़िगर किया गया <code>api_key</code> एक <code>oidc/file/</code> या <code>oidc/env/</code> संदर्भ है (#47341) तो 401 को ठीक किया गया</li>
+<li>सदस्यता और सदस्यों की टीम कुंजियों को सक्रिय छोड़कर SCIM ग्रुप डिलीट को ठीक किया गया, और एक समय में एक सदस्य को हटाया गया (#47544)</li>
+<li>ऑथेंटिक कैश टीटीएल समाप्त होने तक अन्य कर्मचारियों पर उपयोग योग्य बनी रहने वाली हटाई गई कुंजियों को ठीक किया गया (#47609)</li>
+<li><code>/typesafe</code> Jev कॉल पर 403 को <code>typesafe/*</code> अनुमति सूचियों के साथ ठीक किया गया और Jev को एडमिन UI मॉडल पिकर में जोड़ा गया (#47697)</li>
+<li><code>model_max_budget</code> में निश्चित मॉडल परिवार और एक्सेस समूह प्रविष्टियाँ कभी लागू नहीं की जा रही हैं (#47722)</li>
+<li>निश्चित टीम सदस्य <code>total_spend</code> वर्तमान चक्र व्यय से कम दिखा रहा है (#48260)</li>
+<li>निश्चित नकारात्मक आरपीएम और टीपीएम सीमाएँ संग्रहीत की जा रही हैं, वे अब 422 (#48444) लौटाते हैं</li>
+<li>निश्चित समवर्ती स्लॉट समाप्त स्ट्रीम के बाद भी व्यस्त रहते हैं, इसलिए एसएसई चालू रहने पर कुंजियाँ अस्वीकृत हो गईं (#48452)</li>
+<li>टीम डिफ़ॉल्ट का उपयोग करने वाले सदस्य पर अस्थायी बजट वृद्धि के बाद निश्चित टीम के सदस्यों का खर्च कभी भी रीसेट नहीं होता (#48495)</li>
+<li><code>get_spend_routes</code> और बिना लाइसेंस के <code>/key/generate</code> और <code>/user/new</code> पर 500 तय, अब 403 (#48623)</li>
+<li>समाप्ति फ़ील्ड खाली होने पर <code>duration: &quot;&quot;</code> भेजने के लिए निश्चित कुंजी संपादन और पुन: उत्पन्न करें (#48634)</li>
+<li>कैश्ड कुंजियों पर नए अंतिम उपयोगकर्ताओं पर लागू नहीं होने वाले <code>max_end_user_budget_id</code> को ठीक किया गया (#48704)</li>
+<li><code>user</code> (#48815) भेजने वाली मास्टर-कुंजी कॉल के लिए निश्चित प्रति-मॉडल अंतिम उपयोगकर्ता बजट लागू नहीं किया जा रहा है</li>
+<li>चैट मीडिया को अनदेखा करते हुए टीपीएम आरक्षण को ठीक किया गया और रिस्पॉन्स टूल छवियों को बेस 64 टेक्स्ट के रूप में ओवरकाउंट किया गया (#48865)</li>
+<li>निश्चित क्रेडेंशियल <code>PATCH</code> ने संग्रहीत रहस्य को उसके छिपे हुए रीड-बैक मान (#48950) के साथ अधिलेखित कर दिया</li>
+<li>फिक्स्ड CLI SSO और क्लाउड कोड गेटवे टीम सूचियाँ, टीम लिखने के बाद क्रम बदलती रहती हैं (#49033)</li>
+<li>निश्चित <code>/health</code> जांच मॉडल एक कुंजी या टीम को वाइल्डकार्ड कुंजी मॉडल (#49155) सहित उपयोग करने की अनुमति नहीं है</li>
+<li>यूआई एसएसओ लॉगिन पर <code>team_id_jwt_field</code> टीम नहीं बनाने वाले <code>team_id_upsert</code> को ठीक किया गया (#49256)</li>
+<li>मॉडल खोज और कुंजी और उपयोगकर्ता जानकारी कॉल को अवरुद्ध करने वाली समाप्त कुंजी या सदस्य बजट को ठीक किया गया (#49463)</li>
+<li>अप्रत्याशित डेटाबेस त्रुटियों के लिए सामान्य 500 लौटाने के लिए <code>/key/info</code> को बदला गया (#46190)</li>
+<li><code>personal_key_model_access_from_teams</code> (#46293) के तहत मालिक टीमों से MCP और एजेंट एक्सेस प्राप्त करने के लिए व्यक्तिगत कुंजियाँ बदल दीं</li>
+<li>कुंजी <code>budget_duration</code> और <code>budget_id</code> अपडेट को बदलकर व्यवस्थापक अधिकारों की आवश्यकता है, जैसे <code>max_budget</code> (#47681)</li>
+<li>मौजूदा एसएसओ उपयोगकर्ताओं को लॉक किए बिना पिछले पांच उपयोगकर्ताओं के नए एसएसओ खातों को अस्वीकार करने के लिए मुफ्त इंस्टॉल को बदल दिया गया (#48097)
+&lt;/विवरण&gt;
+&lt;विवरण&gt;&lt;सारांश&gt;&lt;b&gt;व्यवस्थापक यूआई&lt;/b&gt; (57)&lt;/सारांश&gt;</li>
+<li>आंतरिक उपयोगकर्ताओं से उपयोग तक के उपयोग दृश्यों और लिंक के लिए साझा करने योग्य यूआरएल स्थिति जोड़ी गई (#43425)</li>
+<li>डैशबोर्ड से वाइल्डकार्ड मॉडल लिस्टिंग को सक्षम करने के लिए एक सामान्य सेटिंग विकल्प जोड़ा गया (#43624, #47979)</li>
+<li>उपयोग पृष्ठ पर सदस्यता-कवर प्रदाताओं और खाता शुल्क का अलग प्रदर्शन जोड़ा गया (#44772)</li>
+<li>आपकी टीम पृष्ठ पर अपना स्वयं का सदस्य व्यय और प्रति टीम बजट जोड़ा गया (#45674)</li>
+<li>तालिका पंक्ति के साथ साझा किए गए टाइप किए गए नाम की पुष्टि के साथ रेलिंग विवरण पृष्ठ पर डिलीट जोड़ा गया (#45893)</li>
+<li>मॉडल हब पर <code>model_info</code> से व्यवस्थापक-परिभाषित कस्टम टैग और मेटाडेटा जोड़ा गया (#46064)</li>
+<li>ऐड मॉडल और मॉडल एडिट फॉर्म में 1 घंटे का कैश राइट कॉस्ट फ़ील्ड जोड़ा गया (#46830)</li>
+<li>एडमिन यूआई में एआई के बजाय एसआई दिखाने के लिए <code>LITELLM_UI_USE_SI_TERMINOLOGY</code> जोड़ा गया (#47440)</li>
+<li>फ़ेच विफल होने पर लॉग तालिका, उपयोग योग और कैशिंग चार्ट पर पुनः प्रयास के साथ एक विफल स्थिति जोड़ी गई (#47671)</li>
+<li>उपयोगकर्ताओं और टीम के सदस्यों के लिए client उपयोग निरीक्षण जोड़ा गया (#47974)</li>
+<li>समाप्ति, गतिविधि, व्यय और सीमा के आधार पर वर्चुअल कुंजियों की छँटाई जोड़ी गई (#48074, #48105, #48106, #48107, #48109)</li>
+<li>आरिया उत्तरों में उपयोग चार्ट और पीडीएफ निर्यात जोड़ा गया (#48094)</li>
+<li>मॉडल हब, छवि निर्माण और उपयोग मेट्रिक्स के साथ एक चैट यूआई जोड़ा गया (#48108)</li>
+<li>चैट में PDF, टेक्स्ट, <code>.docx</code> और <code>.xlsx</code> दस्तावेज़ अपलोड जोड़े गए (#48137)</li>
+<li>डिफ़ॉल्ट उपयोग समय सीमा के लिए एक व्यवस्थापक सेटिंग जोड़ी गई (#48207)</li>
+<li>कुंजी, टीम, उपयोगकर्ता और संगठन व्यय टाइल्स में बजट अवधि टूलटिप्स जोड़े गए (#48487, #48488)</li>
+<li>मॉडल समूह उपनाम तालिका में सॉर्टिंग और लगातार प्रदर्शन क्रम जोड़ा गया (#48500)</li>
+<li>सर्वर फॉर्म बनाने और संपादित करने के लिए <code>authorization</code> MCP प्रमाणीकरण प्रकार जोड़ा गया (#48629)</li>
+<li>जोड़े गए चैट उत्तर जो ब्राउज़र बंद होने के बाद भी चलते रहते हैं, रद्द करने के लिए स्टॉप के साथ (#49461)</li>
+<li>लगातार स्रोत उद्धरणों के साथ चैट में एक वैकल्पिक गहन शोध मोड जोड़ा गया (#49508, #49531)</li>
+<li>कुंजी के <code>org_id</code> (#39535) से संगठन को पहले से न भरने वाले कुंजी संपादन फॉर्म को ठीक किया गया</li>
+<li>फिक्स्ड यूआई अनुरोध लॉग आंतरिक उपयोगकर्ता का ईमेल नहीं दिखा रहा है (#41150)</li>
+<li>पैच रिलीज़ के लिए नई सुविधाओं और सुधारों को कम करके अपग्रेड नोटिस को ठीक किया गया (#46942)</li>
+<li>निश्चित नकारात्मक कीमतें मॉडल संपादन प्रपत्र पर सहेजी जा रही हैं (#46978)</li>
+<li>फिक्स्ड मॉडल हब नवीनतम स्वास्थ्य जांच के बजाय पुरानी अस्वस्थ स्थिति दिखा रहा है (#47552)</li>
+<li>फिक्स्ड एडमिन यूआई स्निपेट अभी भी सेवानिवृत्त उदाहरण मास्टर कुंजी दिखा रहे हैं (#47612)</li>
+<li>प्रति-मॉडल दर सीमा तय की गई और बजट चुनने वालों में एक्सेस-ग्रुप मॉडल गायब हैं (#47630)</li>
+<li>फिक्स्ड टूल पॉलिसी पेज और <code>use_redis_transaction_buffer</code> सक्षम होने पर <code>/v1/tool/list</code> खाली रहना (#47653)</li>
+<li>मुफ्त उपयोगकर्ताओं के लिए पास-थ्रू एंडपॉइंट निर्माण और प्रमाणीकरण को अवरुद्ध करने वाले खाली हेडर को ठीक किया गया (#48081)</li>
+<li>चैट फॉलो-अप संदेशों पर निश्चित एमसीपी परिणाम डाले जा रहे हैं (#48124)</li>
+<li>बिना कुछ किए थोक आमंत्रण में डाउनलोड सीएसवी टेम्पलेट बटन को ठीक किया गया (#48199)</li>
+<li>कुंजी और लॉग विवरण में फिक्स्ड कॉपी आइकन HTTP पर चुपचाप विफल हो रहे हैं (#48425)</li>
+<li>सामान्य सेटिंग्स में स्ट्रिंग सेटिंग्स के लिए निश्चित खाली मान सेल (#48431)</li>
+<li>आरिया बटन को डैशबोर्ड हेडर में ले जाकर लॉग्स पेजिनेशन को ब्लॉक करने को ठीक किया गया (#48454)</li>
+<li>सहेजने और ताज़ा करने के बाद लौटने वाले हटाए गए मॉडल पैरामीटर को ठीक किया गया (#48456)</li>
+<li>त्रुटि के बजाय <code>No results found</code> दिखाने वाली अस्वीकृत या विफल खोज टूल कॉल को ठीक किया गया (#48464, #48478)</li>
+<li>निश्चित निर्णय खेल का मैदान चैट मॉडल छिपाते हैं जो निर्णय समापन बिंदु भी घोषित करते हैं (#48504, #48505)</li>
+<li>फिक्स्ड कनेक्ट, डार्क मोड में लाइट लोगो दिखा रहा है और चैट कॉन्फिगर ब्रांडिंग को छोड़ रहा है (#48532)</li>
+<li><code>#</code>, <code>?</code> या <code>%</code> (#48630) वाले अनुरोध आईडी के लिए व्यय लॉग विवरण ड्रॉअर ब्रेकिंग को ठीक किया गया</li>
+<li>विषयों का चयन करते समय रेलिंग विज़ार्ड नेविगेशन बटन को छिपाए जाने की समस्या को ठीक किया गया (#48688)</li>
+<li><code>/v1/responses</code> (#48850) के लिए तर्क न दिखाने वाले खेल के मैदान को ठीक किया गया</li>
+<li>उन्नत सेटअप द्वारा प्रदान किए जाने वाले रिस्पॉन्स मॉडल को छिपाने वाले सरल ऑटो राउटर सेटअप को ठीक किया गया (#48851)</li>
+<li>टूटी हुई छवि के रूप में दिखने वाले आरिया एजेंट अवतार को ठीक किया गया (#48890)</li>
+<li>निश्चित बजट-केवल टीम एक अप्रतिबंधित टीम की सीधी मॉडल पहुंच को चुपचाप रद्द कर देती है (#49258)</li>
+<li>मॉडल प्रदाता फॉर्म जोड़ें (#49314, #49325) से गायब Z.AI क्रेडेंशियल फ़ील्ड को ठीक किया गया</li>
+<li>जब <code>*</code> कैच-ऑल मॉडल को आंशिक वाइल्डकार्ड (#49331) पर सूचीबद्ध करता है, तो फिक्स्ड ऑटो राउटर टेम्प्लेट हल नहीं होते हैं</li>
+<li>चैट पृष्ठ को डिफ़ॉल्ट रूप से चालू कर दिया गया है, और <code>enable_chat_ui: false</code> अभी भी इसे छुपाता है (#46918)</li>
+<li>प्लेग्राउंड चैट को सेटिंग्स पॉपओवर और रिप्लाई इंस्पेक्टर पैनल (#46934) के साथ एकल कंपोजर में बदल दिया गया</li>
+<li>अनसेट बजट रीसेट अवधि लेबल को <code>n/a</code> से <code>Never resets</code> (#47065) में बदल दिया गया</li>
+<li>संक्षिप्त वैकल्पिक सेटिंग्स अनुभाग के बिना खर्च सीमा और दर सीमा दिखाने के लिए बजट संवाद बदले गए (#47662)</li>
+<li>नवीनतम GitHub रिलीज़ (#47998) के बजाय changelog का अनुसरण करने के लिए अपग्रेड नोटिस को बदल दिया गया</li>
+<li>गेटवे और उपयोग सहायता को एकल एरिया एजेंट में बदल दिया गया (#48082)</li>
+<li>बैनर के बजाय मॉडल पिकर में दिखाने के लिए एरिया खाली मॉडल स्थिति को बदल दिया (#48223)</li>
+<li>दो मॉडलों के साथ शुरू करने और उन्नत (#48451) के तहत क्लासिफायर विकल्पों को स्थानांतरित करने के लिए ऑटो राउटर सेटअप को बदला गया</li>
+<li>एडमिन यूआई में कीबोर्ड संकेत चिप्स को एक साझा शैली में बदल दिया गया (#48885)</li>
+<li>चैट सबमिशन पर भेजे गए अलग से होस्ट किए गए टेलीमेट्री अनुरोध को हटा दिया गया (#48225)</li>
+<li><code>/ui/old-usage</code> पर अप्रचलित पुराने उपयोग पृष्ठ को हटा दिया गया, क्योंकि <code>/ui/usage</code> वह सब कुछ दिखाता है जो उसने किया था (#49284)
+&lt;/विवरण&gt;
+&lt;विवरण&gt;&lt;सारांश&gt;&lt;b&gt;तैनाती&lt;/b&gt; (18)&lt;/सारांश&gt;</li>
+<li>जब कॉन्फ़िगरेशन <code>environment_variables</code> प्रक्रिया वातावरण में पहले से सेट की गई कुंजी को प्रतिस्थापित करता है तो एक बूट चेतावनी जोड़ी गई (#47165)</li>
+<li>स्टार्टअप प्रिंट बंद करने और पुनः लोड करने पर बार-बार होने वाली खोज उपकरण सूचियों को रोकने के लिए <code>suppress_startup_output</code> जोड़ा गया (#47708)</li>
+<li>सेल्फ-होस्टिंग सेटअप के लिए <code>litellm-setup</code> एजेंट कौशल जोड़ा गया (#47731)</li>
+<li>आउटबाउंड नवीनतम रिलीज़ चेक को बंद करने के लिए <code>LITELLM_DISABLE_LATEST_RELEASE_CHECK</code> जोड़ा गया (#48065)</li>
+<li>प्रत्येक फ़ेच लाइटएलएलएम को एक स्विच के साथ स्वयं बंद करने के लिए <code>LITELLM_OFFLINE_MODE</code> जोड़ा गया (#48096)</li>
+<li>पुरानी व्यय-लॉग पंक्तियों के लिए एक प्री-अपग्रेड चेक जोड़ा गया जो <code>(api_key, startTime)</code> इंडेक्स बिल्ड को विफल कर देगा (#48493)</li>
+<li>कस्टम सेवाओं के पथों को रूट करने के लिए हेल्म <code>ingress.extraPaths</code> में <code>serviceName</code> और <code>servicePort</code> जोड़ा गया (#48674)</li>
+<li>Redis पुनः कनेक्ट होने के बाद कॉन्फ़िगरेशन परिवर्तन पर स्थिर कर्मचारी रुके हुए हैं (#43313)</li>
+<li>धीमे होस्ट पर <code>litellm --num_workers 2</code> क्रैश-लूपिंग को ठीक किया गया (#45039)</li>
+<li><code>--num_workers</code> को नजरअंदाज करते हुए <code>--reload</code> को ठीक किया गया, अब यूविकॉर्न 0.50.0 या नए (#45909) पर सम्मानित किया गया</li>
+<li>डेटाबेस से निश्चित पर्यावरण चर हटा दिए गए हैं जो पुनरारंभ होने तक चालू श्रमिकों पर सक्रिय रहते हैं (#46709)</li>
+<li><code>anyio&gt;=4.14.0</code> (#47378) की आवश्यकता के अनुसार दुर्लभ लॉक हैंग को ठीक किया गया</li>
+<li>फिक्स्ड प्रॉक्सी स्टार्टअप को संपीड़ित <code>api_key</code> मानों द्वारा अवरुद्ध किया जा रहा है जो पोस्टग्रेज इंडेक्स में फिट होते हैं (#48911)</li>
+<li>प्रॉक्सी शटडाउन पर फिक्स्ड टैग खर्च और पंक्तिबद्ध सफलता कॉलबैक खो जा रहे हैं (#48988)</li>
+<li>टेराफ़ॉर्म मॉड्यूल को उसके घटक छवियों को मॉड्यूल रिलीज़ टैग में डिफ़ॉल्ट करने के लिए बदल दिया गया (#46960)</li>
+<li>प्रत्येक इंस्टॉल में प्लेसहोल्डर मॉडल इंस्टॉल करना बंद करने के लिए <code>litellm-helm</code> बदला गया (#47056)</li>
+<li>प्री-माइग्रेशन चेक को लंबित माइग्रेशन के रोल-बैक ड्राई रन में बदल दिया गया (#48961)</li>
+<li>दोनों हेल्म चार्ट से बंडल किए गए लेंस सबचार्ट को हटा दिया गया, जो अब एक अलग से तैनात लेंस से जुड़ता है (#49169)
+&lt;/विवरण&gt;
+&lt;विवरण&gt;&lt;सारांश&gt;&lt;b&gt;SDK&lt;/b&gt; (8)&lt;/सारांश&gt;</li>
+<li>Python 3.15 (#48359) के लिए समर्थन जोड़ा गया</li>
+<li><code>completion()</code> और <code>responses()</code> पर फिक्स्ड टूल कॉल, बेस SDK इंस्टॉल पर <code>No module named 'mcp'</code> के साथ विफल (#45961) &lt;sup&gt;<a href="https://github.com/BerriAI/litellm/releases/tag/v1.108.4">1.108.4</a>&lt;/sup&gt; में भी</li>
+<li>खाली मॉक लौटाने के बजाय वास्तविक प्रदाता अनुरोध भेजने वाले <code>mock_response=&quot;&quot;</code> को ठीक किया गया (#48266)</li>
+<li>वैकल्पिक एमसीपी निर्भरता की आवश्यकता वाले अप्रचलित एमसीपी सहायक आयात को ठीक किया गया (#48615)</li>
+<li>बेदखल aiohttp SDK clients (#48650) से <code>Unclosed client session</code> चेतावनियाँ ठीक की गईं</li>
+<li>aiohttp ट्रांसपोर्ट के स्वयं के सत्र (#48920) का उपयोग करके स्ट्रीम पर <code>httpx.ReadError: Connection closed</code> को ठीक किया गया</li>
+<li><code>_native</code> एक्सटेंशन गायब होने पर <code>ImportError</code> को बढ़ाने के लिए <code>import litellm</code> को बदला गया (#48852)</li>
+<li><code>after None seconds</code> (#48250) के बजाय समाप्त चरण और सीमा का नाम देने के लिए प्रदाता टाइमआउट त्रुटियों में सुधार किया गया
+&lt;/विवरण&gt;
+&lt;विवरण&gt;&lt;सारांश&gt;&lt;b&gt;प्रदर्शन&lt;/b&gt; (12)&lt;/सारांश&gt;</li>
+<li>Redis के बिना प्रॉक्सी पर निश्चित मेमोरी वृद्धि, जिसने प्रति अनुरोध बजट व्यय वृद्धि को कतारबद्ध किया (#46831)</li>
+<li>एक कर्मचारी को लगभग 6 सेकंड के लिए अवरुद्ध करने वाले पहले <code>/openapi.json</code> अनुरोध को ठीक किया गया (#47352)</li>
+<li>फिक्स्ड <code>LiteLLM_ToolTable</code> श्रमिकों के साथ स्केलिंग लिखता है, और <code>call_count</code> अब वास्तविक टूल कॉल की गणना करता है (#48089)</li>
+<li>पूर्ण SDK (#46803) आयात न करके <code>lite</code> कमांड स्टार्टअप समय में सुधार किया गया</li>
+<li>बेहतर स्ट्रीमिंग ताकि लंबे समय तक बफ़र की गई धाराएँ अब उसी कार्यकर्ता पर अन्य अनुरोधों को न रोकें (#46925)</li>
+<li>बहुत बड़े OpenAI चैट पूर्णता अनुरोधों पर बेहतर प्रॉक्सी प्रतिक्रिया (#46967)</li>
+<li>प्रति-चंक ओवरहेड में कटौती करके OpenAI-संगत प्रदाताओं पर बेहतर स्ट्रीमिंग गति (#47030)</li>
+<li>स्टार्टअप हीप को फ़्रीज़ करके प्रॉक्सी विलंबता में सुधार किया गया ताकि जेन-2 GC 0.6 से 0.8 s (#47137) के लिए अब कोई पॉज़ अनुरोध पास न करे।</li>
+<li>प्रत्येक अनुरोध के बजाय एक बार परिनियोजन उपयोग सीमा को हल करके बेहतर रूटिंग (#47393)</li>
+<li>राउटर की कैश्ड मॉडल जानकारी (#47400) से परिनियोजन मूल्य निर्धारण को पढ़कर बेहतर बचत रोलअप गति</li>
+<li>प्रत्येक खंड पर पकड़े गए अपवादों को हटाकर स्ट्रीम किए गए OpenAI और Azure प्रतिक्रियाओं पर बेहतर प्रॉक्सी CPU उपयोग (#49166)</li>
+<li>सादे पाठ पर बेस64 छवि स्कैन को छोड़कर अनुरोध लॉगिंग गति में सुधार (#49228)
+&lt;/विवरण&gt;
+&lt;विवरण&gt;&lt;सारांश&gt;&lt;b&gt;अन्य&lt;/b&gt; (33)&lt;/सारांश&gt;</li>
+<li>प्रॉक्सी के माध्यम से रूट करते समय claude.ai लॉगिन रखने के लिए <code>lite claude --subscription</code> जोड़ा गया (#47385)</li>
+<li>ChatGPT लॉगिन रखने के लिए <code>lite codex --subscription</code> जोड़ा गया (#48741)</li>
+<li><code>lite</code> के माध्यम से लॉन्च होने पर प्रत्येक मॉडल समूह के तर्क प्रयासों को pi, OpenCode और Codex में जोड़ा गया (#48949)</li>
+<li>बेडरॉक मेंटल, ओपनराउटर और बेडरॉक मॉडल (#38885) के लिए प्रदाता उपसर्ग को खोने वाले एजेंटिक वेब सर्च फॉलो-अप को ठीक किया गया</li>
+<li><code>null</code> (#39540) के बजाय <code>type</code> और <code>param</code> के लिए स्ट्रिंग <code>&quot;None&quot;</code> लौटाने वाली प्रॉक्सी त्रुटियों को ठीक किया गया</li>
+<li>खोज प्रदाता को अनुदेशात्मक उपसर्ग भेजने वाले क्लाउड कोड वेब खोजों को ठीक किया गया (#43458)</li>
+<li><code>cloudflare/@cf/*</code> जैसे आंशिक वाइल्डकार्ड को ठीक किया गया, जिसमें <code>/v1/models</code> और <code>/model/info</code> पर कोई मॉडल सूचीबद्ध नहीं है (#46390)</li>
+<li>अनुरोध में भेजे गए <code>model_info</code> फ़ील्ड को हटाने वाले <code>POST /model/update</code> को ठीक किया गया (#46902)</li>
+<li><code>Content-Encoding: zstd</code> या <code>gzip</code> (#47418) के साथ भेजे गए अनुरोध निकायों पर 400 <code>Invalid JSON</code> तय किया गया</li>
+<li><code>/</code> पर समाप्त होने वाले <code>api_base</code> को ठीक किया गया, प्रदाता पथ में <code>//</code> जोड़ा गया और 404 त्रुटियाँ उत्पन्न हुईं (#47535)</li>
+<li>बिना सत्र आईडी भेजने वाले <code>lite pi</code> को ठीक किया गया, इसलिए अब सत्र समूह और <code>session_affinity</code> उन्हें पिन कर सकते हैं (#47700)</li>
+<li>फिक्स्ड <code>lite login</code> टोकन को एक दिन के बाद समाप्त माना जा रहा है जब प्रॉक्सी अभी भी उन्हें स्वीकार करता है (#47712)</li>
+<li>एसएसएल सत्यापन, कस्टम सीए बंडल, client प्रमाणपत्र और प्रॉक्सी को अनदेखा करते हुए वेबसॉकेट कनेक्शन को ठीक किया गया (#47968)</li>
+<li>जब <code>/claude_code_gateway</code> client बेस यूआरएल (#48221) है तो मॉडल डिस्कवरी पर 404 फिक्स किया गया</li>
+<li>मूल निर्णय कॉल पर शून्य टोकन और $0 लागत (#48261) के रूप में रिपोर्ट किए जा रहे लापता उपयोग को ठीक किया गया</li>
+<li>गैर-ऑब्जेक्ट JSON अनुरोध निकाय क्रैश पार्सिंग और ऑथ त्रुटियों को ठीक करते हैं, वे अब 400 (#48438) लौटाते हैं</li>
+<li>स्पष्ट <code>0.0</code> (#48524) को संरक्षित करते हुए लुप्त संभावनाओं को अनुपस्थित रखने के लिए निश्चित निर्णय प्रतिक्रियाएँ</li>
+<li>JSON बूलियन्स (#48595) के बजाय बूलियन सेटिंग्स को टेक्स्ट के रूप में संग्रहीत करने वाले <code>/config/field/update</code> को ठीक किया गया</li>
+<li>सिंथेटिक स्ट्रीम पूर्ण होने पर निश्चित समवर्ती स्लॉट जारी नहीं किए जा रहे हैं (#48628)</li>
+<li>बॉडी अपलोड के दौरान भ्रामक त्रुटियां लौटाने वाले client डिस्कनेक्ट को ठीक किया गया, अब वे 499 (#48640) के साथ निरस्त हो गए हैं</li>
+<li>निश्चित निर्णय प्रदाता खाली या गैर-JSON 200 निकायों को लौटाते हैं और एक अनियंत्रित सत्यापन त्रुटि उत्पन्न करते हैं (#48662)</li>
+<li>कोडेक्स-ज्ञात मॉडलों के <code>lite codex</code> उपनामों को ठीक किया गया, जिसमें उस मॉडल की कैटलॉग प्रविष्टि गायब है (#48894)</li>
+<li>नई मॉडल पंक्तियाँ लिखे जाने के तुरंत बाद प्रत्येक कर्मचारी पर लागू नहीं होतीं (#49034)</li>
+<li>वाइल्डकार्ड के बाहर मॉडल की जांच करने वाले आंशिक वाइल्डकार्ड स्वास्थ्य जांच को ठीक किया गया (#49060)</li>
+<li>प्रदाता संगठन पर वाइल्डकार्ड उपनामों के लिए निश्चित मॉडल सूची, ऐसे मॉडल दिखाती है जिन्हें रूट नहीं किया जा सकता (#49152)</li>
+<li>किरायेदार-स्कोप सत्र एफ़िनिटी को अग्रेषित करके विभिन्न पॉड्स तक पहुंचने वाले हेडरूम संपीड़न और पुनर्प्राप्ति को ठीक किया गया (#49255)</li>
+<li>जब किसी मॉडल ने एक्सेस विंडो सहेजी हो तो असंबद्ध मॉडल संपादनों पर HTTP 500 को ठीक किया गया (#49316)</li>
+<li>हमेशा <code>internal_server_error</code> के बजाय सही <code>type</code> की रिपोर्ट करने के लिए साझा-हैंडलर त्रुटियों को बदला गया (#39555)</li>
+<li>पेजिनेट करने के लिए ग्राहक सूची मार्गों को बदल दिया गया, 1 से 100 तक पेज आकार वाले 50 ग्राहकों के लिए डिफ़ॉल्ट (#48700)</li>
+<li><code>type: auth_error</code> की रिपोर्टिंग बंद करने और फिटिंग स्थिति कोड का उपयोग करने के लिए प्रबंधन और स्वास्थ्य मार्ग त्रुटियों को बदला गया (#48739)</li>
+<li>क्लाउड कोड और कोडेक्स अनुरोधों पर लागू करने के लिए <code>litellm_settings.drop_params</code> बदला गया (#49058)</li>
+<li>तैनाती के अपने <code>supports_audio_input</code> और <code>supports_video_input</code> झंडे का सम्मान करने के लिए <code>/v1/decisions</code> को बदला गया (#49207)</li>
+<li>निर्णयों में सिस्टम वन प्रश्न संख्या सीमा हटा दी गई (#47985)
+&lt;/विवरण&gt;</li>
+</ul>
+<hr />
+<h2><a href="https://github.com/BerriAI/litellm/compare/v1.108.0...v1.109.0">पूर्ण changelog</a></h2>
+<blockquote>
+<p><strong>स्रोत</strong> <a href="https://github.com/BerriAI/litellm">BerriAI/litellm</a> · <code>v1.109.0</code> · 2026-11-11 · <a href="https://github.com/BerriAI/litellm/releases/tag/v1.109.0">अपस्ट्रीम रिलीज</a>
+<em>अनुक्रमण के लिए शब्दशः प्रतिबिंबित। सभी अधिकार अपस्ट्रीम प्रोजेक्ट के हैं।</em></p>
+</blockquote></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release note अपस्ट्रीम प्रोजेक्ट से आते हैं और नीचे पूरी तरह रखे जाते हैं। इस पृष्ठ पर अपग्रेड निर्णय, आरेख और विश्लेषण STAGS द्वारा लिखे गए हैं। कॉपीराइट अपस्ट्रीम लेखकों के पास रहता है। </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/litellm/1.106.9"> <span class="k">← अगला</span> <span class="t">v1.106.9</span> </a> <a href="/releases/litellm/1.106.8"> <span class="k">पहले का →</span> <span class="t">v1.106.8</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/BerriAI/litellm/releases/tag/v1.109.0" target="_blank" rel="noopener"> <span>GitHub पर मूल</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/BerriAI/litellm" target="_blank" rel="noopener"> <span>BerriAI/litellm</span> <span class="d">↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">इस पेज पर</summary> <nav> <a href="#" class>इस रिलीज़ को सत्यापित करें</a><a href="#" class>1.109.0 में नया क्या है</a><a href="#" class="lv3">कार्रवाई आवश्यक</a><a href="#" class="lv3">हाइलाइट्स</a><a href="#" class="lv3">सभी परिवर्तन</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">संस्करण इतिहास</summary> <ul class="rail-list"> <li> <a href="/releases/litellm/1.110.4"> <span class="v">v1.110.4</span> <span class="d">26-11-25</span> </a> </li><li> <a href="/releases/litellm/1.109.5"> <span class="v">v1.109.5</span> <span class="d">26-11-25</span> </a> </li><li> <a href="/releases/litellm/1.110.3"> <span class="v">v1.110.3</span> <span class="d">26-11-24</span> </a> </li><li> <a href="/releases/litellm/1.109.4"> <span class="v">v1.109.4</span> <span class="d">26-11-24</span> </a> </li><li> <a href="/releases/litellm/1.108.17"> <span class="v">v1.108.17</span> <span class="d">26-11-24</span> </a> </li><li> <a href="/releases/litellm/1.108.16"> <span class="v">v1.108.16</span> <span class="d">26-11-23</span> </a> </li><li> <a href="/releases/litellm/1.108.15"> <span class="v">v1.108.15</span> <span class="d">26-11-21</span> </a> </li><li> <a href="/releases/litellm/1.110.2"> <span class="v">v1.110.2</span> <span class="d">26-11-20</span> </a> </li> </ul> <a href="/hi/releases/litellm" class="mono rail-all"> सभी 74 देखें →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/hi/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>ओपन-सोर्स रिलीज़ इंटेलिजेंस, दैनिक प्रकाशित।</p> </div> <div class="footer-col"> <h3>रास्ता</h3> <ul> <li><a href="/hi/releases">विज्ञप्ति</a></li> <li><a href="/hi/projects">परियोजनाओं</a></li> <li><a href="/hi/releases.xml">आरएसएस फीड</a></li> </ul> </div> <div class="footer-col"> <h3>पुरालेख</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">चीनी पुरालेख</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">तकनीकी नोट्स</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>मेटा</h3> <ul> <li><a href="/privacy">गोपनीयता नीति</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release notes उनकी अपस्ट्रीम परियोजनाओं से संबंधित हैं।</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="खोज विज्ञप्ति"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="रिलीज़, प्रोजेक्ट, संस्करण खोजें..." autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

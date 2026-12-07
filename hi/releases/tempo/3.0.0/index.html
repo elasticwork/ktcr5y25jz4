@@ -1,0 +1,247 @@
+<!DOCTYPE html><html lang="hi" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>tempo v3.0.0 — STAGS NextStack</title><meta name="description" content="Tempo 3.0 is a major release that completes the transition to the new ingest/write architecture, removes deprecated 2.x components, graduates TraceQL metrics to general availability, and adds migration tooling for Tempo…"><meta name="keywords" content="ओपन सोर्स release notes, रिलीज ट्रैकर, changelog एग्रीगेटर, ब्रेकिंग चेंजेस, डेप्रिकेशन ट्रैकर, काफ्का रिलीज, Spring Boot रिलीज, Kubernetes रिलीज"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/hi/releases/tempo/3.0.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/hi/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="tempo v3.0.0 — STAGS NextStack"><meta property="og:description" content="Tempo 3.0 is a major release that completes the transition to the new ingest/write architecture, removes deprecated 2.x components, graduates TraceQL metrics to general availability, and adds migration tooling for Tempo…"><meta property="og:url" content="https://www.stags.cn/hi/releases/tempo/3.0.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="hi"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"hi","description":"STAGS बुनियादी ढांचे और AI परियोजनाओं से release note को अनुक्रमित करता है - परिवर्तन, बहिष्करण और माइग्रेशन को तोड़कर - एक अंग्रेजी-प्रथम फ़ीड में।","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/hi/releases/tempo/3.0.0/#article","headline":"tempo v3.0.0 release notes","datePublished":"2026-05-28","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/grafana/tempo"},"opinion":"要新摄取或指标的可升并按迁移指南；实验特性评估后用，其余可等"}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">सामग्री पर जाएं</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/hi/" class="brand" aria-label="STAGS NextStack — ओपन-सोर्स रिलीज़ इंटेलिजेंस"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/hi/releases">विज्ञप्ति</a><a href="/hi/projects">परियोजनाओं</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/hi/releases" class="navmenu-item">विज्ञप्ति</a><a href="/hi/projects" class="navmenu-item">परियोजनाओं</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="खोज विज्ञप्ति"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Search</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="भाषा"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">HI</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="भाषा"> <p class="langmenu-head">भाषा</p> <a class="langmenu-item" href="/releases/tempo/3.0.0/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/tempo/tempo_v3.0.0" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/tempo/3.0.0/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/tempo/3.0.0/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/tempo/3.0.0/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/tempo/3.0.0/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/tempo/3.0.0/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/tempo/3.0.0/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/tempo/3.0.0/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/tempo/3.0.0/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/tempo/3.0.0/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/tempo/3.0.0/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/tempo/3.0.0/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/tempo/3.0.0/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/tempo/3.0.0/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/tempo/3.0.0/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/tempo/3.0.0/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/tempo/3.0.0/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/tempo/3.0.0/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/tempo/3.0.0/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/tempo/3.0.0/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/tempo/3.0.0/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/tempo/3.0.0/" hreflang="hi" lang="hi" aria-current="true" data-on="true"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/tempo/3.0.0/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/tempo/3.0.0/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/tempo/3.0.0/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/tempo/3.0.0/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/tempo/3.0.0/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/tempo/3.0.0/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/tempo/3.0.0/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/tempo/3.0.0/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/tempo/3.0.0/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/tempo/3.0.0/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/tempo/3.0.0/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/tempo/3.0.0/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/hi/">घर</a> <span class="sep">/</span> <a href="/hi/releases">विज्ञप्ति</a> <span class="sep">/</span> <a href="/hi/releases/tempo">tempo</a> </nav> <h1 class="detail-title"> <span class="p">tempo</span> v3.0.0 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">संपादकीय</span>  <span class="sep" aria-hidden="true"></span> <span>3024 शब्द · 14 मिनट पढ़ा</span>  <span class="by-mode mode-analysis">STAGS विश्लेषण</span> </div> <div class="detail-meta"> <span class="chip chip--major">प्रमुख</span> <span><span class="k">प्रकाशित</span>May 28, 2026</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/grafana/tempo" target="_blank" rel="noopener"> <span class="k">स्रोत</span>grafana/tempo </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/tempo/3.0.0/"> अंग्रेजी मूल </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/hi/releases/tempo/3.0.0/">लिंक की प्रतिलिपि करें</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">यह पृष्ठ मशीनी अनुवादित है। अंग्रेज़ी मूल पाठ ही प्रामाणिक है।</p>  <section aria-labelledby="verdict-h" data-strength="strong" class="verdict surface-raised"> <p class="verdict-eyebrow">स्टैग्स विश्लेषण</p> <div class="verdict-hd"> <h2 id="verdict-h">अपग्रेड का फैसला</h2> <span class="verdict-level level-upgrade">अनुशंसित उन्नयन</span> </div> <p class="verdict-text">要新摄取或指标的可升并按迁移指南；实验特性评估后用，其余可等</p> <div class="verdict-row"> <span class="verdict-k">किसे परवाह करनी चाहिए</span> <span class="verdict-tags"> <span class="tag">摄取架构</span><span class="tag">TraceQL指标</span><span class="tag">编辑</span><span class="tag">读取路径</span> </span> </div> <div class="verdict-row verdict-risk"> <span class="verdict-k">जोखिम नोट</span> <span>按迁移指南规划，警报与更快读取仍实验</span> </div>  </section>    <section data-strength="strong" class="prose analysis-body"><p>#टेम्पो v3.0.0
+टेंपो 3.0 एक प्रमुख रिलीज है जो नए इंजेस्ट/राइट आर्किटेक्चर में संक्रमण को पूरा करता है, अप्रचलित 2.x घटकों को हटाता है, ट्रेसक्यूएल मेट्रिक्स को सामान्य उपलब्धता में स्नातक करता है, और टेंपो 2.x उपयोगकर्ताओं के लिए माइग्रेशन टूलिंग जोड़ता है।
+इस रिलीज़ में ब्रेकिंग कॉन्फ़िगरेशन और परिनियोजन परिवर्तन शामिल हैं। अपग्रेड करने से पहले माइग्रेशन गाइड की समीक्षा करें, खासकर यदि आप लीगेसी इंजेस्टर, लीगेसी ओवरराइड्स, वी2 ब्लॉक, ओपनसेंसस, लोकलब्लॉक या कस्टम लाइव-स्टोर/क्वेरी-फ्रंटएंड सेटिंग्स का उपयोग करते हैं।</p>
+<h2>हाइलाइट्स</h2>
+<ul>
+<li>नया इंजेस्ट/राइट आर्किटेक्चर पुराने इंजेस्टर की जगह लेता है।</li>
+<li>ट्रेसक्यूएल मेट्रिक्स आम तौर पर उपलब्ध है; ट्रेसक्यूएल मेट्रिक्स पर अलर्ट करना और तेजी से पढ़ा जाने वाला पथ प्रयोगात्मक बना हुआ है।</li>
+<li>vParquet5 सुधार और तेज़ मेट्रिक्स क्वेरी पथ।</li>
+<li>कार्डिनैलिटी प्रबंधन के लिए विस्तारित मेट्रिक्स-जनरेटर नियंत्रण।</li>
+<li>ट्रेस रिडक्शन समर्थन।</li>
+<li>ओटेलपाइरोस्कोप के माध्यम से स्पैन प्रोफाइलिंग समर्थन।</li>
+<li>लाइव-स्टोर और ब्लॉक-बिल्डर की शुद्धता और अवलोकन संबंधी सुधार।
+उपयोगी लिंक:</li>
+<li>Release notes: https://grafana.com/docs/tempo/latest/release-notes/v3-0/</li>
+<li>माइग्रेशन गाइड: https://grafana.com/docs/tempo/latest/set-up-for-tracing/setup-tempo/migrate-to-3/</li>
+<li>अपग्रेड गाइड: https://grafana.com/docs/tempo/latest/set-up-for-tracing/setup-tempo/upgrade/</li>
+<li>Changelog: https://github.com/grafana/tempo/blob/v3.0.0/CHANGELOG.md#v300</li>
+</ul>
+<h2>विशेषताएँ</h2>
+<ul>
+<li>#7012 में @stoewer द्वारा कॉन्फ़िगरेशन और क्वेरी संकेतों के माध्यम से अलग-अलग एएसटी परिवर्तनों को छोड़ने योग्य बनाएं</li>
+<li>ओटेलपाइरोस्कोप के माध्यम से स्पैन प्रोफाइलिंग समर्थन जोड़ें। #7063 में @simonswine द्वारा OTel स्पैन में pprof लेबल संलग्न करने के लिए <code>span_profiling: true</code> या <code>-span-profiling</code> CLI ध्वज के साथ सक्षम करें</li>
+<li>#6982 में @mapno द्वारा टेंपो 2.x कॉन्फ़िगरेशन को 3.0 में माइग्रेट करने के लिए <code>tempo-cli migrate config</code> कमांड जोड़ें</li>
+<li>jsonnet: #6970 में @mapno द्वारा माइक्रोसर्विसेज परिनियोजन के लिए KEDA-आधारित क्षैतिज पॉड ऑटोस्केलिंग समर्थन जोड़ें</li>
+<li>स्वचालित GOMEMLIMIT कॉन्फ़िगरेशन के लिए ऑटोमेमलिमिट समर्थन जोड़ें। #6313 में @oleg-kozlyuk-grafana द्वारा <code>memory.automemlimit_enabled: true</code> के साथ सक्षम करें</li>
+<li>#6474 में @ruslan-mikhilov द्वारा ट्रेसक्यूएल मेट्रिक्स प्रश्नों में तुलना ऑपरेटरों का समर्थन करें</li>
+<li>मेट्रिक्स-जनरेटर: #6453 में @javiermolinar द्वारा <code>filter_policies</code> के माध्यम से सेवा ग्राफ़ में स्पैन फ़िल्टरिंग जोड़ें</li>
+<li>#6392 में @javiermolinar द्वारा स्पैनमेट्रिक्स फ़िल्टर के लिए नई <code>include_any</code> फ़िल्टर नीति जोड़ें</li>
+<li>ओवरराइड में <code>span_multiplier_key</code> जोड़ें। यह किरायेदारों को #6260 में @carles-grafana द्वारा हेड-आधारित नमूने की भरपाई के लिए स्पैन मल्टीप्लायर मानों के लिए उपयोग की जाने वाली विशेषता कुंजी निर्दिष्ट करने की अनुमति देता है।</li>
+<li>मेट्रिक्स-जनरेटर: #6414 में @electron0zero द्वारा कार्डिनैलिटी को नियंत्रित करने के लिए प्रति-लेबल लिमिटर जोड़ें
+<ul>
+<li>प्रति-लेबल कार्डिनैलिटी मांग का अनुमान लगाने के लिए प्रति किरायेदार ओवरराइड और नए मेट्रिक्स <code>max_cardinality_per_label</code> जोड़ता है।</li>
+</ul>
+</li>
+<li>#6758 में @stoewer द्वारा प्रति-किरायेदार ओवरराइड के लिए एक विस्तार तंत्र जोड़ें</li>
+<li>#6811 में @stoewer द्वारा <code>ErrTraceHidden</code> के माध्यम से पूर्ण निशान छिपाने में सहायता के लिए <code>TraceRedactor</code> इंटरफ़ेस का विस्तार करें</li>
+<li>सिंगल-बाइनरी मोड: #6729 में @javiermolinar द्वारा काफ्का के बिना डिस्ट्रीब्यूटर लोकल इंजेस्ट को सीधे लाइव-स्टोर और मेट्रिक्स-जनरेटर पर पुश करें</li>
+<li>#6098 में @Logiraptor द्वारा समान स्पैन नामों को क्लस्टर करके मेट्रिक्स कार्डिनैलिटी को कम करने के लिए मेट्रिक्स जनरेटर में प्रयोगात्मक ड्रेन लिमिटर / स्पैन नाम सैनिटाइजेशन जोड़ें</li>
+</ul>
+<h2>संवर्द्धन</h2>
+<ul>
+<li>क्वेरी-फ़्रंटएंड: बेहतर डिफ़ॉल्ट client संगतता के लिए स्ट्रीम किए गए खोज और मेट्रिक्स प्रतिक्रियाओं को छोटे gRPC पैकेट में विभाजित करें, और #6607 / #7239 में @mdisibio द्वारा मेट्रिक्स श्रृंखला सीमा तक पहुंचने के बाद अंतिम स्ट्रीमिंग अपडेट को ठीक करें</li>
+<li>लाइव-स्टोर: लॉक-फ्री ब्लॉक <code>atomic.Pointer[blockSnapshot]</code> के माध्यम से पढ़ता है; #7132 में @zhxiaogg द्वारा ब्लॉक विलोपन दो-चरणीय और क्रैश-सुरक्षित है</li>
+<li>#6827 में @ie-pham द्वारा टैग नाम और टैग मान स्वत: पूर्ण (खोज टैग v2) के लिए समर्थन या शर्तें</li>
+<li>#6561 में @rwhitty द्वारा S3 कॉन्फ़िगरेशन के माध्यम से MiniIO पुनः प्रयास सेटिंग्स को उजागर करें</li>
+<li>डिफ़ॉल्ट लाइवस्टोर वाल आकार को कम करें और क्वेरी डिफ़ॉल्ट को संरेखित करें: <code>max_block_duration</code> 1m से 30s, <code>max_block_bytes</code> 100MiB से 50MiB, <code>complete_block_timeout</code> 1h से 20m, मेट्रिक्स <code>query_backend_after</code> 30m से 15m @zhxiaogg द्वारा #6974 में</li>
+<li><code>tempo_request_duration_seconds</code> सहित सभी प्रोमोटो-पंजीकृत हिस्टोग्राम के लिए मूल हिस्टोग्राम उत्सर्जन सक्षम करें। क्लासिक और देशी दोनों प्रारूप एक साथ उत्सर्जित होते हैं; #6910 में मौजूदा स्क्रेपर्स @zalegrala से अप्रभावित हैं</li>
+<li>टेम्पो-cli: #6768 में @Nouuu द्वारा कस्टम हेडर के लिए api कमांड को क्वेरी करने के लिए <code>--header</code> ध्वज जोड़ें</li>
+<li>टेम्पो-cli: #6832 में @zalegrala द्वारा बैकएंड शेड्यूलर में ट्रेस रिडक्शन जॉब सबमिट करने के लिए <code>redact</code> कमांड जोड़ें</li>
+<li>ब्लॉक बिल्डर: ब्लॉक निर्माण के दौरान ट्रेस के भीतर डिडुप्लिकेट स्पैन और #6539 में @zhxiaogg द्वारा <code>tempo_block_builder_spans_deduped_total</code> मीट्रिक के माध्यम से हटाए गए डुप्लिकेट को ट्रैक करें</li>
+<li>मेट्रिक्स-जनरेटर: #6684 में @csmarchbanks द्वारा <code>enable_tracestate_span_multiplier</code> कॉन्फ़िगरेशन विकल्प के माध्यम से W3C ट्रैसस्टेट OTel संभाव्यता नमूना सीमा से स्पैन मल्टीप्लायर निकालने का समर्थन</li>
+<li>#6276 में @javiermolinar द्वारा नए अलर्ट और रनबुक प्रविष्टियाँ जोड़ें</li>
+<li>vParquet5 में समर्पित स्ट्रिंग कॉलम की अधिकतम संख्या को दोगुना करें और #6282 में @mdisibio द्वारा डेटा के लिए इष्टतम संख्या निर्धारित करने के लिए टेम्पो-cli को अपडेट करें।</li>
+<li>ट्रेसक्यूएल मेट्रिक्स: अधिकांश मेट्रिक्स प्रश्नों के लिए प्रयोगात्मक तेज़ पढ़ने का पथ, क्वेरी संकेत <code>spanonly_fetch=true</code> के पीछे पहुंच योग्य जब <code>unsafe_query_hints</code> #6359 में @mdisibio द्वारा सक्षम किया गया है</li>
+<li>ट्रेसक्यूएल मेट्रिक्स: #6849 में @mdisibio द्वारा अधिकांश मेट्रिक्स प्रश्नों के लिए नए प्रयोगात्मक तेज पढ़ने वाले पथ से ऑप्ट-इन या ऑप्ट-आउट करने के लिए नया प्रति-किरायेदार ओवरराइड जोड़ें।</li>
+<li>गिद्ध: संसाधन/स्पैन/इवेंट स्कोप पर अधिक स्ट्रिंग्स, पूर्णांक और ब्लॉब्स को शामिल करने के लिए डेटा स्थिरता जांच का विस्तार करें, और #6731 में @mdisibio द्वारा गहन ट्रेस सामग्री जांच करें</li>
+<li>#6400 में @javiermolinar द्वारा विशेषता ट्रंकेटिंग अवलोकन क्षमता में सुधार करें</li>
+<li>#6467 में @carles-grafana द्वारा काटे गए बड़े आकार की विशेषताओं को लॉग करें</li>
+<li>लाइवस्टोर: #6371 में @carles-grafana द्वारा <code>trace_too_large</code> लॉग लाइन को एक अंतर्दृष्टि बनाएं</li>
+<li>#6409 में @oleg-kozlyuk-grafana द्वारा पुरानी मालिक प्रविष्टियों को रोकने के लिए शटडाउन पर रिंग से लाइव-स्टोर विभाजन मालिक को हटा दें</li>
+<li>बेहतर लाइव स्टोर तत्परता जांच और <code>readiness_target_lag</code> और <code>readiness_max_wait</code> कॉन्फ़िगरेशन पैरामीटर जोड़े गए। लाइव स्टोर अब, यदि <code>readiness_target_lag</code> सेट है, तब तक <code>/ready</code> की रिपोर्ट नहीं करेगा जब तक कि काफ्का लैग को #6238 और #6405 में @oleg-kozlyuk-grafana और @ruslan-mikhilov द्वारा निर्दिष्ट मूल्य के तहत नहीं लाया जाता है।</li>
+<li>#6343 में @javiermolinar द्वारा प्रति क्वेरी वितरण नौकरियों को ट्रैक करने के लिए एक नया हिस्टोग्राम मीट्रिक उजागर करें</li>
+<li>#6407 में @electron0zero द्वारा उपयोगकर्ता कॉन्फ़िगर करने योग्य ओवरराइड API में फ़िल्टर नीतियों के लिए गहन सत्यापन करें</li>
+<li>#6411 में @Logiraptor द्वारा <code>span_name_sanitization</code> को उपयोगकर्ता-कॉन्फ़िगर करने योग्य ओवरराइड API के माध्यम से सेट करने की अनुमति दें</li>
+<li>#6363, #6567, और #7066 में @ruslan-mikhilov और @carles-grafana से पिछड़ने पर लाइव-स्टोर को विफल होने की अनुमति देने के लिए <code>fail_on_high_lag</code> पैरामीटर जोड़ें</li>
+<li>#6489 में @mapno द्वारा प्रति-किरायेदार ट्रेस आईडी की बाईं-पैडिंग के लिए समर्थन जोड़ें</li>
+<li>जेनरेटर रिंग साइज़ के लिए नई मीट्रिक जोड़ें: #5686 में @zalegrala द्वारा <code>tempo_distributor_metrics_generator_tenant_ring_size</code></li>
+<li>#6603 में @oleg-kozlyuk-grafana द्वारा vParquet5 कॉम्पेक्टर/ब्लॉक निर्माण और CLI में स्पष्ट <code>runtime.GC()</code> कॉल हटाएं</li>
+<li>WAL लेखन के दौरान <code>extendReuseSlice</code> विकास पथ में आवंटन कम करें और #6863 में @mapno द्वारा निर्माण को अवरुद्ध करें</li>
+<li>#6757 में @zhxiaogg द्वारा उसी लाइवस्टोर ज़ोन में पॉड्स के लिए एंटी-एफ़िनिटी लागू की गई</li>
+<li>लाइवस्टोर: #6839 में @zhxiaogg द्वारा शटडाउन के दौरान वाल संपूर्ण ऑप को छोड़ दिया गया</li>
+<li>#6922 में @zhxiaogg द्वारा लाइवस्टोर ब्लॉक कट कारणों को ट्रैक करने के लिए मीट्रिक जोड़ें</li>
+<li>#6967 में @zhxiaogg द्वारा वाल पूर्णता पथ के लिए एसिंक पैराक्वेट रीड मोड सक्षम करें</li>
+<li>मेट्रिक्स-जनरेटर: #6575 में @zalegrala द्वारा सत्र टाइमआउट की प्रतीक्षा करने के बजाय तत्काल विभाजन पुनर्मूल्यांकन के लिए लीवग्रुप को शटडाउन पर भेजने के लिए <code>leave_consumer_group_on_shutdown</code> जोड़ें</li>
+</ul>
+<h2>परिवर्तन तोड़ना</h2>
+<p>टेम्पो 3.0 में कई ऑपरेटर-प्रभावी निष्कासन और डिफ़ॉल्ट परिवर्तन शामिल हैं। अपग्रेड करने से पहले माइग्रेशन गाइड की समीक्षा करें.</p>
+<ul>
+<li>लीगेसी इंजेस्टर-आधारित लेखन पथ हटा दिया गया है। परिनियोजन को 3.0 इंजेस्ट/राइट आर्किटेक्चर पर माइग्रेट करना होगा।
+<ul>
+<li>#6504 / #6959 में @javiermolinar द्वारा इंजेस्टर और इंजेस्टर मॉड्यूल को हटा दिया गया</li>
+<li>#6667/#6873 में @javiermolinar द्वारा शेष ऐप इंजेस्टर कॉन्फ़िगरेशन और <code>ingest.enabled</code> को हटा दिया गया</li>
+<li>#6981 में @javiermolinar द्वारा पार्टीशन रिंग लाइवस्टोर कॉन्फ़िगरेशन को हटा दिया गया</li>
+<li>#6369 में @javiermolinar द्वारा इंजेस्टर और कॉम्पेक्टर अलर्ट हटा दिए गए</li>
+</ul>
+</li>
+<li>#6273 में @joe-eliot द्वारा v2 ब्लॉक एन्कोडिंग और लीगेसी v2 कॉम्पेक्टर घटक को हटा दिया गया
+<ul>
+<li>हटाए गए v2-विशिष्ट CLI कमांड: <code>list block</code>, <code>list index</code>, <code>view index</code>, <code>gen index</code>, और <code>gen bloom</code>।</li>
+</ul>
+</li>
+<li>केंद्रीकृत ब्लॉक और वाल कॉन्फ़िगरेशन: <code>block_builder</code> और <code>live_store</code> अब हमेशा <code>storage.trace.block</code> सेटिंग्स का उपयोग करते हैं; प्रति-मॉड्यूल ब्लॉक कॉन्फ़िगरेशन फ़ील्ड #6647 में @stoewer द्वारा हटा दिए गए हैं</li>
+<li>हाल की डेटा क्वेरीज़ अब किसी इंस्टेंस के पिछड़ने पर विफल होकर पूर्ण परिणाम की गारंटी देती हैं। #7210 / #7232 में @mapno द्वारा डिफ़ॉल्ट <code>query_frontend.query_end_cutoff</code> से <code>30s</code> और <code>live_store.fail_on_high_lag</code> से <code>true</code></li>
+<li>अक्षम विरासत (फ्लैट, अनस्कोप्ड) डिफ़ॉल्ट रूप से ओवरराइड हो जाती है। यदि लीगेसी ओवरराइड का पता चलता है तो टेम्पो शुरू होने से इंकार कर देता है। अस्थायी रूप से वापस ऑप्ट इन करने के लिए <code>enable_legacy_overrides: true</code> या <code>-config.enable-legacy-overrides=true</code> सेट करें। #6741 में @electron0zero द्वारा भविष्य में रिलीज़ में लीगेसी ओवरराइड हटा दिए जाएंगे</li>
+<li>उपयोगकर्ता-कॉन्फ़िगर करने योग्य ओवरराइड कॉन्फ़िगरेशन <code>metrics_generator.processors</code> अब रनटाइम ओवरराइड के साथ विलय नहीं करता है। <code>metrics_generator.processors</code> अब रनटाइम ओवरराइड्स पर प्राथमिकता लेता है, उपयोगकर्ता-कॉन्फ़िगर करने योग्य ओवरराइड्स में हर दूसरे कॉन्फ़िगरेशन से मेल खाता है। <code>processors: []</code> को सेट करने से #7176 / #7185 में @electron0zero द्वारा टैनेंट के लिए सभी प्रोसेसर अक्षम हो जाते हैं</li>
+<li>डिफ़ॉल्ट रूप से सक्षम RetryInfo। <code>distributor.retry_after_on_resource_exhausted</code> अब डिफ़ॉल्ट रूप से <code>5s</code> (<code>0</code> था) पर आ गया है, इसलिए OTLP clients को #7088 में @electron0zero द्वारा resourceExhausted त्रुटियों पर एक पुनः प्रयास संकेत प्राप्त होता है
+<ul>
+<li>क्लस्टर-वाइड को अक्षम करने के लिए <code>0</code> पर सेट करें, या एकल किरायेदार के लिए प्रति-किरायेदार ओवरराइड <code>ingestion.retry_info_enabled: false</code> को अक्षम करने के लिए सेट करें।</li>
+</ul>
+</li>
+<li>#6909 में @electron0zero द्वारा CompactorConfig CLI फ़्लैग से डुप्लिकेट <code>compaction</code> उपसर्ग हटा दिया गया
+<ul>
+<li><code>compaction.compaction.block-retention</code> → <code>compaction.block-retention</code></li>
+<li><code>compaction.compaction.max-objects-per-block</code> → <code>compaction.max-objects-per-block</code></li>
+<li><code>compaction.compaction.max-block-bytes</code> → <code>compaction.max-block-bytes</code></li>
+<li><code>compaction.compaction.compaction-window</code> → <code>compaction.compaction-window</code></li>
+</ul>
+</li>
+<li>#6523 में @javiermolinar द्वारा OpenCensus रिसीवर हटा दिया गया</li>
+<li>#6403 में @orkhan-huseyn द्वारा विरासती <code>mem-ballast-size-mbs</code> CLI ध्वज हटा दिया गया</li>
+<li>टेम्पो-cli: स्टार्ट/एंड आर्ग के लिए सापेक्ष समय (<code>now</code>, <code>now-1h</code>) का समर्थन करें और #6458 में @electron0zero द्वारा सभी कमांड में RFC3339 पर मानकीकरण करें।
+<ul>
+<li><code>query search</code> कमांड अब टाइमज़ोन के बिना टाइमस्टैम्प स्वीकार नहीं करता है, उदाहरण के लिए <code>2024-01-01T00:00:00</code>; RFC3339 का उपयोग करें, उदाहरण के लिए <code>2024-01-01T00:00:00Z</code>, या इसके बजाय सापेक्ष समय।</li>
+</ul>
+</li>
+<li>हाल के डेटा कटऑफ के लिए समेकित रीड कॉन्फ़िगरेशन। #6507 में @mapno द्वारा <code>query_frontend.search.query_ingesters_until</code> को केवल <code>query_frontend.search.query_backend_after</code> के पक्ष में हटा दिया गया है</li>
+<li>अप्रचलित <code>querier.query_live_store</code> कॉन्फ़िगरेशन हटा दिया गया। #7048 में @javiermolinar द्वारा अपग्रेड करने पर इस फ़ील्ड को कॉन्फ़िगरेशन से हटाया जाना चाहिए</li>
+<li>#6353 में @stoewer द्वारा उनके समकक्ष सरणी के लिए समान विशेषता पर शर्तों को फिर से लिखकर अनुकूलित ट्रेसक्यूएल एएसटी
+<ul>
+<li><code>!=</code> और <code>!~</code> ऑपरेटरों के सरणी मिलान शब्दार्थ को थोड़ा बदलता है और रेगेक्स शाब्दिक के लिए सख्त नियम पेश करता है।</li>
+</ul>
+</li>
+<li>#6618 में @javiermolinar द्वारा बचे हुए स्पैन-मेट्रिक्स और लेज़ी-इनिट जनरेटर clients को हटा दिया गया</li>
+<li>#6615 में @javiermolinar द्वारा सेवामुक्त लाइवस्टोर मेट्रिक्सजेनरेटर क्वेरी सेवा</li>
+<li>#6555 में @javiermolinar द्वारा मेट्रिक्स-जनरेटर लोकलब्लॉक प्रोसेसर और संबंधित स्थानीय ब्लॉक स्टोरेज प्लंबिंग को हटा दिया गया</li>
+<li><code>SpanMetricsSummary</code> को हटा दिया गया है और #6496 और #6510 में @javiermolinar द्वारा क्वैरियर कोड को सरल बनाया गया है</li>
+<li><code>all</code> लक्ष्य को 3.0-compatible पर सेट करें और #6283 में @joe-eliot द्वारा <code>scalable-single-binary</code> लक्ष्य को हटा दिया गया</li>
+<li>#6505 में @javiermolinar द्वारा एंटरप्राइज़ jsonnet को साफ़ किया गया</li>
+</ul>
+<h2>परिवर्तन</h2>
+<ul>
+<li>32-बिट एआरएम बाइनरी अभिलेखागार प्रकाशित करना बंद करें। रिलीज़ कलाकृतियों में #7106 में @javiermolinar द्वारा amd64 और आर्म64 बायनेरिज़ शामिल करना जारी है</li>
+<li>#6443 में @stoewer द्वारा टेंपो को 1.26.2 पर अपग्रेड करें</li>
+<li>स्पैन मेट्रिक्स और सर्विस ग्राफ़ के लिए डुप्लिकेट आयामों की अनुमति दें। <code>deployment.environment</code> और अन्य <code>deployment_environment</code> वाले स्पैन के साथ विभिन्न इंस्ट्रूमेंटेशन लाइब्रेरी का उपयोग करते समय यह एक वैध उपयोग का मामला है, उदाहरण के लिए #6288 में @carles-grafana द्वारा</li>
+<li>#6285 में @javiermolinar द्वारा ट्रेसक्यूएल मेट्रिक्स प्रश्नों के लिए डिफ़ॉल्ट अधिकतम अवधि को एक दिन तक अपडेट करें</li>
+<li>#6275 में @javiermolinar द्वारा वल्चर में डिफ़ॉल्ट रूप से ट्रेसक्यूएल क्वेरी मेट्रिक्स चेक सेट करें</li>
+<li>#7033 में @javiermolinar द्वारा स्थानीय बैकएंड का उपयोग करके टेंपो को एकल-बाइनरी उदाहरण बनाएं</li>
+<li>#7034 में @javiermolinar द्वारा अंतर्ग्रहण सीमा में उछाल</li>
+<li>#7291 में @javiermolinar द्वारा <code>grafana/tempo:3.0.0</code> के लिए धमाकेदार रिलीज़ उदाहरण और जनरेट किए गए ऑपरेशंस कॉन्फिगरेशन</li>
+<li>ट्रेसक्यूएल मेट्रिक्स: #6413 में @mdisibio द्वारा नए vParquet5 टाइमस्टैम्प कॉलम के साथ संरेखित करने के लिए डिफ़ॉल्ट चरण अंतराल बदलें</li>
+<li>#6352 में @javiermolinar द्वारा डैशबोर्ड से निगलने वालों के सभी निशान हटाएं</li>
+<li>jsonnet: #6648 में @mapno द्वारा ब्लॉक-बिल्डर स्टेटफुलसेट में खालीडीआईआर डेटा वॉल्यूम जोड़ें</li>
+<li>#6696 में @javiermolinar द्वारा टेम्पो मिक्सिन रनबुक में त्वरित जांच जोड़ें</li>
+<li>#6707 में @javiermolinar द्वारा मेट्रिक्स-जनरेटर नो-लोकल-ब्लॉक को अस्वीकृत करें</li>
+<li>#6808 में @javiermolinar द्वारा स्वयं के स्थानीय ब्लॉक और विभाजन रिंग सहायक</li>
+<li>#6799 में @javiermolinar द्वारा अमान्य ट्रेस और स्पैन आईडी डिस्कार्ड को ट्रैक करें</li>
+<li><code>query_frontend.rf1_after</code> को हटाएं और गैर-मेट्रिक्स पथों के लिए प्रतिकृति कारक की परवाह किए बिना सभी ब्लॉकों को क्वेरी करें। #6969 में @mapno द्वारा 2.x से 3.0 माइग्रेशन को सरल बनाया गया</li>
+<li>#6941 में @javiermolinar द्वारा सिंगल बाइनरी मोड में लाइव स्टोर से बैकएंड स्टोरेज के लिए फ्लश ब्लॉक</li>
+<li>#6980 में @javiermolinar द्वारा उदाहरणों से पुरानी कॉन्फ़िगरेशन हटाएं</li>
+<li>टेम्पो-cli: <code>migrate overrides-config</code> को फिर से लिखें और #6793 में @electron0zero द्वारा पुराने फ्लैट ओवरराइड्स को नए स्कोप्ड प्रारूप में स्थानांतरित करने में मदद के लिए <code>migrate overrides-per-tenant</code> कमांड जोड़ें</li>
+<li>#6506 और #6535 में @javiermolinar द्वारा मेट्रिक्स-जनरेटर से लाइवस्टोर को अलग करें</li>
+<li>#6296 में @javiermolinar द्वारा Docker उदाहरणों के लिए OTLP HTTP और gRPC पोर्ट को उजागर करें</li>
+</ul>
+<h2>सुरक्षा सुधार</h2>
+<ul>
+<li>#7267 में @renovate-sh-app[bot] द्वारा <code>golang.org/x/net</code> को v0.55.0 में अपडेट किया गया</li>
+<li>#7266 में @renovate-sh-app[bot] द्वारा <code>golang.org/x/crypto</code> को v0.52.0 में अपडेट किया गया</li>
+<li>#7265 में @renovate-sh-app[bot] द्वारा <code>github.com/apache/thrift</code> को v0.23.0 में अपडेट किया गया</li>
+<li>#6580 में @Proximyst द्वारा ट्रेसक्यूएल अभिव्यक्तियों में शून्य त्रुटि द्वारा विभाजन को ठीक किया गया</li>
+<li>#6581 में @Proximyst द्वारा कुछ इनपुट के लिए <code>intPow</code> हैंगिंग को ठीक किया गया</li>
+<li>#6612 में @ricardbejarano द्वारा अहस्ताक्षरित पूर्णांक फ़ील्ड के लिए <code>strconv.Atoi</code>/<code>strconv.ParseInt</code> के बजाय <code>strconv.ParseUint</code> का उपयोग करके क्वेरी पैरामीटर में पूर्णांक अतिप्रवाह को ठीक किया गया</li>
+</ul>
+<h2>बगफिक्स</h2>
+<ul>
+<li>#7135 में @mdisibio द्वारा पूर्णांक समर्पित कॉलम में संग्रहीत विशेषताओं का मिलान करते समय vParquet5 ब्लॉक के विरुद्ध लीगेसी टैग-आधारित खोज में लाइव-स्टोर घबराहट को ठीक किया गया</li>
+<li><code>iterateBlocks</code> प्रति-ब्लॉक पथों में लाइवस्टोर पैनिक हैंडलिंग को ठीक किया गया ताकि विकृत लकड़ी के मान #7134 में @zhxiaogg द्वारा प्रक्रिया को क्रैश करने के बजाय एक त्रुटि लौटा सकें।</li>
+<li>#6976 में @zachfi द्वारा सामान्य ऑपरेटिंग मोड में <code>-tempo-push-tls</code> ध्वज को अनदेखा करने वाले टेम्पो-गिद्ध को ठीक किया गया</li>
+<li>लाइवस्टोर: #6911 में @zhxiaogg द्वारा SearchRecent और QueryRange प्रश्नों के लिए देरी से पहले तैयारी की जांच करें</li>
+<li>लाइव-स्टोर SearchTagValuesV2 डिस्क कैश को #6858 में @mapno द्वारा पूर्ण ब्लॉकों पर कभी भी पॉप्युलेट न किए जाने को ठीक करें</li>
+<li>#6647 में @stoewer द्वारा ओवरराइड के माध्यम से सेट नहीं होने पर <code>storage.trace.block.parquet_dedicated_columns</code> का उपयोग करने के लिए <code>block_builder</code> और <code>live_store</code> में समर्पित कॉलम फ़ॉलबैक को ठीक करें</li>
+<li>जब स्थानीय डेटा गायब हो, जैसे कि पीवीसी वाइप या नया नोड, तो लाइव-स्टोर को काफ्का लुकबैक अवधि से रीहाइड्रेट करने के लिए बाध्य करें, प्रतिबद्ध उपभोक्ता समूह से फिर से शुरू करने के बजाय #6428 में @oleg-kozlyuk-grafana द्वारा ऑफसेट करें</li>
+<li>#6435 में @electron0zero द्वारा रनटाइम के दौरान <code>span_name_sanitization</code> ओवरराइड के पुनः लोड को ठीक करें</li>
+<li>लाइव स्टोर #6509 में @mdisibio द्वारा ब्लॉक और वाल संस्करणों के लिए कॉन्फ़िगरेशन विकल्पों का सम्मान करता है</li>
+<li>ब्लॉक बिल्डर #6532 में @हैरी-केपी द्वारा ब्लॉक और वाल संस्करणों के लिए वैश्विक स्टोरेज ब्लॉक कॉन्फ़िगरेशन का सम्मान करता है</li>
+<li>#6481 में @javiermolinar द्वारा अनुमति सूची मानचित्र बनाते समय अनुमति सूची हेडर को सामान्य करें</li>
+<li>#6586 में @stoewer द्वारा समर्पित कॉलम फ़िल्टरिंग से संबंधित बग को ठीक करें</li>
+<li>#6576 में @bejaratommy द्वारा गलत प्रकार, काउंटर के बजाय गेज का उपयोग करके कॉम्पेक्टर डिडुप्ड स्पैन मीट्रिक को ठीक करें</li>
+<li>मेट्रिक्स-जनरेटर: #6568 में @carles-grafana द्वारा ओवरफ्लो श्रृंखला हटाए जाने पर स्थानीय श्रृंखला सीमक में सक्रिय-श्रृंखला काउंटर अंडरफ़्लो को ठीक करें</li>
+<li>#6660 में @electron0zero द्वारा मेट्रिक्स-जनरेटर में target_info औरhost_info मेट्रिक्स के लिए प्रति-लेबल लिमिटर और सैनिटाइज़र को छोड़ें</li>
+<li>#6815 में @mdisibio द्वारा नए ब्लॉब कॉलम पर कुछ प्रश्नों के लिए गलत खोज परिणामों को ठीक करें</li>
+<li>vParquet5 बफर-पुन: उपयोग बग को ठीक करें जहां समर्पित कॉलम में ईवेंट विशेषताओं को @mdisibio द्वारा #6914 में अतिरिक्त स्पैन और ईवेंट पर जारी रखा जा सकता है</li>
+<li>दौड़ की स्थिति को ठीक करें जहां <code>remove_owner_on_shutdown</code> ध्वज बहुत देर से सेट किया गया था, जिसके कारण विभाजन स्वामी को #6693 में @oleg-kozlyuk-grafana द्वारा रिंग में रहना पड़ा।</li>
+<li>जब query_range या query_instant अनुरोधों में अप्राप्य प्रारंभ/अंत पैरामीटर हों तो 500 के बजाय 400 लौटाएँ @ruslan-mikhilov द्वारा #6694 में</li>
+<li>#6578 में @WinterCabage द्वारा गेज के बजाय काउंटरों का उपयोग करने के लिए सही ब्लॉक-बिल्डर फ़ेच मेट्रिक्स</li>
+<li>#6780 में @javiermolinar द्वारा रिसीवर पुश त्रुटियों पर किरायेदार को लॉग करें</li>
+<li>#6773 में @रुस्लान-मिखाइलोव द्वारा वाल ब्लॉक में दौड़ की स्थिति ठीक करें</li>
+<li>मेट्रिक्स-जनरेटर: #6774 में @carles-grafana द्वारा संसाधन विशेषताओं में खाली मान होने पर छोड़े जा रहे लक्ष्य_जानकारी को ठीक करें</li>
+<li>मेट्रिक्स-जनरेटर: #6653 में @carles-grafana द्वारा लिमिटर रिसाव और स्थायी अतिप्रवाह को रोकने के लिए मीट्रिक प्रतिस्थापन पर पुरानी श्रृंखला को हटा दें</li>
+<li>लाइव-स्टोर: #6848 में @zhxiaogg द्वारा शटडाउन के दौरान सदस्यता/विभाजन रिंगों से असफल डीरजिस्टरिंग को ठीक किया गया</li>
+<li>#6928 में @zhxiaogg द्वारा वाल ब्लॉक इटरेटर पढ़ते समय संदर्भ रद्दीकरण का सम्मान करें</li>
+<li>#6906 में @javiermolinar द्वारा त्रुटियों पर पूर्ण जीवनचक्र शटडाउन</li>
+<li>लाइवस्टोर: #6972 में @zhxiaogg द्वारा आवधिक और शटडाउन फ्लश से समवर्ती वाल लेखन को ठीक करें</li>
+<li>लाइव-स्टोर: #7000 में @रुस्लान-मिखाइलोव द्वारा टैग मान समापन बिंदु के लिए दौड़ की स्थिति को ठीक करें</li>
+<li>लाइव-स्टोर: #6999 में @रुस्लान-मिखाइलोव द्वारा सही बैकऑफ अवधि गणना</li>
+<li>गिद्ध: #7018 में @ruslan-mikhilov द्वारा <code>query_end_cutoff</code> सक्षम होने पर हाल के निशानों को ठीक करें</li>
+<li>#6971 में @रुस्लान-मिखाइलोव द्वारा निष्क्रिय निशानों के बड़े बैचों को फ्लश करते समय <code>max_block_bytes</code> से अधिक वाले वाल ब्लॉक बनाने वाले लाइव-स्टोर को ठीक करें</li>
+<li>लाइव-स्टोर: #7101 में @zhxiaogg द्वारा स्केलिंग के दौरान विभाजन निष्क्रिय होने पर लुकबैक रिप्ले को छोड़ दें</li>
+</ul>
+<h2>नए योगदानकर्ता</h2>
+<p>निम्नलिखित प्रथम बार योगदानकर्ताओं को धन्यवाद:</p>
+<ul>
+<li>@evan361425 ने #5968 में अपना पहला योगदान दिया</li>
+<li>@mihaelmiklec ने #6442 में अपना पहला योगदान दिया</li>
+<li>@हैरी-केपी ने अपना पहला योगदान #6532 में दिया</li>
+<li>@bejaratommy ने अपना पहला योगदान #6576 में दिया</li>
+<li>@jasuade ने #6610 में अपना पहला योगदान दिया</li>
+<li>@एंटोनियो-मैज़िनी ने अपना पहला योगदान #6609 में दिया</li>
+<li>@ओरखान-हुसेन ने #6403 में अपना पहला योगदान दिया</li>
+<li>@ricardbejarano ने #6612 में अपना पहला योगदान दिया</li>
+<li>@rwhitty ने अपना पहला योगदान #6561 में दिया</li>
+<li>@WinterCabage ने #6578 में अपना पहला योगदान दिया</li>
+<li>@csmarchbanks ने #6684 में अपना पहला योगदान दिया</li>
+<li>@गौंथर ने अपना पहला योगदान #6756 में दिया</li>
+<li>@Nouuu ने अपना पहला योगदान #6768 में दिया</li>
+<li>@EoinTrial ने अपना पहला योगदान #6905 में दिया</li>
+<li>@sethmccombs ने अपना पहला योगदान #7108 में दिया
+पूर्ण Changelog: https://github.com/grafana/tempo/compare/v2.10.5...v3.0.0</li>
+</ul>
+<hr />
+<blockquote>
+<p><strong>स्रोत</strong> <a href="https://github.com/grafana/tempo">grafana/टेम्पो</a> · <code>v3.0.0</code> · 2026-05-28 · <a href="https://github.com/grafana/tempo/releases/tag/v3.0.0">अपस्ट्रीम रिलीज</a>
+<em>अनुक्रमण के लिए शब्दशः प्रतिबिंबित। सभी अधिकार अपस्ट्रीम प्रोजेक्ट के हैं।</em></p>
+</blockquote></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release note अपस्ट्रीम प्रोजेक्ट से आते हैं और नीचे पूरी तरह रखे जाते हैं। इस पृष्ठ पर अपग्रेड निर्णय, आरेख और विश्लेषण STAGS द्वारा लिखे गए हैं। कॉपीराइट अपस्ट्रीम लेखकों के पास रहता है। </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/tempo/2.10.6"> <span class="k">← अगला</span> <span class="t">v2.10.6</span> </a> <a href="/releases/tempo/2.9.2"> <span class="k">पहले का →</span> <span class="t">v2.9.2</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/grafana/tempo/releases/tag/v3.0.0" target="_blank" rel="noopener"> <span>GitHub पर मूल</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/grafana/tempo" target="_blank" rel="noopener"> <span>grafana/tempo</span> <span class="d">↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">इस पेज पर</summary> <nav> <a href="#" class>हाइलाइट्स</a><a href="#" class>विशेषताएँ</a><a href="#" class>संवर्द्धन</a><a href="#" class>परिवर्तन तोड़ना</a><a href="#" class>परिवर्तन</a><a href="#" class>सुरक्षा सुधार</a><a href="#" class>बगफिक्स</a><a href="#" class>नए योगदानकर्ता</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">संस्करण इतिहास</summary> <ul class="rail-list"> <li> <a href="/releases/tempo/3.1.1"> <span class="v">v3.1.1</span> <span class="d">26-10-21</span> </a> </li><li> <a href="/releases/tempo/3.0.5"> <span class="v">v3.0.5</span> <span class="d">26-10-21</span> </a> </li><li> <a href="/releases/tempo/2.10.10"> <span class="v">v2.10.10</span> <span class="d">26-10-21</span> </a> </li><li> <a href="/releases/tempo/2.10.9"> <span class="v">v2.10.9</span> <span class="d">26-10-20</span> </a> </li><li> <a href="/releases/tempo/3.0.4"> <span class="v">v3.0.4</span> <span class="d">26-10-16</span> </a> </li><li> <a href="/releases/tempo/3.1.0"> <span class="v">v3.1.0</span> <span class="d">26-09-29</span> </a> </li><li> <a href="/releases/tempo/3.0.3"> <span class="v">v3.0.3</span> <span class="d">26-08-13</span> </a> </li><li> <a href="/releases/tempo/2.9.5"> <span class="v">v2.9.5</span> <span class="d">26-08-13</span> </a> </li> </ul> <a href="/hi/releases/tempo" class="mono rail-all"> सभी 20 देखें →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/hi/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>ओपन-सोर्स रिलीज़ इंटेलिजेंस, दैनिक प्रकाशित।</p> </div> <div class="footer-col"> <h3>रास्ता</h3> <ul> <li><a href="/hi/releases">विज्ञप्ति</a></li> <li><a href="/hi/projects">परियोजनाओं</a></li> <li><a href="/hi/releases.xml">आरएसएस फीड</a></li> </ul> </div> <div class="footer-col"> <h3>पुरालेख</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">चीनी पुरालेख</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">तकनीकी नोट्स</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>मेटा</h3> <ul> <li><a href="/privacy">गोपनीयता नीति</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release notes उनकी अपस्ट्रीम परियोजनाओं से संबंधित हैं।</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="खोज विज्ञप्ति"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="रिलीज़, प्रोजेक्ट, संस्करण खोजें..." autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

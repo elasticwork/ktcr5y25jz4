@@ -1,0 +1,653 @@
+<!DOCTYPE html><html lang="no" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>anything-llm v1.0.0 — STAGS NextStack</title><meta name="description" content="Hey everyone, it's high time we start a formal release cycle for AnythingLLM. As such, we will now be tagging releases as we have some both large and smaller features that will require version tracking."><meta name="keywords" content="åpen kildekode release notes, release tracker, changelog aggregator, breaking change, deprecation tracker, Kafka releases, Spring Boot releases, Kubernetes releases"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/no/releases/anything-llm/1.0.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/no/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="anything-llm v1.0.0 — STAGS NextStack"><meta property="og:description" content="Hey everyone, it's high time we start a formal release cycle for AnythingLLM. As such, we will now be tagging releases as we have some both large and smaller features that will require version tracking."><meta property="og:url" content="https://www.stags.cn/no/releases/anything-llm/1.0.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="no"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"no","description":"STAGS indekserer release note-er fra infrastruktur- og AI-prosjekter – brytende endringer, avskrivninger og migreringer – i én engelsk-første feed.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/no/releases/anything-llm/1.0.0/#article","headline":"anything-llm v1.0.0 release notes","datePublished":"2024-07-26","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/Mintplex-Labs/anything-llm"},"opinion":"面向公网或启用多用户的赶紧升并先备份；纯本地单人可排期并验证答案质量"}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">Gå til innhold</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/no/" class="brand" aria-label="STAGS NextStack — Åpen kildekode utgivelsesinformasjon"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/no/releases">Utgivelser</a><a href="/no/projects">Prosjekter</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/no/releases" class="navmenu-item">Utgivelser</a><a href="/no/projects" class="navmenu-item">Prosjekter</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Søk etter utgivelser"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Search</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Språk"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">NO</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Språk"> <p class="langmenu-head">Språk</p> <a class="langmenu-item" href="/releases/anything-llm/1.0.0/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/anything-llm/anything-llm_v1.0.0" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/anything-llm/1.0.0/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/anything-llm/1.0.0/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/anything-llm/1.0.0/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/anything-llm/1.0.0/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/anything-llm/1.0.0/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/anything-llm/1.0.0/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/anything-llm/1.0.0/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/anything-llm/1.0.0/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/anything-llm/1.0.0/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/anything-llm/1.0.0/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/anything-llm/1.0.0/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/anything-llm/1.0.0/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/anything-llm/1.0.0/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/anything-llm/1.0.0/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/anything-llm/1.0.0/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/anything-llm/1.0.0/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/anything-llm/1.0.0/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/anything-llm/1.0.0/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/anything-llm/1.0.0/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/anything-llm/1.0.0/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/anything-llm/1.0.0/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/anything-llm/1.0.0/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/anything-llm/1.0.0/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/anything-llm/1.0.0/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/anything-llm/1.0.0/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/anything-llm/1.0.0/" hreflang="no" lang="no" aria-current="true" data-on="true"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/anything-llm/1.0.0/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/anything-llm/1.0.0/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/anything-llm/1.0.0/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/anything-llm/1.0.0/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/anything-llm/1.0.0/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/anything-llm/1.0.0/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/anything-llm/1.0.0/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/no/">He</a> <span class="sep">/</span> <a href="/no/releases">Utgivelser</a> <span class="sep">/</span> <a href="/no/releases/anything-llm">anything-llm</a> </nav> <h1 class="detail-title"> <span class="p">anything-llm</span> v1.0.0 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">Redaksjonell</span>  <span class="sep" aria-hidden="true"></span> <span>6314 ord · 29 min lest</span>  <span class="by-mode mode-analysis">STAGS analyse</span> </div> <div class="detail-meta"> <span class="chip chip--major">major</span> <span><span class="k">Publisert</span>Jul 26, 2024</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/Mintplex-Labs/anything-llm" target="_blank" rel="noopener"> <span class="k">Kilde</span>Mintplex-Labs/anything-llm </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/anything-llm/1.0.0/"> Engelsk original </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/no/releases/anything-llm/1.0.0/">Kopier lenken</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">Denne siden er maskinoversatt. Den engelske originalteksten er referansen.</p>  <section aria-labelledby="verdict-h" data-strength="strong" class="verdict surface-raised"> <p class="verdict-eyebrow">STAGS ANALYSE</p> <div class="verdict-hd"> <h2 id="verdict-h">Oppgrader dom</h2> <span class="verdict-level level-upgrade">Anbefalt oppgradering</span> </div> <p class="verdict-text">面向公网或启用多用户的赶紧升并先备份；纯本地单人可排期并验证答案质量</p> <div class="verdict-row"> <span class="verdict-k">Hvem skal bry seg</span> <span class="verdict-tags"> <span class="tag">公网部署</span><span class="tag">多用户实例</span><span class="tag">可插拔向量库用户</span> </span> </div> <div class="verdict-row verdict-risk"> <span class="verdict-k">Risk note</span> <span>Prisma存储迁移前先备份，默认端口从5000移走要更新代理和防火墙，聊天模式成默认要验证答案质量</span> </div> <div class="verdict-row verdict-evidence"> <span class="verdict-k">Bevis</span> <span class="verdict-links"> <a href="https://github.com/Mintplex-Labs/anything-llm/pull/239" target="_blank" rel="noopener">Bevis 1 ↗</a><a href="https://github.com/Mintplex-Labs/anything-llm/pull/233" target="_blank" rel="noopener">Bevis 2 ↗</a> </span> </div> </section>    <section data-strength="strong" class="prose analysis-body"><h1>any-llm v1.0.0</h1>
+<h2>Høydepunkter</h2>
+<ul>
+<li><strong>Plugbare vektor-backends blir myndige</strong> — v1.0.0 gjør vektorlagring til et ekte velg-din-eget-lag: Chroma (#1), LanceDB (#6, #155), Weaviate (#181) og Qdrant (#192) avrunder alternativene, med Chroma ZZZPH632-støtte og ZZPH632-støtte (#195) for containeriserte oppsett. Soveendringen er #112: chat-/samtalemodus er nå standard på tvers av <em>alle</em> vektor-DB-er, som stille endrer hentingadferd for alle som stolte på den gamle standarden – verifiser svarkvaliteten etter oppgradering. Pinecone-brukere får også masse-ID-sletting begrenset til 1000 (#210).</li>
+<li><strong>LLM-leverandører utover OpenAI</strong> — Den hardkodede OpenAI-koblingen er borte. Et multi-LLM-rammeverk legger til Azure OpenAI (#180), Anthropic Claude 2 (#305), finjusterte modeller (#314) og GPT-4-turbo 128K (#340), mens OpenAI-anrop er isolert bak sin egen klasse (#162) – sømmen du vil bruke for å legge til din egen leverandør. Streaming-svar (#35) og &quot;uendelig ledetekst&quot;-inngang med kontekstkomprimering (#332) endrer hvor lenge samtaler oppfører seg, og Azure-innbyggingsanrop kjøres nå samtidig for å omgå tokengrenser per anrop (#211).</li>
+<li><strong>Multi-user auth og en reell rollemodell</strong> — Denne utgivelsen går fra et enkelt delt passord til fulle flerbrukerforekomster (#158), med en distinkt administratorrolle og sikrere standardtillatelser (#351), eierkontrollert rotasjon av systempassordet og hemmeligheten (#156), og API-blokkerte nøkler som eksplisitt 225 sensitive (#255 blokkerte nøkler). Revider tillatelsesantakelsene dine på nytt: sletting av arbeidsområde, for eksempel, er nå skjult for ikke-administratorer når innstillingen er deaktivert (#227).</li>
+<li><strong>Lagringslag erstattet med Prisma — planlegg migreringen</strong> — PR #239 bytter det håndrullede SQLite DBMS for Prisma. Hvis du oppgraderer en eksisterende installasjon i stedet for å starte ren, budsjetter for en datamigrering og sikkerhetskopiering før cutover; den nye forekomsten import/eksport-muligheten (#146) er ditt sikkerhetsnett. Merk at import med vilje er deaktivert på vertsbaserte forekomster (#339) og <code>dumpENV</code> oppfører seg annerledes i produksjonen (#207).</li>
+<li><strong>Hodeløs tilgang via en full utvikler API</strong> — #221 leverer en komplett utvikler API og #261 legger til chatting gjennom den, så inntak, arbeidsområdeoperasjoner og samtaler kan alle drives programmatisk. Vær oppmerksom på rekkverkene: #333 fikser en manglende API-import, og visse nøkler er bevisst ikke skrivbare gjennom API (#256) — designintegrasjoner rundt den begrensningen.</li>
+<li><strong>Deployering og sikkerhetsherding</strong> — Multi-arch Docker (#48, #60) pluss AWS CloudFormation (#52), GCP (#142) og DigitalOcean/Terraform (#148) maler senker ops-linjen for private forekomster. To ting å se på: standard serverport flyttet fra 5000 (#15), så oppdater proxyer, helsesjekker og brannmurregler; og flere reparasjoner for gjennomgang/injeksjon (#233 eksporter, #258 dokumentsletting, #234 SQLi) gjør dette til en verdig oppgradering for enhver internettvendt distribusjon.
+Hei alle sammen, det er på høy tid at vi starter en formell utgivelsessyklus for AnythingLLM. Som sådan vil vi nå merke utgivelser ettersom vi har noen både store og mindre funksjoner som vil kreve versjonssporing.</li>
+</ul>
+<hr />
+<h2>Hva er endret</h2>
+<ul>
+<li>Implementer Chroma Support av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/1</li>
+<li>Lancedb-støtte av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/6</li>
+<li>Oppdater pakken.jsons for å gjenspeile nytt prosjektnavn av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/11</li>
+<li>12 auth-implementering av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/13</li>
+<li>Endre standard serverport siden 5000 kan tas som standard. av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/15</li>
+<li>fikser inngangsfarge i ikke-mørke modusskjermer av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/17</li>
+<li>Løs pypandoc-problemet av @hipnologo i https://github.com/Mintplex-Labs/anything-llm/pull/23</li>
+<li>Rett opp små reaksjons- og JS-feil av @timothyasp i https://github.com/Mintplex-Labs/anything-llm/pull/40</li>
+<li>Fiks lenke til Vector Caching i README.md av @m14t i https://github.com/Mintplex-Labs/anything-llm/pull/38</li>
+<li>oppdater readme med byggeinstruksjoner av @timothyasp i https://github.com/Mintplex-Labs/anything-llm/pull/41</li>
+<li>Docker-støtte av @frasergr i https://github.com/Mintplex-Labs/anything-llm/pull/34</li>
+<li>refactor: konverter insert loop til 1 insert stmt av @jwaltz i https://github.com/Mintplex-Labs/anything-llm/pull/19</li>
+<li>Legg til støtte for CPU arch i Docker installasjon av @preeteshjain i https://github.com/Mintplex-Labs/anything-llm/pull/48</li>
+<li>Enkel AWS-skyimplementering for private forekomster via CloudFormation-mal av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/52</li>
+<li>Legger til muligheten til å importere nettstedskart for å inkludere et nettsted av @skidvis i https://github.com/Mintplex-Labs/anything-llm/pull/51</li>
+<li>legg til kodeblokkstøtte for raske svar og historiske meldinger fra @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/55</li>
+<li>Blokkerer bilder i nettstedskart fra å bli analysert.  av @skidvis i https://github.com/Mintplex-Labs/anything-llm/pull/56</li>
+<li>Implementer arbeidsområdespesifikke innstillingskonfigurasjoner + andre tekniske funksjoner av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/58</li>
+<li>Legg til støtte for alle CPU-arkitekturer i docker komponer av @preeteshjain i https://github.com/Mintplex-Labs/anything-llm/pull/60</li>
+<li>ignorer endringer i lagringsmappe for nodemon av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/66</li>
+<li>Oppdater <strong>HOTDIR</strong>.md av @AntonioCiolino i https://github.com/Mintplex-Labs/anything-llm/pull/70</li>
+<li>Last opp og behandle dokumenter via UI + dokumentbehandler i docker-bilde av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/65</li>
+<li>Aktiver web scraping basert på en url og et enkelt filter. av @AntonioCiolino i https://github.com/Mintplex-Labs/anything-llm/pull/73</li>
+<li>Legg til mobilstylinger i brukergrensesnittet av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/75</li>
+<li>Docker-filopprydding og håndhev Unix-linjeavslutninger av @frasergr i https://github.com/Mintplex-Labs/anything-llm/pull/81</li>
+<li>oppdaterte instruksjoner i docker readme av @frasergr i https://github.com/Mintplex-Labs/anything-llm/pull/79</li>
+<li>Oppdatert Link-skraper for å unngå NoneType-feil. av @AntonioCiolino i https://github.com/Mintplex-Labs/anything-llm/pull/90</li>
+<li>Lagt til mbox-støtte av @mplawner i https://github.com/Mintplex-Labs/anything-llm/pull/106</li>
+<li>Aktiver feilsøkingsmodus for ENV ved kjøretid av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/111</li>
+<li>Legg til chat-/konverteringsmodus som standard chat-modus for alle vektordatabaser av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/112</li>
+<li>legg til muligheten til å fjerne dokument fra egendefinerte dokumenter samt rydde opp den tilhørende cache-filen av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/113</li>
+<li>dump feilmelding til frontend i stedet for generisk feil av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/114</li>
+<li>Historikk per arbeidsområde av @AntonioCiolino i https://github.com/Mintplex-Labs/anything-llm/pull/126</li>
+<li>kunne analysere relative og FQDN-koblinger fra rotpålitelighet av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/138</li>
+<li>Twitter-funksjon av @AntonioCiolino i https://github.com/Mintplex-Labs/anything-llm/pull/134</li>
+<li>Legger til GCP-implementeringsmal av @ajosegun i https://github.com/Mintplex-Labs/anything-llm/pull/142</li>
+<li>Aktivert import og eksport av hele AnythingLLM-forekomstdata av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/146</li>
+<li>Legger til Digital Ocean Deployment ved hjelp av Terraform av @ajosegun i https://github.com/Mintplex-Labs/anything-llm/pull/148</li>
+<li>[Fork] Tillegg på franzbischoff-oppløsning på #122 av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/152</li>
+<li>[Fork] Batch-innbygging av jwaltz av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/153</li>
+<li>LanceDB oppgradering og forbedret funksjonalitet. av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/155</li>
+<li>Gjør det mulig for systemeieren å kunne oppdatere systemomfattende passord og hemmelig av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/156</li>
+<li>[FUNKSJON] Aktiver muligheten til å ha flerbrukerforekomster av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/158</li>
+<li>forbedre sitatene for å vise alle tekstbiter som henvises til, og utvide sitatet for å se full referert tekst av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/161</li>
+<li>Flytt OpenAI api-anrop til sitt eget grensesnitt/klasse av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/162</li>
+<li>Bedre brukergrensesnitt for valg av vektor db på innstillinger av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/175</li>
+<li>Del store PDF-filer i undermapper i dokumenter av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/176</li>
+<li>Flere LLM-støtterammeverk + AzureOpenAI-støtte av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/180</li>
+<li>Aktiver faktisk x-rulling når sitater renner over. av @efocht i https://github.com/Mintplex-Labs/anything-llm/pull/178</li>
+<li>Legg til støtte for Weaviate VectorDB av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/181</li>
+<li>Løse tillatelsesproblem med samler/utganger og server/lagring av @efocht i https://github.com/Mintplex-Labs/anything-llm/pull/182</li>
+<li>Oppdater requirements.txt av @melroy89 i https://github.com/Mintplex-Labs/anything-llm/pull/185</li>
+<li>Logotilpasning for enkeltbruker- og flerbrukermoduser av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/186</li>
+<li>Aktiver valgfri telemetriintegrasjon via posthog av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/190</li>
+<li>Legg til Qdrant-støtte for innebygging, chat og samtale av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/192</li>
+<li>Lagt til støtte for host.docker.internal (dvs. for å bruke lokal chromadb-ser... av @jflaflamme i https://github.com/Mintplex-Labs/anything-llm/pull/195</li>
+<li>Implementering av tilpassede standardmeldinger for enkelt- og flerbrukermoduser av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/193</li>
+<li>forbedre brukeropplevelsen og brukervennligheten for innstillinger og preferanser for mobil og skrivebord av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/200</li>
+<li>Implementer dumpENV hvis i prod-miljø av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/207</li>
+<li>Autorull til slutten av chat-fiks av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/201</li>
+<li>Aktiver batch-sletting av Pinecone Ids med maksimal grense på 1000 av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/210</li>
+<li>Få openAI Azure-innbyggingsforespørsler til å kjøre samtidig for å unngå inngangsgrenser per samtale fra @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/211</li>
+<li>Vellykkede mislykkede meldinger for opplasting av dokument av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/208</li>
+<li>Implementer toast for opplastingsbegivenhet av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/214</li>
+<li>Full utvikler api av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/221</li>
+<li>fiks innstillinger overlegg som skjuler seg under forespørsel fra @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/222</li>
+<li>Implementerte toast-meldinger for alle systeminnstillinger av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/219</li>
+<li>Skjul knappen for sletting av arbeidsområde på ikke-administratorbrukere hvis innstillingen er deaktivert av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/227</li>
+<li>forhindre kryssing av eksportstier av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/233</li>
+<li>patch SQL-injeksjonsmuligheter [LAV RISIKO] av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/234</li>
+<li>Legge til meldinger til innebygging av oppdateringer av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/229</li>
+<li>Forbedre brukergrensesnittet for påloggingsmodal av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/235</li>
+<li>Franzbischoff dokumentforbedringer av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/241</li>
+<li>Vis bedre feilmeldinger fra dokumentbehandler av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/243</li>
+<li>Omdøpt alle indekser til vektorer for å unngå forvirring av vokab av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/246</li>
+<li>endre byggeadferden i aws skyformasjonsmalen fra [... av @santini-cyber i https://github.com/Mintplex-Labs/anything-llm/pull/247</li>
+<li>Erstatt tilpassede sqlite dbms med prisma av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/239</li>
+<li>Hindre oppdateringer av spesifikke nøkler via API av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/256</li>
+<li>forhindre sletting av dokumenter som ikke er i hotdir via regissørgjennomgang av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/258</li>
+<li>Legg til Chroma API Key client-støtte av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/260</li>
+<li>Legg til støtte for chatting via API av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/261</li>
+<li>Instruksjoner for https-konfigurasjon på en AWS EC2-forekomst som kjører A... av @santini-cyber i https://github.com/Mintplex-Labs/anything-llm/pull/276</li>
+<li>AnythingLLM UI-overhaling av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/278</li>
+<li>Rett opp spørsmål overlegg på chatter av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/288</li>
+<li>Legg til tilbake i velgeren ved umiddelbar inndata fra @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/289</li>
+<li>Kompenser for øvre OpenAI emedding limit chunk size av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/292</li>
+<li>Feilretting av sidefelt av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/291</li>
+<li>Citations UI-feilretting av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/294</li>
+<li>Lagt til telemetri for fullføring av onboarding av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/295</li>
+<li>Aws docker-fikser av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/309</li>
+<li>mbox parsing forbedringer v1 av @franzbischoff i https://github.com/Mintplex-Labs/anything-llm/pull/308</li>
+<li>282 avkastningsrelevansscore med likhetsrespons av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/304</li>
+<li>Antropisk claude 2-støtte av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/305</li>
+<li>Implementer henting og bruk av finjuster modeller av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/314</li>
+<li>Rett opp hvit kant rundt brukeravatarfeil av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/320</li>
+<li>normaliser parserstruktur for alle filtyper av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/321</li>
+<li>Bruk toast i arbeidsområdeinnstillinger-fanen av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/322</li>
+<li>Erstatt gamle modaler for å matche brukergrensesnittet med @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/328</li>
+<li>Rett opp manglende import på API av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/333</li>
+<li>Uendelig hurtiginntasting og komprimeringsimplementering av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/332</li>
+<li>deaktiver import på vertsbaserte forekomster av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/339</li>
+<li>Legg til støtte for gpt-4-turbo 128K-modell av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/340</li>
+<li>315 vise sitater basert på relevanspoengsum av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/316</li>
+<li>lagt til JSONL-eksport til arbeidsområdechatter av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/345</li>
+<li>lagt til modal for onboarding-datahåndtering av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/342</li>
+<li>[Opparbeid] erstatt alle React-fjær-ikoner med fosforikoner fullstendig av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/349</li>
+<li>Bruk av OpenAI API lokalt av @franzbischoff i https://github.com/Mintplex-Labs/anything-llm/pull/335</li>
+<li>fiks: juster returtypen for addDocuments i tilfelle ingen tillegg av @tlandenberger i https://github.com/Mintplex-Labs/anything-llm/pull/353</li>
+<li>Posthog-telemetrioppdateringer av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/356</li>
+<li>Legg til bedre kodeblokkhøydelys og stiler av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/357</li>
+<li>Opprett lederrolle og begrens standardrolle ved @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/351</li>
+<li>Aktiver chat-streaming for LLM-er av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/354</li>
+<li>anta standardmodell der det er aktuelt av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/366</li>
+<li>Robots.txt av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/369</li>
+<li>Støtt LocalAi som LLM-leverandør av @tlandenberger av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/373</li>
+<li>LocalAI for embeddings av @tlandenberger i https://github.com/Mintplex-Labs/anything-llm/pull/361</li>
+<li>Deaktiver prismalogger på prod av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/371</li>
+<li>365-oppdatering inviterer brukergrensesnittet til å matche nytt brukergrensesnitt av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/370</li>
+<li>Hindre ensom administrator fra å låse seg ute av systemet av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/376</li>
+<li>Advarsel om å bytte embedder eller vectordb av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/385</li>
+<li>Legg til id til alle metadata for å forhindre feil i frontend dokumentvelger av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/378</li>
+<li>Fix innstillinger-knappbane i enkeltbrukermodus av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/383</li>
+<li>Tillat bruk av hvilken som helst embedder for enhver llm/oppdateringsdatahåndteringsmodal av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/386</li>
+<li>flytt innbyggingsalternativer til sin egen komponent av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/387</li>
+<li>Legge til url-opplastinger til dokumentvelgeren av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/375</li>
+<li>Rehash passord for admin-bruker pwd-oppdateringer av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/398</li>
+<li>Feilrettinger av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/394</li>
+<li>Legg til API nøkkelalternativ til LocalAI av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/407</li>
+<li>Fiks modale størrelser for å passe mindre skjermer og feilrettinger av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/399</li>
+<li>Legg til pil ned for å bla brukeren til bunnen av siden av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/400</li>
+<li>Mulighet for 401-passordkompleksitetssjekk av @pritchey i https://github.com/Mintplex-Labs/anything-llm/pull/402</li>
+<li>Tannhjulikon vises når du peker på arbeidsområdet av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/410</li>
+<li>Legg til innebygd innebyggingsmotor i AnythingLLM av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/411</li>
+<li>oppdater docker byggeinstruksjoner av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/412</li>
+<li>oppgave: legg til @ som alias for frontend-rot av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/414</li>
+<li>Legg til brukerstøtte for PFP og kontekst til logoen av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/408</li>
+<li>[Funksjon] AnythingLLM bruker lokalt hostede Llama.cpp- og GGUF-filer for slutninger av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/413</li>
+<li>Feat: legg til støtte for variabel chunklengde av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/415</li>
+<li>oppgave: oppdater README.md av @eltociear i https://github.com/Mintplex-Labs/anything-llm/pull/420</li>
+<li>oppdatering: API nøkkel til lokale serviceanrop fra @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/421</li>
+<li>funksjon: aktiver HTML-opplastinger fra brukergrensesnittet av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/422</li>
+<li>prestasjon: implementer spørreskjema under onboarding (valgfritt) av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/429</li>
+<li>patch: fiks ikke-latinske filnavn som blir kodet feil under opplasting og chat av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/432</li>
+<li>patch: implementer @lunamidori hurtigreparasjon for LocalAI streaming chunk overflows av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/433</li>
+<li>patch: fjern unidecode ettersom den translittererte ikke-latinske tegn av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/434</li>
+<li>legg til Docker intern URL til README av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/441</li>
+<li>dokumenter: oppdater distribusjonsmaler for å bare trekke docker-bildet av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/445</li>
+<li>dokumenter: plassholder for modellnedlastingsmappe av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/446</li>
+<li>Dokumentbehandler v2 av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/442</li>
+<li>Feat: Bygg inn Whisper-modell på instans for transkribering av lyd/mp4 av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/449</li>
+<li>Oppdater Dockerfile (lagt til ffmpeg) av @lunamidori5 i https://github.com/Mintplex-Labs/anything-llm/pull/451</li>
+<li>fiks: patch api-nøkkel vedvarer ikke ved innstilling av LLM/Embedder av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/458</li>
+<li>Oppdater README.md av @eltociear i https://github.com/Mintplex-Labs/anything-llm/pull/454</li>
+<li>fiks: klargjør tilpasset avkorting fra npm trunkering av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/464</li>
+<li>fiks: patch midtre trunkeringsfunksjon av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/465</li>
+<li>GitHub lasterforlengelse + utvidelsesstøtte v1 av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/469</li>
+<li>Legg til muligheten til å hente YouTube-transkripsjoner via dokumentprosessor av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/470</li>
+<li>Les meg-oppdateringer av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/475</li>
+<li>Legg til plassholder-samler ENV-fil av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/476</li>
+<li>[Docker] Windows Docker kommando i Powershell av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/480</li>
+<li>Fix suksess er ikke definert feil av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/484</li>
+<li>Legg til LLM-støtte for Google Gemini-Pro av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/492</li>
+<li>Legg til Ollama som alternativ for LLM-leverandør av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/494</li>
+<li>Forhindre ekstern tjeneste localhost-spørsmål av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/497</li>
+<li>Patch Ollama Streaming chunk problemer av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/500</li>
+<li>Opprydding av lærerarbeid av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/501</li>
+<li>patch gpt-4-turbo token-godtgjørelse for Azure-modell av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/514</li>
+<li>Implementer AzureOpenAI-modellchatstrømming av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/518</li>
+<li>Håndter spesiell token i TikToken av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/528</li>
+<li>Onboarding V2 av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/502</li>
+<li>Utgave #204 La til en sjekk for å sikre at 'chunk.payload' eksisterer og inneholder 'id'-egenskapen av @isayandev i https://github.com/Mintplex-Labs/anything-llm/pull/526</li>
+<li>523-Lagt til støtte for HTTPS til server. av @pritchey i https://github.com/Mintplex-Labs/anything-llm/pull/524</li>
+<li>Håndter udefinert strømklump for native LLM av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/534</li>
+<li>529 UI oppdatering llm embedder og vectordb utvalgssider av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/533</li>
+<li>Fjern eksplisitt Prisma trinninstruksjon i utviklingsoppsettet av @bkowshik i https://github.com/Mintplex-Labs/anything-llm/pull/538</li>
+<li>#520 fikset uautorisert tokenfeil av @imjaglan i https://github.com/Mintplex-Labs/anything-llm/pull/535</li>
+<li>devcontainer v1 av @franzbischoff i https://github.com/Mintplex-Labs/anything-llm/pull/297</li>
+<li>[Automatiserte bygg] Patch låsefiler med nye devdeps av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/553</li>
+<li>Bygg og publiser AnythingLLM for ARM64 og x86 av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/549</li>
+<li>532 uiux legg til skråstrek kommando modal av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/555</li>
+<li>Oppsettproblem og PR-maler av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/559</li>
+<li>[API] patch swagger vert skal være relativ av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/563</li>
+<li>561 relativ api docs url av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/564</li>
+<li>[BUG] Fikset mass_assignment vuln av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/566</li>
+<li>legg til Together AI LLM-støtte av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/560</li>
+<li>Dynamisk vektortelling på arbeidsområdeinnstillinger av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/567</li>
+<li>Patch mindre XSS-mulighet der brukeren selv kan XSS selv.  av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/574</li>
+<li>Endre pwd-sjekk til O(1)-sjekk for å forhindre timingangrep - enkeltbrukermodus av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/575</li>
+<li>hindre administrator i flerbruker fra å oppdatere ENV via HTTP av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/576</li>
+<li>Streng koblingsprotokollvalidering av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/577</li>
+<li>Beskytt AWS CF-distribusjoner ved automatisk å blokkere metadata-URL av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/578</li>
+<li>Utgave #543 støtter milvus vector db av @zhanshuyou i https://github.com/Mintplex-Labs/anything-llm/pull/579</li>
+<li>572 legg til docker-tagger av @AStevensTaylor i https://github.com/Mintplex-Labs/anything-llm/pull/581</li>
+<li>forbedre native embedder-håndtering av store filer av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/584</li>
+<li>normaliser baner for å sende inn nettadresser til `fjern-dokumenter av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/598</li>
+<li>[Feat] Spørringsmodus for å returnere ikke-resultat når ingen kontekst ble funnet av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/601</li>
+<li>Implementer strømming for chatter på arbeidsområdet via API av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/604</li>
+<li>Fiks gjeldende dimensjoner på vektorDB-er som skal utledes for leverandører som krever det av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/605</li>
+<li>avkort tittelen til kortere lengde slik at x-knappen ikke er skjult for lenger... av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/603</li>
+<li>Forhåndslast onboarding av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/606</li>
+<li>Legg til støtte for å hente enkeltdokument i dokumentmappen av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/607</li>
+<li>570 dokument api returobjekt av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/608</li>
+<li>legg til kryss for å hoppe over tomme meldinger av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/602</li>
+<li>Per arbeidsområde modellvalg av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/582</li>
+<li>legg til støtte for mistral api av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/610</li>
+<li>legg til kopifunksjon til assistentchatmelding av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/611</li>
+<li>legg til token-kontekstgrense for native llm-innstillinger av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/614</li>
+<li>feat: Legg til støtte for Zilliz Cloud av Milvus av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/615</li>
+<li>oppgave: Better VectorDb og Embedder feilmeldinger av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/620</li>
+<li>Vis lesbar feilmelding i chatfeil av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/621</li>
+<li>lag konfigurerbar topN per arbeidsområde av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/616</li>
+<li>legg til støtte for eksport til json og csv i arbeidsområdechatter av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/622</li>
+<li>617 vedvarende spesielle env-nøkler av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/624</li>
+<li>Forhindre private oktetter fra lenkesamling for egen vert for @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/626</li>
+<li>Bruk strenge valideringer på dokumentsøking av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/627</li>
+<li>fiks vektorbuffer som ikke sletter cache etter å ha fjernet elementer med mapper av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/630</li>
+<li>legg til gpt-3.5-turbo-1106-modell for openai LLM av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/636</li>
+<li>Implementer total tillatelsesoverhaling av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/629</li>
+<li>Bruk tillatelse på endepunkter for dokumentendringer av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/637</li>
+<li>Legg til bare metallstøttedokumenter og distribusjon av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/638</li>
+<li>[FEAT] støtter pinecone serverless av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/639</li>
+<li>[REFACTOR] fjern alle &lt;dialog&gt;-modaler og erstatt med tilpasset ModalWrapper-komponent av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/641</li>
+<li>Patch Azure-tekstfullføring persistens av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/647</li>
+<li>[FEAT] legg til gpt-4-turbo-preview av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/651</li>
+<li>funksjon: Integrer Astra som vectorDBProvider av @hakeemsyd i https://github.com/Mintplex-Labs/anything-llm/pull/648</li>
+<li>[FEAT] legg til støtte for nye openai-innbyggingsmodeller av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/653</li>
+<li>Patch lanceDB sletter ikke vektorer fra arbeidsområdet av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/655</li>
+<li>Legg til Astra DB til listen over støttede vektorbutikker av @alexleventer i https://github.com/Mintplex-Labs/anything-llm/pull/657</li>
+<li>[RETTING]: Fiks kinesiske tegn som forårsaker tom arbeidsområdeslug av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/660</li>
+<li>[FEAT] Embedded AnythingLLM av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/656</li>
+<li>Implementer støtte for HuggingFace Inference Endpoints av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/680</li>
+<li>[FEAT] lag tilpassede ledetekstforslag per arbeidsområde av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/664</li>
+<li>fiks avkortingsfunksjon for å håndtere kinesiske tegn av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/677</li>
+<li>Rett opp hvitskjermfeil når du sletter chatter under Workspace Chats-menyen av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/681</li>
+<li>[FEAT] Automatisert revisjonslogging av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/667</li>
+<li>Refactor handleStream til LLM-klasser av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/685</li>
+<li>[CHORE] Skjul sikkerhetsfanen på Innstillinger Sidebar/Refactor SettingsSidebar-komponent av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/683</li>
+<li>Utelat Phosphor-ikoner ssr-ikoner fra bygget av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/691</li>
+<li>Legg til støtte for å laste opp rawText-dokument via api av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/692</li>
+<li>Kom deg etter fatalt Ollama-krasj fra LangChain-biblioteket av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/693</li>
+<li>[FEAT] Tilpassbare bunntekstikonkoblinger i Utseendeinnstillinger av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/694</li>
+<li>Implementer arbeidsområdetråding som er bakoverkompatibel av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/699</li>
+<li>Fiks skjulalternativer for sidefelt på visningsport med liten høyde av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/704</li>
+<li>Løs problem med Docker containerutgang ved å endre eierskap av @cloud-ray i https://github.com/Mintplex-Labs/anything-llm/pull/714</li>
+<li>[FEAT] Forbedret CSV chat eksport av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/700</li>
+<li>[FEAT] RLHF på svarmeldinger fra @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/708</li>
+<li>689 lenker i sitering av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/715</li>
+<li>Fjern tilpasset verktøytipsimplementering av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/716</li>
+<li>Implementer tråd UI-oppdatering av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/722</li>
+<li>Refactor LLM chat-backend av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/717</li>
+<li>Håndheve navnekrav for Zilliz/Milvus av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/723</li>
+<li>design QA av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/724</li>
+<li>[FEAT] New Workspace Settings Layout av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/718</li>
+<li>705 med ny layout for arbeidsområdeinnstillinger av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/725</li>
+<li>Aktiver Alpaca JSON eksportformat av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/732</li>
+<li>Breakout Chat/Query-modus som arbeidsområdeinnstilling av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/734</li>
+<li>Migrer dokumentbehandler til klasse av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/735</li>
+<li>Oppdater Docker Kjør kommando av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/756</li>
+<li>[FEAT]: Tillat brukeren å angi støtte-e-post av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/726</li>
+<li>automatisk markering av skråstrek kommando ved skriving av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/743</li>
+<li>Støtt flere filtyper i ren tekst av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/757</li>
+<li>forbedre feilmeldinger fra YT scraping av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/768</li>
+<li>[REFACTOR] Refactor UserMenu-komponent for lesbarhet av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/767</li>
+<li>[REFACTOR] Refactor Appearance-innstillingsside av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/769</li>
+<li>Aktiver muligheten til å gjøre fulltekstspørringer på dokumenter av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/758</li>
+<li>jernbaneutplasseringsknapp av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/772</li>
+<li>[DOCS] Oppdater Docker-dokumentasjonen for å vise hvordan du konfigurerer Ollama med Dockerized versjon av AnythingLLM av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/774</li>
+<li>Rett opp standardtillatelser for rollesynlighet av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/776</li>
+<li>[FEAT] PerplexityAI Support av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/778</li>
+<li>[FEAT] vis delpoeng på siteringer av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/773</li>
+<li>[FEAT] OpenRouter-integrasjon av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/784</li>
+<li>CHORE: bump pplx-modellstøtte av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/791</li>
+<li>#765 - Forbedret chat-styling av @sherifButt i https://github.com/Mintplex-Labs/anything-llm/pull/786</li>
+<li>[STYLE] Fiks høyden på søkefeltene ved @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/801</li>
+<li>[STYLE] Fiks stiler av LLMItem, EmbedderItem og VectorDBItem av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/803</li>
+<li>Generisk opplasting fallback som tekstfil. av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/808</li>
+<li>[CHORE]: Forbedre brukeropplevelsen av egendefinerte logoskjermer av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/806</li>
+<li>Vis kun kritiske skåler under ombordstigning av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/810</li>
+<li>788 ollama embedder av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/814</li>
+<li>[CHORE] Normaliser stiler for alle input og velg elementer av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/804</li>
+<li>Massefjern filer fra filvelgeren av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/830</li>
+<li>[FEAT]: Fest til arbeidsområde UI-oppdatering av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/828</li>
+<li>Legg til chat-eksport til API av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/831</li>
+<li>Tilordne noen filmimer på nytt for å støtte tekst av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/842</li>
+<li>juster maksimal opplastingsvindushøyde med @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/844</li>
+<li>[FEAT] JSON eksport legg til alle metadatafelt i arbeidsområdechatter av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/845</li>
+<li>[RETT] : manglende import for <code>parseAuthHeader</code> i <code>server/utils/vectorDbProviders/chroma/index.js</code> av @gabrielkoo i https://github.com/Mintplex-Labs/anything-llm/pull/869</li>
+<li>[FEAT] Groq LLM-støtte av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/865</li>
+<li>[FEAT] Claude 3 støtter og implementerer ny versjon av Anthropic SDK av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/863</li>
+<li>Gjør EditWorkspaceUsersModal rullbar av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/853</li>
+<li>Oppdater Ubuntu-basebildet og forbedre Dockerfile av @franzbischoff i https://github.com/Mintplex-Labs/anything-llm/pull/609</li>
+<li>[STYLE] Implementer nye sidefeltmenyer av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/815</li>
+<li>HOW_TO_USE_DOCKER.md - Mangler -ItemType-fil for .env-oppretting av @itfranck i https://github.com/Mintplex-Labs/anything-llm/pull/879</li>
+<li>bump YT metadata lib for YT api fix rot av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/888</li>
+<li>[FEAT] Innstillingssider UI-oppdateringer av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/833</li>
+<li>[FEAT] Evne til å angi arbeidsområdeprofilbilde av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/847</li>
+<li>[FEAT] Ved filopplasting, fjern dropzone-boksen for tidligere opplastede filer av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/894</li>
+<li>Stopp genereringsknapp under stream-respons av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/892</li>
+<li>[FEAT] Antropisk Haiku-modellstøtte av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/901</li>
+<li>[FEAT] Implementer riktige høylysfarger på dokumentvelgeren av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/897</li>
+<li>Støtt eksterne transkripsjonsleverandører av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/909</li>
+<li>Gjør at personvern og håndtering kan gjennomgås og endres av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/910</li>
+<li>endre standard arbeidsområdemelding for standardbruker av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/922</li>
+<li>[RETT] Oppdater metadata-tagger i PDF-samlerskript av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/925</li>
+<li>[FEAT] Forbedre UX av PromptInput av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/939</li>
+<li>[FEAT] Dokumentvelgermapper for organisasjon av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/902</li>
+<li>[REFACTOR] Refaktorer og kommenter dokumentvelger-modal av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/929</li>
+<li>Arbeidsområde-forespørselendringer av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/949</li>
+<li>Patch LMStudio Inference server bug integrasjon av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/957</li>
+<li>Oppdater HOW_TO_USE_DOCKER.md av @lunamidori5 i https://github.com/Mintplex-Labs/anything-llm/pull/958</li>
+<li>Legg til muligheten til å legge til inviterte til arbeidsområder automatisk av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/975</li>
+<li>håndtere utløpt token som er null og forhindre konstant gjengivelse av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/956</li>
+<li>Patch Gemini/Google AI-feil av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/977</li>
+<li>[RETT] Brukermeldinger lagres ikke på grunn av tom meldingssjekk av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/978</li>
+<li>[FIX] Legg til maks høyde og rull til FolderSelectionPopup av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/982</li>
+<li>Patch-mulighet for å oppdatere flerbrukerflagg når det er satt av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/993</li>
+<li>[FIX] Få UserMenu til å vises på mobil av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/991</li>
+<li>Håndter skjemadatafeil uten flere deler av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/1004</li>
+<li>RSA-signering på server&lt;-&gt;samlerkommunikasjon via API av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/1005</li>
+<li>[FEAT] Implementer modellleverandørens brukergrensesnittoppdateringer av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/996</li>
+<li>[FEAT] Sjekk porttilgang i docker før du viser en standardfeil av @ivankodje i https://github.com/Mintplex-Labs/anything-llm/pull/961</li>
+<li>useMLock for Ollama API-chatter av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/1014</li>
+<li>[FEAT] Implementer nye design for embed widget av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/976</li>
+<li>Legg til flere tekstfilforlengelser av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/1016</li>
+<li>Legg til epub-støtte for parsing av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/1017</li>
+<li>[FEAT] Implementer nye arbeidsområdemedlemsinnstillinger og brukergrensesnittoppdateringer for admin brukere av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/990</li>
+<li>[BUG]: Mange kontroller mangler skjermleseretiketter av @cartertemm i https://github.com/Mintplex-Labs/anything-llm/pull/1023</li>
+<li>[FEAT] Inkluder CSS-velgere på alle html-elementer i innebygd chat-widget av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/1030</li>
+<li>bevar leverandørnøkler mellom veksleleverandører av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/1041</li>
+<li>patch aria-attrib utenfor element av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/1047</li>
+<li>[RETT] Workspace UI-feilretting av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/1043</li>
+<li>Aktiver kombinasjon per arbeidsområdeleverandør/modell av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/1042</li>
+<li>[FEAT] Normaliser brukergrensesnittet for CTA-knapper/UX-forbedringer av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/1021</li>
+<li>[FEAT] Implementer nye datakoblinger UI av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/1034</li>
+<li>Fjern YoutubeLoader-avhengighet av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/1050</li>
+<li>Embedder-nedlasting - reserve-URL av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/1056</li>
+<li>Sjekk ollama live for embedder av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/1057</li>
+<li>Aktiver tilpasning av chunk-lengde og overlapping av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/1059</li>
+<li>legg til manglende import for noen vectordb-leverandører av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/1066</li>
+<li>[FEAT] Legg til muligheten til å overstyre chat-brukerikon og navn i innebygd chat-widget av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/1067</li>
+<li>[FEAT] Undersøkelsesskjemarevisjoner av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/1069</li>
+<li>utvide støtten for azurblå distribusjoner utenfor USA av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/1080</li>
+<li>Legg til mulighet for eieren til å tilbakestille bare arbeidsområdevektoren DB av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/1094</li>
+<li>patch filtyper som ren tekst av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/1095</li>
+<li>[FIX] GitHub repo med perioder i lenkefiks av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/1084</li>
+<li>fjern unødvendig svarnøkkel for Anthropic av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/1100</li>
+<li>Bump alle statiske modellleverandører av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/1101</li>
+<li>📝 Dokumentoppdatering (Readme) av @ShadowArcanist i https://github.com/Mintplex-Labs/anything-llm/pull/1106</li>
+<li>Agentstøtte for <code>@agent</code> standardagent i arbeidsområdechatten av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/1093</li>
+<li>Aktiver rullegardinmenyen for dynamisk GPT-modell av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/1111</li>
+<li>Håndter antropiske streambare feil av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/1113</li>
+<li>Håndter på en grasiøs måte dårlig agentautorisering av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/1115</li>
+<li>Legg til støtte for antropiske agenter med nye API og tool_calling av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/1116</li>
+<li>modellspesifikk oppsummering av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/1119</li>
+<li>Forbedre dokumentoppsummeringen ved å kunne referere med direkte navn versus ID, noe som noen ganger ikke klarer å lenke modeller av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/1121</li>
+<li>Oppdater alle vektordbs for å filtrere dupliserte kildedokumenter som kan festes av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/1122</li>
+<li>Patch modellvalg for openai av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/1128</li>
+<li>Legg til støtte for Gemini-1.5 Pro av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/1134</li>
+<li>Advar bruker når du bytter embedder med gjeldende fremgang allerede av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/1135</li>
+<li>Legg til LMStudio-innbyggingsendepunktstøtte av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/1141</li>
+<li>Fix Kan ikke lese egenskapene til udefinert (leser 'lengde') av @sykuang i https://github.com/Mintplex-Labs/anything-llm/pull/1145</li>
+<li>[FEAT] Legg til støtte for flere groq-modeller (Llama 3 og Gemma) av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/1143</li>
+<li>[FEAT] Forbedre autoscroll under meldingsstrømming av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/1139</li>
+<li>[FEAT] Fjern vectordb og embedder-innstillinger i onboarding-flyt av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/1138</li>
+<li>patch agent påkallingsregel av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/1175</li>
+<li>1173 dynamisk cache openrouter av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/1176</li>
+<li>Legg til generisk OpenAI-endepunktstøtte av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/1178</li>
+<li>Støtt enkeltmodellleverandører for LLM-er for arbeidsområde av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/1179</li>
+<li>[FEAT] Chat UI-skriftstørrelse av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/1172</li>
+<li>[FEAT] Implementer nytt brukergrensesnitt for påloggingsskjerm og flerbrukerpassord tilbakestilt av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/1074</li>
+<li>[FEAT] Confluence-datakontakt av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/1181</li>
+<li>Agentferdighet: diagramgenerering av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/1103</li>
+<li>Styrk feltvalideringer på brukeroppdateringer av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/1201</li>
+<li>[RETT] Laster melding i dokumentvelgerfeil av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/1202</li>
+<li>[RETT] Flytt til arbeidsområde popup UI feilretting av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/1204</li>
+<li>Forbedre opplastingsopplevelsen av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/1205</li>
+<li>bump lancedb dep av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/1229</li>
+<li>Juster hvordan teksten deles avhengig av inndatatype av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/1238</li>
+<li>bump langchain deps av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/1231</li>
+<li>Bump <code>openai</code>-pakken til siste av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/1234</li>
+<li>Tilpass avslagssvar for <code>query</code>-modus av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/1243</li>
+<li>Forhindre i-framing av grensesnittet for å forhindre usikker innebygging og/eller clickjacking av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/1200</li>
+<li>Fjern restriksjoner på festede dokumenter for å bruke mer kontekst av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/1248</li>
+<li>[FEAT] Arbeidsområdeinnstillinger girikon UX-forbedring av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/1254</li>
+<li>[FEAT] Fjern egendefinert logo onboarding-skjerm av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/1252</li>
+<li>[CHORE] Fjern sendChat og streamChat i alle LLM-leverandører av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/1260</li>
+<li>Tøm chattevinduet på <code>/reset</code> av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/1261</li>
+<li>Forhindre samtidige nedlastinger ved opplasting av første dokument av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/1267</li>
+<li>[RETT] Dokumentfesting teller ikke i spørringsmodus av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/1250</li>
+<li>[FEAT] Cohere LLM og embedder-støtte av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/1233</li>
+<li>[FEAT] KoboldCPP LLM Support av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/1268</li>
+<li>[ Dokumenter ] Lagt til nye LLM-er til støttede LLM-er på README av @ShadowArcanist i https://github.com/Mintplex-Labs/anything-llm/pull/1285</li>
+<li>[RETT] Legg til rullefelt når ny invitasjonsmodal flyter over av @holmlund i https://github.com/Mintplex-Labs/anything-llm/pull/1301</li>
+<li>Legg til LMStudio-agentstøtte (generisk) støtte av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/1246</li>
+<li>Ollama-agenter av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/1270</li>
+<li>legg til README.zh.md av @getofferhelp i https://github.com/Mintplex-Labs/anything-llm/pull/1306</li>
+<li>Feat/rask slettechat av @imtiazmehmood i https://github.com/Mintplex-Labs/anything-llm/pull/1302</li>
+<li>[FEAT] Text Generation Web UI LLM-leverandørstøtte av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/1279</li>
+<li>[FEAT] Implementer alternativer for å endre størrelse på bredde og høyde for innebygd chat-widget av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/1278</li>
+<li>Agentstøtte for LLM-er uten funksjonsanrop av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/1295</li>
+<li>Flere agentleverandører av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/1316</li>
+<li>[FEAT] Slash-maler av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/1314</li>
+<li>[FEAT] Implementer regenerer respons-knapp av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/1341</li>
+<li>[FIX] Legg til feltet for maks. tokens til generisk OpenAI LLM-kontakt av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/1345</li>
+<li>Rett opp skrivefeil som fører til at agenthistorikk i tråder ikke er unike i samme arbeidsområde av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/1350</li>
+<li>forhindre utilsiktet låsing fra begrensede tegn i enkeltpassmodus av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/1352</li>
+<li>[FIX] Valider meldingsskjema for gemini-leverandør av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/1351</li>
+<li>Legg til nettleserstøttet TTS på meldinger for tilgjengelighet av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/1388</li>
+<li>[FEAT] Legg til API nøkkelstøtte for Oobabooga Web UI av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/1354</li>
+<li>[FIX] Arbeidsområdeinnstillinger viser ikke oppdaterte felt av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/1344</li>
+<li>Sett gpt-4o som standard for OpenAI av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/1391</li>
+<li>oppgave: fjern arbeidsområdenavnet sjekk i onboarding-flyt av @jazelly i https://github.com/Mintplex-Labs/anything-llm/pull/1395</li>
+<li>[FEAT] Confluence Data Connector håndterer tilpassede Confluence-nettadresser av @cope i https://github.com/Mintplex-Labs/anything-llm/pull/1362</li>
+<li>fix: hopp over udefinert sammenløpssideContent av @jazelly i https://github.com/Mintplex-Labs/anything-llm/pull/1383</li>
+<li>Legg til tale-til-tekst- og tekst-til-tale-leverandører av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/1394</li>
+<li>[FEAT] Nettstedsdybde scraping datakobling av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/1191</li>
+<li>Støtt SQL Agent ferdigheter av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/1411</li>
+<li>[FIX] Gjør dataalternativer for høyde og bredde gjeldende for mobilstiler av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/1412</li>
+<li>1362 tilpasset visningssammenløpsurl av @cope i https://github.com/Mintplex-Labs/anything-llm/pull/1423</li>
+<li>[FIX] Forbedre lesbarheten for større meldinger som legges inn i chat-inndata av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/1410</li>
+<li>[FEAT] LiteLLM-leverandørstøtte av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/1424</li>
+<li>Patch confluence av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/1426</li>
+<li>Gjør native embedder til reserven for alle LLM-er av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/1427</li>
+<li>Ikke gå gjennom LLM for å bygge inn når du bygger inn dokumenter av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/1428</li>
+<li>Patch WSS-oppgradering for manuelle HTTPS-sertifikater av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/1429</li>
+<li>Støtt hvisking av flere modeller av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/1444</li>
+<li>Valider max_tokens er nummer av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/1445</li>
+<li>Verktøytips for ikonknapper av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/1451</li>
+<li>Generelle arbeidsområdeinnstillinger UI-oppdateringer av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/1452</li>
+<li>Legg til API-endepunkt for å oppdatere pin-status av @yond1994 i https://github.com/Mintplex-Labs/anything-llm/pull/1449</li>
+<li>[FEAT] Legg til støtte for Voyage AI embedder av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/1401</li>
+<li>Oppdater Github-kontakten med mer tydelig varsling om Github-kontaktbegrensninger av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/1457</li>
+<li>Tillat innstilling av sikkerhetsterskler for Gemini av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/1466</li>
+<li>Legger til én-click distribusjonsknapp for RepoCloud.io til README.md av @cosark i https://github.com/Mintplex-Labs/anything-llm/pull/1472</li>
+<li>Forbedre RAG-resultater via chunkHeader vedlagt av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/1473</li>
+<li>Fiks Swagger-dokumenter av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/1479</li>
+<li>Faste lenker av @KPCOFGS i https://github.com/Mintplex-Labs/anything-llm/pull/1485</li>
+<li>Støtte dynamisk kontekstlengde - VoyageAI av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/1489</li>
+<li>Begrens returobjektet til <code>user</code> når det returneres i noen endepunkter av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/1492</li>
+<li>Fiks chatbredden på større skjermer av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/1493</li>
+<li>[FEAT] Slett alle chatter-knapp + eksport-knappstiler-oppdateringer av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/1495</li>
+<li>[FEAT] Legg til støtte for gemini-1.5-flash-latest-modellen av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/1502</li>
+<li>Forbedre RAG-svar via kildeutfylling av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/1477</li>
+<li>Patchhåndtering av strømmehendelser for endedeler for OpenAI-endepunkter av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/1487</li>
+<li>Legg til innebygde HTML-ID-er for chat av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/1514</li>
+<li>Reparer banenormalisering av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/1516</li>
+<li>[FEAT] Egendefinert påloggingsskjermikon + tilpasset appnavn av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/1500</li>
+<li>[FEAT] Tråd bulk redigering UX-forbedringer av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/1520</li>
+<li>[FEAT] Bing Search API nettsøkeleverandør av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/1519</li>
+<li>[FEAT] Støtte for gemini-1.0-pro-modellen og fikser for å spørre vindusbegrensning av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/1557</li>
+<li>[FEAT] Github repo loader feilretting av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/1558</li>
+<li>[FEAT] Legg til støtte for R-filer som skal analyseres som tekst av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/1577</li>
+<li>[FEAT] legg til støtte for TSX-filer som skal analyseres som tekst av @cwdaniel i https://github.com/Mintplex-Labs/anything-llm/pull/1597</li>
+<li>dokumenter: Skrivefeil i Qdrants navn av @KShivendu i https://github.com/Mintplex-Labs/anything-llm/pull/1598</li>
+<li>dokumenter: legg til japansk README av @eltociear i https://github.com/Mintplex-Labs/anything-llm/pull/1574</li>
+<li>[FEAT] Legg til støtte for LiteLLM-innbyggingsleverandør av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/1579</li>
+<li>Feature/devcontv2 av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/1622</li>
+<li>[FEAT] Rediger meldingsknapp av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/1392</li>
+<li>[RETT] Bilde på påloggingsskjermen ui feilretting + fiks bunntekstikoner når det flyter over av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/1602</li>
+<li>[FIX] Feil vektorer teller med Qdrant av @Anush008 i https://github.com/Mintplex-Labs/anything-llm/pull/1561</li>
+<li>Rett opp skrivefeil i administrasjonsarbeidsområde av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/1624</li>
+<li>[FIX] ChromaDB-navneområdenormalisering av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/1625</li>
+<li>Legg til API-endepunkt for sletting av dokumenter i systemet av @yond1994 i https://github.com/Mintplex-Labs/anything-llm/pull/1623</li>
+<li>[RETT] Slett feilretting for SQL-agenttilkobling av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/1635</li>
+<li>[FEAT] Implementer søk etter dokumentvelger av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/1532</li>
+<li>[FEAT] Gi nytt navn til nye tråder om trådoppretting av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/1607</li>
+<li>patch: Automatisk trådendring av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/1636</li>
+<li>Oppdater HOW_TO_USE_DOCKER.md av @cyberlink1 i https://github.com/Mintplex-Labs/anything-llm/pull/1639</li>
+<li>feat: utvide oppsummeringen til OSS LLM av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/1648</li>
+<li>1646-lagt til serply av @googio i https://github.com/Mintplex-Labs/anything-llm/pull/1647</li>
+<li>[RETT] Ny mappe-modal feilretting av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/1654</li>
+<li>[FEAT] Redesign av grensesnitt for agentferdigheter av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/1565</li>
+<li>[STYLE] Agent UI-mobilstiler av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/1665</li>
+<li>[FIX] Første gang festet dokumentmodal av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/1678</li>
+<li>[RETT] Gjenopprettingsmodal feilretting av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/1688</li>
+<li>Oppdater HOW_TO_USE_DOCKER.md av @blissini i https://github.com/Mintplex-Labs/anything-llm/pull/1697</li>
+<li>1693 få arbeidsområdebrukere api av @lewismacnow i https://github.com/Mintplex-Labs/anything-llm/pull/1694</li>
+<li>[STYLE] Forbedringer av brukergrensesnittet for dokumentvelger av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/1700</li>
+<li>[CHORE] Rydd opp i tekst og bg hex-farger av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/1685</li>
+<li>1347 lesbar konfluens-url av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/1706</li>
+<li>[FEAT] Legg til brukeradministrasjonsendepunkter for å liste alle brukere via utvikler API av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/1708</li>
+<li>1711 forbedre arbeidsområdebrukere api av @lewismacnow i https://github.com/Mintplex-Labs/anything-llm/pull/1712</li>
+<li>Init-støtte for i18n og engelsk, mandarin, spansk, fransk av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/1317</li>
+<li>[FEAT] Legg til støtte for Claude Sonnet 3.5-modellen av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/1731</li>
+<li>Legg til støtte for searXNG-søk etter agenter av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/1733</li>
+<li>RU Transaltions av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/1734</li>
+<li>[FEAT] Vedvarende avslagssvar i spørringsmodus som chattehistorikk av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/1727</li>
+<li>[FEAT] Workspace tråder utvikler API endepunkter av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/1668</li>
+<li>[BETA] Synkronisering av direkte dokument av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/1719</li>
+<li>[FEAT] Generisk OpenAI-innbyggingsleverandør av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/1664</li>
+<li>Legg til OpenAI-kompatibel API-støtte av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/1757</li>
+<li>[RETT] Fjern Azure URL-validering av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/1758</li>
+<li>fix: rense filnavnet før du skriver av @jazelly i https://github.com/Mintplex-Labs/anything-llm/pull/1743</li>
+<li>[FEAT] Autodeteksjon for Ollama og LMStudio av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/1756</li>
+<li>[FEAT] Fjern users_can_delete_workspaces-funksjonen av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/1742</li>
+<li>[CHORE] Migrering fra <code>vectordb</code> til @lancedb/lancedb NodeJS SDK av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/1766</li>
+<li>Bruk workspace topN på agentanrop fra @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/1779</li>
+<li>[RETT] OpenAI-kompatible endepunkter spørremodusutvikler API feilretting av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/1789</li>
+<li>Avvis <code>.isSafe</code>-moderering av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/1790</li>
+<li>Patch Bygg inn stiler med prefiks av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/1799</li>
+<li>Oppdater index.jsx av @apstrom i https://github.com/Mintplex-Labs/anything-llm/pull/1794</li>
+<li>[RETT] Bulk link scraper feilretting av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/1800</li>
+<li>Oppdater bgworker til å bruke <code>fork</code> i stedet for <code>worker_thread</code> av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/1808</li>
+<li>[RETT] blokkerer med konfluenskodebiter som ikke hentes ut av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/1804</li>
+<li>[REFACTOR] Forbedre asPDF-samlerprosessor med pdfjs av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/1791</li>
+<li>[FEAT] Fork chat til ny tråd av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/1788</li>
+<li>1738 generisk åpen ai-agent av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/1809</li>
+<li>Legg til <code>winston</code>-logging for produksjon av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/1811</li>
+<li>[FEAT] Evne til å slette meldinger fra samtaleloggen av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/1812</li>
+<li>Rettet skrivefeil &quot;AAnything&quot; av @bchoor i https://github.com/Mintplex-Labs/anything-llm/pull/1822</li>
+<li>Oppdater README.zh-CN.md av @aboutmydreams i https://github.com/Mintplex-Labs/anything-llm/pull/1827</li>
+<li>[STYLE] Implementer nye chat-verktøy UI av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/1835</li>
+<li>[STYLE] Implementer nytt brukergrensesnitt for sidefelt for innstillinger av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/1829</li>
+<li>[RETT] Legg inn chat widget melding farge feilretting av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/1843</li>
+<li>[STYLE] Fiks stiler på siden med generelle innstillinger av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/1847</li>
+<li>[RETT] Skjul TTS og flere handlinger på melding om tilbakestilling av chat fra @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/1850</li>
+<li>[FEAT] Lag egendefinert pdfloader av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/1852</li>
+<li>[FIX] Fiks manuell inndatamodell for agenter av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/1848</li>
+<li>[STIL] Fiks UI-feil av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/1764</li>
+<li>[REFACTOR] Refactor-vindusbaneplassering for sidefelt for innstillinger av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/1856</li>
+<li>Digital Ocean Terraform Patcher av @beyildirim i https://github.com/Mintplex-Labs/anything-llm/pull/1866</li>
+<li>Legg til koreansk oversettelse + legg til flere oversettelseselementer av @ux-builder i https://github.com/Mintplex-Labs/anything-llm/pull/1863</li>
+<li>[FEAT] Implementer automatisk gjenkjenning av URL for KoboldCPP av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/1860</li>
+<li>[FEAT] Generiske feilmeldinger for innebygd chat-widget av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/1861</li>
+<li>[RETT] PDFLoader-modulens feilretting av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/1879</li>
+<li>[FEAT] Prisma-injeksjonsvalidering av @shatfield4 i https://github.com/Mintplex-Labs/anything-llm/pull/1874</li>
+<li>Utvid støtten for noen tegn i slugify av arbeidsområdet av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/1890</li>
+<li>Docker bildeoppdateringer av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/1896</li>
+<li>Docker bygger grenselagsforbedringer av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/1904</li>
+<li>Bump perplexity-modeller av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/1905</li>
+<li>feilretting: API ny bruker returnerer 400 hvis brukeropprettelsen mislyktes av @johnnychen94 i https://github.com/Mintplex-Labs/anything-llm/pull/1898</li>
+<li>Aktiver redigering og innstilling av metatag-informasjon av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/1892</li>
+<li>patch docker telling CVE i gamle express-ws pkg av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/1907</li>
+<li>fiks skrivefeil (README.zh-CN.md) av @383494 i https://github.com/Mintplex-Labs/anything-llm/pull/1908</li>
+<li>Oppdater referanser til nytt domene av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/1916</li>
+<li>Juster docker perms i byggebilde av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/1917</li>
+<li>patch text.substring bug fra kompressor av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/1918</li>
+<li>Implementer støtte for å velge grunnleggende <code>keep_alive</code>-tider for Ollama av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/1920</li>
+<li>Finjusterende rekkefølgeflyt (skybasert) av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/1923</li>
+<li>GitLab Hosted and Local Connector av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/1932</li>
+<li>OBDC-støtte for SQLAgent av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/1933</li>
+<li>Legg til AWS-grunnfjellstøtte for LLM + agenter av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/1935</li>
+<li>Tilbakestill odbc-støtte av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/1936</li>
+<li>Legg til støtte for Groq /models endpoint av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/1957</li>
+<li>oppdater chown i DO droplet av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/1966</li>
+<li>Fjern ubrukte deps av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/1938</li>
+<li>bump <code>jsonwebtoken</code>-versjon av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/1971</li>
+<li>Gi nytt navn til chatCircle til chatBubble i readme av @DipFlip i https://github.com/Mintplex-Labs/anything-llm/pull/1972</li>
+<li>Legg til kjente VEX-filer for å bygge prosessen av @timothycarambat i https://github.com/Mintplex-Labs/anything-llm/pull/1969</li>
+</ul>
+<h2>Nye bidragsytere</h2>
+<ul>
+<li>@hipnologo ga sitt første bidrag i https://github.com/Mintplex-Labs/anything-llm/pull/23</li>
+<li>@timothyasp ga sitt første bidrag i https://github.com/Mintplex-Labs/anything-llm/pull/40</li>
+<li>@m14t ga sitt første bidrag i https://github.com/Mintplex-Labs/anything-llm/pull/38</li>
+<li>@frasergr ga sitt første bidrag i https://github.com/Mintplex-Labs/anything-llm/pull/34</li>
+<li>@jwaltz ga sitt første bidrag i https://github.com/Mintplex-Labs/anything-llm/pull/19</li>
+<li>@preeteshjain ga sitt første bidrag i https://github.com/Mintplex-Labs/anything-llm/pull/48</li>
+<li>@skidvis ga sitt første bidrag i https://github.com/Mintplex-Labs/anything-llm/pull/51</li>
+<li>@AntonioCiolino ga sitt første bidrag i https://github.com/Mintplex-Labs/anything-llm/pull/70</li>
+<li>@mplawner ga sitt første bidrag i https://github.com/Mintplex-Labs/anything-llm/pull/106</li>
+<li>@ajosegun ga sitt første bidrag i https://github.com/Mintplex-Labs/anything-llm/pull/142</li>
+<li>@efocht ga sitt første bidrag i https://github.com/Mintplex-Labs/anything-llm/pull/178</li>
+<li>@melroy89 ga sitt første bidrag i https://github.com/Mintplex-Labs/anything-llm/pull/185</li>
+<li>@jflaflamme ga sitt første bidrag i https://github.com/Mintplex-Labs/anything-llm/pull/195</li>
+<li>@santini-cyber ga sitt første bidrag i https://github.com/Mintplex-Labs/anything-llm/pull/247</li>
+<li>@franzbischoff ga sitt første bidrag i https://github.com/Mintplex-Labs/anything-llm/pull/308</li>
+<li>@tlandenberger ga sitt første bidrag i https://github.com/Mintplex-Labs/anything-llm/pull/353</li>
+<li>@pritchey ga sitt første bidrag i https://github.com/Mintplex-Labs/anything-llm/pull/402</li>
+<li>@eltociear ga sitt første bidrag i https://github.com/Mintplex-Labs/anything-llm/pull/420</li>
+<li>@lunamidori5 ga sitt første bidrag i https://github.com/Mintplex-Labs/anything-llm/pull/451</li>
+<li>@isayandev ga sitt første bidrag i https://github.com/Mintplex-Labs/anything-llm/pull/526</li>
+<li>@bkowshik ga sitt første bidrag i https://github.com/Mintplex-Labs/anything-llm/pull/538</li>
+<li>@imjaglan ga sitt første bidrag i https://github.com/Mintplex-Labs/anything-llm/pull/535</li>
+<li>@zhanshuyou ga sitt første bidrag i https://github.com/Mintplex-Labs/anything-llm/pull/579</li>
+<li>@AStevensTaylor ga sitt første bidrag i https://github.com/Mintplex-Labs/anything-llm/pull/581</li>
+<li>@hakeemsyd ga sitt første bidrag i https://github.com/Mintplex-Labs/anything-llm/pull/648</li>
+<li>@alexleventer ga sitt første bidrag i https://github.com/Mintplex-Labs/anything-llm/pull/657</li>
+<li>@cloud-ray ga sitt første bidrag i https://github.com/Mintplex-Labs/anything-llm/pull/714</li>
+<li>@sherifButt ga sitt første bidrag i https://github.com/Mintplex-Labs/anything-llm/pull/786</li>
+<li>@gabrielkoo ga sitt første bidrag i https://github.com/Mintplex-Labs/anything-llm/pull/869</li>
+<li>@itfranck ga sitt første bidrag i https://github.com/Mintplex-Labs/anything-llm/pull/879</li>
+<li>@ivankodje ga sitt første bidrag i https://github.com/Mintplex-Labs/anything-llm/pull/961</li>
+<li>@cartertemm ga sitt første bidrag i https://github.com/Mintplex-Labs/anything-llm/pull/1023</li>
+<li>@ShadowArcanist ga sitt første bidrag i https://github.com/Mintplex-Labs/anything-llm/pull/1106</li>
+<li>@sykuang ga sitt første bidrag i https://github.com/Mintplex-Labs/anything-llm/pull/1145</li>
+<li>@holmlund ga sitt første bidrag i https://github.com/Mintplex-Labs/anything-llm/pull/1301</li>
+<li>@imtiazmehmood ga sitt første bidrag i https://github.com/Mintplex-Labs/anything-llm/pull/1302</li>
+<li>@jazelly ga sitt første bidrag i https://github.com/Mintplex-Labs/anything-llm/pull/1395</li>
+<li>@cope ga sitt første bidrag i https://github.com/Mintplex-Labs/anything-llm/pull/1362</li>
+<li>@yond1994 ga sitt første bidrag i https://github.com/Mintplex-Labs/anything-llm/pull/1449</li>
+<li>@cosark ga sitt første bidrag i https://github.com/Mintplex-Labs/anything-llm/pull/1472</li>
+<li>@KPCOFGS ga sitt første bidrag i https://github.com/Mintplex-Labs/anything-llm/pull/1485</li>
+<li>@cwdaniel ga sitt første bidrag i https://github.com/Mintplex-Labs/anything-llm/pull/1597</li>
+<li>@KShivendu ga sitt første bidrag i https://github.com/Mintplex-Labs/anything-llm/pull/1598</li>
+<li>@Anush008 ga sitt første bidrag i https://github.com/Mintplex-Labs/anything-llm/pull/1561</li>
+<li>@cyberlink1 ga sitt første bidrag i https://github.com/Mintplex-Labs/anything-llm/pull/1639</li>
+<li>@googio ga sitt første bidrag i https://github.com/Mintplex-Labs/anything-llm/pull/1647</li>
+<li>@blissini ga sitt første bidrag i https://github.com/Mintplex-Labs/anything-llm/pull/1697</li>
+<li>@lewismacnow ga sitt første bidrag i https://github.com/Mintplex-Labs/anything-llm/pull/1694</li>
+<li>@apstrom ga sitt første bidrag i https://github.com/Mintplex-Labs/anything-llm/pull/1794</li>
+<li>@bchoor ga sitt første bidrag i https://github.com/Mintplex-Labs/anything-llm/pull/1822</li>
+<li>@aboutmydreams ga sitt første bidrag i https://github.com/Mintplex-Labs/anything-llm/pull/1827</li>
+<li>@beyildirim ga sitt første bidrag i https://github.com/Mintplex-Labs/anything-llm/pull/1866</li>
+<li>@ux-builder ga sitt første bidrag i https://github.com/Mintplex-Labs/anything-llm/pull/1863</li>
+<li>@johnnychen94 ga sitt første bidrag i https://github.com/Mintplex-Labs/anything-llm/pull/1898</li>
+<li>@383494 ga sitt første bidrag i https://github.com/Mintplex-Labs/anything-llm/pull/1908</li>
+<li>@DipFlip ga sitt første bidrag i https://github.com/Mintplex-Labs/anything-llm/pull/1972
+<strong>Full Changelog</strong>: https://github.com/Mintplex-Labs/anything-llm/commits/v1.0.0</li>
+</ul>
+<hr />
+<blockquote>
+<p><strong>Kilde</strong> <a href="https://github.com/Mintplex-Labs/anything-llm">Mintplex-Labs/anything-llm</a> · <code>v1.0.0</code> · 2024-07-26 · <a href="https://github.com/Mintplex-Labs/anything-llm/releases/tag/v1.0.0">oppstrømsutgivelse</a>
+<em>Speilet ordrett for indeksering. Alle rettigheter tilhører oppstrømsprosjektet.</em></p>
+</blockquote></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release note-er kommer fra oppstrømsprosjektet og holdes i sin helhet nedenfor. Oppgraderingsdommen, diagrammet og analysen på denne siden er skrevet av STAGS. Opphavsretten forblir hos oppstrømsforfatterne. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/anything-llm/1.1.0"> <span class="k">← Neste</span> <span class="t">v1.1.0</span> </a> <a href="/zh/release_note/anything-llm/anything-llm_AnythingLLM v1.8.3"> <span class="k">Tidligere →</span> <span class="t">AnythingLLM v1.8.3</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/Mintplex-Labs/anything-llm/releases/tag/v1.0.0" target="_blank" rel="noopener"> <span>Original på GitHub</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/Mintplex-Labs/anything-llm" target="_blank" rel="noopener"> <span>Mintplex-Labs/anything-llm</span> <span class="d">↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">På denne siden</summary> <nav> <a href="#" class>Høydepunkter</a><a href="#" class>Hva er endret</a><a href="#" class>Nye bidragsytere</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">Versjonshistorikk</summary> <ul class="rail-list"> <li> <a href="/releases/anything-llm/1.20.0"> <span class="v">v1.20.0</span> <span class="d">26-11-17</span> </a> </li><li> <a href="/releases/anything-llm/1.19.0"> <span class="v">v1.19.0</span> <span class="d">26-10-26</span> </a> </li><li> <a href="/releases/anything-llm/1.18.0"> <span class="v">v1.18.0</span> <span class="d">26-10-13</span> </a> </li><li> <a href="/releases/anything-llm/1.17.0"> <span class="v">v1.17.0</span> <span class="d">26-10-01</span> </a> </li><li> <a href="/releases/anything-llm/1.16.2"> <span class="v">v1.16.2</span> <span class="d">26-09-22</span> </a> </li><li> <a href="/releases/anything-llm/1.16.1"> <span class="v">v1.16.1</span> <span class="d">26-08-27</span> </a> </li><li> <a href="/releases/anything-llm/1.16.0"> <span class="v">v1.16.0</span> <span class="d">26-08-13</span> </a> </li><li> <a href="/releases/anything-llm/1.15.0"> <span class="v">v1.15.0</span> <span class="d">26-06-25</span> </a> </li> </ul> <a href="/no/releases/anything-llm" class="mono rail-all"> Vis alle 44 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/no/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Åpen kildekode utgivelsesinformasjon, publisert daglig.</p> </div> <div class="footer-col"> <h3>Spor</h3> <ul> <li><a href="/no/releases">Utgivelser</a></li> <li><a href="/no/projects">Prosjekter</a></li> <li><a href="/no/releases.xml">RSS-feed</a></li> </ul> </div> <div class="footer-col"> <h3>Arkiv</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">Kinesisk arkiv</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">Tekniske merknader</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>Meta</h3> <ul> <li><a href="/privacy">Personvernerklæring</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release notes tilhører deres oppstrømsprosjekter.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Søk etter utgivelser"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Søk etter utgivelser, prosjekter, versjoner..." autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

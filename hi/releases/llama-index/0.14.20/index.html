@@ -1,0 +1,658 @@
+<!DOCTYPE html><html lang="hi" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>llama_index v0.14.20 — STAGS NextStack</title><meta name="description" content="fix vulnerability with nltk (#21275)"><meta name="keywords" content="ओपन सोर्स release notes, रिलीज ट्रैकर, changelog एग्रीगेटर, ब्रेकिंग चेंजेस, डेप्रिकेशन ट्रैकर, काफ्का रिलीज, Spring Boot रिलीज, Kubernetes रिलीज"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/hi/releases/llama-index/0.14.20/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/hi/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="llama_index v0.14.20 — STAGS NextStack"><meta property="og:description" content="fix vulnerability with nltk (#21275)"><meta property="og:url" content="https://www.stags.cn/hi/releases/llama-index/0.14.20/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="hi"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"hi","description":"STAGS बुनियादी ढांचे और AI परियोजनाओं से release note को अनुक्रमित करता है - परिवर्तन, बहिष्करण और माइग्रेशन को तोड़कर - एक अंग्रेजी-प्रथम फ़ीड में।","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/hi/releases/llama-index/0.14.20/#article","headline":"llama_index v0.14.20 release notes","datePublished":"2026-04-03","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/run-llama/llama_index"},"opinion":"nltk 安全修复用户应升；其余维护可跳过"}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">सामग्री पर जाएं</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/hi/" class="brand" aria-label="STAGS NextStack — ओपन-सोर्स रिलीज़ इंटेलिजेंस"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/hi/releases">विज्ञप्ति</a><a href="/hi/projects">परियोजनाओं</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/hi/releases" class="navmenu-item">विज्ञप्ति</a><a href="/hi/projects" class="navmenu-item">परियोजनाओं</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="खोज विज्ञप्ति"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Search</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="भाषा"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">HI</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="भाषा"> <p class="langmenu-head">भाषा</p> <a class="langmenu-item" href="/releases/llama-index/0.14.20/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/llama_index/llama_index_v0.14.20" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/llama-index/0.14.20/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/llama-index/0.14.20/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/llama-index/0.14.20/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/llama-index/0.14.20/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/llama-index/0.14.20/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/llama-index/0.14.20/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/llama-index/0.14.20/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/llama-index/0.14.20/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/llama-index/0.14.20/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/llama-index/0.14.20/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/llama-index/0.14.20/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/llama-index/0.14.20/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/llama-index/0.14.20/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/llama-index/0.14.20/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/llama-index/0.14.20/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/llama-index/0.14.20/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/llama-index/0.14.20/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/llama-index/0.14.20/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/llama-index/0.14.20/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/llama-index/0.14.20/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/llama-index/0.14.20/" hreflang="hi" lang="hi" aria-current="true" data-on="true"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/llama-index/0.14.20/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/llama-index/0.14.20/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/llama-index/0.14.20/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/llama-index/0.14.20/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/llama-index/0.14.20/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/llama-index/0.14.20/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/llama-index/0.14.20/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/llama-index/0.14.20/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/llama-index/0.14.20/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/llama-index/0.14.20/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/llama-index/0.14.20/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/llama-index/0.14.20/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/hi/">घर</a> <span class="sep">/</span> <a href="/hi/releases">विज्ञप्ति</a> <span class="sep">/</span> <a href="/hi/releases/llama-index">llama_index</a> </nav> <h1 class="detail-title"> <span class="p">llama_index</span> v0.14.20 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">संपादकीय</span>  <span class="sep" aria-hidden="true"></span> <span>3898 शब्द · 18 मिनट पढ़ा</span>  <span class="by-mode mode-analysis">STAGS विश्लेषण</span> </div> <div class="detail-meta"> <span class="chip chip--patch">पैबंद</span> <span><span class="k">प्रकाशित</span>Apr 3, 2026</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/run-llama/llama_index" target="_blank" rel="noopener"> <span class="k">स्रोत</span>run-llama/llama_index </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/llama-index/0.14.20/"> अंग्रेजी मूल </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/hi/releases/llama-index/0.14.20/">लिंक की प्रतिलिपि करें</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">यह पृष्ठ मशीनी अनुवादित है। अंग्रेज़ी मूल पाठ ही प्रामाणिक है।</p>  <section aria-labelledby="verdict-h" data-strength="strong" class="verdict surface-raised"> <p class="verdict-eyebrow">स्टैग्स विश्लेषण</p> <div class="verdict-hd"> <h2 id="verdict-h">अपग्रेड का फैसला</h2> <span class="verdict-level level-upgrade">अनुशंसित उन्नयन</span> </div> <p class="verdict-text">nltk 安全修复用户应升；其余维护可跳过</p> <div class="verdict-row"> <span class="verdict-k">किसे परवाह करनी चाहिए</span> <span class="verdict-tags"> <span class="tag">nltk安全</span><span class="tag">异步检索</span><span class="tag">回调集成</span> </span> </div> <div class="verdict-row verdict-risk"> <span class="verdict-k">जोखिम नोट</span> <span>无其他破坏性变更</span> </div> <div class="verdict-row verdict-evidence"> <span class="verdict-k">प्रमाण</span> <span class="verdict-links"> <a href="https://github.com/run-llama/llama_index/pull/21275" target="_blank" rel="noopener">प्रमाण 1 ↗</a> </span> </div> </section>    <section data-strength="strong" class="prose analysis-body"><h1>llama_index v0.14.20</h1>
+<h2>हाइलाइट्स</h2>
+<ul>
+<li><strong><code>nltk</code> सुरक्षा समाधान</strong> - #21275 <code>llama-index-core</code>, <code>llama-index-agent-agentmesh</code> और कई कॉलबैक और एम्बेडिंग एकीकरणों में <code>nltk</code> भेद्यता को पैच करता है। यदि वे पैकेज स्थापित हैं तो अपग्रेड करने का यही मुख्य कारण है; changelog CVE, गंभीरता, या किसी आवश्यक एप्लिकेशन माइग्रेशन की पहचान नहीं करता है।</li>
+<li><strong>एसिंक क्वेरी फ़्यूज़न</strong> - <code>QueryFusionRetriever._aretrieve</code> अब एसिंक्रोनस पुनर्प्राप्ति पथ को सही करते हुए, एसिंक क्वेरी जेनरेशन (#21160) का उपयोग करता है। इस रिट्रीवर का उपयोग करने वाले Async अनुप्रयोगों को पिछले सिंक्रोनस क्वेरी-जेनरेशन व्यवहार से बचने के लिए अपग्रेड करना चाहिए।</li>
+<li><strong>निर्भरता और संगतता परिवर्तन</strong> - <code>llama-index-core</code> को अब <code>llama-index-workflows&gt;=2.14.0</code> (#21277) की आवश्यकता है, जबकि <code>llama-index-embeddings-azure-openai</code> में एक Azure संस्करण बम्प (#21168) और निर्भरता फिक्स (#21170) शामिल है। अपनी लॉकफ़ाइल को ताज़ा करें और Azure OpenAI एम्बेडिंग संगतता को मान्य करें; अनेक <code>uv</code> निर्भरता अद्यतन कोई दस्तावेज़ीकृत सुविधाएँ नहीं जोड़ते हैं।</li>
+<li><strong>अपग्रेड अनुशंसा</strong> - कोई स्पष्ट ब्रेकिंग परिवर्तन या माइग्रेशन चरण सूचीबद्ध नहीं हैं। सुरक्षा और एसिंक सुधारों के अलावा, शेष परिवर्तन दस्तावेज़ीकरण संपादन, <code>data_sources</code>/<code>data_sinks</code> सुधार (#21251), और रिपॉजिटरी क्लीनअप (#21286) हैं, इसलिए दो सुधारों से अप्रभावित उपयोगकर्ता आम तौर पर इस रिलीज़ को छोड़ सकते हैं।
+#Release Notes</li>
+</ul></section>  <section aria-labelledby="cl-h" data-strength="weak" class="weak-section"> <h2 id="cl-h">परिवर्तन सूची</h2> <details class="weak-fold"> <summary>परिवर्तन सूची दिखाएँ (254 आइटम)</summary> <div class="prose"><h2>[2026-04-03]</h2>
+<h3>लामा-सूचकांक-एजेंट-एजेंटमेश [0.2.0]</h3>
+<ul>
+<li>nltk के साथ भेद्यता को ठीक करें (<a href="https://github.com/run-llama/llama_index/pull/21275">#21275</a>)</li>
+</ul>
+<h3>लामा-इंडेक्स-कॉलबैक-एजेंटॉप्स [0.5.0]</h3>
+<ul>
+<li>कोर(डिप्स): 2 अपडेट के साथ 50 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21164">#21164</a>)</li>
+<li>कोर(डिप्स): 1 अद्यतन के साथ 24 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21219">#21219</a>)</li>
+<li>कोर(डिप्स): 2 अद्यतनों के साथ 21 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21221">#21221</a>)</li>
+<li>nltk के साथ भेद्यता को ठीक करें (<a href="https://github.com/run-llama/llama_index/pull/21275">#21275</a>)</li>
+</ul>
+<h3>लामा-सूचकांक-कॉलबैक-उद्देश्य [0.4.1]</h3>
+<ul>
+<li>nltk के साथ भेद्यता को ठीक करें (<a href="https://github.com/run-llama/llama_index/pull/21275">#21275</a>)</li>
+</ul>
+<h3>लामा-इंडेक्स-कॉलबैक-आर्गिला [0.5.0]</h3>
+<ul>
+<li>कोर(डिप्स): 1 अद्यतन के साथ 58 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21166">#21166</a>)</li>
+<li>कोर(डिप्स): 1 अद्यतन के साथ 24 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21219">#21219</a>)</li>
+<li>कोर(डिप्स): 2 अद्यतनों के साथ 21 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21221">#21221</a>)</li>
+<li>nltk के साथ भेद्यता को ठीक करें (<a href="https://github.com/run-llama/llama_index/pull/21275">#21275</a>)</li>
+</ul>
+<h3>लामा-इंडेक्स-कॉलबैक-एरीज़-फ़ीनिक्स [0.7.0]</h3>
+<ul>
+<li>कोर(डिप्स): 1 अपडेट के साथ 58 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21166">#21166</a>)</li>
+<li>कोर(डिप्स): 1 अद्यतन के साथ 24 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21219">#21219</a>)</li>
+<li>कोर(डिप्स): 2 अपडेट के साथ 21 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21221">#21221</a>)</li>
+<li>nltk के साथ भेद्यता को ठीक करें (<a href="https://github.com/run-llama/llama_index/pull/21275">#21275</a>)</li>
+</ul>
+<h3>लामा-इंडेक्स-कॉलबैक-हनीहाइव [0.5.0]</h3>
+<ul>
+<li>कोर(डिप्स): 1 अद्यतन के साथ 58 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21166">#21166</a>)</li>
+<li>कोर(डिप्स): 1 अद्यतन के साथ 24 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21219">#21219</a>)</li>
+<li>कोर(डिप्स): 2 अद्यतनों के साथ 21 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21221">#21221</a>)</li>
+<li>nltk के साथ भेद्यता को ठीक करें (<a href="https://github.com/run-llama/llama_index/pull/21275">#21275</a>)</li>
+</ul>
+<h3>लामा-इंडेक्स-कॉलबैक-लैंगफ़्यूज़ [0.5.0]</h3>
+<ul>
+<li>कोर(डिप्स): 1 अपडेट के साथ 58 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21166">#21166</a>)</li>
+<li>कोर(डिप्स): 1 अद्यतन के साथ 24 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21219">#21219</a>)</li>
+<li>कोर(डिप्स): 2 अद्यतनों के साथ 21 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21221">#21221</a>)</li>
+<li>nltk के साथ भेद्यता को ठीक करें (<a href="https://github.com/run-llama/llama_index/pull/21275">#21275</a>)</li>
+</ul>
+<h3>लामा-इंडेक्स-कॉलबैक-लिटरलाई [1.4.0]</h3>
+<ul>
+<li>कोर(डिप्स): 1 अद्यतन के साथ 58 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21166">#21166</a>)</li>
+<li>कोर(डिप्स): 1 अद्यतन के साथ 24 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21219">#21219</a>)</li>
+<li>कोर(डिप्स): 2 अद्यतनों के साथ 21 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21221">#21221</a>)</li>
+<li>nltk के साथ भेद्यता को ठीक करें (<a href="https://github.com/run-llama/llama_index/pull/21275">#21275</a>)</li>
+</ul>
+<h3>लामा-सूचकांक-कॉलबैक-खुला अनुमान [0.5.0]</h3>
+<ul>
+<li>कोर(डिप्स): 1 अपडेट के साथ 58 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21166">#21166</a>)</li>
+<li>कोर(डिप्स): 1 अद्यतन के साथ 24 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21219">#21219</a>)</li>
+<li>कोर(डिप्स): 2 अद्यतनों के साथ 21 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21221">#21221</a>)</li>
+<li>nltk के साथ भेद्यता को ठीक करें (<a href="https://github.com/run-llama/llama_index/pull/21275">#21275</a>)</li>
+</ul>
+<h3>लामा-इंडेक्स-कॉलबैक-ऑपिक [1.3.0]</h3>
+<ul>
+<li>कोर(डिप्स): 1 अपडेट के साथ 58 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21166">#21166</a>)</li>
+<li>कोर(डिप्स): 1 अद्यतन के साथ 24 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21219">#21219</a>)</li>
+<li>कोर(डिप्स): 2 अपडेट के साथ 21 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21221">#21221</a>)</li>
+<li>nltk के साथ भेद्यता को ठीक करें (<a href="https://github.com/run-llama/llama_index/pull/21275">#21275</a>)</li>
+</ul>
+<h3>लामा-इंडेक्स-कॉलबैक-प्रॉम्प्टलेयर [0.5.0]</h3>
+<ul>
+<li>कोर(डिप्स): 1 अपडेट के साथ 58 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21166">#21166</a>)</li>
+<li>कोर(डिप्स): 1 अद्यतन के साथ 24 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21219">#21219</a>)</li>
+<li>कोर(डिप्स): 2 अपडेट के साथ 21 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21221">#21221</a>)</li>
+<li>nltk के साथ भेद्यता को ठीक करें (<a href="https://github.com/run-llama/llama_index/pull/21275">#21275</a>)</li>
+</ul>
+<h3>लामा-इंडेक्स-कॉलबैक-अपट्रेन [0.6.0]</h3>
+<ul>
+<li>कोर(डिप्स): 1 अद्यतन के साथ 58 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21166">#21166</a>)</li>
+<li>कोर(डिप्स): 1 अद्यतन के साथ 24 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21219">#21219</a>)</li>
+<li>कोर(डिप्स): 2 अद्यतनों के साथ 21 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21221">#21221</a>)</li>
+<li>nltk के साथ भेद्यता को ठीक करें (<a href="https://github.com/run-llama/llama_index/pull/21275">#21275</a>)</li>
+</ul>
+<h3>लामा-इंडेक्स-कॉलबैक-वंडब [0.5.0]</h3>
+<ul>
+<li>कोर(डिप्स): 1 अद्यतन के साथ 58 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21166">#21166</a>)</li>
+<li>कोर(डिप्स): 1 अद्यतन के साथ 24 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21219">#21219</a>)</li>
+<li>कोर(डिप्स): 2 अद्यतनों के साथ 21 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21221">#21221</a>)</li>
+<li>nltk के साथ भेद्यता को ठीक करें (<a href="https://github.com/run-llama/llama_index/pull/21275">#21275</a>)</li>
+</ul>
+<h3>लामा-इंडेक्स-कोर [0.14.20]</h3>
+<ul>
+<li>कोर(डिप्स): 2 अपडेट के साथ 46 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21153">#21153</a>)</li>
+<li>फिक्स(कोर): <code>QueryFusionRetriever._aretrieve</code> में एसिंक क्वेरी जेनरेशन का उपयोग करें (<a href="https://github.com/run-llama/llama_index/pull/21160">#21160</a>)</li>
+<li>कोर(डिप्स): 2 अपडेट के साथ 50 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21164">#21164</a>)</li>
+<li>दस्तावेज़: टाइपो, व्याकरण और स्वरूपण संबंधी विसंगतियों को ठीक करें (<a href="https://github.com/run-llama/llama_index/pull/21218">#21218</a>)</li>
+<li>ठीक करें: डेटा_स्रोतों में अतिरिक्त ब्रैकेट और डेटा_सिंक में टाइपो को ठीक करें (<a href="https://github.com/run-llama/llama_index/pull/21251">#21251</a>)</li>
+<li>कोर(डिप्स): 1 अपडेट के साथ 47 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21254">#21254</a>)</li>
+<li>कोर(डिप्स): 1 अपडेट के साथ 53 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21255">#21255</a>)</li>
+<li>nltk के साथ भेद्यता को ठीक करें (<a href="https://github.com/run-llama/llama_index/pull/21275">#21275</a>)</li>
+<li>लामा-इंडेक्स-वर्कफ़्लो निर्भरता को &gt;=2.14.0 (<a href="https://github.com/run-llama/llama_index/pull/21277">#21277</a>) पर अपडेट करें</li>
+<li>पुराने फ़ोल्डर हटाएँ (<a href="https://github.com/run-llama/llama_index/pull/21286">#21286</a>)</li>
+</ul>
+<h3>लामा-इंडेक्स-एम्बेडिंग-एडेप्टर [0.5.0]</h3>
+<ul>
+<li>कोर(डिप्स): 1 अपडेट के साथ 58 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21166">#21166</a>)</li>
+<li>कोर(डिप्स): 1 अद्यतन के साथ 24 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21219">#21219</a>)</li>
+<li>कोर(डिप्स): 2 अपडेट के साथ 21 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21221">#21221</a>)</li>
+<li>nltk के साथ भेद्यता को ठीक करें (<a href="https://github.com/run-llama/llama_index/pull/21275">#21275</a>)</li>
+</ul>
+<h3>लामा-इंडेक्स-एम्बेडिंग्स-एलेफाल्फा [0.5.0]</h3>
+<ul>
+<li>कोर(डिप्स): 1 अपडेट के साथ 58 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21166">#21166</a>)</li>
+<li>कोर(डिप्स): 1 अद्यतन के साथ 24 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21219">#21219</a>)</li>
+<li>कोर(डिप्स): 2 अद्यतनों के साथ 21 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21221">#21221</a>)</li>
+<li>nltk के साथ भेद्यता को ठीक करें (<a href="https://github.com/run-llama/llama_index/pull/21275">#21275</a>)</li>
+</ul>
+<h3>लामा-इंडेक्स-एम्बेडिंग-अलीबाबाक्लाउड-ऐसर्च [0.4.0]</h3>
+<ul>
+<li>कोर(डिप्स): 1 अपडेट के साथ 58 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21166">#21166</a>)</li>
+<li>कोर(डिप्स): 1 अद्यतन के साथ 24 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21219">#21219</a>)</li>
+<li>कोर(डिप्स): 2 अपडेट के साथ 21 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21221">#21221</a>)</li>
+<li>nltk के साथ भेद्यता को ठीक करें (<a href="https://github.com/run-llama/llama_index/pull/21275">#21275</a>)</li>
+</ul>
+<h3>लामा-इंडेक्स-एम्बेडिंग-एनीस्केल [0.5.1]</h3>
+<ul>
+<li>कोर(डिप्स): 1 अपडेट के साथ 58 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21166">#21166</a>)</li>
+<li>कोर(डिप्स): 1 अद्यतन के साथ 24 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21219">#21219</a>)</li>
+<li>कोर(डिप्स): 2 अद्यतनों के साथ 21 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21221">#21221</a>)</li>
+<li>nltk के साथ भेद्यता को ठीक करें (<a href="https://github.com/run-llama/llama_index/pull/21275">#21275</a>)</li>
+</ul>
+<h3>लामा-इंडेक्स-एम्बेडिंग-ऑटोएम्बेडिंग [0.3.0]</h3>
+<ul>
+<li>कोर(डिप्स): 1 अद्यतन के साथ 58 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21166">#21166</a>)</li>
+<li>कोर(डिप्स): 1 अद्यतन के साथ 24 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21219">#21219</a>)</li>
+<li>nltk के साथ भेद्यता को ठीक करें (<a href="https://github.com/run-llama/llama_index/pull/21275">#21275</a>)</li>
+</ul>
+<h3>लामा-सूचकांक-एम्बेडिंग-नीला-अनुमान [0.5.0]</h3>
+<ul>
+<li>कोर(डिप्स): 1 अपडेट के साथ 58 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21166">#21166</a>)</li>
+<li>कोर(डिप्स): 1 अद्यतन के साथ 24 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21219">#21219</a>)</li>
+<li>कोर(डिप्स): 2 अपडेट के साथ 21 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21221">#21221</a>)</li>
+<li>nltk के साथ भेद्यता को ठीक करें (<a href="https://github.com/run-llama/llama_index/pull/21275">#21275</a>)</li>
+</ul>
+<h3>लामा-इंडेक्स-एम्बेडिंग्स-एज़्योर-ओपनई [0.5.2]</h3>
+<ul>
+<li>कोर(डिप्स): 1 अपडेट के साथ 58 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21166">#21166</a>)</li>
+<li>नीला vbump (<a href="https://github.com/run-llama/llama_index/pull/21168">#21168</a>)</li>
+<li>ठीक करें: Azure OpenAI एम्बेडिंग की निर्भरताएँ (<a href="https://github.com/run-llama/llama_index/pull/21170">#21170</a>)</li>
+<li>कोर(डिप्स): 1 अद्यतन के साथ 24 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21219">#21219</a>)</li>
+<li>nltk के साथ भेद्यता को ठीक करें (<a href="https://github.com/run-llama/llama_index/pull/21275">#21275</a>)</li>
+</ul>
+<h3>लामा-इंडेक्स-एम्बेडिंग-बेसटेन [0.2.1]</h3>
+<ul>
+<li>nltk के साथ भेद्यता को ठीक करें (<a href="https://github.com/run-llama/llama_index/pull/21275">#21275</a>)</li>
+</ul>
+<h3>लामा-सूचकांक-एम्बेडिंग-आधार चट्टान [0.8.0]</h3>
+<ul>
+<li>कोर(डिप्स): 1 अद्यतन के साथ 58 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21166">#21166</a>)</li>
+<li>कोर(डिप्स): 1 अद्यतन के साथ 67 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21205">#21205</a>)</li>
+<li>nltk के साथ भेद्यता को ठीक करें (<a href="https://github.com/run-llama/llama_index/pull/21275">#21275</a>)</li>
+</ul>
+<h3>लामा-इंडेक्स-एम्बेडिंग-क्लैरिफ़ाई [0.5.0]</h3>
+<ul>
+<li>कोर(डिप्स): 1 अद्यतन के साथ 58 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21166">#21166</a>)</li>
+<li>कोर(डिप्स): 1 अद्यतन के साथ 24 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21219">#21219</a>)</li>
+<li>कोर(डिप्स): 2 अपडेट के साथ 21 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21221">#21221</a>)</li>
+<li>nltk के साथ भेद्यता को ठीक करें (<a href="https://github.com/run-llama/llama_index/pull/21275">#21275</a>)</li>
+</ul>
+<h3>लामा-इंडेक्स-एम्बेडिंग्स-clip [0.6.0]</h3>
+<ul>
+<li>कोर(डिप्स): 1 अपडेट के साथ 58 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21166">#21166</a>)</li>
+<li>nltk के साथ भेद्यता को ठीक करें (<a href="https://github.com/run-llama/llama_index/pull/21275">#21275</a>)</li>
+</ul>
+<h3>लामा-इंडेक्स-एम्बेडिंग-क्लाउडफ्लेयर-वर्कर्सई [0.5.0]</h3>
+<ul>
+<li>कोर(डिप्स): 1 अपडेट के साथ 58 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21166">#21166</a>)</li>
+<li>कोर(डिप्स): 1 अद्यतन के साथ 24 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21219">#21219</a>)</li>
+<li>nltk के साथ भेद्यता को ठीक करें (<a href="https://github.com/run-llama/llama_index/pull/21275">#21275</a>)</li>
+</ul>
+<h3>लामा-सूचकांक-एम्बेडिंग्स-कोहेयर [0.8.0]</h3>
+<ul>
+<li>कोर(डिप्स): 1 अपडेट के साथ 58 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21166">#21166</a>)</li>
+<li>कोर(डिप्स): 1 अद्यतन के साथ 67 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21205">#21205</a>)</li>
+<li>nltk के साथ भेद्यता को ठीक करें (<a href="https://github.com/run-llama/llama_index/pull/21275">#21275</a>)</li>
+</ul>
+<h3>लामा-इंडेक्स-एम्बेडिंग-डैशस्कोप [0.5.0]</h3>
+<ul>
+<li>कोर(डिप्स): 1 अद्यतन के साथ 58 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21166">#21166</a>)</li>
+<li>nltk के साथ भेद्यता को ठीक करें (<a href="https://github.com/run-llama/llama_index/pull/21275">#21275</a>)</li>
+</ul>
+<h3>लामा-इंडेक्स-एम्बेडिंग-डेटाब्रिक्स [0.5.1]</h3>
+<ul>
+<li>कोर(डिप्स): 1 अपडेट के साथ 58 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21166">#21166</a>)</li>
+<li>nltk के साथ भेद्यता को ठीक करें (<a href="https://github.com/run-llama/llama_index/pull/21275">#21275</a>)</li>
+</ul>
+<h3>लामा-इंडेक्स-एम्बेडिंग-डीपइन्फ्रा [0.5.0]</h3>
+<ul>
+<li>कोर(डिप्स): 1 अपडेट के साथ 58 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21166">#21166</a>)</li>
+<li>nltk के साथ भेद्यता को ठीक करें (<a href="https://github.com/run-llama/llama_index/pull/21275">#21275</a>)</li>
+</ul>
+<h3>लामा-इंडेक्स-एम्बेडिंग-elasticsearch [0.5.0]</h3>
+<ul>
+<li>कोर(डिप्स): 1 अपडेट के साथ 58 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21166">#21166</a>)</li>
+<li>nltk के साथ भेद्यता को ठीक करें (<a href="https://github.com/run-llama/llama_index/pull/21275">#21275</a>)</li>
+</ul>
+<h3>लामा-इंडेक्स-एम्बेडिंग-फास्टेम्बेड [0.6.0]</h3>
+<ul>
+<li>nltk के साथ भेद्यता को ठीक करें (<a href="https://github.com/run-llama/llama_index/pull/21275">#21275</a>)</li>
+</ul>
+<h3>लामा-सूचकांक-एम्बेडिंग-आतिशबाज़ी [0.5.2]</h3>
+<ul>
+<li>कोर(डिप्स): 1 अपडेट के साथ 58 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21166">#21166</a>)</li>
+<li>nltk के साथ भेद्यता को ठीक करें (<a href="https://github.com/run-llama/llama_index/pull/21275">#21275</a>)</li>
+</ul>
+<h3>लामा-इंडेक्स-एम्बेडिंग-गौडी [0.4.0]</h3>
+<ul>
+<li>कोर(डिप्स): 1 अपडेट के साथ 58 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21166">#21166</a>)</li>
+<li>nltk के साथ भेद्यता को ठीक करें (<a href="https://github.com/run-llama/llama_index/pull/21275">#21275</a>)</li>
+</ul>
+<h3>लामा-इंडेक्स-एम्बेडिंग-गीगाचैट [0.5.0]</h3>
+<ul>
+<li>कोर(डिप्स): 1 अपडेट के साथ 58 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21166">#21166</a>)</li>
+<li>nltk के साथ भेद्यता को ठीक करें (<a href="https://github.com/run-llama/llama_index/pull/21275">#21275</a>)</li>
+</ul>
+<h3>llama-index-embeddings-google-genai [0.5.0]</h3>
+<ul>
+<li>कोर(डिप्स): 1 अपडेट के साथ 58 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21166">#21166</a>)</li>
+<li>nltk के साथ भेद्यता को ठीक करें (<a href="https://github.com/run-llama/llama_index/pull/21275">#21275</a>)</li>
+</ul>
+<h3>लामा-इंडेक्स-एम्बेडिंग-हेरोकू [0.2.0]</h3>
+<ul>
+<li>nltk के साथ भेद्यता को ठीक करें (<a href="https://github.com/run-llama/llama_index/pull/21275">#21275</a>)</li>
+</ul>
+<h3>लामा-इंडेक्स-एम्बेडिंग-हगिंगफेस [0.7.0]</h3>
+<ul>
+<li>कोर(डिप्स): 1 अपडेट के साथ 58 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21166">#21166</a>)</li>
+<li>nltk के साथ भेद्यता को ठीक करें (<a href="https://github.com/run-llama/llama_index/pull/21275">#21275</a>)</li>
+</ul>
+<h3>लामा-इंडेक्स-एम्बेडिंग्स-हगिंगफेस-api [0.5.0]</h3>
+<ul>
+<li>कोर(डिप्स): 1 अपडेट के साथ 58 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21166">#21166</a>)</li>
+<li>nltk के साथ भेद्यता को ठीक करें (<a href="https://github.com/run-llama/llama_index/pull/21275">#21275</a>)</li>
+</ul>
+<h3>लामा-इंडेक्स-एम्बेडिंग्स-हगिंगफेस-ओपनविनो [0.7.0]</h3>
+<ul>
+<li>कोर(डिप्स): 1 अद्यतन के साथ 2 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21240">#21240</a>)</li>
+<li>nltk के साथ भेद्यता को ठीक करें (<a href="https://github.com/run-llama/llama_index/pull/21275">#21275</a>)</li>
+</ul>
+<h3>लामा-इंडेक्स-एम्बेडिंग्स-हगिंगफेस-ऑप्टिमम [0.4.1]</h3>
+<ul>
+<li>nltk के साथ भेद्यता को ठीक करें (<a href="https://github.com/run-llama/llama_index/pull/21275">#21275</a>)</li>
+</ul>
+<h3>लामा-इंडेक्स-एम्बेडिंग्स-हगिंगफेस-ऑप्टिमम-इंटेल [0.5.0]</h3>
+<ul>
+<li>कोर(डिप्स): 1 अपडेट के साथ 58 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21166">#21166</a>)</li>
+<li>कोर(डिप्स): 1 अद्यतन के साथ 2 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21240">#21240</a>)</li>
+<li>nltk के साथ भेद्यता को ठीक करें (<a href="https://github.com/run-llama/llama_index/pull/21275">#21275</a>)</li>
+</ul>
+<h3>लामा-इंडेक्स-एम्बेडिंग-आईबीएम [0.6.0.post1]</h3>
+<ul>
+<li>कोर(डिप्स): 2 अपडेट के साथ 50 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21164">#21164</a>)</li>
+<li>कोर(डिप्स): 1 अपडेट के साथ 58 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21166">#21166</a>)</li>
+<li>कोर(डिप्स): 1 अद्यतन के साथ 67 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21205">#21205</a>)</li>
+<li>nltk के साथ भेद्यता को ठीक करें (<a href="https://github.com/run-llama/llama_index/pull/21275">#21275</a>)</li>
+</ul>
+<h3>लामा-सूचकांक-एम्बेडिंग-प्रशिक्षक [0.5.0]</h3>
+<ul>
+<li>कोर(डिप्स): 1 अपडेट के साथ 58 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21166">#21166</a>)</li>
+<li>nltk के साथ भेद्यता को ठीक करें (<a href="https://github.com/run-llama/llama_index/pull/21275">#21275</a>)</li>
+</ul>
+<h3>लामा-इंडेक्स-एम्बेडिंग्स-इसाकस [0.2.0]</h3>
+<ul>
+<li>nltk के साथ भेद्यता को ठीक करें (<a href="https://github.com/run-llama/llama_index/pull/21275">#21275</a>)</li>
+</ul>
+<h3>लामा-इंडेक्स-एम्बेडिंग्स-जिनाई [0.6.0]</h3>
+<ul>
+<li>nltk के साथ भेद्यता को ठीक करें (<a href="https://github.com/run-llama/llama_index/pull/21275">#21275</a>)</li>
+</ul>
+<h3>लामा-इंडेक्स-एम्बेडिंग-लैंगचेन [0.5.0]</h3>
+<ul>
+<li>कोर(डिप्स): 1 अपडेट के साथ 58 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21166">#21166</a>)</li>
+<li>nltk के साथ भेद्यता को ठीक करें (<a href="https://github.com/run-llama/llama_index/pull/21275">#21275</a>)</li>
+</ul>
+<h3>लामा-इंडेक्स-एम्बेडिंग-लिटेलम [0.5.0]</h3>
+<ul>
+<li>nltk के साथ भेद्यता को ठीक करें (<a href="https://github.com/run-llama/llama_index/pull/21275">#21275</a>)</li>
+</ul>
+<h3>लामा-इंडेक्स-एम्बेडिंग-लामाफाइल [0.5.0]</h3>
+<ul>
+<li>nltk के साथ भेद्यता को ठीक करें (<a href="https://github.com/run-llama/llama_index/pull/21275">#21275</a>)</li>
+</ul>
+<h3>लामा-इंडेक्स-एम्बेडिंग-एलएलएम-रेल्स [0.5.0]</h3>
+<ul>
+<li>nltk के साथ भेद्यता को ठीक करें (<a href="https://github.com/run-llama/llama_index/pull/21275">#21275</a>)</li>
+</ul>
+<h3>लामा-इंडेक्स-एम्बेडिंग्स-मिस्ट्रालाई [0.5.0]</h3>
+<ul>
+<li>nltk के साथ भेद्यता को ठीक करें (<a href="https://github.com/run-llama/llama_index/pull/21275">#21275</a>)</li>
+</ul>
+<h3>लामा-इंडेक्स-एम्बेडिंग-मिक्स्डब्रेडाई [0.6.0]</h3>
+<ul>
+<li>nltk के साथ भेद्यता को ठीक करें (<a href="https://github.com/run-llama/llama_index/pull/21275">#21275</a>)</li>
+</ul>
+<h3>लामा-इंडेक्स-एम्बेडिंग-मॉडलस्कोप [0.6.0]</h3>
+<ul>
+<li>nltk के साथ भेद्यता को ठीक करें (<a href="https://github.com/run-llama/llama_index/pull/21275">#21275</a>)</li>
+</ul>
+<h3>लामा-इंडेक्स-एम्बेडिंग-नेबियस [0.5.1]</h3>
+<ul>
+<li>nltk के साथ भेद्यता को ठीक करें (<a href="https://github.com/run-llama/llama_index/pull/21275">#21275</a>)</li>
+</ul>
+<h3>लामा-इंडेक्स-एम्बेडिंग-नेटमाइंड [0.3.0]</h3>
+<ul>
+<li>nltk के साथ भेद्यता को ठीक करें (<a href="https://github.com/run-llama/llama_index/pull/21275">#21275</a>)</li>
+</ul>
+<h3>लामा-इंडेक्स-एंबेडिंग-नोमिक [0.8.0]</h3>
+<ul>
+<li>nltk के साथ भेद्यता को ठीक करें (<a href="https://github.com/run-llama/llama_index/pull/21275">#21275</a>)</li>
+</ul>
+<h3>लामा-इंडेक्स-एम्बेडिंग-एनवीडिया [0.5.0]</h3>
+<ul>
+<li>nltk के साथ भेद्यता को ठीक करें (<a href="https://github.com/run-llama/llama_index/pull/21275">#21275</a>)</li>
+</ul>
+<h3>लामा-इंडेक्स-एम्बेडिंग-ओसीआई-डेटा-विज्ञान [0.3.0]</h3>
+<ul>
+<li>nltk के साथ भेद्यता को ठीक करें (<a href="https://github.com/run-llama/llama_index/pull/21275">#21275</a>)</li>
+</ul>
+<h3>लामा-इंडेक्स-एम्बेडिंग्स-ओसीआई-जेनई [0.5.0]</h3>
+<ul>
+<li>nltk के साथ भेद्यता को ठीक करें (<a href="https://github.com/run-llama/llama_index/pull/21275">#21275</a>)</li>
+</ul>
+<h3>लामा-इंडेक्स-एम्बेडिंग-ओलामा [0.9.0]</h3>
+<ul>
+<li>nltk के साथ भेद्यता को ठीक करें (<a href="https://github.com/run-llama/llama_index/pull/21275">#21275</a>)</li>
+</ul>
+<h3>लामा-इंडेक्स-एम्बेडिंग-ओपेया [0.3.1]</h3>
+<ul>
+<li>nltk के साथ भेद्यता को ठीक करें (<a href="https://github.com/run-llama/llama_index/pull/21275">#21275</a>)</li>
+</ul>
+<h3>लामा-इंडेक्स-एम्बेडिंग-ओपनई [0.6.0]</h3>
+<ul>
+<li>nltk के साथ भेद्यता को ठीक करें (<a href="https://github.com/run-llama/llama_index/pull/21275">#21275</a>)</li>
+</ul>
+<h3>लामा-इंडेक्स-एम्बेडिंग-ओपनाई-लाइक [0.3.1]</h3>
+<ul>
+<li>nltk के साथ भेद्यता को ठीक करें (<a href="https://github.com/run-llama/llama_index/pull/21275">#21275</a>)</li>
+</ul>
+<h3>लामा-इंडेक्स-एम्बेडिंग-ओपनविनो-जेनई [0.7.0]</h3>
+<ul>
+<li>nltk के साथ भेद्यता को ठीक करें (<a href="https://github.com/run-llama/llama_index/pull/21275">#21275</a>)</li>
+</ul>
+<h3>लामा-इंडेक्स-एम्बेडिंग्स-ओराक्लाई [0.4.0]</h3>
+<ul>
+<li>nltk के साथ भेद्यता को ठीक करें (<a href="https://github.com/run-llama/llama_index/pull/21275">#21275</a>)</li>
+</ul>
+<h3>लामा-इंडेक्स-एम्बेडिंग्स-प्रीमई [0.5.0]</h3>
+<ul>
+<li>nltk के साथ भेद्यता को ठीक करें (<a href="https://github.com/run-llama/llama_index/pull/21275">#21275</a>)</li>
+</ul>
+<h3>लामा-इंडेक्स-एम्बेडिंग्स-सेजमेकर-एंडपॉइंट [0.5.0]</h3>
+<ul>
+<li>nltk के साथ भेद्यता को ठीक करें (<a href="https://github.com/run-llama/llama_index/pull/21275">#21275</a>)</li>
+</ul>
+<h3>लामा-इंडेक्स-एम्बेडिंग-सिलिकॉनफ़्लो [0.4.0]</h3>
+<ul>
+<li>nltk के साथ भेद्यता को ठीक करें (<a href="https://github.com/run-llama/llama_index/pull/21275">#21275</a>)</li>
+</ul>
+<h3>लामा-सूचकांक-एम्बेडिंग-पाठ-एम्बेडिंग-अनुमान [0.5.0]</h3>
+<ul>
+<li>nltk के साथ भेद्यता को ठीक करें (<a href="https://github.com/run-llama/llama_index/pull/21275">#21275</a>)</li>
+</ul>
+<h3>लामा-इंडेक्स-एम्बेडिंग्स-टेक्स्टेम्बेड [0.4.0]</h3>
+<ul>
+<li>nltk के साथ भेद्यता को ठीक करें (<a href="https://github.com/run-llama/llama_index/pull/21275">#21275</a>)</li>
+</ul>
+<h3>लामा-सूचकांक-एंबेडिंग-एक साथ [0.5.0]</h3>
+<ul>
+<li>nltk के साथ भेद्यता को ठीक करें (<a href="https://github.com/run-llama/llama_index/pull/21275">#21275</a>)</li>
+</ul>
+<h3>लामा-इंडेक्स-एम्बेडिंग-अपस्टेज [0.6.1]</h3>
+<ul>
+<li>कोर(डिप्स): 2 अपडेट के साथ 50 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21164">#21164</a>)</li>
+<li>कोर(डिप्स): 1 अपडेट के साथ 58 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21166">#21166</a>)</li>
+<li>कोर(डिप्स): 1 अद्यतन के साथ 24 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21219">#21219</a>)</li>
+<li>कोर(डिप्स): 2 अपडेट के साथ 21 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21221">#21221</a>)</li>
+<li>nltk के साथ भेद्यता को ठीक करें (<a href="https://github.com/run-llama/llama_index/pull/21275">#21275</a>)</li>
+</ul>
+<h3>लामा-इंडेक्स-एम्बेडिंग-वर्टेक्स [0.5.0]</h3>
+<ul>
+<li>nltk के साथ भेद्यता को ठीक करें (<a href="https://github.com/run-llama/llama_index/pull/21275">#21275</a>)</li>
+</ul>
+<h3>लामा-इंडेक्स-एम्बेडिंग-वर्टेक्स-एंडपॉइंट [0.4.0]</h3>
+<ul>
+<li>nltk के साथ भेद्यता को ठीक करें (<a href="https://github.com/run-llama/llama_index/pull/21275">#21275</a>)</li>
+</ul>
+<h3>लामा-इंडेक्स-एम्बेडिंग-वीएलएम [0.1.1]</h3>
+<ul>
+<li>nltk के साथ भेद्यता को ठीक करें (<a href="https://github.com/run-llama/llama_index/pull/21275">#21275</a>)</li>
+</ul>
+<h3>लामा-सूचकांक-एम्बेडिंग-यात्रा [0.6.0]</h3>
+<ul>
+<li>nltk के साथ भेद्यता को ठीक करें (<a href="https://github.com/run-llama/llama_index/pull/21275">#21275</a>)</li>
+</ul>
+<h3>लामा-सूचकांक-एम्बेडिंग-xinference [0.4.0]</h3>
+<ul>
+<li>nltk के साथ भेद्यता को ठीक करें (<a href="https://github.com/run-llama/llama_index/pull/21275">#21275</a>)</li>
+</ul>
+<h3>लामा-इंडेक्स-एम्बेडिंग-यांडेक्सजीपीटी [0.5.0]</h3>
+<ul>
+<li>nltk के साथ भेद्यता को ठीक करें (<a href="https://github.com/run-llama/llama_index/pull/21275">#21275</a>)</li>
+</ul>
+<h3>लामा-इंडेक्स-एम्बेडिंग्स-झिपुई [0.4.0]</h3>
+<ul>
+<li>nltk के साथ भेद्यता को ठीक करें (<a href="https://github.com/run-llama/llama_index/pull/21275">#21275</a>)</li>
+</ul>
+<h3>लामा-सूचकांक-मूल्यांकन-टॉनिक-सत्यापन [0.6.0]</h3>
+<ul>
+<li>nltk के साथ भेद्यता को ठीक करें (<a href="https://github.com/run-llama/llama_index/pull/21275">#21275</a>)</li>
+</ul>
+<h3>लामा-इंडेक्स-एक्सट्रैक्टर्स-एंटिटी [0.5.0]</h3>
+<ul>
+<li>nltk के साथ भेद्यता को ठीक करें (<a href="https://github.com/run-llama/llama_index/pull/21275">#21275</a>)</li>
+</ul>
+<h3>लामा-इंडेक्स-एक्सट्रैक्टर्स-मार्विन [0.5.0]</h3>
+<ul>
+<li>nltk के साथ भेद्यता को ठीक करें (<a href="https://github.com/run-llama/llama_index/pull/21275">#21275</a>)</li>
+</ul>
+<h3>लामा-सूचकांक-निकालने वाले-अवशेष [0.4.1]</h3>
+<ul>
+<li>nltk के साथ भेद्यता को ठीक करें (<a href="https://github.com/run-llama/llama_index/pull/21275">#21275</a>)</li>
+</ul>
+<h3>लामा-इंडेक्स-ग्राफ-रैग-कॉग्नी [0.3.1]</h3>
+<ul>
+<li>nltk के साथ भेद्यता को ठीक करें (<a href="https://github.com/run-llama/llama_index/pull/21275">#21275</a>)</li>
+</ul>
+<h3>लामा-इंडेक्स-ग्राफ-स्टोर्स-एपर्चरडीबी [0.3.0]</h3>
+<ul>
+<li>nltk के साथ भेद्यता को ठीक करें (<a href="https://github.com/run-llama/llama_index/pull/21275">#21275</a>)</li>
+</ul>
+<h3>लामा-इंडेक्स-ग्राफ़-स्टोर्स-फाल्कॉर्डब [0.5.0]</h3>
+<ul>
+<li>nltk के साथ भेद्यता को ठीक करें (<a href="https://github.com/run-llama/llama_index/pull/21275">#21275</a>)</li>
+</ul>
+<h3>लामा-इंडेक्स-ग्राफ-स्टोर्स-मेमग्राफ [0.5.0]</h3>
+<ul>
+<li>nltk के साथ भेद्यता को ठीक करें (<a href="https://github.com/run-llama/llama_index/pull/21275">#21275</a>)</li>
+</ul>
+<h3>लामा-इंडेक्स-ग्राफ-स्टोर्स-नेबुला [0.6.0]</h3>
+<ul>
+<li>nltk के साथ भेद्यता को ठीक करें (<a href="https://github.com/run-llama/llama_index/pull/21275">#21275</a>)</li>
+</ul>
+<h3>लामा-इंडेक्स-ग्राफ़-स्टोर्स-neo4j [0.7.0]</h3>
+<ul>
+<li>nltk के साथ भेद्यता को ठीक करें (<a href="https://github.com/run-llama/llama_index/pull/21275">#21275</a>)</li>
+</ul>
+<h3>लामा-इंडेक्स-ग्राफ-स्टोर्स-नेपच्यून [0.5.0]</h3>
+<ul>
+<li>nltk के साथ भेद्यता को ठीक करें (<a href="https://github.com/run-llama/llama_index/pull/21275">#21275</a>)</li>
+</ul>
+<h3>लामा-इंडेक्स-ग्राफ़-स्टोर्स-टिडब [0.5.0]</h3>
+<ul>
+<li>nltk के साथ भेद्यता को ठीक करें (<a href="https://github.com/run-llama/llama_index/pull/21275">#21275</a>)</li>
+</ul>
+<h3>लामा-सूचकांक-सूचकांक-प्रबंधित-बीजीई-एम3 [0.7.0]</h3>
+<ul>
+<li>nltk के साथ भेद्यता को ठीक करें (<a href="https://github.com/run-llama/llama_index/pull/21275">#21275</a>)</li>
+</ul>
+<h3>लामा-सूचकांक-सूचकांक-प्रबंधित-कोलबर्ट [0.6.0]</h3>
+<ul>
+<li>nltk के साथ भेद्यता को ठीक करें (<a href="https://github.com/run-llama/llama_index/pull/21275">#21275</a>)</li>
+</ul>
+<h3>लामा-सूचकांक-सूचकांक-प्रबंधित-डैशस्कोप [0.5.0]</h3>
+<ul>
+<li>nltk के साथ भेद्यता को ठीक करें (<a href="https://github.com/run-llama/llama_index/pull/21275">#21275</a>)</li>
+</ul>
+<h3>लामा-सूचकांक-यंत्रीकरण [0.5.0]</h3>
+<ul>
+<li>nltk के साथ भेद्यता को ठीक करें (<a href="https://github.com/run-llama/llama_index/pull/21275">#21275</a>)</li>
+</ul>
+<h3>लामा-इंडेक्स-एलएलएमएस-एंथ्रोपिक [0.11.2]</h3>
+<ul>
+<li>करतब(एलएलएमएस/एंथ्रोपिक): संरचित आउटपुट सूची में क्लाउड-सॉनेट-4-6 और क्लाउड-ओपस-4-6 जोड़ें (<a href="https://github.com/run-llama/llama_index/pull/21113">#21113</a>)</li>
+</ul>
+<h3>लामा-इंडेक्स-एलएमएस-बेड्रॉक-कॉनवर्स [0.14.5]</h3>
+<ul>
+<li>उपलब्धि: बेडरॉक कॉनवर्स में डीपसीक वी3 मॉडल के लिए समर्थन जोड़ें (<a href="https://github.com/run-llama/llama_index/pull/21212">#21212</a>)</li>
+<li>करतब (llama-index-llms-bedrock-convers): बेडरॉक कॉनवर्स में LLM मॉडल नाम निष्कर्षण में क्षेत्र उपसर्ग जोड़ें (<a href="https://github.com/run-llama/llama_index/pull/21227">#21227</a>)</li>
+</ul>
+<h3>लामा-सूचकांक-एलएमएस-कोहेयर [0.8.0]</h3>
+<ul>
+<li>कोर(डिप्स): 1 अद्यतन के साथ 58 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21166">#21166</a>)</li>
+<li>कोर(डिप्स): 1 अद्यतन के साथ 67 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21205">#21205</a>)</li>
+<li>कोर(डिप्स): 1 अपडेट के साथ 53 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21255">#21255</a>)</li>
+</ul>
+<h3>लामा-इंडेक्स-एलएलएमएस-डैशस्कोप [0.6.0]</h3>
+<ul>
+<li>कोर(डिप्स): 1 अपडेट के साथ 58 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21166">#21166</a>)</li>
+<li>कोर(डिप्स): 1 अद्यतन के साथ 67 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21205">#21205</a>)</li>
+<li>कोर(डिप्स): 1 अद्यतन के साथ 53 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21255">#21255</a>)</li>
+</ul>
+<h3>llama-index-llms-google-genai [0.9.1]</h3>
+<ul>
+<li>कोर(डिप्स): 1 अपडेट के साथ 58 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21166">#21166</a>)</li>
+<li>कोर(डिप्स): 1 अद्यतन के साथ 24 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21219">#21219</a>)</li>
+<li>कोर(डिप्स): 2 अपडेट के साथ 21 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21221">#21221</a>)</li>
+</ul>
+<h3>लामा-इंडेक्स-एलएमएस-आईबीएम [0.7.0.post1]</h3>
+<ul>
+<li>कोर(डिप्स): 2 अपडेट के साथ 50 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21164">#21164</a>)</li>
+<li>कोर(डिप्स): 1 अपडेट के साथ 58 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21166">#21166</a>)</li>
+<li>कोर(डिप्स): 1 अद्यतन के साथ 67 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21205">#21205</a>)</li>
+</ul>
+<h3>लामा-इंडेक्स-एलएमएस-ओसीआई-डेटा-विज्ञान [1.1.0]</h3>
+<ul>
+<li>कोर(डिप्स): 1 अपडेट के साथ 58 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21166">#21166</a>)</li>
+<li>कोर(डिप्स): 1 अद्यतन के साथ 67 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21205">#21205</a>)</li>
+</ul>
+<h3>लामा-इंडेक्स-एलएलएमएस-ओपनई [0.7.5]</h3>
+<ul>
+<li>कोर(डिप्स): 1 अपडेट के साथ 58 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21166">#21166</a>)</li>
+<li>प्रतिक्रियाओं API संदेश निर्देश में इनपुट_फ़ाइल क्रमबद्धता को ठीक करें (<a href="https://github.com/run-llama/llama_index/pull/21172">#21172</a>)</li>
+<li>vbump openai (<a href="https://github.com/run-llama/llama_index/pull/21176">#21176</a>)</li>
+<li>फिक्स (ओपनाई): टूल कॉल के साथ सहायक टेक्स्ट को संरक्षित करें और टूल क्वार्ग को JSON (<a href="https://github.com/run-llama/llama_index/pull/21180">#21180</a>) में क्रमबद्ध करें।</li>
+<li>करतब(llama-index-integrations): openai मॉडल मैपिंग में gpt-5.3 मॉडल परिवार समर्थन जोड़ें (<a href="https://github.com/run-llama/llama_index/pull/21190">#21190</a>)</li>
+<li>करतब(llama-index-integrations): openai मॉडल रजिस्ट्री में gpt-5.4-2026-03-05 दिनांकित स्नैपशॉट मॉडल जोड़ें (<a href="https://github.com/run-llama/llama_index/pull/21191">#21191</a>)</li>
+<li>कोर(डिप्स): 1 अद्यतन के साथ 24 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21219">#21219</a>)</li>
+<li>कोर(डिप्स): 2 अद्यतनों के साथ 21 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21221">#21221</a>)</li>
+</ul>
+<h3>लामा-इंडेक्स-एलएमएस-ओपनाई-लाइक [0.7.1]</h3>
+<ul>
+<li>कोर(डिप्स): 1 अपडेट के साथ 58 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21166">#21166</a>)</li>
+<li>कोर(डिप्स): 1 अद्यतन के साथ 67 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21205">#21205</a>)</li>
+</ul>
+<h3>llama-index-llms-openvino-genai [0.3.1]</h3>
+<ul>
+<li>ओवी जेनाई का उपयोग करके रन स्ट्रीम एलएलएम अनुरोध को ठीक करें, std::runtime_error(ISSUE 20802) (<a href="https://github.com/run-llama/llama_index/pull/20803">#20803</a>) रिपोर्ट करेगा</li>
+</ul>
+<h3>लामा-इंडेक्स-मेमोरी-मेम0 [1.0.0]</h3>
+<ul>
+<li>कोर(डिप्स): 1 अद्यतन के साथ 67 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21205">#21205</a>)</li>
+<li>कोर(डिप्स): 1 अपडेट के साथ 53 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21255">#21255</a>)</li>
+</ul>
+<h3>लामा-सूचकांक-अवलोकन-ओटेल [0.6.0]</h3>
+<ul>
+<li>कोर(डिप्स): 1 अपडेट के साथ 58 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21166">#21166</a>)</li>
+<li>कोर(डिप्स): 1 अद्यतन के साथ 24 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21219">#21219</a>)</li>
+<li>कोर(डिप्स): 2 अद्यतनों के साथ 21 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21221">#21221</a>)</li>
+</ul>
+<h3>लामा-इंडेक्स-पोस्टप्रोसेसर-कोहेयर-रीरैंक [0.8.0]</h3>
+<ul>
+<li>कोर(डिप्स): 1 अपडेट के साथ 58 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21166">#21166</a>)</li>
+<li>कोर(डिप्स): 1 अद्यतन के साथ 67 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21205">#21205</a>)</li>
+</ul>
+<h3>लामा-इंडेक्स-पोस्टप्रोसेसर-एनवीडिया-रीरैंक [0.6.0]</h3>
+<ul>
+<li>कोर(डिप्स): 1 अपडेट के साथ 58 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21166">#21166</a>)</li>
+<li>कोर(डिप्स): 1 अद्यतन के साथ 67 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21205">#21205</a>)</li>
+</ul>
+<h3>लामा-सूचकांक-प्रोटोकॉल-एजी-यूआई [0.3.1]</h3>
+<ul>
+<li>उपलब्धि: बाहर से गतिशील उपकरण लेने की क्षमता जोड़ें (ag-ui) (<a href="https://github.com/run-llama/llama_index/pull/21149">#21149</a>)</li>
+</ul>
+<h3>लामा-सूचकांक-पाठक-डेटासेट [0.2.0]</h3>
+<ul>
+<li>कोर(डिप्स): 1 अपडेट के साथ 58 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21166">#21166</a>)</li>
+<li>कोर(डिप्स): 1 अद्यतन के साथ 67 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21205">#21205</a>)</li>
+</ul>
+<h3>लामा-सूचकांक-पाठक-github [0.11.2]</h3>
+<ul>
+<li>कोर(डिप्स): 1 अपडेट के साथ 58 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21166">#21166</a>)</li>
+<li>कोर(डिप्स): 1 अद्यतन के साथ 67 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21205">#21205</a>)</li>
+</ul>
+<h3>लामा-इंडेक्स-रीडर्स-माइक्रोसॉफ्ट-शेयरपॉइंट [0.9.1]</h3>
+<ul>
+<li>कोर(डिप्स): 1 अपडेट के साथ 58 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21166">#21166</a>)</li>
+<li>कोर(डिप्स): 1 अद्यतन के साथ 67 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21205">#21205</a>)</li>
+</ul>
+<h3>लामा-इंडेक्स-रीडर्स-पेटेंटव्यू [1.1.0]</h3>
+<ul>
+<li>कोर(डिप्स): 1 अपडेट के साथ 58 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21166">#21166</a>)</li>
+<li>कोर(डिप्स): 1 अद्यतन के साथ 67 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21205">#21205</a>)</li>
+<li>कोर(डिप्स): 1 अद्यतन के साथ 53 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21255">#21255</a>)</li>
+</ul>
+<h3>लामा-सूचकांक-पाठक-सेवा-अभी [0.3.0]</h3>
+<ul>
+<li>कोर(डिप्स): /llama-index-integrations/readers/llama-index-readers-service-now में 3.13.3 से 3.13.4 तक aiohttp को 1 निर्देशिका में पिप समूह में बढ़ाएं (<a href="https://github.com/run-llama/llama_index/pull/21253">#21253</a>)</li>
+</ul>
+<h3>लामा-इंडेक्स-रीडर्स-व्हाट्सएप [0.5.0]</h3>
+<ul>
+<li>कोर(डिप्स): 1 अपडेट के साथ 58 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21166">#21166</a>)</li>
+<li>कोर(डिप्स): 1 अद्यतन के साथ 67 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21205">#21205</a>)</li>
+</ul>
+<h3>लामा-सूचकांक-पुनर्प्राप्तकर्ता-आप [1.1.0]</h3>
+<ul>
+<li>कोर(डिप्स): 1 अपडेट के साथ 58 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21166">#21166</a>)</li>
+<li>कोर(डिप्स): 1 अद्यतन के साथ 67 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21205">#21205</a>)</li>
+<li>कोर(डिप्स): 1 अपडेट के साथ 53 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21255">#21255</a>)</li>
+</ul>
+<h3>लामा-इंडेक्स-स्टोरेज-चैट-स्टोर-redis [0.7.0]</h3>
+<ul>
+<li>कोर(डिप्स): 1 अपडेट के साथ 58 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21166">#21166</a>)</li>
+<li>कोर(डिप्स): 1 अद्यतन के साथ 67 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21205">#21205</a>)</li>
+</ul>
+<h3>लामा-इंडेक्स-वेक्टर-स्टोर्स-मिल्वस [1.1.0]</h3>
+<ul>
+<li>कोर(डिप्स): 1 अपडेट के साथ 58 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21166">#21166</a>)</li>
+<li>कोर(डिप्स): 1 अद्यतन के साथ 67 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21205">#21205</a>)</li>
+</ul>
+<h3>लामा-इंडेक्स-वेक्टर-स्टोर्स-ओशनबेस [0.4.0]</h3>
+<ul>
+<li>कोर(डिप्स): 1 अपडेट के साथ 58 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21166">#21166</a>)</li>
+<li>कोर(डिप्स): 1 अद्यतन के साथ 67 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21205">#21205</a>)</li>
+<li>कोर(डिप्स): 1 अपडेट के साथ 53 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21255">#21255</a>)</li>
+</ul>
+<h3>लामा-इंडेक्स-वेक्टर-स्टोर्स-ओपनसर्च [1.2.0]</h3>
+<ul>
+<li>कोर(डिप्स): 1 अपडेट के साथ 58 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21166">#21166</a>)</li>
+<li>कोर(डिप्स): 1 अद्यतन के साथ 67 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21205">#21205</a>)</li>
+</ul>
+<h3>लामा-इंडेक्स-वेक्टर-स्टोर्स-युगाबीटेडबी [0.6.0]</h3>
+<ul>
+<li>कोर(डिप्स): 1 अपडेट के साथ 58 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21166">#21166</a>)</li>
+<li>कोर(डिप्स): 1 अद्यतन के साथ 67 निर्देशिकाओं में यूवी समूह को टक्कर दें (<a href="https://github.com/run-llama/llama_index/pull/21205">#21205</a>)</li>
+</ul>
+<hr />
+<blockquote>
+<p><strong>स्रोत</strong> <a href="https://github.com/run-llama/llama_index">run-llama/llama_index</a> · <code>v0.14.20</code> · 2026-04-03 · <a href="https://github.com/run-llama/llama_index/releases/tag/v0.14.20">अपस्ट्रीम रिलीज</a>
+<em>अनुक्रमण के लिए शब्दशः प्रतिबिंबित। सभी अधिकार अपस्ट्रीम प्रोजेक्ट के हैं।</em></p>
+</blockquote></div> </details> </section>   </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release note अपस्ट्रीम प्रोजेक्ट से आते हैं और नीचे पूरी तरह रखे जाते हैं। इस पृष्ठ पर अपग्रेड निर्णय, आरेख और विश्लेषण STAGS द्वारा लिखे गए हैं। कॉपीराइट अपस्ट्रीम लेखकों के पास रहता है। </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/llama-index/0.14.21"> <span class="k">← अगला</span> <span class="t">v0.14.21</span> </a> <a href="/releases/llama-index/0.14.19"> <span class="k">पहले का →</span> <span class="t">v0.14.19</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/run-llama/llama_index/releases/tag/v0.14.20" target="_blank" rel="noopener"> <span>GitHub पर मूल</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/run-llama/llama_index" target="_blank" rel="noopener"> <span>run-llama/llama_index</span> <span class="d">↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">इस पेज पर</summary> <nav> <a href="#" class>हाइलाइट्स</a><a href="#" class>[2026-04-03]</a><a href="#" class="lv3">लामा-सूचकांक-एजेंट-एजेंटमेश [0.2.0]</a><a href="#" class="lv3">लामा-इंडेक्स-कॉलबैक-एजेंटॉप्स [0.5.0]</a><a href="#" class="lv3">लामा-सूचकांक-कॉलबैक-उद्देश्य [0.4.1]</a><a href="#" class="lv3">लामा-इंडेक्स-कॉलबैक-आर्गिला [0.5.0]</a><a href="#" class="lv3">लामा-इंडेक्स-कॉलबैक-एरीज़-फ़ीनिक्स [0.7.0]</a><a href="#" class="lv3">लामा-इंडेक्स-कॉलबैक-हनीहाइव [0.5.0]</a><a href="#" class="lv3">लामा-इंडेक्स-कॉलबैक-लैंगफ़्यूज़ [0.5.0]</a><a href="#" class="lv3">लामा-इंडेक्स-कॉलबैक-लिटरलाई [1.4.0]</a><a href="#" class="lv3">लामा-सूचकांक-कॉलबैक-खुला अनुमान [0.5.0]</a><a href="#" class="lv3">लामा-इंडेक्स-कॉलबैक-ऑपिक [1.3.0]</a><a href="#" class="lv3">लामा-इंडेक्स-कॉलबैक-प्रॉम्प्टलेयर [0.5.0]</a><a href="#" class="lv3">लामा-इंडेक्स-कॉलबैक-अपट्रेन [0.6.0]</a><a href="#" class="lv3">लामा-इंडेक्स-कॉलबैक-वंडब [0.5.0]</a><a href="#" class="lv3">लामा-इंडेक्स-कोर [0.14.20]</a><a href="#" class="lv3">लामा-इंडेक्स-एम्बेडिंग-एडेप्टर [0.5.0]</a><a href="#" class="lv3">लामा-इंडेक्स-एम्बेडिंग्स-एलेफाल्फा [0.5.0]</a><a href="#" class="lv3">लामा-इंडेक्स-एम्बेडिंग-अलीबाबाक्लाउड-ऐसर्च [0.4.0]</a><a href="#" class="lv3">लामा-इंडेक्स-एम्बेडिंग-एनीस्केल [0.5.1]</a><a href="#" class="lv3">लामा-इंडेक्स-एम्बेडिंग-ऑटोएम्बेडिंग [0.3.0]</a><a href="#" class="lv3">लामा-सूचकांक-एम्बेडिंग-नीला-अनुमान [0.5.0]</a><a href="#" class="lv3">लामा-इंडेक्स-एम्बेडिंग्स-एज़्योर-ओपनई [0.5.2]</a><a href="#" class="lv3">लामा-इंडेक्स-एम्बेडिंग-बेसटेन [0.2.1]</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">संस्करण इतिहास</summary> <ul class="rail-list"> <li> <a href="/releases/llama-index/0.14.26"> <span class="v">v0.14.26</span> <span class="d">26-11-13</span> </a> </li><li> <a href="/releases/llama-index/0.14.25"> <span class="v">v0.14.25</span> <span class="d">26-09-21</span> </a> </li><li> <a href="/releases/llama-index/0.14.24"> <span class="v">v0.14.24</span> <span class="d">26-08-19</span> </a> </li><li> <a href="/releases/llama-index/0.14.23"> <span class="v">v0.14.23</span> <span class="d">26-06-24</span> </a> </li><li> <a href="/releases/llama-index/0.14.22"> <span class="v">v0.14.22</span> <span class="d">26-05-14</span> </a> </li><li> <a href="/releases/llama-index/0.14.21"> <span class="v">v0.14.21</span> <span class="d">26-04-21</span> </a> </li><li> <a href="/releases/llama-index/0.14.20" aria-current="true"> <span class="v">v0.14.20</span> <span class="d">26-04-03</span> </a> </li><li> <a href="/releases/llama-index/0.14.19"> <span class="v">v0.14.19</span> <span class="d">26-03-25</span> </a> </li> </ul> <a href="/hi/releases/llama-index" class="mono rail-all"> सभी 11 देखें →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/hi/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>ओपन-सोर्स रिलीज़ इंटेलिजेंस, दैनिक प्रकाशित।</p> </div> <div class="footer-col"> <h3>रास्ता</h3> <ul> <li><a href="/hi/releases">विज्ञप्ति</a></li> <li><a href="/hi/projects">परियोजनाओं</a></li> <li><a href="/hi/releases.xml">आरएसएस फीड</a></li> </ul> </div> <div class="footer-col"> <h3>पुरालेख</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">चीनी पुरालेख</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">तकनीकी नोट्स</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>मेटा</h3> <ul> <li><a href="/privacy">गोपनीयता नीति</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release notes उनकी अपस्ट्रीम परियोजनाओं से संबंधित हैं।</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="खोज विज्ञप्ति"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="रिलीज़, प्रोजेक्ट, संस्करण खोजें..." autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

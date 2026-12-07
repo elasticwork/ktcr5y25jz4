@@ -1,0 +1,873 @@
+<!DOCTYPE html><html lang="hi" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>duckdb v2.0.0 — STAGS NextStack</title><meta name="description" content="This release of DuckDB is named 'Cyanoptera' after Spatula Cyanoptera, a species of duck found in western North and South America."><meta name="keywords" content="ओपन सोर्स release notes, रिलीज ट्रैकर, changelog एग्रीगेटर, ब्रेकिंग चेंजेस, डेप्रिकेशन ट्रैकर, काफ्का रिलीज, Spring Boot रिलीज, Kubernetes रिलीज"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/hi/releases/duckdb/2.0.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/hi/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="duckdb v2.0.0 — STAGS NextStack"><meta property="og:description" content="This release of DuckDB is named 'Cyanoptera' after Spatula Cyanoptera, a species of duck found in western North and South America."><meta property="og:url" content="https://www.stags.cn/hi/releases/duckdb/2.0.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="hi"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"hi","description":"STAGS बुनियादी ढांचे और AI परियोजनाओं से release note को अनुक्रमित करता है - परिवर्तन, बहिष्करण और माइग्रेशन को तोड़कर - एक अंग्रेजी-प्रथम फ़ीड में।","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/hi/releases/duckdb/2.0.0/#article","headline":"duckdb v2.0.0 release notes","datePublished":"2026-10-21","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/duckdb/duckdb"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">सामग्री पर जाएं</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/hi/" class="brand" aria-label="STAGS NextStack — ओपन-सोर्स रिलीज़ इंटेलिजेंस"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/hi/releases">विज्ञप्ति</a><a href="/hi/projects">परियोजनाओं</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/hi/releases" class="navmenu-item">विज्ञप्ति</a><a href="/hi/projects" class="navmenu-item">परियोजनाओं</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="खोज विज्ञप्ति"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Search</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="भाषा"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">HI</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="भाषा"> <p class="langmenu-head">भाषा</p> <a class="langmenu-item" href="/releases/duckdb/2.0.0/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/duckdb/duckdb_v2.0.0" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/duckdb/2.0.0/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/duckdb/2.0.0/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/duckdb/2.0.0/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/duckdb/2.0.0/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/duckdb/2.0.0/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/duckdb/2.0.0/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/duckdb/2.0.0/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/duckdb/2.0.0/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/duckdb/2.0.0/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/duckdb/2.0.0/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/duckdb/2.0.0/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/duckdb/2.0.0/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/duckdb/2.0.0/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/duckdb/2.0.0/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/duckdb/2.0.0/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/duckdb/2.0.0/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/duckdb/2.0.0/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/duckdb/2.0.0/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/duckdb/2.0.0/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/duckdb/2.0.0/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/duckdb/2.0.0/" hreflang="hi" lang="hi" aria-current="true" data-on="true"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/duckdb/2.0.0/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/duckdb/2.0.0/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/duckdb/2.0.0/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/duckdb/2.0.0/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/duckdb/2.0.0/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/duckdb/2.0.0/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/duckdb/2.0.0/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/duckdb/2.0.0/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/duckdb/2.0.0/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/duckdb/2.0.0/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/duckdb/2.0.0/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/duckdb/2.0.0/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/hi/">घर</a> <span class="sep">/</span> <a href="/hi/releases">विज्ञप्ति</a> <span class="sep">/</span> <a href="/hi/releases/duckdb">duckdb</a> </nav> <h1 class="detail-title"> <span class="p">duckdb</span> v2.0.0 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">संपादकीय</span>  <span class="sep" aria-hidden="true"></span> <span>11184 शब्द · 51 मिनट पढ़ा</span>  <span class="by-mode mode-mirror">शब्दशः दर्पण</span> </div> <div class="detail-meta"> <span class="chip chip--major">प्रमुख</span> <span><span class="k">प्रकाशित</span>Oct 21, 2026</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/duckdb/duckdb" target="_blank" rel="noopener"> <span class="k">स्रोत</span>duckdb/duckdb </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/duckdb/2.0.0/"> अंग्रेजी मूल </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/hi/releases/duckdb/2.0.0/">लिंक की प्रतिलिपि करें</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">यह पृष्ठ मशीनी अनुवादित है। अंग्रेज़ी मूल पाठ ही प्रामाणिक है।</p>      <section data-strength="weak" class="prose analysis-body"><h1>duckdb v2.0.0</h1>
+<p>डकडीबी की इस रिलीज को पश्चिमी उत्तर और दक्षिण अमेरिका में पाई जाने वाली बत्तख की एक प्रजाति स्पैटुला साइनोप्टेरा के नाम पर &quot;साइनोप्टेरा&quot; नाम दिया गया है।
+कृपया घोषणा ब्लॉग पोस्ट भी देखें: https://duckdb.org/2026/10/21/announcing-duckdb-200.html</p>
+<h2>क्या बदला है</h2>
+<ul>
+<li>https://github.com/duckdb/duckdb/pull/23161 में @Mytherin द्वारा हर जगह स्ट्रिंग का उपयोग करने के बजाय <code>Identifier</code> को एक क्लास बनाएं</li>
+<li>https://github.com/duckdb/duckdb/pull/23196 में @Mytherin द्वारा फिर से अंतर को साफ-सुथरा जांचने के लिए आगे बढ़ें</li>
+<li>चरण 3: https://github.com/duckdb/duckdb/pull/23187 में @kryonix द्वारा CTE पुनर्लेखन के लिए डुप्लिकेट एलिमिनेटर ऑप्टिमाइज़र लॉजिक कार्य करें</li>
+<li>https://github.com/duckdb/duckdb/pull/23179 में @Dtenwolde द्वारा ट्रिगर्स में <code>MERGE INTO</code> की अनुमति दें</li>
+<li>https://github.com/duckdb/duckdb/pull/23153 में @krleonid द्वारा ट्रिगर्स वाली तालिकाओं के लिए समर्थन लौटाना</li>
+<li>https://github.com/duckdb/duckdb/pull/23211 में @Mytherin द्वारा मुख्य CMakeLists.txt के लिए विशेष फ़ॉर्मेटिंग कोड हटाएं</li>
+<li>सूचियों (<code>StateListType</code>) और सॉर्ट कुंजियों (<code>StateSortKey</code>) के साथ काम करने के लिए समग्र राज्य निर्यात का विस्तार करें, और https://github.com/duckdb/duckdb/pull/23199 में @Mytherin द्वारा <code>list</code>, <code>any_value/first/last</code>, <code>arg_min/arg_max</code> में समग्र राज्य निर्यात जोड़ें</li>
+<li>https://github.com/duckdb/duckdb/pull/23167 में @sebastiaan-dev द्वारा <code>variant_array_length</code> प्रसंस्करण फ़ंक्शन का प्रारंभिक कार्यान्वयन</li>
+<li>https://github.com/duckdb/duckdb/pull/23218 में @pdet द्वारा पंक्ति समूह गणना को पैराक्वेट RETURN_STATS में जोड़ें</li>
+<li><code>ProfilerPrintFormat</code> और <code>ExplainFormat</code> को एकीकृत करें, विशेष आवरण हटाएं और https://github.com/duckdb/duckdb/pull/23222 में @Mytherin द्वारा प्लग करने योग्य ट्री रेंडरर्स की ओर बढ़ें।</li>
+<li>https://github.com/duckdb/duckdb/pull/23228 में @Mytherin द्वारा <code>list</code> बुनियादी ढांचे का उपयोग करने के लिए <code>quantile</code> को फिर से काम करें</li>
+<li>https://github.com/duckdb/duckdb/pull/23097 में @Dtenwolde द्वारा <code>decimal_average</code> एग्रीगेट फ़ंक्शन जोड़ें</li>
+<li>चरण 4: https://github.com/duckdb/duckdb/pull/23240 में @kryonix द्वारा अननेस्ट रीराइटर को CTE-आधारित योजनाओं की पहचान कराएं</li>
+<li>https://github.com/duckdb/duckdb/pull/23231 में @Mytherin द्वारा <code>list</code> बुनियादी ढांचे का उपयोग करने के लिए ऑर्डर किए गए समुच्चय को फिर से तैयार करें</li>
+<li>https://github.com/duckdb/duckdb/pull/23173 में @यान-एलेक्स द्वारा प्लग करने योग्य कंबाइन प्रकार के नियम</li>
+<li>https://github.com/duckdb/duckdb/pull/23236 में @Dtenwolde द्वारा ऑटो जेनरेट <code>select.gram</code></li>
+<li>https://github.com/duckdb/duckdb/pull/23247 में @Mytherin द्वारा कुल सूची के साथ क्वांटाइल <code>update/combine</code> कॉलबैक को एकीकृत करें</li>
+<li>https://github.com/duckdb/duckdb/pull/23265 में @Mytherin द्वारा बेंचमार्क सूट में <code>JSONBench</code> जोड़ें</li>
+<li>https://github.com/duckdb/duckdb/pull/22251 में @Maxxen द्वारा स्थिर लिंकिंग C-API एक्सटेंशन के लिए समर्थन जोड़ें</li>
+<li>https://github.com/duckdb/duckdb/pull/23252 में @Maxxen द्वारा बिंदु-ज्यामिति से निर्देशांक प्राप्त करने के लिए <code>vertex_extract</code> फ़ंक्शन जोड़ें</li>
+<li>[डेव] INSERT/UPDATE/MERGE_INTO के लिए https://github.com/duckdb/duckdb/pull/23033 में @Tishj द्वारा प्लान-टाइम के बजाय बाइंड-टाइम पर <code>DEFAULT</code> का समाधान करें।</li>
+<li>https://github.com/duckdb/duckdb/pull/23267 में @staticlibs द्वारा package_build में जेन फ़ाइलों के लिए लगातार ऑर्डर करना</li>
+<li>https://github.com/duckdb/duckdb/pull/23237 में @d-justen द्वारा प्रकार के अक्षरों को अनबाउंड तार्किक प्रकारों में बदलें</li>
+<li>UnaryAggregateDestructor को हटाएं, और इसके बजाय इसे https://github.com/duckdb/duckdb/pull/23268 में @Mytherin द्वारा UnaryAggregate में मोड़ें</li>
+<li>https://github.com/duckdb/duckdb/pull/23272 में @Mytherin द्वारा बॉट्स के लिए टिप्पणी नीति जोड़ें</li>
+<li>https://github.com/duckdb/duckdb/pull/22648 में @evertlammerts द्वारा डिक्ट वेक्टर (एरो) में कुंजियों के लिए शून्य प्रहरी को ठीक करें</li>
+<li>लकड़ी की छत: https://github.com/duckdb/duckdb/pull/23264 में @Damon07 द्वारा अंकगणितीय फ़िल्टर के लिए अभिव्यक्ति आँकड़े जोड़ें</li>
+<li>समग्र कार्यों में <code>init_local_state_finalize</code> कॉलबैक जोड़ें जो उन्हें एक <code>FunctionLocalState</code> बनाने की अनुमति देता है जो <code>Finalize</code> कॉलों में कायम रहता है, और इसका उपयोग https://github.com/duckdb/duckdb/pull/23270 में @Mytherin द्वारा ऑर्डर किए गए समुच्चय को गति देने के लिए करता है।</li>
+<li>https://github.com/duckdb/duckdb/pull/23266 में @jmestwa-coder द्वारा सख्त समय पार्सिंग में पढ़े गए आउट-ऑफ-बाउंड को ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/23271 में @Mytherin द्वारा विभाजकों को हस्ताक्षर का हिस्सा बनाकर अपने राज्य को निर्यात करने के लिए <code>string_agg</code> के लिए समर्थन जोड़ें</li>
+<li>https://github.com/duckdb/duckdb/pull/23250 में @d-justen द्वारा जॉइन फ़िल्टर निर्माण में अतिरेक को हटाएँ</li>
+<li>सेटिंग <code>force_update_to_del_and_insert </code> जोड़ें जो अपडेट को हमेशा https://github.com/duckdb/duckdb/pull/23281 में @Mytherin द्वारा डिलीट और इंसर्ट में परिवर्तित करने के लिए बाध्य करता है</li>
+<li>[संस्करण] https://github.com/duckdb/duckdb/pull/23280 में @Tishj द्वारा <code>ShreddedVectorBuffer</code> के लिए <code>SetVectorType</code> लागू करें</li>
+<li>https://github.com/duckdb/duckdb/pull/23282 में @lnkuiper द्वारा PR #20859 के शीर्ष पर प्रतिबद्ध</li>
+<li>https://github.com/duckdb/duckdb/pull/23289 में @artjomPlaunov द्वारा डेड नोड काउंटिंग को ठीक किया गया</li>
+<li>https://github.com/duckdb/duckdb/pull/23285 में @Mytherin द्वारा समग्र राज्य निर्यात के लिए <code>quantile</code>, <code>median</code>, <code>mad</code> के लिए समर्थन जोड़ें</li>
+<li>https://github.com/duckdb/duckdb/pull/23287 में @Mytherin द्वारा कैस्केडिंग एकत्रीकरण की अनुमति देने के लिए रोलअप / क्यूब / ग्रुपिंग सेट क्वेरी को CTE में फोल्ड करके अनुकूलित करें</li>
+<li>Async Parquet https://github.com/duckdb/duckdb/pull/23283 में @lnkuiper द्वारा लिखा गया है</li>
+<li>चरण 5: https://github.com/duckdb/duckdb/pull/23296 में @kryonix द्वारा मार्क टू सेमी जॉइन रूपांतरण को अधिक स्थिर बनाएं</li>
+<li>सेटिंग जोड़ें: https://github.com/duckdb/duckdb/pull/23251 में @यान-एलेक्स द्वारा सेट डायलेक्ट_कम्पैटिबिलिटी_मोड = 'स्पार्क'</li>
+<li>https://github.com/duckdb/duckdb/pull/23301 में @DinosL द्वारा पुराने पीआर वर्कफ़्लो को हटाएं</li>
+<li>https://github.com/duckdb/duckdb/pull/23300 में @lnkuiper द्वारा परतदार <code>AsyncFileWriter</code> परीक्षण को ठीक करें</li>
+<li>[वेरिएंट] https://github.com/duckdb/duckdb/pull/23303 में @Tishj द्वारा नॉन-ऑब्जेक्ट श्रेडेड कॉलम पर वेरियंट_एक्सट्रैक्ट के क्रैश को ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/23290 में @pdet द्वारा स्थानीय फ़ाइलों के लिए Parquet ASYNC I/O जोड़ें</li>
+<li>https://github.com/duckdb/duckdb/pull/23309 में @lnkuiper द्वारा परतदार <code>AsyncFileWriter</code> परीक्षण को ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/23306 में @lnkuiper द्वारा सिद्ध एकल-पंक्ति सबक्वेरी के लिए सबक्वेरी योजना को सरल बनाएं</li>
+<li><code>variant_comparator</code> जोड़ें जो यह सुनिश्चित करता है कि वेरिएंट को https://github.com/duckdb/duckdb/pull/23307 में @Mytherin द्वारा मूल DuckDB मानों के समान ऑर्डर/तुलना की गई है।</li>
+<li>https://github.com/duckdb/duckdb/pull/23308 में @evertlammerts द्वारा गुम आयात जोड़ें/गैर-एकता बिल्ड को ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/23288 में @nicholasjng द्वारा डिफ़ॉल्ट मैक्रो जेनरेशन में <code>ParserOptions</code> पास करें</li>
+<li>[देव] https://github.com/duckdb/duckdb/pull/22928 में @Tishj द्वारा रिफैक्टर <code>MultiFileReader::GetVirtualColumnExpression</code> और <code>BaseFileReader::expression_map</code></li>
+<li>कटे हुए वैक्टरों को काटने की अनुमति दें, और https://github.com/duckdb/duckdb/pull/23312 में @Mytherin द्वारा कटे हुए वैक्टरों को <code>StructVector::GetEntries</code> में फीड किए जाने की समस्या को ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/23310 में @Dtenwolde द्वारा ऑटो जेनरेट ट्रांसफॉर्म <code>expression.gram</code> (भाग 8)</li>
+<li><code>VariantIterator</code> जोड़ें जो https://github.com/duckdb/duckdb/pull/23317 में @Mytherin द्वारा बिना श्रेडिंग के भिन्न मानों के ट्रैवर्सल की अनुमति देता है</li>
+<li>https://github.com/duckdb/duckdb/pull/23319 में @Mytherin द्वारा विशेष संस्करण तुलना कोड हटाएं</li>
+<li>आंतरिक #9655: https://github.com/duckdb/duckdb/pull/23320 में @hawkfish द्वारा टेस्ट वेक्टर डबल[3]</li>
+<li>गैर-मानक स्थिति वाले समुच्चय के लिए निर्यात/आयात कॉलबैक जोड़ें, और https://github.com/duckdb/duckdb/pull/23304 में @Mytherin द्वारा <code>approx_top_k</code> / <code>approx_quantile</code> का समर्थन करें</li>
+<li>https://github.com/duckdb/duckdb/pull/23324 में @Mytherin द्वारा कॉलमसेगमेंट फ़िल्टर में ToUnifiedFormat पर अनावश्यक कॉल से बचें</li>
+<li>सीएमके: एक्सटेंशन बेस डायरेक्टरी को https://github.com/duckdb/duckdb/pull/23328 में @nicholasjng द्वारा duckdb मॉड्यूल dir पर सेट करें</li>
+<li>https://github.com/duckdb/duckdb/pull/23298 में @Huey97 द्वारा असफल प्रतिबद्धता से उबरने के दौरान फेंके गए अपवादों को संभालें</li>
+<li>https://github.com/duckdb/duckdb/pull/23332 में @Dtenwolde द्वारा जेनरेट किए गए ट्रांसफार्मर नियमों के लिए वैकल्पिक सिमेंटिक मानों का उपयोग करें</li>
+<li>[Parquet] https://github.com/duckdb/duckdb/pull/23331 में @Tishj द्वारा डेटाबेस को अमान्य करने वाली दूषित फ़ाइल को ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/22975 में @fallintoplace द्वारा check_peg_parser पार्स त्रुटियों में &lt;eof&gt; की रिपोर्ट करें</li>
+<li>चरण 6: स्विच को फ़्लिप करें और https://github.com/duckdb/duckdb/pull/23333 में @kryonix द्वारा डिफ़ॉल्ट रूप से CTE के रूप में डेलीम जॉइन करें</li>
+<li>https://github.com/duckdb/duckdb/pull/23185 में @feichai0017 द्वारा इनवोक स्केलर फ़ंक्शन जोड़ें</li>
+<li>https://github.com/duckdb/duckdb/pull/23273 में @Maxxen द्वारा खाली STRUCT प्रकारों की अनुमति दें</li>
+<li>https://github.com/duckdb/duckdb/pull/23321 में @evertlammerts द्वारा अप्रारंभीकृत TransactionContext::invalidation_policy और auto_rollback सदस्यों को ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/23336 में @Mytherin द्वारा <code>variant_comparator</code> के माध्यम से कटे हुए आंकड़ों का प्रचार करें</li>
+<li>AGENTS.md: https://github.com/duckdb/duckdb/pull/23345 में @szarnyasg द्वारा ड्रॉप-इन-प्रोसेस</li>
+<li>वेरिएंटइटरेटर API को साफ करें और इसे https://github.com/duckdb/duckdb/pull/23346 में @Mytherin द्वारा वेक्टर इटरेटर इंफ्रास्ट्रक्चर के साथ एकीकृत करें।</li>
+<li>https://github.com/duckdb/duckdb/pull/23284 में @EtgarDev द्वारा प्रत्येक पंक्ति ट्रिगर के लिए सम्मिलित करने के बाद समर्थन</li>
+<li>https://github.com/duckdb/duckdb/pull/23343 में @Mytherin द्वारा <code>debug_verify_vector</code> में <code>shredded_vector</code> विकल्प जोड़ें</li>
+<li>गैर-शून्य ऑफसेट के साथ राज्य निर्यात को अंतिम रूप दें, और https://github.com/duckdb/duckdb/pull/23349 में @Mytherin द्वारा छोड़े गए परीक्षणों की सूची अपडेट करें</li>
+<li>https://github.com/duckdb/duckdb/pull/23347 में @Mytherin द्वारा <code>structured type -&gt; variant</code> कास्ट में आँकड़े प्रचारित करें</li>
+<li>https://github.com/duckdb/duckdb/pull/23350 में @kryonix द्वारा अंतर्निहित टेबल-फ़ंक्शन पहचानकर्ता स्ट्रिंग रूपांतरण को अस्वीकार करें</li>
+<li>https://github.com/duckdb/duckdb/pull/23191 में @staticlibs द्वारा एक्सटेंशन पैचिंग प्रक्रिया में सबमॉड्यूल का समर्थन करें</li>
+<li>https://github.com/duckdb/duckdb/pull/21194 में @Dtenwolde द्वारा बेहतर वैरिएबल सिंटैक्स</li>
+<li>https://github.com/duckdb/duckdb/pull/23355 में @Dtenwolde द्वारा <code>TransformEnum</code> निकालें</li>
+<li>json_each/json_tree पूर्णकुंजी में विशेष ऑब्जेक्ट कुंजियाँ उद्धृत करें और https://github.com/duckdb/duckdb/pull/23206 में @truffle-dev द्वारा पथ उद्धृत करें</li>
+<li>नई <code>debug_local_file_system_delay_ms</code> सेटिंग और https://github.com/duckdb/duckdb/pull/23353 में @lnkuiper द्वारा एसिंक्रोनस फ़ाइल आरंभीकरण/अंतिमीकरण</li>
+<li>https://github.com/duckdb/duckdb/pull/23344 में @evertlammerts के पास लंबित क्वेरी पर लीक को ठीक करें</li>
+<li>टेबल फ़ंक्शंस को https://github.com/duckdb/duckdb/pull/23358 में @Mytherin द्वारा क्वेरी रिटर्न प्रकार को प्रचारित करने की अनुमति दें</li>
+<li>https://github.com/duckdb/duckdb/pull/23356 में @lnkuiper द्वारा <code>VARIANT</code> के लिए <code>CompressedMaterialization</code> और <code>JoinFilterPushdown</code></li>
+<li>पहले <code>VariantValue</code> में विघटित होने के बजाय अनशेड करने के लिए नए <code>VariantIterator</code> का उपयोग करें और उसके बाद https://github.com/duckdb/duckdb/pull/23359 में @Mytherin द्वारा वैरिएंट का पुन: निर्माण करें।</li>
+<li>वैरिएंट_एक्सट्रेक्ट में https://github.com/duckdb/duckdb/pull/23361 में @Mytherin द्वारा सांख्यिकी प्रसार के दौरान बच्चे के आँकड़ों को सही ढंग से पार करें</li>
+<li>कुल सूची बनाएं, प्रति पंक्तियों के बजाय पंक्तियों के बैचों पर काम जोड़ें और https://github.com/duckdb/duckdb/pull/23380 में @Mytherin द्वारा क्लस्टर अपडेट फ़ंक्शन लागू करें</li>
+<li>[SqllogicTester] https://github.com/duckdb/duckdb/pull/23381 में @Tishj द्वारा stdin से स्टेटमेंट पढ़ने के लिए <code>--stdin</code> विकल्प जोड़ें</li>
+<li>https://github.com/duckdb/duckdb/pull/23376 में @Mytherin द्वारा ऑर्डर किए गए समुच्चय में राज्य निर्यात के लिए समर्थन जोड़ें</li>
+<li>https://github.com/duckdb/duckdb/pull/23378 में @d-justen द्वारा उदाहरण फ़ोल्डर साफ़ करें</li>
+<li>https://github.com/duckdb/duckdb/pull/23339 में @hannes द्वारा आंतरिक जुड़ाव प्रकारों को ट्रिगर करने की अनुमति दें</li>
+<li>CLI: मोड .ट्रैश को https://github.com/duckdb/duckdb/pull/23377 में @Teggy द्वारा परिणाम को लागू करने के लिए बाध्य नहीं करना चाहिए</li>
+<li>https://github.com/duckdb/duckdb/pull/23395 में @dentiny द्वारा स्लीप ओवरफ्लो को ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/23397 में @Mytherin द्वारा JSONBench का Parquet संस्करण जोड़ें</li>
+<li>https://github.com/duckdb/duckdb/pull/23392 में @wufengwind द्वारा मेटाडेटा रीडर ऑफ़सेट उन्नति को ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/23393 में @Maxxen द्वारा ज्यामिति बिंदुओं के लिए संपीड़ित भौतिकीकरण के लिए समर्थन जोड़ें</li>
+<li>https://github.com/duckdb/duckdb/pull/23401 में @smvv द्वारा मसल मुख्य एक्सटेंशन के लिए पार्सर टूल (बाइसन) सक्षम करें</li>
+<li>धीमी 'dd bs=1' कॉल बदलें और https://github.com/duckdb/duckdb/pull/23402 में @smvv द्वारा समवर्ती रूप से एक्सटेंशन सत्यापित करें</li>
+<li><code>lambda_transform</code> का उपयोग करके सूचियों में संयोजनों को आगे बढ़ाने के लिए समर्थन जोड़ें, और https://github.com/duckdb/duckdb/pull/23400 में @Mytherin द्वारा <code>list_contains / list_position</code> में संयोजनों के लिए समर्थन जोड़ें</li>
+<li>https://github.com/duckdb/duckdb/pull/23403 में @Mytherin द्वारा <code>v1.5-variegata</code> को मुख्य में मर्ज करें</li>
+<li><code>ParquetVariantIterator</code> का उपयोग करने के लिए लकड़ी की छत संस्करण रीडिंग को फिर से तैयार करें और https://github.com/duckdb/duckdb/pull/23399 में @Mytherin द्वारा <code>VariantValue</code> क्लास को हटा दें</li>
+<li>https://github.com/duckdb/duckdb/pull/23360 में @ahmetkarapinar द्वारा डिक्शनरी सर्वाइविंग हैश जॉइन जोड़ें</li>
+<li>https://github.com/duckdb/duckdb/pull/23394 में @Maxxen द्वारा WKB स्ट्रिंग आँकड़ों के आधार पर ज्यामिति प्रकार का अनुमान लगाएं</li>
+<li>https://github.com/duckdb/duckdb/pull/23406 में @krleonid द्वारा फ़ीचर/समान स्थिर पैटर्न फास्टपाथ</li>
+<li>https://github.com/duckdb/duckdb/pull/23418 में @lnkuiper द्वारा <code>PhysicalCopyToFile</code> async फिक्स और सुधार</li>
+<li>https://github.com/duckdb/duckdb/pull/21884 में @rustyconover द्वारा EndQueryInternal लॉगिंग में कनेक्शन_आईडी रिग्रेशन को ठीक करें</li>
+<li>सदस्य लेबल जोड़ने और https://github.com/duckdb/duckdb/pull/23417 में @smvv द्वारा ड्राफ्ट में पीआर को स्थानांतरित करने के लिए github स्क्रिप्ट का उपयोग करें</li>
+<li>https://github.com/duckdb/duckdb/pull/23372 में @evertlammerts द्वारा client ctx रेफरी चक्र को ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/23404 में @guillesd द्वारा प्रबंधित async कार्य कतार जोड़ें</li>
+<li>https://github.com/duckdb/duckdb/pull/23379 में @evertlammerts द्वारा ExecuteTaskInternal में रुकावट की स्थिति की जाँच करें</li>
+<li>https://github.com/duckdb/duckdb/pull/23424 में @DinosL द्वारा प्रोजेक्शनपुलअप में पुराने प्रक्षेपण मानचित्रों को ठीक करें</li>
+<li>जब https://github.com/duckdb/duckdb/pull/23427 में @dentiny द्वारा कोई संस्करण मेटाडेटा उपलब्ध न हो तो कैशिंग छोड़ें</li>
+<li>https://github.com/duckdb/duckdb/pull/23410 में @dentiny द्वारा शेड्यूल के बाद एसिंक कार्यों को साफ करें</li>
+<li>ठीक करें: https://github.com/duckdb/duckdb/pull/23413 में @ Pratzz1202 द्वारा अस्थिर समुच्चय और विंडो अभिव्यक्तियों के लिए डिडुप्लीकेशन छोड़ें</li>
+<li>https://github.com/duckdb/duckdb/pull/23436 में @lnkuiper द्वारा सिंगल-थ्रेड एसिंक ड्रेनिंग का परीक्षण करें और उसे ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/23438 में @c-herrewijn द्वारा थ्रेड काउंट वेरिएबल्स के लिए प्रकार की असंगतता को ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/23429 में @jmestwa-coder द्वारा नकारात्मक ऑफसेट के साथ सबस्ट्रिंग में पढ़े गए आउट-ऑफ-बाउंड को ठीक करें</li>
+<li>आंतरिक #9375: https://github.com/duckdb/duckdb/pull/23411 में @hawkfish द्वारा समय के लिए TIME_BUCKET</li>
+<li>https://github.com/duckdb/duckdb/pull/23447 में @ahmetkarapinar द्वारा शब्दकोश-जागरूक कैश ऑपरेटर जोड़ें</li>
+<li>https://github.com/duckdb/duckdb/pull/23452 में @krleonid द्वारा OLD.col संदर्भों के साथ प्रत्येक पंक्ति ट्रिगर के लिए डिलीट के बाद समर्थन</li>
+<li>पोस्टग्रेस_स्कैनर को टक्कर दें, https://github.com/duckdb/duckdb/pull/23451 में @carlopi द्वारा पैच हटाएं</li>
+<li>https://github.com/duckdb/duckdb/pull/23450 में @smvv द्वारा परीक्षण को स्थिर करने के लिए अव्यवस्थित डिलीट रिटर्न आईडी को क्रमबद्ध करें</li>
+<li>https://github.com/duckdb/duckdb/pull/23439 में @Mytherin द्वारा लकड़ी की छत वेरिएंट के लिए आंशिक रूप से कटे हुए आँकड़े उत्सर्जन के लिए समर्थन जोड़ें</li>
+<li>https://github.com/duckdb/duckdb/pull/23456 में @kryonix द्वारा CTE पुनर्लेखन पास के बाद बासी प्रक्षेपण मानचित्र साफ़ करें</li>
+<li>फ़ंक्शन/प्रकार/विंडो अभिव्यक्ति में <code>QualifiedName</code> उपयोग जोड़ें, और https://github.com/duckdb/duckdb/pull/23455 में @Mytherin द्वारा हैश/समानता जोड़ें</li>
+<li>https://github.com/duckdb/duckdb/pull/23431 में @smvv द्वारा TryProbeConstant में मूल खंड कार्डिनैलिटी को सुरक्षित रखें</li>
+<li>https://github.com/duckdb/duckdb/pull/23454 में @Mytherin द्वारा भिन्न कॉलम पढ़ते समय Parquet से कटे हुए वैक्टर उत्सर्जित करें</li>
+<li>रेगेक्स ऑपरेटरों को https://github.com/duckdb/duckdb/pull/23432 में @lnkuiper द्वारा PostgreSQL व्यवहार से मेल कराएं</li>
+<li>https://github.com/duckdb/duckdb/pull/23461 में @lnkuiper द्वारा <code>EncryptionUtil</code> में क्रिप्टोग्राफिक हैश फ़ंक्शन लागू करें</li>
+<li>https://github.com/duckdb/duckdb/pull/23460 में @Mytherin द्वारा <code>DropInfo</code> / <code>AlterInfo</code> / <code>CopyInfo</code> में <code>QualifiedName</code> उपयोग जोड़ें</li>
+<li>https://github.com/duckdb/duckdb/pull/23464 में @Mytherin द्वारा Parquet में सभी-शून्य कॉलम पढ़ने के लिए एक तेज़ पथ जोड़ें</li>
+<li>https://github.com/duckdb/duckdb/pull/23419 में @pdet द्वारा ASYNC I/O के लिए रिफैक्टर मल्टी-फ़ाइल स्कैन</li>
+<li>ठीक करें: https://github.com/duckdb/duckdb/pull/23422 में @वल्लभ-1504 द्वारा अमान्य <code>regexp_replace</code> प्रतिस्थापन स्ट्रिंग्स पर त्रुटि उत्पन्न करें</li>
+<li>https://github.com/duckdb/duckdb/pull/23467 में @Mytherin द्वारा CreateInfo में <code>QualifiedName</code> उपयोग जोड़ें</li>
+<li>प्रोफ़ाइलिंग प्रिंटर को <code>ProfilerExtension</code> के माध्यम से प्लग करने योग्य बनाएं, और https://github.com/duckdb/duckdb/pull/23470 में @Mytherin द्वारा <code>EXPLAIN (ANALYZE)</code> आउटपुट में सिंटैक्स हाइलाइटिंग जोड़ने के लिए CLI में इसका उपयोग करें।</li>
+<li>अंक #23441: https://github.com/duckdb/duckdb/pull/23446 में @hawkfish द्वारा विशिष्ट सेल्फ जॉइन</li>
+<li>https://github.com/duckdb/duckdb/pull/23449 में @lnkuiper द्वारा एकल-कुंजी हैश समूह विभाजन प्रदर्शन को अनुकूलित करें</li>
+<li>https://github.com/duckdb/duckdb/pull/23471 में @Mytherin द्वारा <code>BaseTableRef</code> को <code>QualifiedName</code> पर ले जाएं</li>
+<li>एक JSON API जोड़ें और https://github.com/duckdb/duckdb/pull/23466 में @Mytherin द्वारा सीधे <code>yyjson</code> को कॉल करने के बजाय इसका उपयोग करें</li>
+<li>https://github.com/duckdb/duckdb/pull/23453 में @baolinhuang द्वारा देर से भौतिकीकरण में टेबल_फ़िल्टर को LHS स्कैन में कॉपी करें</li>
+<li>https://github.com/duckdb/duckdb/pull/23420 में @jmestwa-coder द्वारा DELTA_BYTE_ARRAY लंबाई बफर को आकार देते समय पूर्णांक अतिप्रवाह को ठीक करें</li>
+<li>अधिक <code>QualifiedName</code>, और https://github.com/duckdb/duckdb/pull/23474 में @Mytherin द्वारा कैटलॉग/स्कीमा/नाम पर वापस जाने के बजाय यथासंभव योग्य नामों को संरक्षित करें</li>
+<li>https://github.com/duckdb/duckdb/pull/23444 में @dentiny द्वारा बाहरी फ़ाइल कैश अक्षम होने पर निष्कासन नोड मेमलीक को ठीक करें</li>
+<li>I/O मेट्रिक्स परीक्षण हार्नेस जोड़ें, और कई स्थानों को ठीक करें जहां <code>QueryContext</code> को https://github.com/duckdb/duckdb/pull/23477 में @Mytherin द्वारा सही ढंग से पारित नहीं किया गया था।</li>
+<li>[ASYNC I/O] https://github.com/duckdb/duckdb/pull/23472 में @pdet द्वारा आगे पढ़ने के लिए रिफैक्टर मल्टीफ़ाइल स्कैन</li>
+<li>https://github.com/duckdb/duckdb/pull/22788 में @myrrc द्वारा फाइल रीडर्स के लिए टाइप कास्ट को पुश डाउन करें</li>
+<li>https://github.com/duckdb/duckdb/pull/23481 में @lnkuiper द्वारा <code>PartitionedCopy</code> में हैश समूहों को जल्दी अंतिम रूप दें</li>
+<li>https://github.com/duckdb/duckdb/pull/23485 में @lnkuiper द्वारा <code>ColumnDataCollection</code> में संलग्न फ्लैट सन्निहित स्ट्रिंग को अनुकूलित करें</li>
+<li>कैटलॉग लुक-अप में <code>QualifiedName</code> को <code>EntryLookupInfo</code> में पुश करें, और https://github.com/duckdb/duckdb/pull/23478 में @Mytherin द्वारा अधिक स्थानों पर सीधे QualifiedName का उपयोग करें।</li>
+<li>https://github.com/duckdb/duckdb/pull/23484 में @ted-wq-x द्वारा अनुमानों के माध्यम से आंशिक जुड़ाव फ़िल्टर पुशडाउन को ठीक करें
+*https://github.com/duckdb/duckdb/pull/23414 में @Dtenwolde द्वारा ट्रांसफार्मर ट्रैम्पोलिन कंकाल</li>
+<li>अधिक <code>QualifiedName</code> सफाई, https://github.com/duckdb/duckdb/pull/23487 में @Mytherin द्वारा <code>QualifiedName</code> को यथासंभव संरक्षित करें</li>
+<li>https://github.com/duckdb/duckdb/pull/23488 में @Mytherin द्वारा <code>QualifiedName</code> में पहचानकर्ताओं में <code>INVALID_CATALOG</code> / <code>DEFAULT_SCHEMA</code> का उपयोग करने से बचें</li>
+<li>https://github.com/duckdb/duckdb/pull/23468 में @artjomPlaunov द्वारा संलग्न डेटाबेस अमान्यकरण दायरा</li>
+<li><code>query_tree</code> प्रोफाइलर रेंडरर को फिर से काम करें - और https://github.com/duckdb/duckdb/pull/23475 में @Mytherin द्वारा CLI में इसमें सिंटैक्स हाइलाइटिंग जोड़ें</li>
+<li><code>QualifiedName</code> को अपरिवर्तनीय बनाएं और इसके बजाय https://github.com/duckdb/duckdb/pull/23490 में @Mytherin द्वारा संशोधित किए जाने पर संपूर्ण योग्य नाम को ओवरराइड करें</li>
+<li>[WIP] https://github.com/duckdb/duckdb/pull/23492 में @Mytherin द्वारा नेस्टेड स्कीमा बनाने के लिए समर्थन जोड़ें</li>
+<li>https://github.com/duckdb/duckdb/pull/23495 में @Mytherin द्वारा मैन्युअल रूप से लिखने के बजाय, WAL क्रमांकन कोड जेनरेट करें</li>
+<li>https://github.com/duckdb/duckdb/pull/23293 में @dentiny द्वारा समय अवधि की गणना ठीक करें</li>
+<li>[WIP] https://github.com/duckdb/duckdb/pull/23497 में @Mytherin द्वारा नेस्टेड स्कीमा छोड़ने के लिए समर्थन जोड़ें</li>
+<li>क्वेरी प्रोफाइलर: <code>FORMAT HTML</code> को एक इंटरैक्टिव डिस्प्ले में पुन: कार्य करें, और https://github.com/duckdb/duckdb/pull/23494 में @Mytherin द्वारा वेब ब्राउज़र में स्वचालित रूप से खोलने के लिए <code>.web</code> और <code>FORMAT WEB</code> जोड़ें</li>
+<li>https://github.com/duckdb/duckdb/pull/23476 में @kryonix द्वारा LogicalGet SupportSerialization चेक को और अधिक मजबूत बनाएं</li>
+<li>https://github.com/duckdb/duckdb/pull/23329 में @OlexG द्वारा नेस्टेड मानों के लिए JSON COPY दिनांक/समय फ़ॉर्मेटिंग ठीक करें</li>
+<li>आंतरिक #9813: https://github.com/duckdb/duckdb/pull/23493 में @hawkfish द्वारा dtime_t प्रकार सुरक्षा</li>
+<li>https://github.com/duckdb/duckdb/pull/23482 में @dentiny द्वारा फ़ाइलपथ कैश ऑब्जेक्ट पर कैश मेमोरी अनुमान में सुधार करें</li>
+<li>https://github.com/duckdb/duckdb/pull/23437 में @regadas द्वारा remap_struct में गैर-&quot;सूची&quot; सूची बच्चे के नाम की अनुमति दें</li>
+<li>https://github.com/duckdb/duckdb/pull/23491 में @mohsinsurani द्वारा DISTINCT विंडो एग्रीगेट ऑर्डर को ठीक करें</li>
+<li>सुनिश्चित करें कि https://github.com/duckdb/duckdb/pull/23502 में @lnkuiper द्वारा सॉर्ट को बायपास करते समय टुकड़ों को कसकर पैक किया गया है</li>
+<li>टेस्ट रनर एन्कोडिंग समस्या को ठीक करें और https://github.com/duckdb/duckdb/pull/23505 में @smvv द्वारा मुख्य रूप से जूलिया कोड को प्रारूपित करें</li>
+<li>https://github.com/duckdb/duckdb/pull/23440 में @ProjectMutilation द्वारा Httplib बैकपोर्ट सुरक्षा मुद्दे</li>
+<li>https://github.com/duckdb/duckdb/pull/23465 में @Maxxen द्वारा <code>LogicalType::TUPLE</code> जोड़ें</li>
+<li>https://github.com/duckdb/duckdb/pull/23486 में @smvv द्वारा तेज़ परीक्षणों के लिए स्रोत-आधारित कोड कवरेज एकत्र करें</li>
+<li>https://github.com/duckdb/duckdb/pull/23508 में @Dtenwolde द्वारा <code>export</code> विकल्प के आसपास त्रुटि प्रबंधन जोड़ें</li>
+<li>https://github.com/duckdb/duckdb/pull/23510 में @artjomPlaunov द्वारा ऑटोचेकपॉइंट त्रुटि प्रसार</li>
+<li>https://github.com/duckdb/duckdb/pull/23459 में @jmestwa-coder द्वारा UTF8ToCodepoint में बाउंड मल्टी-बाइट पढ़ता है</li>
+<li>https://github.com/duckdb/duckdb/pull/23509 में @smvv द्वारा कोडकोव को github कलाकृतियों के रूप में अपलोड करें</li>
+<li>https://github.com/duckdb/duckdb/pull/23506 में @ywelsch द्वारा आंशिक एग्रीगेट पुशडाउन में उत्सुक एकत्रीकरण जोड़ें</li>
+<li>बम्प एडब्ल्यूएस एक्सटेंशन, https://github.com/duckdb/duckdb/pull/23503 में @यान-एलेक्स द्वारा अप्रचलित फ़ंक्शन को हटा दें</li>
+<li>https://github.com/duckdb/duckdb/pull/23511 में @Dtenwolde द्वारा <code>ConstructConstantFromExpression</code> के साथ फ़ज़र धुरी मुद्दा</li>
+<li>https://github.com/duckdb/duckdb/pull/23523 में @Dtenwolde द्वारा पोजीशनएक्सप्रेशन में अधिक अभिव्यक्तियों की अनुमति दें</li>
+<li>https://github.com/duckdb/duckdb/pull/23525 में @बेनफ्लीस द्वारा सूचियों के साथ यूनिटटेस्ट cli/कॉन्फ़िगरेशन पार्सिंग को उदार बनाएं</li>
+<li>https://github.com/duckdb/duckdb/pull/23524 में @mlafeldt द्वारा नए PEG पार्सर द्वारा अनदेखा किए जा रहे FORCE INSTALL को ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/23302 में @jingdaws द्वारा TIMESTAMPTZ_NS के लिए आईसीयू date_diff समर्थन जोड़ें</li>
+<li>यदि https://github.com/duckdb/duckdb/pull/23535 में @myrrc द्वारा TRY_CAST है तो CAST को नीचे न दबाएं
+*https://github.com/duckdb/duckdb/pull/23546 में @dentiny द्वारा पता परीक्षण चेतावनी</li>
+<li>https://github.com/duckdb/duckdb/pull/23291 में @carlopi द्वारा SQLStatements (या तो पार्सर से या पोस्ट प्री-प्रोसेसिंग से) के आसपास सहायक इटरेटर जोड़ें</li>
+<li>यदि कॉलम को https://github.com/duckdb/duckdb/pull/23548 में @myrrc द्वारा उपनाम दिया गया था, तो पाठक के पास भेजने से पहले उनका नाम बदलकर मूल नाम कर दें।</li>
+<li>https://github.com/duckdb/duckdb/pull/23541 में @staticlibs द्वारा मल्टी-फ़ाइल रीडर हेडर में विंडोज़_undefs जोड़ें</li>
+<li>https://github.com/duckdb/duckdb/pull/23533 में @Dtenwolde द्वारा <code>FETCH FIRST/NEXT</code> सिंटैक्स जोड़ें</li>
+<li>यदि https://github.com/duckdb/duckdb/pull/23550 में @lnkuiper द्वारा शून्य-विस्तारित पक्ष पर <code>IS NULL</code> फ़िल्टर है तो <code>LEFT</code> को <code>ANTI</code> पर फिर से लिखें</li>
+<li>विशेष मामले में ज्यामिति आँकड़ों की छँटाई न करें, https://github.com/duckdb/duckdb/pull/23540 में @Maxxen द्वारा कॉलबैक फ़िल्टर करने के लिए चाइल्ड आँकड़े पास करें</li>
+<li>अंक #18039: https://github.com/duckdb/duckdb/pull/23539 में @hawkfish द्वारा नेस्टेड तुलना शब्दार्थ</li>
+<li>खाली सूची को मोड़ें जिसमें https://github.com/duckdb/duckdb/pull/23543 में @dentiny द्वारा EMPTY_RESULT के फ़िल्टर शामिल हैं</li>
+<li>पोलिश, कोई संदर्भ नहीं &lt;ClientContext&gt; लेकिन ClientContext&amp; https://github.com/duckdb/duckdb/pull/23554 में @carlopi द्वारा</li>
+<li>https://github.com/duckdb/duckdb/pull/23558 में @carlopi द्वारा क्लाउडफॉर्मेशन_क्रिएट_स्टैक पर बम्प एडब्ल्यूएस</li>
+<li>https://github.com/duckdb/duckdb/pull/23553 में @Dtenwolde द्वारा खाली पहचानकर्ताओं की अनुमति न दें</li>
+<li>UNNEST त्रुटि संदेश में टाइपो को ठीक करें (#23532) &quot;लीज पर&quot; → &quot;कम से कम&quot; https://github.com/duckdb/duckdb/pull/23538 में @tempewda द्वारा</li>
+<li>https://github.com/duckdb/duckdb/pull/23056 में @carlopi द्वारा कोडनेम 'सायनोप्टेरा'</li>
+<li>https://github.com/duckdb/duckdb/pull/23526 में @evertlammerts द्वारा ClientContext::BindStatement जोड़ें</li>
+<li>[मल्टीफाइलरीडर] https://github.com/duckdb/duckdb/pull/23571 में @Tishj द्वारा वर्चुअल <code>GetMetadata</code> फ़ंक्शन जोड़ें</li>
+<li>https://github.com/duckdb/duckdb/pull/23555 में @carlopi द्वारा अल्पकालिक अनुलग्नक के रूप में <code>CONNECT '&lt;uri&gt;' [(OPTS...)]</code> को लागू करें</li>
+<li>ऑप्टिमाइज़र: https://github.com/duckdb/duckdb/pull/23559 में @wufengwind द्वारा LIKE प्रीफ़िक्स पुशडाउन के लिए UTF-8 उत्तराधिकारी का उपयोग करें
+*https://github.com/duckdb/duckdb/pull/23576 में @carlopi द्वारा कनेक्ट एकीकरण में सुधार करें</li>
+<li>https://github.com/duckdb/duckdb/pull/23582 में @dentiny द्वारा प्राप्त आंकड़ों के लिए client संदर्भ का प्रचार करें</li>
+<li>https://github.com/duckdb/duckdb/pull/23573 में @preksha-kamalesh द्वारा खाली टेबल क्लोज रेंज स्कैन (#23064) पर ART इटरेटर क्रैश को ठीक करें</li>
+<li><code>JoinHashTable</code> में <code>chains_longer_than_one</code> और https://github.com/duckdb/duckdb/pull/23597 में @lnkuiper द्वारा <code>atomic</code> बनाएं</li>
+<li>https://github.com/duckdb/duckdb/pull/23584 में @kalyanamdewri द्वारा विदेशी कुंजी उल्लंघन संदेश के लिए प्रतिगमन परीक्षण जोड़ें</li>
+<li>https://github.com/duckdb/duckdb/pull/23530 में @jonaskr8 द्वारा कॉन्फ़िगर करने योग्य अनुमानित जॉइन ऑर्डर सीमा</li>
+<li>https://github.com/duckdb/duckdb/pull/23598 में @smvv द्वारा डकलेक डिपो के रूप में लकड़ी की छत जोड़ें</li>
+<li>https://github.com/duckdb/duckdb/pull/23600 में @smvv द्वारा 5k HTML पृष्ठों को हटाने के लिए रिपोर्ट में फ़ंक्शन कवरेज अक्षम करें</li>
+<li>https://github.com/duckdb/duckdb/pull/23632 में @c-herrewijn द्वारा बम्प sqlsmith</li>
+<li>https://github.com/duckdb/duckdb/pull/23634 में @dentiny द्वारा शब्दकोश एन्कोडिंग के लिए आँकड़े संग्रह को ठीक करें</li>
+<li>यूनिटटेस्ट: https://github.com/duckdb/duckdb/pull/23572 में @बेनफ्लीस द्वारा हार्नेस (पाइटेस्ट) के लिए आँकड़ों के साथ ईवेंट उत्सर्जित करें</li>
+<li>https://github.com/duckdb/duckdb/pull/23628 में @dentiny द्वारा पंक्तिबद्ध फ़िल्टर के आधार पर पंक्ति समूह की छंटाई को ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/23621 में @staticlibs द्वारा बम्प पोस्टग्रेज, MySQL और SQLite
+*https://github.com/duckdb/duckdb/pull/23620 में @dentiny द्वारा पता परीक्षण चेतावनी</li>
+<li>https://github.com/duckdb/duckdb/pull/23638 में @smvv द्वारा बड़े टीपीसी-एच और टीपीसी-डीएस बेंचमार्क का उपयोग करके पीआर में प्रतिगमन का पता लगाएं</li>
+<li><code>GROUP BY</code> में <code>UNNEST</code> को @lnkuiper द्वारा https://github.com/duckdb/duckdb/pull/23644 में अनुमति दें</li>
+<li>https://github.com/duckdb/duckdb/pull/22450 में @Schwarf द्वारा अमान्य स्ट्रिंग्स के लिए TRY_CAST को BIGNUM पर ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/23642 में @lnkuiper द्वारा एक्सप्रेशन टेबल फ़िल्टर रीवर्क के कारण होने वाले प्रतिगमन को ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/23578 में @Dtenwolde द्वारा हीप-आधारित ट्रांसफार्मर (ट्रैम्पोलिन) स्क्रिप्ट</li>
+<li>https://github.com/duckdb/duckdb/pull/23647 में @lnkuiper द्वारा क्लस्टर्ड एग्रीगेशन में चेक को ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/23643 में @smvv द्वारा बेंचमार्क के दौरान सभी हार्डवेयर थ्रेड का उपयोग करें</li>
+<li>https://github.com/duckdb/duckdb/pull/23649 में @smvv द्वारा संचालित मुख्य CI पर अल्फा रिलीज़ बनाएं</li>
+<li>https://github.com/duckdb/duckdb/pull/23657 में @lnkuiper द्वारा #23561 को पुनर्जीवित करें</li>
+<li>अंक #23640: https://github.com/duckdb/duckdb/pull/23650 में @hawkfish द्वारा विंडो वैल्यू एक्सक्लूड</li>
+<li>https://github.com/duckdb/duckdb/pull/23646 में @Dtenwolde द्वारा पैकराट पार्सिंग</li>
+<li>https://github.com/duckdb/duckdb/pull/23599 में @kryonix द्वारा गैर-आंतरिक जुड़ाव स्थितियों में (सहसंबंधित) सबक्वेरी के लिए लापता ट्रैवर्सल को ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/23473 में @dentiny द्वारा डिबग फ़ाइल सिस्टम का परिचय दें</li>
+<li>https://github.com/duckdb/duckdb/pull/23637 में @DinosL द्वारा उल्टे विंडो फ्रेम पर नकारात्मक गणना को ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/23615 में @dentiny द्वारा स्ट्रिंग लंबाई आँकड़े प्रसार को ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/23604 में @dentiny द्वारा पुशडाउन उपसर्ग क्वेरी</li>
+<li>https://github.com/duckdb/duckdb/pull/23569 में @vismaytivari द्वारा उसी विंडो क्लॉज में पहले वाली विंडो से विरासत में मिली नामित विंडो को ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/23624 में @dentiny द्वारा बाएं फ़ंक्शन को उपसर्ग तुलना में बदलें</li>
+<li>https://github.com/duckdb/duckdb/pull/23618 में @dentiny द्वारा न्यूनतम/अधिकतम के लिए आँकड़े प्रचारित करें</li>
+<li>https://github.com/duckdb/duckdb/pull/23609 में @carlopi द्वारा मोनोटोन आँकड़े कांट-छाँट
+*https://github.com/duckdb/duckdb/pull/23608 में @dentiny द्वारा यूनरी माइनस नियम लागू करें</li>
+<li>https://github.com/duckdb/duckdb/pull/23610 में @carlopi द्वारा मोनोटोन प्रीइमेज</li>
+<li>https://github.com/duckdb/duckdb/pull/23613 में @carlopi द्वारा अनावश्यक रीड्स को काटने के लिए अटैच पर डकडीबी हेडर प्रीफ़ेच करें</li>
+<li>https://github.com/duckdb/duckdb/pull/23665 में @kryonix द्वारा TPC-H dbgen प्रगति रिपोर्टिंग, ETA स्थिरता और पीढ़ी के प्रदर्शन में सुधार करें</li>
+<li>यूनिटटेस्ट: सपोर्ट हार्नेस्ड (यूनिट) टेस्ट: https://github.com/duckdb/duckdb/pull/23574 में @बेनफ्लीस द्वारा TEMP_DIR (और संबंधित) के लिए नियंत्रण जोड़ें</li>
+<li>https://github.com/duckdb/duckdb/pull/23667 में @vismaytivari द्वारा फ़ाइल-स्थानीय पंक्ति संख्याओं को वापस करने के लिए read_duckdb पर ROW_NUMBER() OVER () को ठीक करें
+*https://github.com/duckdb/duckdb/pull/23673 में @बेनफ्लीस द्वारा हैंगिंग टेस्ट रनर को ठीक करें</li>
+<li><code>make parser-grammar</code> जोड़ें और https://github.com/duckdb/duckdb/pull/23666 में @Dtenwolde द्वारा CI में अंतर की जांच करें</li>
+<li>https://github.com/duckdb/duckdb/pull/23682 में @dentiny द्वारा अंतराल प्रकार के लिए TRY_CAST थ्रो अपवाद को ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/23684 में @dentiny द्वारा फ़्लोटिंग पॉइंट के लिए TRY_CAST थ्रो अपवाद को ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/23671 में @smvv द्वारा CI में चरणबद्ध एक्सटेंशन की जाँच करें</li>
+<li>कार्य निष्पादक https://github.com/duckdb/duckdb/pull/23690 में @dentiny द्वारा प्रतीक्षा पूर्णता को अवरुद्ध करने के लिए अधिसूचना का उपयोग करता है</li>
+<li>https://github.com/duckdb/duckdb/pull/23612 में @dentiny द्वारा निर्दिष्ट किए जाने पर संपीड़न का पता लगाना छोड़ दें</li>
+<li>https://github.com/duckdb/duckdb/pull/23636 में @Maxxen द्वारा शेल में <code>.manual</code> जोड़ें</li>
+<li>https://github.com/duckdb/duckdb/pull/23695 में @dentiny द्वारा डुप्लिकेट MAP प्रविष्टियाँ ठीक करें</li>
+<li>भंडारण: https://github.com/duckdb/duckdb/pull/23627 में @wufengwind द्वारा अमान्य DICT_FSST प्रतीक तालिकाओं को अस्वीकार करें</li>
+<li>क्लीनअप में https://github.com/duckdb/duckdb/pull/23579 में @carlopi द्वारा ग्राफ़ शामिल है</li>
+<li>https://github.com/duckdb/duckdb/pull/23696 में @kryonix द्वारा TPC-DS dsdgen प्रगति रिपोर्टिंग और जेनरेशन प्रदर्शन में सुधार करें</li>
+<li>https://github.com/duckdb/duckdb/pull/23689 में @EshwarCVS द्वारा VARCHAR को BIGNUM में कास्ट करते समय दशमलव स्ट्रिंग को लगातार गोल करें</li>
+<li>https://github.com/duckdb/duckdb/pull/23717 में @carlopi द्वारा mysql_scanner, postgres_scanner, sqlite_scanner और sqlsmith में वापस APPLY_PATCHES लागू करें
+*https://github.com/duckdb/duckdb/pull/23718 में @carlopi द्वारा एक्सटेंशन-पैच-चेक करें</li>
+<li>[Async I/O] https://github.com/duckdb/duckdb/pull/23662 में @pdet द्वारा आगे पढ़ें इंटरफ़ेस + Parquet</li>
+<li>जब संभव हो तो https://github.com/duckdb/duckdb/pull/23557 में @dentiny द्वारा सटीक पंक्ति समूह आँकड़े एकत्र करें</li>
+<li>फिल्टर पुशडाउन के बाद टाइप पुशडाउन को मूव करें, इसे पुश न करें फिल्टर https://github.com/duckdb/duckdb/pull/23734 में @myrrc द्वारा मौजूद है</li>
+<li>https://github.com/duckdb/duckdb/pull/23699 में @dentiny द्वारा बिटवीन ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/23738 में @carlopi द्वारा DataChunk::size() और optional_idx एक्सेसर्स को इनलाइन करने योग्य बनाएं</li>
+<li>आंतरिक #9890: ENUM::VARCHAR https://github.com/duckdb/duckdb/pull/23751 में @hawkfish द्वारा कॉन्स्टैंट की तुलना करें</li>
+<li>https://github.com/duckdb/duckdb/pull/23749 में @dentiny द्वारा <code>prefix</code> के लिए सांख्यिकी प्रसार कॉलबैक लागू करें</li>
+<li>https://github.com/duckdb/duckdb/pull/23528 में @myrrc द्वारा रीडर्स फाइल करने के लिए स्केलर फ़ंक्शन को पुश डाउन करें</li>
+<li>डेल्टा/यूसी एक्सटेंशन: रेफरी अपडेट करें, https://github.com/duckdb/duckdb/pull/23711 में @बेनफ्लीस द्वारा पैच हटाएं</li>
+<li>https://github.com/duckdb/duckdb/pull/23754 में @Tmonster द्वारा बम्प आइसबर्ग</li>
+<li>#23649 का आंशिक प्रत्यावर्तन, इसे अभी भी https://github.com/duckdb/duckdb/pull/23755 में @carlopi द्वारा स्पष्ट रूप से ट्रिगर किया जा सकता है</li>
+<li>https://github.com/duckdb/duckdb/pull/23759 में @carlopi द्वारा AttachedDatabase::GetOriginalPath() के माध्यम से शब्दशः ATTACH पथ को सुरक्षित रखें</li>
+<li>https://github.com/duckdb/duckdb/pull/23756 में @Mytherin द्वारा <code>LogicalSimple</code> को अलग-अलग वर्गों में विभाजित करें</li>
+<li>https://github.com/duckdb/duckdb/pull/23767 में @dentiny द्वारा लकड़ी की छत पर TIMETZ को UTC में बदलें</li>
+<li>https://github.com/duckdb/duckdb/pull/23784 में @krenzland द्वारा NATIVE_ARCH=1 के साथ संकलन करते समय आर्किटेक्चर फ़्लैग को C निर्भरता में प्रचारित करें</li>
+<li>https://github.com/duckdb/duckdb/pull/23783 में @carlopi द्वारा CI मशीन कॉन्फ़िगरेशन के आधार पर CI को बेतरतीब ढंग से विफल होने से बचें</li>
+<li>https://github.com/duckdb/duckdb/pull/23777 में @carlopi द्वारा कनेक्ट फिक्स (रेडशिफ्ट + DDL फिक्सिंग रिटर्न) को शामिल करने के लिए पैच, बम्प पोस्टग्रेज हटाएं</li>
+<li>https://github.com/duckdb/duckdb/pull/23761 में @carlopi द्वारा हाल ही में dsdgen समानांतरीकरण कार्य में कुछ बग ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/23781 में @apoorva-01 द्वारा युग-पूर्व TIMESTAMP_NS को TIME_NS में डालने में आंतरिक त्रुटि को ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/23765 में @souvikDevloper द्वारा नेस्टेड वेरिएंट के लिए CLI JSON रेंडरिंग को ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/23779 में @dentiny द्वारा प्रविष्टि पर बाहरी फ़ाइल कैश क्रैश को ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/23706 में @krleonid द्वारा फिक्स/लैम्ब्डा इंटरप्ट चेक</li>
+<li>https://github.com/duckdb/duckdb/pull/23747 में @dentiny द्वारा <code>abs</code> फ़ंक्शन के लिए फ़्लोटिंग पॉइंट के आँकड़े प्रचारित करें</li>
+<li>ठीक करें: https://github.com/duckdb/duckdb/pull/23773 में @Functionhx द्वारा VARCHAR से दशमलव वैज्ञानिक-नोटेशन राउंडिंग ट्रंकेशन</li>
+<li>https://github.com/duckdb/duckdb/pull/23799 में @बेनफ्लीस द्वारा नीला, डेल्टा, यूनिटी_कैटलॉग एक्सटेंशन को मुख्य/HEAD पर बम्प करें</li>
+<li>https://github.com/duckdb/duckdb/pull/23771 में @gropaul द्वारा स्थानीय स्तर पर जांच मैच गिनती थ्रेड जमा करें</li>
+<li>https://github.com/duckdb/duckdb/pull/23797 में @evertlammerts द्वारा शब्दकोश वेक्टर में तीर को पढ़ने के लिए वैधता तय की गई है</li>
+<li>https://github.com/duckdb/duckdb/pull/23802 में @evertlammerts द्वारा दशमलव के लिए IsComplete को ठीक करें</li>
+<li>भंडारण: https://github.com/duckdb/duckdb/pull/23630 में @wufengwind द्वारा शब्दकोश स्ट्रिंग इंडेक्स को मान्य करें</li>
+<li>बगफिक्स: जब किसी अन्य लेनदेन ने https://github.com/duckdb/duckdb/pull/23791 में @Liuzw1998 द्वारा पुराने स्नैपशॉट को पिन किया तो ALTER TYPE पुनर्लेखन पुराने मूल्यों को अमल में ला सकता है।</li>
+<li>https://github.com/duckdb/duckdb/pull/23764 में @hacoobamatata द्वारा बिनोम फ़ंक्शन जोड़ें</li>
+<li>SQLLogic परीक्षक: <code>init_sqllogic</code> / <code>cleanup_sqllogic</code> के लिए समर्थन जोड़ें जो https://github.com/duckdb/duckdb/pull/23807 में @Mytherin द्वारा परीक्षण कॉन्फ़िगरेशन में परीक्षण से पहले और बाद में sqllogictest स्टेटमेंट चलाने की अनुमति देता है</li>
+<li>https://github.com/duckdb/duckdb/pull/23731 में @carlopi द्वारा बाह्य संसाधन प्रकार रजिस्ट्री + SQL स्तर (और C++ स्तर) <code>create_external_resource</code> जोड़ें</li>
+<li>https://github.com/duckdb/duckdb/pull/23814 में @pdet द्वारा बिल्ड फिक्स</li>
+<li>https://github.com/duckdb/duckdb/pull/23815 में @dentiny द्वारा DICT_FSST फ़िल्टर ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/23822 में @dentiny द्वारा लकड़ी की छत टाइमस्टैम्प के लिए अनंत टाइमस्टैम्प को संभालें</li>
+<li>https://github.com/duckdb/duckdb/pull/23817 में @dentiny द्वारा टाइमस्टैम्प_tz_ns_t -&gt; टाइमस्टैम्प_ns_t रूपांतरण डेडलूप को ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/23812 में @evertlammerts द्वारा अनुपलब्ध शामिल जोड़ें</li>
+<li>ठीक करें: https://github.com/duckdb/duckdb/pull/23811 में @wmTJc9IK0Q द्वारा TIMESTAMP रेंज() तालिका फ़ंक्शन में खाली_रेंज रीसेट करें</li>
+<li>https://github.com/duckdb/duckdb/pull/23798 में @JelteF द्वारा QualifiedName::ParseComponents में उद्धरण नियम ठीक करें</li>
+<li>बम्प एडब्ल्यूएस, https://github.com/duckdb/duckdb/pull/23830 में @carlopi द्वारा क्लाउडफॉर्मेशन लिस्टिंग और संसाधन प्रकार जोड़ना</li>
+<li>https://github.com/duckdb/duckdb/pull/23825 में @dentiny द्वारा एक्सप्रेशन फ़िल्टर हैंडल NOT IN NULL</li>
+<li>लकड़ी की छत: https://github.com/duckdb/duckdb/pull/23826 में @wufengwind द्वारा ब्लूम फिल्टर पेलोड लंबाई को मान्य करें</li>
+<li>https://github.com/duckdb/duckdb/pull/23839 में @kryonix द्वारा नेस्टेड सामान्य उपयोजनाओं के लिए कैनोनिकल बाइंडिंग ठीक करें</li>
+<li>अधिक गायब में https://github.com/duckdb/duckdb/pull/23837 में @evertlammerts द्वारा गैर-एकता निर्माण को तोड़ना शामिल है</li>
+<li>https://github.com/duckdb/duckdb/pull/23733 में @dentiny द्वारा डिफ़ॉल्ट रूप से DICT_FSST सक्षम करें</li>
+<li>https://github.com/duckdb/duckdb/pull/23832 में @dentiny द्वारा TIMESTAMP_NS -&gt; TIMESTAMPTZ_NS लागू करें</li>
+<li>https://github.com/duckdb/duckdb/pull/23834 में @dentiny द्वारा अनंत टाइमस्टैम्प के लिए epoch_ns ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/23836 में @dentiny द्वारा पढ़ी गई कैटलॉग प्रविष्टि को मान्य करें</li>
+<li>https://github.com/duckdb/duckdb/pull/23829 में @kryonix द्वारा बूँदों के लिए लकड़ी की छत ब्लूम फिल्टर प्रूनिंग को ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/23831 में @sebastiaan-dev द्वारा <code>test_vector_types</code> में अपवाद को रोकने के लिए गार्ड जोड़ें</li>
+<li><code>ANALYSE</code> का समर्थन करें जहां हम https://github.com/duckdb/duckdb/pull/23843 में @Dtenwolde द्वारा <code>ANALYZE</code> का समर्थन करते हैं</li>
+<li>https://github.com/duckdb/duckdb/pull/23726 में @dentiny द्वारा न्यूमेरिकस्टैट्स ज़ोनमैप के माध्यम से बूलियन कॉलम पर पंक्ति-समूह प्रूनिंग</li>
+<li>https://github.com/duckdb/duckdb/pull/23728 में @dentiny द्वारा स्ट्रिंग आंकड़ों के माध्यम से छंटाई में सुधार करें</li>
+<li>https://github.com/duckdb/duckdb/pull/23786 में @mustafahasanखान द्वारा json_set(), json_insert(), json_replace() और json_remove() स्केलर फ़ंक्शन जोड़ें</li>
+<li>https://github.com/duckdb/duckdb/pull/23862 में @Mytherin द्वारा एक्सटेंशन के भीतर से उपयोग किए जाने पर नए एक्सटेंशन बिल्ड को ठीक करें</li>
+<li>इनलाइन वैल्यू::https://github.com/duckdb/duckdb/pull/23852 में @dentiny द्वारा IsNan</li>
+<li>https://github.com/duckdb/duckdb/pull/23753 में @kryonix द्वारा CTE डिलीमिनेटर में NULL शब्दार्थ को संरक्षित करें</li>
+<li>https://github.com/duckdb/duckdb/pull/23850 में @dentiny द्वारा एपेंडर के लिए सेट की गई कार्डिनैलिटी सेटिंग को स्थगित करें</li>
+<li>भंडारण: https://github.com/duckdb/duckdb/pull/23827 में @wufengwind द्वारा शब्दकोश बिटपैकिंग चौड़ाई को मान्य करें</li>
+<li>https://github.com/duckdb/duckdb/pull/23847 में @dentiny द्वारा डिफ़ॉल्ट DICT_FSST सुनिश्चित करने के लिए प्रतिगमन परीक्षण जोड़ें</li>
+<li>https://github.com/duckdb/duckdb/pull/23701 में @dentiny द्वारा इंटरवल प्रकार के लिए <code>median</code> को ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/23708 में @dentiny द्वारा समय-संबंधित प्रकारों के लिए TRY_CAST लागू करें</li>
+<li>https://github.com/duckdb/duckdb/pull/23851 में @dentiny द्वारा कैश वेक्टर::आकार</li>
+<li>https://github.com/duckdb/duckdb/pull/23846 में @dentiny द्वारा DICT_FSST के लिए सांख्यिकी लेखक का अनुकूलन करें</li>
+<li>https://github.com/duckdb/duckdb/pull/23876 में @dentiny द्वारा स्ट्रिंग आंकड़ों के माध्यम से <code>contains</code> के लिए प्रून पंक्ति समूह</li>
+<li>https://github.com/duckdb/duckdb/pull/23878 में @dentiny द्वारा स्ट्रिंग आंकड़ों के साथ प्रत्यय फ़ंक्शन के लिए प्रून पंक्ति समूह</li>
+<li>https://github.com/duckdb/duckdb/pull/23881 में @dentiny द्वारा async IO के साथ बाहरी फ़ाइल कैश के लिए फ़ाइल हैंडल जीवनचक्र को ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/23869 में @sebastiaan-dev द्वारा उपसर्ग करने के लिए <code>VARCHAR</code> के लिए <code>substring</code>, <code>substr</code>, <code>array_slice</code>, <code>list_slice</code>, <code>s[:]</code> को फिर से लिखें</li>
+<li>https://github.com/duckdb/duckdb/pull/23801 में @Hespian द्वारा ORDER BY और TOP N के लिए EXPLAIN में आउटपुट कॉलम नाम का उपयोग करें</li>
+<li><code>SHOW ALL</code> https://github.com/duckdb/duckdb/pull/23845 में @Dtenwolde द्वारा <code>TABLES</code> को वैकल्पिक बनाएं</li>
+<li>[ASYNC IO] https://github.com/duckdb/duckdb/pull/23868 में @pdet द्वारा CSV रीडर रिफैक्टर</li>
+<li>https://github.com/duckdb/duckdb/pull/23871 में @dentiny द्वारा काटी गई स्ट्रिंग मिन के माध्यम से गुम पंक्ति समूह प्रून जोड़ें</li>
+<li>https://github.com/duckdb/duckdb/pull/23873 में @dentiny द्वारा स्ट्रिंग लंबाई आंकड़ों के माध्यम से <code>strlen</code> फ़ंक्शन के लिए प्रून पंक्ति समूह</li>
+<li>https://github.com/duckdb/duckdb/pull/23902 में @dentiny द्वारा NULL के साथ पंक्ति समूह की प्रूनिंग को संभालें</li>
+<li>गुम AOC बेंचमार्क क्वेरीज़ जोड़ें और https://github.com/duckdb/duckdb/pull/23895 में @kryonix द्वारा लेफ्ट जॉइन समस्या को ठीक करें</li>
+<li>विध्वंसकों को उजागर करें, इसलिए वे https://github.com/duckdb/duckdb/pull/23954 में @carlopi द्वारा कॉल करने योग्य मॉड्यूल सीमाएं हैं</li>
+<li>यदि संभव हो तो https://github.com/duckdb/duckdb/pull/23931 में @dentiny द्वारा उपसर्ग करने के लिए <code>instr</code> फ़ंक्शन को फिर से लिखें</li>
+<li>https://github.com/duckdb/duckdb/pull/23897 में @smvv द्वारा चरणबद्ध इंस्टॉल चेक और अल्फा रिलीज संस्करण को ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/23760 में @mengdilin द्वारा GetTableNames API के लिए CTA का समर्थन करें</li>
+<li>आंतरिक #9925: टाइमज़ोन 2026सी अपडेट @hawkfish द्वारा https://github.com/duckdb/duckdb/pull/23928 में</li>
+<li>भंडारण: https://github.com/duckdb/duckdb/pull/23950 में @wufengwind द्वारा मेटाडेटा ब्लॉक इंडेक्स को मान्य करें
+*https://github.com/duckdb/duckdb/pull/23886 में @Andrewtangtang द्वारा नॉट संयोजन सरलीकरण नियम जोड़ें</li>
+<li>https://github.com/duckdb/duckdb/pull/23942 में @dentiny द्वारा शेल में पढ़ी गई पुनरावर्ती फ़ाइल को ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/23893 में @evertlammerts द्वारा और अधिक अनुपलब्ध समावेशन जोड़ें</li>
+<li>TableDescription में, https://github.com/duckdb/duckdb/pull/23866 में @evertlammerts द्वारा कैटलॉग के माध्यम से कैटलॉग, स्कीमा और टेबल नामों को हल करें</li>
+<li>ऑप्टिमाइज़र: https://github.com/duckdb/duckdb/pull/23947 में @wufengwind द्वारा विधेय के बराबर-या-शून्य पुनर्लेखन को प्रतिबंधित करें</li>
+<li>https://github.com/duckdb/duckdb/pull/23904 में @dentiny द्वारा साइन के लिए आँकड़े कॉलबैक लागू करें</li>
+<li>https://github.com/duckdb/duckdb/pull/23923 में @dentiny द्वारा INTERVAL प्रकार के आँकड़े लागू करें</li>
+<li>[सीक्रेट] SECRET के लिए <code>TRANSACTION</code> पर्सिस्ट-टाइप जोड़ें, https://github.com/duckdb/duckdb/pull/23882 में @Tishj द्वारा <code>MetaTransaction</code> में जोड़ा गया</li>
+<li>https://github.com/duckdb/duckdb/pull/19962 में @wojiushixiaobai द्वारा 16KB पृष्ठ आकार के साथ LoongArch64 समर्थन जोड़ें</li>
+<li>https://github.com/duckdb/duckdb/pull/23915 में @dentiny द्वारा लकड़ी की छत के लिए प्रून दिनांक प्रकार</li>
+<li>https://github.com/duckdb/duckdb/pull/23948 में @Andrewtangtang द्वारा तुलना के आधार पर बूलियन रैपर को सरल बनाएं</li>
+<li>[WIP] https://github.com/duckdb/duckdb/pull/23809 में @Mytherin द्वारा नेस्टेड स्कीमा में टेबल बनाने और छोड़ने के लिए समर्थन जोड़ें</li>
+<li>https://github.com/duckdb/duckdb/pull/23750 में @kryonix द्वारा भौतिक सीटीई के लिए स्ट्रीमिंग फैनआउट निष्पादन जोड़ें</li>
+<li>https://github.com/duckdb/duckdb/pull/23952 में @EslamAhmed171 द्वारा अवशिष्ट विधेय के साथ डुप्लिकेट समानता कुंजी को गलत तरीके से संभालने वाले SEMI/ANTI को ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/23926 में @hacoobamatata द्वारा अदिश गणित कार्यों में एकरसता गुण जोड़ें</li>
+<li>Capi https://github.com/duckdb/duckdb/pull/23945 में @ProjectMutilation द्वारा आवंटन हैंडलर जोड़ें</li>
+<li>https://github.com/duckdb/duckdb/pull/23967 में @smvv द्वारा पुनः प्राप्त किए बिना एफएसएसटी का परीक्षण करने के लिए सत्यापित संपीड़न जोड़ें</li>
+<li>https://github.com/duckdb/duckdb/pull/23973 में @Mytherin द्वारा रिमोट पुशडाउन तर्क पोस्ट फ़ंक्शन बाइंडिंग रीवर्क को ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/23968 में @staticlibs द्वारा मुख्य पर बम्प पोस्टग्रेज एक्सटेंशन</li>
+<li>सीआई में Win32 परीक्षण (यदि अनुरोध किया गया है) छोड़ें और अल्फा संस्करण को https://github.com/duckdb/duckdb/pull/23960 में @smvv द्वारा (पूर्व)रिलीज़ के रूप में मानें</li>
+<li>https://github.com/duckdb/duckdb/pull/23977 में @dentiny द्वारा निर्यात पर अतिरिक्त अर्धविराम ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/23660 में @Maxxen द्वारा <code>lttb</code> एग्रीगेट फ़ंक्शन जोड़ें</li>
+<li>[मल्टीफाइलरीडर][पैरक्वेट] https://github.com/duckdb/duckdb/pull/22478 में @Tishj द्वारा <code>variant_extract</code> पुशडाउन जोड़ें</li>
+<li>https://github.com/duckdb/duckdb/pull/23974 में @smvv द्वारा कुछ तेज़ परीक्षणों के लिए परीक्षण समय (2+ सेकंड) कम करें</li>
+<li>https://github.com/duckdb/duckdb/pull/23958 में @dentiny द्वारा लकड़ी की छत के साथ पढ़ने/लिखने का TIME_NS ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/23912 में @carlopi द्वारा CLI पर लॉगिंग के लिए सुंदर प्रिंटिंग में सुधार करें</li>
+<li>https://github.com/duckdb/duckdb/pull/23992 में @dentiny द्वारा खाली स्ट्रिंग संयोजन के लिए प्रून पंक्ति समूह</li>
+<li>बाहरी संसाधन: https://github.com/duckdb/duckdb/pull/23910 में @carlopi द्वारा तालिका कार्यों के माध्यम से बाहरी संसाधन</li>
+<li>https://github.com/duckdb/duckdb/pull/24018 में @dentiny द्वारा लकड़ी की छत UUID प्रकार के लिए ब्लूम फ़िल्टर लागू करें</li>
+<li>https://github.com/duckdb/duckdb/pull/23840 में @krleonid द्वारा AFTER UPDATE ट्रिगर्स के लिए पुराने संक्रमण तालिका का समर्थन करें</li>
+<li>[ASYNC I/O] https://github.com/duckdb/duckdb/pull/23961 में @pdet द्वारा CSV रीडर के लिए ऑन-डिमांड ASYNC I/O जोड़ें</li>
+<li>https://github.com/duckdb/duckdb/pull/24011 में @dentiny द्वारा बराबर के लिए लकड़ी की छत पंक्ति समूह को प्रून करें</li>
+<li>स्टोरेजलॉक: https://github.com/duckdb/duckdb/pull/24009 में @ywelsch द्वारा बिजी-स्पिनिंग के बजाय कंडीशन वेरिएबल पर प्रतीक्षा करें</li>
+<li>https://github.com/duckdb/duckdb/pull/23922 में @Andrewtangtang द्वारा शक्ति अभिव्यक्ति के आँकड़े प्रचारित करें</li>
+<li>https://github.com/duckdb/duckdb/pull/23855 में @dentiny द्वारा स्कीमा इवोल्यूशन पर गुम ट्रिगर असाइनमेंट को ठीक करें</li>
+<li>[ASYNC I/O] CSV https://github.com/duckdb/duckdb/pull/24022 में @pdet द्वारा आगे पढ़ें</li>
+<li>https://github.com/duckdb/duckdb/pull/24002 में @mustafahasanखान द्वारा बाइंड टाइम पर एक बार निरंतर JSON पथ पार्स करें</li>
+<li>https://github.com/duckdb/duckdb/pull/23286 में @sebastiaan-dev द्वारा <code>variant_type</code> प्रोसेसिंग फ़ंक्शन का प्रारंभिक कार्यान्वयन</li>
+<li>https://github.com/duckdb/duckdb/pull/24023 में @smvv द्वारा (पूर्व)रिलीज़ के लिए सारांश में कॉल रिलीज़ प्रेषण</li>
+<li>https://github.com/duckdb/duckdb/pull/23920 में @sdk011 द्वारा पंक्ति समूह की छंटाई के लिए स्ट्रिंग आँकड़ों का उपयोग करके GLOB को अनुकूलित करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24032 में @smvv द्वारा निषिद्ध r2 के 403 से बचने के लिए स्पष्ट उपयोगकर्ता एजेंट जोड़ें</li>
+<li>https://github.com/duckdb/duckdb/pull/24025 में @Maxxen द्वारा निरंतर फ़ंक्शन तर्क प्राप्त करने के लिए एक्सेसर जोड़ें</li>
+<li>https://github.com/duckdb/duckdb/pull/24035 में @smvv द्वारा अनुकूलित चेकआउट कार्रवाई का उपयोग करें और CI वर्कफ़्लो को सरल बनाएं</li>
+<li>आंतरिक #9937: https://github.com/duckdb/duckdb/pull/24029 में @hawkfish द्वारा AsOf कार्डिनैलिटी अनुमान</li>
+<li>https://github.com/duckdb/duckdb/pull/24005 में @dentiny द्वारा लकड़ी की छत के लिए ब्लूम फ़िल्टर का समर्थन करें</li>
+<li>https://github.com/duckdb/duckdb/pull/23939 में @dentiny द्वारा दिनांक पार्सिंग ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/23919 में @sdk011 द्वारा दशमलव प्रकार के लिए ब्लूम फिल्टर प्रूनिंग को ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24019 में @carlopi द्वाराassert_true मैक्रो जोड़ें</li>
+<li>https://github.com/duckdb/duckdb/pull/23964 में @ywelsch द्वारा हटाई गई पंक्तियों के इन-मेमोरी फ़ुटप्रिंट को सिकोड़ें</li>
+<li>https://github.com/duckdb/duckdb/pull/24057 में @smvv द्वारा कमिट शा संक्षिप्तीकरण के लिए निश्चित लंबाई का उपयोग करें</li>
+<li>अंक #23927: https://github.com/duckdb/duckdb/pull/24037 में @hawkfish द्वारा नेस्टेड असमानता NULLS</li>
+<li>https://github.com/duckdb/duckdb/pull/24028 में @evertlammerts द्वारा समग्र राज्य आकार/init कॉलबैक और बैच राज्य init में बाइंड डेटा पास करें</li>
+<li>भंडारण: https://github.com/duckdb/duckdb/pull/24016 में @wufengwind द्वारा अप्रचलित FSST मेटाडेटा को मान्य करें</li>
+<li>https://github.com/duckdb/duckdb/pull/23863 में @Dtenwolde द्वारा जंजीर ऑपरेटरों के लिए वर्णनात्मक त्रुटि फेंकें</li>
+<li>https://github.com/duckdb/duckdb/pull/23705 में @Dtenwolde द्वारा पैकराट पार्सिंग स्टैक ओवरफ़्लो फिक्स</li>
+<li><code>main</code> पर httpfs को बम्प करें और https://github.com/duckdb/duckdb/pull/24059 में @lnkuiper द्वारा पैच हटाएँ</li>
+<li>https://github.com/duckdb/duckdb/pull/24046 में @hacoobamatata द्वारा फ़्लोटिंग-पॉइंट संख्यात्मक कार्यों के लिए मोनोटोनिसिटी एनोटेशन को ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24061 में @maiadegraaf द्वारा SetVal जोड़ें</li>
+<li>https://github.com/duckdb/duckdb/pull/24008 में @Mytherin द्वारा <code>BoundCastExpression</code> को <code>BoundFunctionExpression</code> में परिवर्तित करें</li>
+<li>[WIP] https://github.com/duckdb/duckdb/pull/24076 में @Mytherin द्वारा नेस्टेड स्कीमा में तालिकाओं में डेटा डालने के लिए समर्थन जोड़ें</li>
+<li>https://github.com/duckdb/duckdb/pull/24055 में @kryonix द्वारा DISTINCT समुच्चय को CTE के रूप में फिर से लिखें</li>
+<li>चेतावनियों को ठीक करें और https://github.com/duckdb/duckdb/pull/24083 में @smvv द्वारा एक्सटेंशन में अल्फा रिलीज़ संस्करण का समर्थन करें</li>
+<li>https://github.com/duckdb/duckdb/pull/23653 में @artjomPlaunov द्वारा इंडेक्स की उपस्थिति में डिफ़ॉल्ट वैक्यूमिंग</li>
+<li>https://github.com/duckdb/duckdb/pull/24082 में @pdet द्वारा बम्प डकलेक</li>
+<li>https://github.com/duckdb/duckdb/pull/24106 में @smvv द्वारा एक्सटेंशन.yml में OVERRIDE_GIT_DESCRIBE सेट करें</li>
+<li>https://github.com/duckdb/duckdb/pull/23990 में @dentiny द्वारा सबस्ट्र के लिए पंक्ति समूह की छंटाई को अनुकूलित करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24038 में @artjomPlaunov द्वारा अनबाउंड इंडेक्स बफरिंग रिफैक्टर</li>
+<li>https://github.com/duckdb/duckdb/pull/24117 में @DinosL द्वारा <code>preserve_insertion_order</code> गलत होने पर <code>UNION ALL</code> शाखाओं को समानांतर बनाएं</li>
+<li>https://github.com/duckdb/duckdb/pull/24074 में @dentiny द्वारा कास्टेबल प्रकारों के माध्यम से पंक्ति समूह को प्रून करें</li>
+<li>[मुख्य] https://github.com/duckdb/duckdb/pull/24126 में @evertlammerts द्वारा duckdb/DuckDB.jl के पक्ष में जूलिया client को हटा दें</li>
+<li>https://github.com/duckdb/duckdb/pull/24129 में @nantiamak द्वारा माइक्रो-विस्तारित बेंचमार्क में पुराने लैम्ब्डा सिंटैक्स को बदलें</li>
+<li>[मुख्य] https://github.com/duckdb/duckdb/pull/24135 में @evertlammerts द्वारा C API स्पेक और कोड जेनरेशन को बदलें</li>
+<li>https://github.com/duckdb/duckdb/pull/24134 में @smvv द्वारा बेंचमार्क रनर आउटपुट/रिग्रेशन को पढ़ना आसान बनाएं</li>
+<li>एरिना https://github.com/duckdb/duckdb/pull/24125 में @maiadegraaf द्वारा TDigest में प्रत्येक समग्र स्थिति के लिए मेमोरी आवंटित करता है</li>
+<li>https://github.com/duckdb/duckdb/pull/24163 में @krleonid द्वारा बेस टेबल पर चुपचाप स्वीकार किए जा रहे ट्रिगर्स को ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/22683 में @d-justen द्वारा मार्क जॉइन नल हैंडलिंग को ठीक करें</li>
+<li>विंडोज़ CLI: https://github.com/duckdb/duckdb/pull/24036 में @BragaD द्वारा एप्लिकेशन मेनिफ़ेस्ट (~2.2x तेज़ मल्टी-थ्रेडेड मटेरियलाइज़ेशन) के माध्यम से सेगमेंट हीप में ऑप्ट इन करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24181 में @dentiny द्वारा जोनमैप में वैधता कॉलम अपडेट चेक को ठीक करें</li>
+<li>आंतरिक #5184: https://github.com/duckdb/duckdb/pull/24162 में @hawkfish द्वारा नेस्टेड समानता</li>
+<li>https://github.com/duckdb/duckdb/pull/24154 में @dentiny द्वारा थ्रेड पिन अपडेट करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24152 में @dentiny द्वारा डेटा भ्रष्टाचार अपवाद प्रकार का परिचय दें</li>
+<li>वास्तव में तब ब्लॉक करें जब https://github.com/duckdb/duckdb/pull/24132 में @Maxxen द्वारा कोई कार्य उपलब्ध न हो</li>
+<li>सीएसवी: https://github.com/duckdb/duckdb/pull/24140 में @wufengwind द्वारा इनपुट त्रुटियों के रूप में खाली मल्टी-फ़ाइल स्कीमा की रिपोर्ट करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24101 में @Andrewtangtang द्वारा IN फ़िल्टर के लिए प्रून पैराक्वेट पंक्ति समूह</li>
+<li>https://github.com/duckdb/duckdb/pull/24190 में @smvv द्वारा मुख्य रूप से छोटे CI मुद्दों को ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24195 में @smvv द्वारा वेक्टर संचालन बहिष्करण चेतावनी को ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24176 में @jokasimr द्वारा एक्सटेंशन सिमेंटिक संस्करण पैटर्न के आसपास उद्धरण को ठीक करें</li>
+<li>[Parquet] https://github.com/duckdb/duckdb/pull/24175 में @hertelukas द्वारा INT32 और INT64 के लिए BYTE_STREAM_SPLIT समर्थन जोड़ें</li>
+<li>https://github.com/duckdb/duckdb/pull/24184 में @smvv द्वारा पुराने और नए के लिए वैकल्पिक बेंचमार्क चलता है</li>
+<li>https://github.com/duckdb/duckdb/pull/24185 में @lnkuiper द्वारा <code>BIGINT</code> सीमा के पार स्वचालित रूप से <code>DECIMAL</code> को बढ़ावा दें</li>
+<li>आंतरिक #9925: https://github.com/duckdb/duckdb/pull/24124 में @hawkfish द्वारा टिनी बफर उपआवंटन</li>
+<li>https://github.com/duckdb/duckdb/pull/24168 में @Vamsi-klu द्वारा समग्र संयोजन में HUGEINT SUM/AVG ओवरफ्लो पर फेंकें</li>
+<li>https://github.com/duckdb/duckdb/pull/23944 में @souvikDevloper द्वारा NaN के लिए लकड़ी की छत के खिलने की छंटाई को छोड़ें</li>
+<li>कनेक्ट करें + दौड़ को अलग करें और https://github.com/duckdb/duckdb/pull/24202 में @artjomPlaunov द्वारा लापता InvokeCloseIfLastReference जोड़ें</li>
+<li><code>enable_optimistic_write</code> सेटिंग के लिए समर्थन जोड़ें जो https://github.com/duckdb/duckdb/pull/24194 में @Mytherin द्वारा आशावादी लेखन को अक्षम करता है</li>
+<li>परफेक्ट रिग्रेशन: हॉट लूप में ValidateDictionaryIndex और https://github.com/duckdb/duckdb/pull/24014 में @gropaul द्वारा शेयर्ड_ptr एक्सेस</li>
+<li>पार्स किए गए नोड्स के पूर्ण स्रोत अवधि को ट्रैक करें, न कि केवल https://github.com/duckdb/duckdb/pull/24159 में @Maxxen द्वारा ऑफसेट करें</li>
+<li>लकड़ी की छत: https://github.com/duckdb/duckdb/pull/24104 में @wufengwind द्वारा फ्लैट कॉलम मान गणना को मान्य करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24122 में @myrrc द्वारा LIMIT वाले प्रश्नों के लिए स्केलर फ़ंक्शन को पुश डाउन करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24198 में @smvv द्वारा नाइटलीटेस्ट ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24217 में @lnkuiper द्वारा <code>COPY</code> को CTE में प्रयोग करने योग्य बनाएं</li>
+<li><code>NEAREST BY</code> जोड़ें, https://github.com/duckdb/duckdb/pull/24137 में @Maxxen द्वारा समर्थन से जुड़ें</li>
+<li>https://github.com/duckdb/duckdb/pull/24058 में @krleonid द्वारा बहु-मिलान लक्ष्य पंक्तियों के लिए अद्यतन ... FROM और मर्ज व्यवहार को परिभाषित करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24216 में @smvv द्वारा रिलीज़ cli में git हैश को ओवरराइड करें</li>
+<li>सहसंबंधित गैर-<code>INNER</code> https://github.com/duckdb/duckdb/pull/23658 में @lnkuiper द्वारा जुड़ता है</li>
+<li>[WIP] https://github.com/duckdb/duckdb/pull/24222 में @Mytherin द्वारा नेस्टेड स्कीमा से पूछताछ के लिए समर्थन जोड़ें</li>
+<li>https://github.com/duckdb/duckdb/pull/24224 में @smvv द्वारा चलने वाली बेंच को ठीक करें</li>
+<li>बाहरी संसाधन: https://github.com/duckdb/duckdb/pull/24024 में @carlopi द्वारा मनमाने ढंग से सूचीबद्ध करने के लिए बेहतर इंटरफ़ेस</li>
+<li>[मल्टीफाइलरीडर] https://github.com/duckdb/duckdb/pull/24226 में @Tishj द्वारा <code>DynamicFilterPushdown</code> पैरामीटर में कॉलम इंडेक्स जोड़ें</li>
+<li>https://github.com/duckdb/duckdb/pull/24026 में @Tmonster द्वारा बम्प एवरो, एडब्ल्यूएस, आइसबर्ग</li>
+<li>सुनिश्चित करें कि शब्दकोश वैक्टर में https://github.com/duckdb/duckdb/pull/24223 में @hannes द्वारा अमान्य मान नहीं हैं</li>
+<li>फ़ीचर: https://github.com/duckdb/duckdb/pull/24090 में @sdk011 द्वारा किसी भी असमानता के लिए एक्स्ट्रीमम रीराइट लागू करें</li>
+<li>बाहरी संसाधन: https://github.com/duckdb/duckdb/pull/24056 में @carlopi द्वारा क्रिएट/डिस्ट्रॉय/शो/रजिस्टर के लिए SQL सतह</li>
+<li>https://github.com/duckdb/duckdb/pull/24227 में @nantiamak द्वारा माइक्रोबेंचमार्क में त्रुटियों को ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24100 में @dentiny द्वारा रोविड रो ग्रुप प्रून को ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24150 में @dentiny द्वारा ब्लूम फ़िल्टर के साथ लकड़ी की छत सूची प्रकार के लिए प्रून पंक्ति समूह</li>
+<li>https://github.com/duckdb/duckdb/pull/24258 में @jingdaws द्वारा सामान्य सबप्लान ऑप्टिमाइज़र में टेबल फ़िल्टर कैनोनिकलाइज़ेशन को ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24238 में @JelteF द्वारा <code>Value::GetValue&lt;Identifier&gt;()</code> जोड़ें</li>
+<li>https://github.com/duckdb/duckdb/pull/24229 में @smvv द्वारा नवीनतम मुख्य में bwc-test-utils को बम्प करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24235 में @lnkuiper द्वारा #23979 ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24262 में @dentiny द्वारा अनपेक्षित फ़ाइलें हटाएँ</li>
+<li>सीएसवी: https://github.com/duckdb/duckdb/pull/24219 में @wufengwind द्वारा पहुंच योग्य प्रकार की जांच को हटा दें</li>
+<li>https://github.com/duckdb/duckdb/pull/24267 में @JelteF द्वारा <code>Identifier</code> में एक <code>StartsWith</code> हेल्पर जोड़ें</li>
+<li>[मल्टीफाइलरीडर] https://github.com/duckdb/duckdb/pull/24234 में @Tishj द्वारा <code>MultiFileReaderData</code> में वैकल्पिक <code>extra_columns</code> जोड़ें</li>
+<li>https://github.com/duckdb/duckdb/pull/24266 में @dentiny द्वारा लकड़ी की छत संरचना की छंटाई करने के लिए ब्लूम फिल्टर का लाभ उठाएं</li>
+<li>https://github.com/duckdb/duckdb/pull/24242 में @smvv द्वारा CI में क्लैंगड-टिडी चेक को पुनः सक्षम करें</li>
+<li>C++ API में <code>PreparedStatement</code> को फिर से काम करें ताकि अब स्थिति न रहे, और इसके बजाय https://github.com/duckdb/duckdb/pull/24273 में @Mytherin द्वारा <code>PREPARE, EXECUTE, DEALLOCATE</code> वर्कफ़्लो के साथ एकीकृत किया जा सके।</li>
+<li>https://github.com/duckdb/duckdb/pull/24274 में @JelteF द्वारा सीधे SQLQuotedIdentifier को एक पहचानकर्ता पास करने की अनुमति दें</li>
+<li>https://github.com/duckdb/duckdb/pull/24271 में @lnkuiper द्वारा समग्र पंक्ति आईडी के लिए MERGE को पुनः सक्षम करें</li>
+<li>केवल EXT_VERSION_&lt;NAME&gt; को उन स्रोतों के लिए परिभाषित करें जो इसे https://github.com/duckdb/duckdb/pull/24248 में @JelteF द्वारा पढ़ते हैं</li>
+<li>https://github.com/duckdb/duckdb/pull/24275 में @Mytherin द्वारा <code>v1.5-variegata</code> को मुख्य में मर्ज करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24211 में @dentiny द्वारा डिफ़ॉल्ट नाम बदलने के साथ स्ट्रक्चर फ़ील्ड को ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24041 में @Andrewtangtang द्वारा VARIANT कास्ट में JSON ऑब्जेक्ट कुंजियाँ डीडुप्लिकेट करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24316 में @rpbouman द्वारा https://github.com/duckdb/duckdb/discussions/24315 को ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24312 में @dentiny द्वारा एन्क्रिप्शन उपयोगिता एक्सेस को ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24300 में @dentiny द्वारा अस्थायी कैटलॉग निर्यात न करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24095 में @kryonix द्वारा नवीनतम मुख्य में FTS एक्सटेंशन को बम्प करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24063 में @Andrewtangtang द्वारा सुरक्षित ILIKE उपसर्ग श्रेणियों को नीचे दबाएं</li>
+<li>https://github.com/duckdb/duckdb/pull/24084 में @kryonix द्वारा फिजिकलकॉलमडेटास्कैन में बैच इंडेक्स समर्थन जोड़ें</li>
+<li>https://github.com/duckdb/duckdb/pull/24105 में @dentiny द्वारा रीड-ओनली डेटाबेस के लिए इन-मेमोरी इंडेक्स का पुनर्निर्माण करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24318 में @dentiny द्वारा स्ट्रिंग प्रारूप में हाइव NULL को संभालें</li>
+<li>https://github.com/duckdb/duckdb/pull/24230 में @smvv द्वारा लिनक्स रिलीज बिल्ड के लिए अंतर्निहित रूप से मोल्ड सक्षम करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24290 में @Andrewtangtang द्वारा डाली गई LIST के माध्यम से ARRAY आंकड़ों का प्रचार-प्रसार करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24323 में @smvv द्वारा अप्रचलित वर्कफ़्लो डिस्पैच कॉल हटाएँ</li>
+<li>ClientContext विधियों में <code>const string &amp;query</code> पास करने से बचें, इसके बजाय https://github.com/duckdb/duckdb/pull/24324 में @Mytherin द्वारा SQLStatement से स्ट्रिंग प्राप्त करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24325 में @lnkuiper द्वारा httpfs को टक्कर दें</li>
+<li>https://github.com/duckdb/duckdb/pull/24340 में @smvv द्वारा परतदार CTE ऑर्डर संरक्षण परीक्षण छोड़ें</li>
+<li>नेस्टेड स्कीमा: https://github.com/duckdb/duckdb/pull/24322 में @Mytherin द्वारा शेष कैटलॉग प्रविष्टि प्रकारों का समर्थन करें</li>
+<li>यूनिटटेस्ट स्टार्टअप को अनुकूलित करें और https://github.com/duckdb/duckdb/pull/24331 में @smvv द्वारा तेज़ परीक्षण रनटाइम को कम करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24236 में @JelteF द्वारा <code>AtClause::Unit()</code> को <code>Identifier</code> लौटाएं</li>
+<li>ठीक करें: https://github.com/duckdb/duckdb/pull/24332 में @Ansh2004P द्वारा शब्दकोश-एन्कोडेड कॉलम पर TRY() के साथ url_decode में segfauly</li>
+<li>पुनरावर्ती CTE निष्पादन को सख्त करें और https://github.com/duckdb/duckdb/pull/24031 में @kryonix द्वारा <code>USING KEY</code> जॉइन को अनुकूलित करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24349 में @kryonix द्वारा EXPLAIN ANALYZE में पाइपलाइन-निर्भर CTE मेटाडेटा को ठीक करें</li>
+<li>[बग] https://github.com/duckdb/duckdb/pull/24352 में @pdet द्वारा Async I/O में वर्कर थ्रेड यील्डिंग की समस्या को ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24353 में @u70b3 द्वारा डिकोड(..., 'रिप्लेस') में इनपुट बफ़र्स को बदलने से बचें</li>
+<li>https://github.com/duckdb/duckdb/pull/24338 में @dentiny द्वारा Prune लकड़ी की छत पंक्ति समूह से अलग नहीं है</li>
+<li>https://github.com/duckdb/duckdb/pull/24351 में @Mytherin द्वारा सभी <code>PreparedStatement</code> सदस्यों को निजी बनाएं</li>
+<li>https://github.com/duckdb/duckdb/pull/24345 में @smvv द्वारा CI क्रिटिकल पथ को कम करने के लिए मुख्य एक्सटेंशन को विभाजित करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24269 में @JelteF द्वारा कॉपी और स्कैन विकल्प नामों के लिए <code>Identifier</code> का उपयोग करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24260 में @p1p1bear द्वारा विफल चेकपॉइंट मार्कर पुनर्प्राप्ति को ठीक करें</li>
+<li>टेस्ट हार्नेस: LOCAL_{TEMP,DATA}_DIR, https://github.com/duckdb/duckdb/pull/24355 में @HendrikLambert द्वारा --env-passthrow, रिमोट टेम्प-dir फिक्स जोड़ें</li>
+<li>https://github.com/duckdb/duckdb/pull/24382 में @dentiny द्वारा उद्धृत स्ट्रिंग के साथ निर्यात को ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24372 में @carlopi द्वारा 15 परीक्षण कॉन्फ़िगरेशन में 75 पुरानी प्रविष्टियों को अनस्किप करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24365 में @gropaul द्वारा Clickbench Q11 के लिए FSST स्ट्रिंग सेगमेंट पढ़ते समय गलत भ्रष्टाचार त्रुटि को ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24367 में @carlopi द्वारा डाली गई LIST-&gt;ARRAY में पढ़े गए गलत परिणामों और आउट-ऑफ-बाउंड को ठीक करें</li>
+<li><code>DUCKDB_SMALLER_BINARY</code> को एक प्रीप्रोसेसर मैक्रो में पुनर्गठित करें जो https://github.com/duckdb/duckdb/pull/24364 में @carlopi द्वारा ग्रैन्युलर एट्रिब्यूशन की अनुमति देता है</li>
+<li>[ASYNC I/O] https://github.com/duckdb/duckdb/pull/24360 में @pdet द्वारा मूल फ़ाइलों में ASYNC की तैयारी में रिफैक्टर</li>
+<li>मल्टी-बेंचमार्क समर्थन हटाएं और https://github.com/duckdb/duckdb/pull/24356 में @smvv द्वारा CTE नौकरियों को विभाजित करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24388 में @dentiny द्वारा आंतरिक अपवाद के स्थान पर अप्रयुक्त अपवाद का उपयोग करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24358 में @kryonix द्वारा पुनरावर्ती CTE पुनरावृत्तियों के बीच बैच इंडेक्स रीसेट करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24348 में @DinosL द्वारा खाली या उल्टे फ्रेम पर रैंकिंग फ़ंक्शन को ठीक करें
+*https://github.com/duckdb/duckdb/pull/24390 में @dentiny द्वारा पार्स करने के बाद अर्थहीन प्रत्यय वर्णों की जाँच करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24343 में @sebastiaan-dev द्वारा <code>variant_contains</code> प्रोसेसिंग फ़ंक्शन का प्रारंभिक कार्यान्वयन
+*https://github.com/duckdb/duckdb/pull/24264 में @Tmonster द्वारा हिमशैल से टकराना</li>
+<li>https://github.com/duckdb/duckdb/pull/24179 में @alexprabhat99 द्वारा बड़े डबल ऑर्डरिंग स्पैन के लिए भरण () इंटरपोलेशन को ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24277 में @u70b3 द्वारा ब्लूम फिल्टर के साथ लकड़ी की छत अंतराल कॉलम के लिए प्रून पंक्ति समूह</li>
+<li>https://github.com/duckdb/duckdb/pull/24397 में @carlopi द्वारा टकराए हुए पिन के विरुद्ध आइसबर्ग 0003 पैच को पुनर्जीवित करें</li>
+<li><code>BaseQueryResult</code> सदस्यों को निजी बनाएं, और https://github.com/duckdb/duckdb/pull/24357 में @Mytherin द्वारा नामों को <code>vector&lt;Identifier&gt;</code> (<code>vector&lt;string&gt;</code> के बजाय) में बदलें</li>
+<li>https://github.com/duckdb/duckdb/pull/24394 में @carlopi द्वारा <code>SMALLER_BINARY</code> के अंतर्गत सॉर्ट कुंजी लेआउट विशेषज्ञता को ट्रिम करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24403 में @Mytherin द्वारा आईसीयू निर्भरता के बिना कोलाजेशन लागू करें
+*https://github.com/duckdb/duckdb/pull/24408 में @artjomPlaunov द्वारा परतदार परीक्षण हटाएँ</li>
+<li>https://github.com/duckdb/duckdb/pull/24420 में @dentiny द्वारा वैरिएंट के लिए गैर-पूर्णांक सूचकांक को अस्वीकार करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24423 में @dentiny द्वारा मोनोटोनिक घड़ी के उपयोग को ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24425 में @u70b3 द्वारा अमान्य आयातित लगभग_क्वांटाइल राज्यों को अस्वीकार करें</li>
+<li>इनलाइन चेक करता है - https://github.com/duckdb/duckdb/pull/24404 में @carlopi द्वारा लाइन से बाहर फेंक दिया जाता है</li>
+<li>रेंज चेक फ्लोट =&gt; int को https://github.com/duckdb/duckdb/pull/24393 में @carlopi द्वारा गोल मान पर डाला गया है</li>
+<li>यदि संभव हो तो https://github.com/duckdb/duckdb/pull/24384 में @dentiny द्वारा न्यूनतम/अधिकतम लेन का प्रचार करें</li>
+<li>IN ऑपरेटर और लकड़ी की छत के लिए प्रून पंक्ति समूह https://github.com/duckdb/duckdb/pull/24374 में @dentiny द्वारा पढ़ा गया</li>
+<li>बाहरी संसाधन: @carlopi द्वारा https://github.com/duckdb/duckdb/pull/24371 में निर्भरता आने के बाद अब खोज परीक्षणों को छोड़ें</li>
+<li>https://github.com/duckdb/duckdb/pull/24354 में @hannes द्वारा निर्धारित क्रम के बिना परिणाम सेट पर OFFSET का उपयोग करते समय एक चेतावनी जोड़ें</li>
+<li>एक्सटेंशन लोड/इंस्टॉल चेक के लिए छोटे उदाहरण का उपयोग करें और https://github.com/duckdb/duckdb/pull/24426 में @smvv द्वारा मसल पर डकलेक टेस्ट छोड़ें</li>
+<li>https://github.com/duckdb/duckdb/pull/24430 में @Tmonster द्वारा बेंचमार्क रनर में debug_ds एक्सटेंशन जोड़ें</li>
+<li>https://github.com/duckdb/duckdb/pull/24432 में @Mytherin द्वारा वेक्टराइज़-अनुकूल कोड का उपयोग करके <code>BLOB</code> सॉर्ट कुंजी निर्माण को अनुकूलित करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24435 में @Maxxen द्वारा एकीकृत C-API प्रतीक संस्करण (मुख्य पर)</li>
+<li><code>icu</code> निर्भरता हटाएं, इसके बजाय https://github.com/duckdb/duckdb/pull/24463 में @Mytherin द्वारा स्वयं टाइमज़ोन और कैलेंडर कार्यक्षमता लागू करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24368 में @carlopi द्वारा एक्सप्रेशन रीराइटर में दो गलत परिणाम वाले बग ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24468 में @NiclasHaderer द्वारा बिटपैक्ड ह्यूगिन्ट्स को डिकोड करते समय मॉड्यूलो के बजाय बिटमास्क का उपयोग करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24469 में @DinosL द्वारा VariantMetadata में पूर्णांक अंडरफ्लो को ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24472 में @dentiny द्वारा LRU कैश को अनुकूलित करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24470 में @DinosL द्वारा <code>json_execute_serialized</code> के लिए शून्य चेक जोड़ें</li>
+<li>यूनिटटेस्ट: https://github.com/duckdb/duckdb/pull/24459 में @HendrikLambert द्वारा पास-थ्रू वेरिएबल के लिए require-env की अनुमति दें</li>
+<li>https://github.com/duckdb/duckdb/pull/24480 में @DinosL द्वारा खाली ENUM प्रकारों पर enum_first/enum_last में क्रैश को ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24466 में @kryonix द्वारा उच्च थ्रेड गणना पर पुनरावर्ती CTE समानता को संरक्षित करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24436 में @Dtenwolde द्वारा स्ट्रिंग शाब्दिक कास्टिंग में सुधार करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24489 में @dentiny द्वारा टाइम बकर ऑपरेशन ओवरफ़्लो की जाँच करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24490 में @dentiny द्वारा array_value के लिए सामान्य तर्क प्रकारों पर कास्ट करें</li>
+<li>केवल तभी सक्षम करें जब लिंकर https://github.com/duckdb/duckdb/pull/24492 में @h4nsmuller द्वारा इसका समर्थन करता है।</li>
+<li>https://github.com/duckdb/duckdb/pull/24482 में @fallintoplace द्वारा StringUtil::RTrim में अनुगामी UTF-8 बाइट्स को सुरक्षित रखें</li>
+<li>https://github.com/duckdb/duckdb/pull/24478 में @vvvdwbvvv द्वारा <code>lower</code> और <code>upper</code> के माध्यम से वैधता आंकड़ों का प्रचार करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24471 में @Mytherin द्वारा कैलेंडर/TZ कोड को <code>double</code> के उपयोग से <code>int64_t</code> का उपयोग करने पर स्विच करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24428 में @u70b3 द्वारा इंडेक्स फ़ेच में VARIANT फ़ील्ड निष्कर्षण को ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24500 में @lnkuiper द्वारा समवर्ती गैर-स्थितीय लेखन</li>
+<li>https://github.com/duckdb/duckdb/pull/23709 में @Dtenwolde द्वारा <code>SET SCHEMA</code> व्याकरण समर्थन जोड़ें</li>
+<li>जब फ़ंक्शन को गलत तरीके से अचूक के रूप में लेबल किया जाता है, तो एक आंतरिक त्रुटि उत्पन्न करें और इसे https://github.com/duckdb/duckdb/pull/24389 में @Mytherin द्वारा कई फ़ंक्शन के लिए ठीक करें।
+*https://github.com/duckdb/duckdb/pull/24437 में @NiclasHaderer द्वारा टाइमज़ोन फ़ंक्शन के प्रदर्शन में सुधार करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24487 में @dentiny द्वारा कास्ट करने से पहले प्रविष्टि प्रकार की जाँच करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24347 में @sebastiaan-dev द्वारा <code>variant_group_array</code> प्रोसेसिंग फ़ंक्शन का प्रारंभिक कार्यान्वयन</li>
+<li>FSST इनपुट को https://github.com/duckdb/duckdb/pull/24496 में @gropaul द्वारा 511-बाइट खंडों में कॉपी करने के बजाय सीधे संपीड़ित करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24497 में फ़्रेमयुक्त विंडोज़ के लिए @u70b3 द्वारा FIRST_VALUE स्ट्रीमिंग पात्रता ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24411 में @dentiny द्वारा पुनः लिखना शून्य से अलग है</li>
+<li>https://github.com/duckdb/duckdb/pull/24434 में @p1p1bear द्वारा वाल चेकपॉइंट प्रीस्कैन के दौरान अनावश्यक पेलोड छोड़ें</li>
+<li>https://github.com/duckdb/duckdb/pull/24509 में @dentiny द्वारा डेडिमल चौड़ाई ओवरफ़्लो को ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24511 में @Vihaan275 द्वारा क्वांटाइल ह्यूजिंट परिशुद्धता को ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24515 में @Dtenwolde द्वारा अतिरिक्त आयाम बनाने वाले कोष्ठक वाले सरणी से बचें</li>
+<li>https://github.com/duckdb/duckdb/pull/24510 में @smvv द्वारा अधिक CI नौकरियों में स्प्लिट लिनक्स परीक्षण कॉन्फ़िगरेशन</li>
+<li>https://github.com/duckdb/duckdb/pull/24505 में @Andrewtangtang द्वारा प्रचारित Parquet अभिव्यक्ति पाठक आँकड़े</li>
+<li>https://github.com/duckdb/duckdb/pull/24508 में @Andrewtangtang द्वारा लुप्त स्तंभों के लिए अनुमानित प्रकारों को ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24486 में @u70b3 द्वारा डुप्लिकेट डिब्बे के साथ हिस्टोग्राम ओवरफ्लो गिनती को ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24484 में @gulugulubing द्वारा पुशडाउन एक्सट्रैक्ट के बाद LogicalGet में पुरानी प्रोजेक्शन आईडी को ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24334 में @staticlibs द्वारा विंडोज़ पर संकलन ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24517 में @lnkuiper द्वारा चेक किए गए कास्ट हेल्पर को <code>HTTPUtil</code> में जोड़ें</li>
+<li>https://github.com/duckdb/duckdb/pull/24512 में @lnkuiper द्वारा पुन: प्रयोज्य संबंध सांख्यिकी निष्कर्षण जोड़ें
+*https://github.com/duckdb/duckdb/pull/24520 में @lnkuiper द्वारा <code>PartitionedExecution</code> कवरेज में सुधार करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24518 में @okruitho द्वारा httpfs संस्करण को टक्कर दें</li>
+<li>तालिका फ़ंक्शन में <code>vector&lt;Identifier&gt;</code> लें, https://github.com/duckdb/duckdb/pull/24278 में @JelteF द्वारा कॉलबैक बाइंड करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24523 में @smvv द्वारा CI में हैंग किए गए कमांड को पुनः प्रयास करते समय प्रक्रिया समूह को मारें</li>
+<li>https://github.com/duckdb/duckdb/pull/24519 में @Dtenwolde द्वारा गलत तरीके से टोकन किए जा रहे एस्केप स्ट्रिंग्स को ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24522 में @Dtenwolde द्वारा नेस्टेड टिप्पणियों के लिए बेहतर टोकनाइजेशन</li>
+<li>https://github.com/duckdb/duckdb/pull/24501 में @Mytherin द्वारा SETOF रिटर्निंग फ़ंक्शन में पुराने DuckDB संस्करणों के साथ बेहतर संगतता बनाए रखें</li>
+<li>https://github.com/duckdb/duckdb/pull/24498 में @JelteF द्वारा GetDefaultSchema/Table/TableSchema से रिटर्न आइडेंटिफ़ायर</li>
+<li>https://github.com/duckdb/duckdb/pull/24483 में @fallintoplace द्वारा एरो लिस्ट व्यू ऐरे के लिए पूर्ण चाइल्ड स्पैन को स्कैन करें</li>
+<li>ठीक करें: https://github.com/duckdb/duckdb/pull/24228 में @jokasimr द्वारा ऑन क्लॉज के बिना जॉइन का गलत जॉइन ऑर्डर</li>
+<li><code>COPY</code> <code>ORDER_BY</code> के साथ <code>PARTITION_BY</code> के बिना https://github.com/duckdb/duckdb/pull/24525 में @lnkuiper द्वारा</li>
+<li>अंक #24288: https://github.com/duckdb/duckdb/pull/24526 में @hawkfish द्वारा प्रेडिकेट बाइंडिंग से जुड़ें</li>
+<li>https://github.com/duckdb/duckdb/pull/24545 में @Tishj द्वारा एवरो को टक्कर दें और पैच हटाएं</li>
+<li>https://github.com/duckdb/duckdb/pull/24554 में @matthiasgoergens द्वारा भिन्न भिन्न दशमलव के लिए वैध JSON तैयार करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24558 में @matthiasgoergens द्वारा संकलित स्ट्रिंग्स के लिए रेगेक्स शब्दार्थ को संरक्षित करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24550 में @matthiasgoergens द्वारा <code>LIKE</code>/<code>ILIKE</code> ऑपरेटरों में NUL एस्केप हैंडलिंग को ठीक करें</li>
+<li>पुनरावृत्त बेंचमार्क चलता है और https://github.com/duckdb/duckdb/pull/24503 में @smvv द्वारा रिपोर्ट को समझना आसान बनाता है</li>
+<li>https://github.com/duckdb/duckdb/pull/24336 में @baolinhuang द्वारा पूरी तरह से दिखाई देने वाले आंशिक डिलीट को बिटमास्क में संपीड़ित करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24531 में @Andrewtangtang द्वारा वेरिएंट न्यूनतम/अधिकतम के लिए तार्किक क्रम का उपयोग करें</li>
+<li>जब निर्माण पक्ष https://github.com/duckdb/duckdb/pull/24539 में @erwinzhang7 द्वारा शब्दकोश उत्सर्जन का उपयोग करता है तो मृत अंत श्रृंखला को समाप्त करें</li>
+<li>आंतरिक #10187: https://github.com/duckdb/duckdb/pull/24577 में @hawkfish द्वारा अस्थिर विंडो इनपुट</li>
+<li>आंतरिक #10053: https://github.com/duckdb/duckdb/pull/24572 में @hawkfish द्वारा IEJoin कुंजी रीसेट</li>
+<li>ASOF में शून्य हैंडलिंग को ठीक करें, https://github.com/duckdb/duckdb/pull/24199 में @williampsouza द्वारा उपसर्ग तुलना में शामिल हों</li>
+<li>https://github.com/duckdb/duckdb/pull/24582 में @sebastiaan-dev द्वारा <code>string_agg</code> में हीप ओवरफ़्लो को ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24583 में @JelteF द्वारा SetDefaultDatabase को एक पहचानकर्ता बनाएं</li>
+<li>https://github.com/duckdb/duckdb/pull/24566 में @JelteF द्वारा CIEndsWith और Identifier::EndsWith जोड़ें</li>
+<li>बेंचमार्क टीपीसी-डीएस को एसएफ=10 से बदलें, https://github.com/duckdb/duckdb/pull/24567 में @smvv द्वारा मोल्ड संस्करण की जांच ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24361 में @kryonix द्वारा ऑर्डर किए गए बफ़र किए गए CTE स्कैन को समानांतर करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24565 में @kryonix द्वारा पुनरावर्ती रनटाइम आमंत्रण मेट्रिक्स</li>
+<li>https://github.com/duckdb/duckdb/pull/24606 में @tempewda द्वारा गैर-अभिन्न मापदंडों को चुपचाप स्वीकार करते हुए <code>DECIMAL</code> सिंटैक्स को ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24645 में @djouallah द्वारा Parquet COPY में data_page_size_limit विकल्प जोड़ें</li>
+<li>https://github.com/duckdb/duckdb/pull/24640 में @dentiny द्वारा ALP के लिए UB ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24601 में @AbinavPandey01 द्वारा हस्ताक्षरित पूर्णांक तर्कों के लिए समूहीकृत प्रिंटफ प्रारूप को ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24643 में @yohaku999 द्वारा स्ट्रिंग_एजीजी ओवरफ़्लो परीक्षण के लिए 16 जीबी रैम की आवश्यकता है</li>
+<li>ठीक करें: https://github.com/duckdb/duckdb/pull/24571 में @ybapat द्वारा fill() के लिए जेनेरिक इंटरपोलेटऑपरेटर में int64 ओवरफ़्लो से बचें</li>
+<li>कॉन्फ़िगरेशन और रहस्य बनाएं, https://github.com/duckdb/duckdb/pull/24589 में @JelteF द्वारा पहचानकर्ताओं का उपयोग करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24585 में @dentiny द्वारा अनकैश पढ़े जाने पर बाहरी फ़ाइल कैश खोज को ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/23796 में @Pyolar द्वारा रोरिंग कंटेनर_काउंट के लिए सीमा जांच जोड़ें</li>
+<li>https://github.com/duckdb/duckdb/pull/24060 में @sebastiaan-dev द्वारा <code>variant_extract_string</code> प्रोसेसिंग फ़ंक्शन का प्रारंभिक कार्यान्वयन</li>
+<li>https://github.com/duckdb/duckdb/pull/24614 में @alwaysprince05 द्वारा NULL विकल्प मानों पर उत्पन्न होने वाली आंतरिक त्रुटि को ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24369 में @carlopi द्वारा EXPLAIN (FORMAT) और EXPLAIN (FORMAT डिफ़ॉल्ट) से आंतरिक त्रुटि को ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24370 में @carlopi द्वारा राउंड-ट्रिपिंग पहचानकर्ताओं से जुड़ा बगफिक्स</li>
+<li>सुधार (#24115): https://github.com/duckdb/duckdb/pull/24146 में @kid-ye द्वारा IS NOT DISTINCT FROM के लिए सिंगल-कॉलम ART इंडेक्स स्कैन का उपयोग करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24409 में @idle-lab द्वारा अनंत टाइमस्टैम्प के साथ #24303 date_trunc तुलना ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24548 में @matthiasgoergens द्वारा पूर्णांक अक्षर को टाइप किए गए मैक्रो डिफ़ॉल्ट के रूप में फ़िट करने की अनुमति दें</li>
+<li>https://github.com/duckdb/duckdb/pull/24555 में @matthiasgoergens द्वारा फ़ाइल नाम और हाइव विभाजन टकराव को अस्वीकार करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24392 में @carlopi द्वारा दो फ़ज़र रिग्रेशन परीक्षण सहित पांच पुराने मोड-स्किप को पुनः सक्षम करें</li>
+<li>फिक्सअप test_not_distinct_index_scan.test को वास्तव में https://github.com/duckdb/duckdb/pull/24671 में @carlopi द्वारा अनुक्रम स्कैन (बनाम चेकपॉइंट कॉलम डेटा स्कैन के बाद अनुकूलित) होने के लिए मजबूर किया जाएगा</li>
+<li>https://github.com/duckdb/duckdb/pull/24688 में @Tishj द्वारा परतदार FSST परीक्षण अक्षम करें</li>
+<li>डेल्टा के लिए पैच हटा दिए गए। https://github.com/duckdb/duckdb/pull/24699 में @okruitho द्वारा अद्यतन शा</li>
+<li>फिक्स: <code>RANK/PERCENT_RANK/CUME_DIST</code> तब सहकर्मी होता है जब तर्क <code>ORDER BY</code> https://github.com/duckdb/duckdb/pull/24693 में @alonfaraj द्वारा विंडो <code>ORDER BY</code> का उपसर्ग है</li>
+<li>[एक्सटेंशन] https://github.com/duckdb/duckdb/pull/24684 में @Tishj द्वारा स्टोरेज एक्सटेंशन के लिए <code>extension_entries.hpp</code> में मैपिंग जोड़ें</li>
+<li>https://github.com/duckdb/duckdb/pull/24682 में @Tishj द्वारा aws को टक्कर दें और पैच हटाएं</li>
+<li>बाहरी एक्सटेंशन हटा दें क्योंकि दोनों https://github.com/duckdb/duckdb/pull/24658 में @smvv द्वारा मैन्युअल रूप से अक्षम हैं</li>
+<li>https://github.com/duckdb/duckdb/pull/24543 में @kryonix द्वारा सभी जोड़ों में अनावश्यक एकत्रीकरण को कम करने के लिए एग्रीगेट रीयूज़ ऑप्टिमाइज़र जोड़ें</li>
+<li>अंक #24617: आईसीयू TRY_CAST https://github.com/duckdb/duckdb/pull/24705 में @hawkfish द्वारा फेंका गया</li>
+<li>https://github.com/duckdb/duckdb/pull/24683 में @kryonix द्वारा नेस्टेड डिपेंडेंट जॉइन के लिए सहसंबंध का पता लगाना ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24700 में @kryonix द्वारा पुनरावर्ती बाहरी नेस्टेड लूप जॉइन स्थिति को ठीक करें, पुन: उपयोग करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24729 में @smvv द्वारा फ़ाइल कैश ब्लॉक को पुनः प्राप्त करने में दौड़ की स्थिति को ठीक करें</li>
+<li>अंक #24450: https://github.com/duckdb/duckdb/pull/24573 में @hawkfish द्वारा डेटपार्ट बाइनरी डबल्स</li>
+<li>उस समस्या को ठीक करें जहां https://github.com/duckdb/duckdb/pull/24730 में @hannes द्वारा एक संकलित नल के कारण समूहों में क्रैश हो गया</li>
+<li>https://github.com/duckdb/duckdb/pull/24723 में @smvv द्वारा json वैरिएंट कास्ट फ़ाइल में क्लैंग सुव्यवस्थित त्रुटियों को ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24738 में @Maxxen द्वारा <code>LogicalType</code> को अपरिवर्तनीय बनाएं</li>
+<li>https://github.com/duckdb/duckdb/pull/24249 में @gulugulubing द्वारा Index_key के लिए गुम कैटलॉग निर्भरता पंजीकरण को ठीक करें</li>
+<li>जब एकत्रीकरण https://github.com/duckdb/duckdb/pull/24499 में @mustafahasanखान द्वारा बाहरी हो जाता है तो समग्र स्थिति फैल जाती है</li>
+<li>https://github.com/duckdb/duckdb/pull/24203 में @Andrewtangtang द्वारा अनुक्रमित DELETE कॉलम रिज़ॉल्यूशन को ठीक करें</li>
+<li>अंक #24455: https://github.com/duckdb/duckdb/pull/24674 में @hawkfish द्वारा विंडोड डिस्टिंक्ट मोड</li>
+<li>https://github.com/duckdb/duckdb/pull/24359 में @kryonix द्वारा मल्टी-स्टेज समुच्चय के रूप में मोड और एन्ट्रापी को फिर से लिखें</li>
+<li>https://github.com/duckdb/duckdb/pull/24746 में @Maxxen द्वारा <code>Value</code> को अपरिवर्तनीय बनाएं</li>
+<li>अंक #24455: https://github.com/duckdb/duckdb/pull/24673 में @hawkfish द्वारा ApproxTopK कॉन्स्टेंट बाइंडिंग</li>
+<li>बफ़र प्रबंधित अनुक्रमणिका, पं. 1 https://github.com/duckdb/duckdb/pull/21458 में @artjomPlaunov द्वारा</li>
+<li>https://github.com/duckdb/duckdb/pull/24664 में @DinosL द्वारा TPC-H और TPC-DS जनरेटर में गार्ड जोड़ें</li>
+<li>https://github.com/duckdb/duckdb/pull/24696 में @kryonix द्वारा तैयार कथनों में पुराने तालिका आँकड़ों को ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24732 में @बेनफ्लीस द्वारा नीला धब्बा &amp;&amp; पैच हटा दें</li>
+<li>https://github.com/duckdb/duckdb/pull/24763 में @dentiny द्वारा अमान्य वैरिएंट इनपुट के लिए IO अपवाद का उपयोग करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24726 में @dentiny द्वारा प्रून स्ट्रक्चर सेगमेंट</li>
+<li>https://github.com/duckdb/duckdb/pull/24718 में @dentiny द्वारा Parquet वेरिएंट श्रेडिंग में शब्दकोश वैधता जांच को ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24734 में @dentiny द्वारा अप्रयुक्त फ़ंक्शन को हटाएं</li>
+<li>https://github.com/duckdb/duckdb/pull/24656 में @Dtenwolde द्वारा गलत <code>EXPLAIN FORMAT</code> के लिए टेस्ट केस जोड़ें</li>
+<li>आंतरिक #10053: https://github.com/duckdb/duckdb/pull/24504 में @hawkfish द्वारा पोस्टग्रेज नेस्टेड सिमेंटिक्स</li>
+<li>https://github.com/duckdb/duckdb/pull/24015 में @dentiny द्वारा समान सीमा के साथ अधिकतम/न्यूनतम के लिए प्रून पंक्ति समूह</li>
+<li>https://github.com/duckdb/duckdb/pull/24727 में @idle-lab द्वारा NULL डायनामिक ROWS विंडो फ्रेम सीमाओं को ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24712 में @tempewda द्वारा TPC-H <code>dbgen</code> में स्कीमा विरोध को ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24704 में @kid-ye द्वारा बाईं ओर ले जाने पर एक नकारात्मक क्षेत्र छोड़ने पर अंतराल तुलना को ठीक करें</li>
+<li><code>INTERNAL Error</code> को ठीक करें: https://github.com/duckdb/duckdb/pull/24701 में @tempewda द्वारा <code>regexp_full_match</code> को गलत के रूप में चिह्नित करें</li>
+<li>जब इसका लैम्ब्डा https://github.com/duckdb/duckdb/pull/24663 में @alwaysprince05 द्वारा फेंकता है तो सूची को ठीक करें_बढ़ती आंतरिक त्रुटि को कम करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24685 में @m0g3r द्वारा सेट किए गए विंडो विभाजन की तुलना करें</li>
+<li>[अनुक्रम] <code>nextval(...)</code> वाले कॉलम वाली तालिकाओं के लिए @Tishj द्वारा https://github.com/duckdb/duckdb/pull/24724 में समानांतर प्रविष्टि अक्षम करें</li>
+<li>[ASYNC-IO] https://github.com/duckdb/duckdb/pull/24654 में @pdet द्वारा देशी डकडीबी टेबल्स के लिए ऑन डिमांड ASYNC IO</li>
+<li>https://github.com/duckdb/duckdb/pull/23605 में @artjomPlaunov द्वारा बफर प्रबंधित इंडेक्स, Pt.2</li>
+<li>https://github.com/duckdb/duckdb/pull/24600 में @Maxxen द्वारा भौतिक सीटीई और सरणी दूरी/समानता कार्यों में आँकड़े प्रचारित करें</li>
+<li>बाहरी संसाधन: https://github.com/duckdb/duckdb/pull/24771 में @carlopi द्वारा क्रिएट पैराम्स को उनका अपना व्याकरण नियम दें</li>
+<li>https://github.com/duckdb/duckdb/pull/24646 में @Maxxen द्वारा <code>json</code> एक्सटेंशन में जियोJSON के लिए समर्थन जोड़ें</li>
+<li>सभी को छोड़कर ASOF को ठीक करें / https://github.com/duckdb/duckdb/pull/24760 में @RagamuffinCat द्वारा सभी बच्चों को इंटरसेक्ट करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24770 में @Dtenwolde द्वारा कई कॉलमों पर <code>COPY TO</code> के लिए <code>PARTITION BY</code> सिंटैक्स ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24774 में @lghavami द्वारा duckdb_settings() में टाइप किया गया_वैल्यू कॉलम जोड़ें</li>
+<li>[डेव] रिफैक्टर <code>BaseTokenizer</code>, और https://github.com/duckdb/duckdb/pull/24772 में @Tishj द्वारा इसका नाम बदलकर <code>Tokenizer</code> कर दिया गया</li>
+<li>duckdb-httpfs को मुख्य में बम्प करें और https://github.com/duckdb/duckdb/pull/24803 में @carlopi द्वारा इसके पैच को सिकोड़ें</li>
+<li>https://github.com/duckdb/duckdb/pull/24788 में @Maxxen द्वारा तुच्छ किसी भी जोड़ को वापस क्रॉस उत्पादों में मोड़ें</li>
+<li>https://github.com/duckdb/duckdb/pull/24784 में @gulugulubing द्वारा अप्रयुक्त अवशिष्ट संग्रह उपभोग करने वाले आवश्यक लागत विधेय को ठीक करें</li>
+<li>उस एक्सटेंशन को न खोलें जो पहले से ही https://github.com/duckdb/duckdb/pull/24800 में @GavinPizza द्वारा लिंक किया गया है</li>
+<li>https://github.com/duckdb/duckdb/pull/24776 में @tempewda द्वारा बेमेल केस कॉलम संदर्भों के लिए केस बहाली को ठीक करें</li>
+<li>वास्तव में MacOS में @flashmouse द्वारा https://github.com/duckdb/duckdb/pull/24681 में __restrict का उपयोग करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24768 में @dentiny द्वारा वैधता जांच पर नेस्टेड प्रकारों के लिए प्रून सेगमेंट</li>
+<li>जब एक IN-सूची पूरे जोनमैप रेंज को कवर करती है तो पंक्ति समूहों को छाँटें और https://github.com/duckdb/duckdb/pull/24521 में @vvvdwbvvv द्वारा जोड़ें</li>
+<li>https://github.com/duckdb/duckdb/pull/24669 में @jaiswalvikas9991 द्वारा टाइमस्टैम्प तुलना अनुकूलन में अनंत तिथियों को संभालें</li>
+<li>चेकपॉइंट को ठीक करें https://github.com/duckdb/duckdb/pull/24429 में @Liuzw1998 द्वारा स्पष्ट संपीड़न विधि के लिए हैंडलिंग का विश्लेषण करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24754 में @kryonix द्वारा बाहरी पाइपलाइन इनपुट निर्भरता-जागरूक बनाएं</li>
+<li>https://github.com/duckdb/duckdb/pull/24756 में @HendrikLambert द्वारा युग की सीमाओं के बीच आईसीयू कैलेंडर के अंतर को ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24172 में @Vamsi-klu द्वारा Parquet नेस्टेड रीमैप के लिए मल्टी-फ़ाइल UNION कॉलम का विस्तार करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24649 में @hannes द्वारा समय सीमित करने वाले प्रश्नों के लिए एजेंट निर्देश जोड़ें</li>
+<li>https://github.com/duckdb/duckdb/pull/24815 में @samansmink द्वारा Security.md अपडेट करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24564 में @kryonix द्वारा स्केलर निष्पादक बुनियादी ढांचे को एकीकृत और अनुकूलित करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24814 में @xuke-hat द्वारा फ्लोट से दशमलव कास्ट में सटीक हानि को ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24193 में @ywelsch द्वारा कमिट पर वाल लॉक से पहले फ्लश और fsync आशावादी रूप से लिखे गए ब्लॉक</li>
+<li>https://github.com/duckdb/duckdb/pull/24752 में @h4nsmuller द्वारा ओवरराइड किए गए हाइव विभाजन कॉलम के लिए फ़ाइल आंकड़ों का उपयोग न करें</li>
+<li>[डेव] [पार्सर] https://github.com/duckdb/duckdb/pull/24818 में @Tishj द्वारा ओवररिडेबल/एक्स्टेंसिबल <code>MatcherFactory</code> के लिए प्रारंभिक कार्य</li>
+<li>https://github.com/duckdb/duckdb/pull/24801 में @Tishj द्वारा <code>DialectExtension</code> के लिए प्रारंभिक बॉयलरप्लेट</li>
+<li>https://github.com/duckdb/duckdb/pull/24822 में @dentiny द्वारा डिटेचमेंट के बाद डिफ़ॉल्ट डेटाबेस को रीसेट करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24819 में @artjomPlaunov द्वारा unpivot_list के लिए सामान्य तर्क प्रकारों पर कास्ट करें</li>
+<li>[डेव] [पार्सर] <code>Identifier</code> मैच लॉजिक को https://github.com/duckdb/duckdb/pull/24812 में @Tishj द्वारा साफ़ किया गया</li>
+<li>https://github.com/duckdb/duckdb/pull/24816 में @carlopi द्वारा <strong>HIVE_DEFAULT_PARTITION</strong> टकराव पर विभाजनित कॉपी खोने वाली पंक्तियों को ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24824 में @staticlibs द्वारा कॉमन_सबप्लान_ऑप्टिमाइज़र का समाधान</li>
+<li>https://github.com/duckdb/duckdb/pull/24594 में @Maxxen द्वारा <code>Function::EraseArgument</code> मिटाएं</li>
+<li>यह दावा न करें कि https://github.com/duckdb/duckdb/pull/24832 में @h4nsmuller द्वारा तीन समान अंतरालों में से कौन सा समूह कुंजी बन जाता है</li>
+<li>https://github.com/duckdb/duckdb/pull/24786 में @ishan121028 द्वारा तीन या अधिक संबंधों वाले क्रॉस उत्पादों के लिए जॉइन ऑर्डर पुनर्निर्माण को ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24716 में @matthiasgoergens द्वारा श्रेडिंग के दौरान केस-संवेदनशील VARIANT फ़ील्ड को सुरक्षित रखें</li>
+<li>https://github.com/duckdb/duckdb/pull/24821 में @idle-lab द्वारा Parquet अंतराल मिलीसेकंड ओवरफ्लो को ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24721 में @dentiny द्वारा लीवरेज किए गए पैराकेट मेटाडेटा कैश से पहले एन्क्रिप्शन कुंजी को मान्य करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24735 में @mattyy-k द्वारा केस-सेंसिटिव ENUM प्रकारों के डकबॉक्स रेंडरिंग को ठीक करें</li>
+<li>वैकल्पिक रूप से https://github.com/duckdb/duckdb/pull/24062 में @mustafahasanखान द्वारा बेदखल बाहरी फ़ाइल कैश ब्लॉक को अस्थायी निर्देशिका में फैलाएं</li>
+<li>एक लकड़ी के स्कैन को डिसेरिएलाइज़ करने की अनुमति दें जिसकी सभी फ़ाइलें https://github.com/duckdb/duckdb/pull/24834 में @h4nsmuller द्वारा काट दी गई थीं</li>
+<li>https://github.com/duckdb/duckdb/pull/24660 में @fvaleye द्वारा पहले से निकाले गए कॉलम पर एक अर्क को नीचे न धकेलें</li>
+<li>https://github.com/duckdb/duckdb/pull/24557 में @matthiasgoergens द्वारा गैर-पुशडाउन तालिका फ़ंक्शंस के लिए विभाजन कॉलम को हल करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24836 में @dentiny द्वारा प्रून मैप निष्कर्षण पंक्ति समूह</li>
+<li>https://github.com/duckdb/duckdb/pull/23527 में @carlopi द्वारा कनेक्शन स्कोप्ड संदर्भों के लिए 'कनेक्शन' गुप्त भंडारण जोड़ें</li>
+<li>कॉन्फ़िगरेशन पर लिंक किए गए एक्सटेंशन प्रकाशित करें, ताकि एक एक्सटेंशन उन्हें https://github.com/duckdb/duckdb/pull/24823 में @carlopi द्वारा भी लोड कर सके</li>
+<li>CLI के लिए संपीड़ित टारबॉल और https://github.com/duckdb/duckdb/pull/24773 में @smvv द्वारा साझा लाइब्रेरी का उपयोग करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24171 में @Vamsi-klu द्वारा JSON में TIMESTAMPTZ के रूप में ऑफसेट के साथ ISO-8601 टाइमस्टैम्प का स्वतः पता लगाएं</li>
+<li>[डेव] [पार्सर] <code>Matcher</code> कार्यान्वयन + <code>MatcherFactory</code> को https://github.com/duckdb/duckdb/pull/24838 में @Tishj द्वारा फ़ाइलों को अलग करने के लिए ले जाएं</li>
+<li>[डेव] [पार्सर] https://github.com/duckdb/duckdb/pull/24753 में @Tishj द्वारा <code>TokenIterator</code> एब्स्ट्रैक्शन जोड़ें</li>
+<li>https://github.com/duckdb/duckdb/pull/24842 में @Mytherin द्वारा <code>SECURE</code> दृश्यों के लिए समर्थन जोड़ें</li>
+<li>[डेव] [पार्सर] https://github.com/duckdb/duckdb/pull/24865 में @Tishj द्वारा <code>optional_ptr&lt;ClientContext&gt;</code> को <code>ParserCache::GetMatcher</code> में जोड़ें</li>
+<li>[डेव] [पार्सर] <code>PEGKeywordHelper</code> को <code>CompiledGrammar</code> में @Tishj द्वारा https://github.com/duckdb/duckdb/pull/24844 में डालें</li>
+<li>[डेव] [पार्सर] <code>Tokenizer</code> को <code>CompiledGrammar</code> में @Tishj द्वारा https://github.com/duckdb/duckdb/pull/24864 में डालें</li>
+<li>रिमोट पुशडाउन ऑप्टिमाइज़र: https://github.com/duckdb/duckdb/pull/24854 में @Mytherin द्वारा <code>CREATE</code>, <code>ALTER</code>, <code>DROP</code> और <code>MERGE INTO</code> के लिए समर्थन जोड़ें</li>
+<li>https://github.com/duckdb/duckdb/pull/24849 में @Maxxen द्वारा शून्य/खाली (मुख्य पर) के साथ ज्योमेट्री पंक्ति समूह की छंटाई को ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24584 में @NiclasHaderer द्वारा फिजिकलइन्सर्ट में छोटे संग्रहों का समानांतर विलय</li>
+<li>https://github.com/duckdb/duckdb/pull/24856 में @carlopi द्वारा list_aggregate बाइंड डेटा को स्पष्ट रखें</li>
+<li>https://github.com/duckdb/duckdb/pull/24868 में @maiadegraaf द्वारा गैर-स्थिर मानचित्र स्विच बग को ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24860 में @carlopi द्वारा रूपांतरण त्रुटियों से जुड़े मिश्रित बगफिक्स
+*https://github.com/duckdb/duckdb/pull/24858 में @carlopi द्वारा कोई आरटीआई निर्माण नहीं</li>
+<li>बहुलता-जागरूक संयोजन समर्थन जोड़ें और https://github.com/duckdb/duckdb/pull/24817 में @Alignyx द्वारा LIST स्थिति संयोजन को ठीक करें</li>
+<li>अंक #24826: https://github.com/duckdb/duckdb/pull/24890 में @hawkfish द्वारा बासी मोड संबंध</li>
+<li>उपयोग कुंजी दें... https://github.com/duckdb/duckdb/pull/24647 में @kryonix द्वारा UNION परिवर्तित-कुंजी डेल्टा शब्दार्थ</li>
+<li>https://github.com/duckdb/duckdb/pull/24898 में @mdlavin द्वारा ओवरफ्लो स्ट्रिंग (#24897) के पीछे आने वाले NULLs के लिए पैथोलॉजिकल स्कैन मेमोरी को ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24896 में @hawkfish द्वारा प्रतिशतक_cont/disc(0) को अवरोही क्रम में ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/23782 में @apoorva-01 द्वारा प्रतिशताइल_कॉन्ट/डिस्क(0) को अवरोही क्रम में ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24878 में त्रुटि संदेशों में हमेशा @JelteF द्वारा पहचानकर्ताओं को उद्धृत करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24901 में @GavinPizza द्वारा पुश-डाउन फ़िल्टर स्थिरांक को फ़ाइल के भौतिक प्रकार तक सीमित न करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24846 में @alwaysprince05 द्वारा टॉप_एन_विंडो_एलिमिनेशन देर से भौतिकीकरण को खराब करने वाले ट्राई-कास्ट और नेस्टेड-कास्ट पेलोड को ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24837 में @dentiny द्वारा डिफ़ॉल्ट डेटाबेस हटाएं</li>
+<li>https://github.com/duckdb/duckdb/pull/24889 में @smvv द्वारा प्रतिगमन सीआई नौकरियों में कंटेनर का उपयोग करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24805 में @Andrewtangtang द्वारा क्रॉस-कॉलम तुलना के साथ प्रून पंक्ति समूह</li>
+<li>https://github.com/duckdb/duckdb/pull/23732 में @JelteF द्वारा समर्थन SHOW &lt;सेटिंग&gt;</li>
+<li>https://github.com/duckdb/duckdb/pull/24743 में @xproblematique द्वारा Parquet रीडर में utf8_validation (सख्त, अनदेखा, प्रतिस्थापित) जोड़ें</li>
+<li>https://github.com/duckdb/duckdb/pull/24887 में @artjomPlaunov द्वारा अलग विवरण सुधार पर चेकपॉइंट</li>
+<li>https://github.com/duckdb/duckdb/pull/24851 में @JelteF द्वारा पहचानकर्ता के लिए ToString SQLIdentifier::ToString भी जोड़ें</li>
+<li>[डेव] [पार्सर] https://github.com/duckdb/duckdb/pull/24866 में @Tishj द्वारा <code>CompiledGrammar</code> निर्माण में <code>ParsedGrammar</code> मध्यवर्ती जोड़ें</li>
+<li>https://github.com/duckdb/duckdb/pull/24839 में @JelteF द्वारा बाइंड पथ से कॉपी में CSV/JSON कॉलम नामों के लिए पहचानकर्ता का उपयोग करें</li>
+<li>ARM64 पोर्टेबिलिटी हार्डनिंग: https://github.com/duckdb/duckdb/pull/24884 में @u70b3 द्वारा व्यवहार परिवर्तन के बिना मैकेनिकल यूबी फिक्स</li>
+<li>https://github.com/duckdb/duckdb/pull/24910 में @Mytherin द्वारा नेस्टेड स्कीमा को सही ढंग से संभालने के लिए योग्य नाम API ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24913 में @ThijsDreef द्वारा C API के लिए स्थिर लिंकिंग व्यवहार को पुनर्स्थापित करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24375 में @dataders द्वारा <code>preserve_identifier_case</code> को तीन-राज्य सेटिंग बनाएं</li>
+<li><code>FunctionSet</code> और <code>Bound*Function</code> को https://github.com/duckdb/duckdb/pull/24964 में @Maxxen द्वारा <code>shared_ptr&lt;const Function&gt;</code> बनाएं</li>
+<li>https://github.com/duckdb/duckdb/pull/24947 में @carlopi द्वारा त्यागें() और कोई_त्याग किया गया</li>
+<li>https://github.com/duckdb/duckdb/pull/24962 में @carlopi द्वारा पूरा नहीं होने पर योजना-समय आंशिक पूर्व-गणना से बचें</li>
+<li>https://github.com/duckdb/duckdb/pull/24930 में @artjomPlaunov द्वारा कला उपसर्ग परीक्षण को पुनः सक्षम करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24928 में @smvv द्वारा मसल जैसे कुछ आर्क को विफल होने दें (अल्फा रिलीज़ के लिए)</li>
+<li>लकड़ी की छत लेखक: https://github.com/duckdb/duckdb/pull/24957 में @djouallah द्वारा ColumnMetaData.encoding_stats लिखें</li>
+<li>https://github.com/duckdb/duckdb/pull/24952 में @dentiny द्वारा async राइटर फ़्लैकी टेस्ट को ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24917 में @smvv द्वारा अधिक CI नौकरियों में मुख्य कंटेनर का उपयोग करें</li>
+<li>C-API-V2: भाग 1 @Maxxen द्वारा https://github.com/duckdb/duckdb/pull/24702 में</li>
+<li>https://github.com/duckdb/duckdb/pull/24909 में @kryonix द्वारा कॉलम प्रूनिंग के दौरान प्रक्षेपण मानचित्रों को सुरक्षित रखें</li>
+<li>[लकड़ी की छत के आँकड़े] https://github.com/duckdb/duckdb/pull/24886 में @pdet द्वारा लकड़ी की छत के स्ट्रिंग आँकड़ों की सटीकता लौटाएँ</li>
+<li>ओवरलोड जोड़ें: regexp_extract('स्ट्रिंग', 'पैटर्न', 'विकल्प') @lghavami द्वारा https://github.com/duckdb/duckdb/pull/24857 में</li>
+<li>https://github.com/duckdb/duckdb/pull/23669 में @simi द्वारा CSV आउटपुट उद्धृत करते समय टिप्पणी विकल्प का सम्मान करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24893 में @carlopi द्वारा आवंटन कनेक्टेड बग</li>
+<li>https://github.com/duckdb/duckdb/pull/24895 में @HendrikLambert द्वारा निश्चित आकार के असम्पीडित खंडों के लिए CompressionSegmentReader जोड़ें</li>
+<li>जब https://github.com/duckdb/duckdb/pull/24668 में @saime428 द्वारा इनवोक() लैम्ब्डा फेंका जाता है तो आंतरिक त्रुटि को ठीक करें</li>
+<li>एरिना https://github.com/duckdb/duckdb/pull/24855 में @maiadegraaf द्वारा bitstring_agg, bit_and/bit_or/bit_xor और मोड में प्रति-समूह बफ़र्स आवंटित करता है</li>
+<li>[ASYNC I/O] https://github.com/duckdb/duckdb/pull/24778 में @pdet द्वारा अहेड रिफैक्टर पढ़ें</li>
+<li>https://github.com/duckdb/duckdb/pull/24912 में @Dtenwolde द्वारा <code>Match</code> और <code>MatchParseResult</code> को एकीकृत करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24975 में @dentiny द्वारा <code>Value::ToSQLString</code> नेस्टेड टाइप राउंड-ट्रिपिंग को ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24974 में @dentiny द्वारा चिह्नित <code>last_day</code> फ़ंक्शन फ़ॉलिबल</li>
+<li>GetDefaultSchema https://github.com/duckdb/duckdb/pull/24979 में @Tmonster द्वारा वैकल्पिक&lt;पहचानकर्ता&gt; लौटाता है</li>
+<li>अंक #24449: https://github.com/duckdb/duckdb/pull/24986 में @hawkfish द्वारा MINMAX कॉन्स्टेंट एन</li>
+<li>https://github.com/duckdb/duckdb/pull/24988 में @dentiny द्वारा TIMETZ फ़ॉर्मेटिंग ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24995 में @dentiny द्वारा टाइमस्टैम्प रूपांतरण के आँकड़े प्रचारित करें</li>
+<li>[क्रमबद्धता] [लकड़ी की छत] [संस्करण] https://github.com/duckdb/duckdb/pull/24982 में @Tishj द्वारा <code>ShreddingType</code> समानता ऑपरेटर से संबंधित बग को ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24970 में @Maxxen के फ़ंक्शंस से लैम्ब्डा एक्सप्रेशन न हटाएं</li>
+<li>आंतरिक #10417: https://github.com/duckdb/duckdb/pull/24891 में @hawkfish द्वारा AsOf Hive विभाजन</li>
+<li>ट्रिगर निर्भरता ट्रैकिंग को ठीक करें ताकि DROP TABLE https://github.com/duckdb/duckdb/pull/24591 में @EtgarDev द्वारा ट्रिगर बॉडी का सम्मान कर सके</li>
+<li>https://github.com/duckdb/duckdb/pull/24524 में @Dtenwolde द्वारा सबक्वेरी के लिए TablaAliasColon को अनुमति दें</li>
+<li>https://github.com/duckdb/duckdb/pull/24959 में @dentiny द्वारा डिविज़न ऑपरेटर के लिए आँकड़े प्रचारित करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24958 में @dentiny द्वारा कोलेसेस ऑपरेटर के लिए आँकड़े प्रचारित करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24954 में @dentiny द्वारा पंक्ति समूह प्रून के लिए केस रूपांतरण आँकड़े प्रचारित करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24953 में @dentiny द्वारा उपसर्ग कार्यों के लिए प्रून पंक्ति समूह</li>
+<li>https://github.com/duckdb/duckdb/pull/24951 में @dentiny द्वारा पंक्ति समूह को छोटा करने के लिए <code>left</code> फ़ंक्शन के आँकड़े प्रचारित करें</li>
+<li>CLI के लिए -मार्च x86-64-v3 और https://github.com/duckdb/duckdb/pull/24391 में @smvv द्वारा एक्सटेंशन के लिए v2 आज़माएं</li>
+<li>स्ट्रिंग के लिए प्रून पंक्ति समूह में https://github.com/duckdb/duckdb/pull/24940 में @dentiny द्वारा समान स्ट्रिंग शामिल हैं</li>
+<li>https://github.com/duckdb/duckdb/pull/24943 में @dentiny द्वारा दिनांक समय पंक्ति समूह प्रूनिंग लागू करें</li>
+<li>https://github.com/duckdb/duckdb/pull/23896 में @sashichitnis27 द्वारा स्टेटमेंट ट्रिगर्स के साथ COPY FROM को ठीक करें
+*https://github.com/duckdb/duckdb/pull/24544 में @dentiny द्वारा कार्य रद्द करने पर बिजीलूप से बचें</li>
+<li>https://github.com/duckdb/duckdb/pull/24990 में @jprafael द्वारा StringUtil::Replace को ऑप्टिमाइज़ करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24999 में @JaySon-Huang द्वारा कोड-पॉइंट लोअर बाउंड के माध्यम से लंबाई()/char_length() फिल्टर के लिए प्रून पंक्ति समूह</li>
+<li>https://github.com/duckdb/duckdb/pull/24916 में @kryonix द्वारा सिद्ध पूर्णांक श्रेणियों के लिए अनियंत्रित कास्ट का उपयोग करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24968 में @dentiny द्वारा कस्टम कंप्रेशन फ़ाइल सिस्टम को पंजीकृत करने के लिए एक्सटेंशन को अनुमति दें</li>
+<li>नेस्टेड स्कीमा रिज़ॉल्यूशन में - https://github.com/duckdb/duckdb/pull/25005 में @Mytherin द्वारा DuckDB कैटलॉग को हार्डकोड करने से बचें</li>
+<li>[डेव] [पार्सर] https://github.com/duckdb/duckdb/pull/25007 में @Tishj द्वारा <code>MatchParseResult</code> रिग्रेशन को ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/25004 में @hannes द्वारा NULL लौटाने के बजाय पूर्णांक विभाजन पर शून्य से त्रुटि बढ़ाएं</li>
+<li>[JSON] <code>DECIMAL</code> वैल्यू राउंडट्रिप बग को ठीक करें जो https://github.com/duckdb/duckdb/pull/25006 में @Tishj के हानिपूर्ण <code>json_read</code> व्यवहार के कारण हुआ था।</li>
+<li>https://github.com/duckdb/duckdb/pull/25009 में @Mytherin द्वारा रिमोट पुशडाउन ऑप्टिमाइज़र में नेस्टेड स्कीमा को सही ढंग से संभालें</li>
+<li>https://github.com/duckdb/duckdb/pull/24894 में @smvv द्वारा स्टेजिंग बकेट में नवीनतम अल्फा संस्करण फ़ाइल अपलोड करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24998 में @hannes द्वारा MAX_INT को लगातार मोड़ने पर गलत परिणाम ठीक करें</li>
+<li>आंतरिक #10417: https://github.com/duckdb/duckdb/pull/25016 में @hawkfish द्वारा AsOf Hive विभाजन</li>
+<li>आंतरिक #10514: https://github.com/duckdb/duckdb/pull/25020 में @hawkfish द्वारा AsOf प्रगति</li>
+<li>https://github.com/duckdb/duckdb/pull/25008 में @ywelsch द्वारा समवर्ती रूप से प्रतिबद्ध अपडेट छोड़ने वाले ALTER TYPE को ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24044 में नो-ऑप के लिए प्रून पंक्ति समूह को @dentiny से बदलें</li>
+<li>https://github.com/duckdb/duckdb/pull/24915 में @kryonix द्वारा डेलीम जॉइन पुनर्लेखन के दौरान चयनित डोमेन को सुरक्षित रखें</li>
+<li>https://github.com/duckdb/duckdb/pull/25025 में @mlafeldt द्वारा समामेलन में एक्सटेंशन/लोडर के लिए मिश्रित पथ विभाजक ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/25029 में @smvv द्वारा विंडोज़_amd64_mingw (GCC 10 ब्रेक) के लिए -march=haswell का उपयोग करें</li>
+<li>https://github.com/duckdb/duckdb/pull/25002 में @Tishj द्वारा टाइप की गई जानकारी खो देने वाले टाइप किए गए NULL वैल्यू स्ट्रिंगिफिकेशन बग को ठीक करें</li>
+<li>यदि https://github.com/duckdb/duckdb/pull/24840 में @lnkuiper द्वारा क्वेरी निरस्त कर दी जाती है तो <code>COPY</code> द्वारा बनाई गई फ़ाइलों को साफ़ करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24922 में @sebastiaan-dev द्वारा दशमलव को डबल कास्ट बेंचमार्क रिग्रेशन में हल करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24907 में @kryonix द्वारा पुशडाउन और सांख्यिकी प्रसार में फ़िल्टर पुनर्लेखन को संरक्षित करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24607 में @fvaleye द्वारा COUNT(*) को फिर से लिखने के बाद भी गिनती किए गए कॉलम को पढ़ने वाले COUNT(x) को ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24847 में @Alignyx द्वारा बहिष्कृत सबफ्रेम में पंक्तियों की सही गिनती करके गलत फ़िल्टर किए गए MAD विंडो परिणामों को ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24875 में @Alignyx द्वारा वर्तमान पंक्ति को बाहर करने वाले फ़्रेमों को सही ढंग से संभालने के लिए तर्क क्रम को ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24164 में @Vamsi-klu द्वारा विंडो सेल्फ-जॉइन ROWS फ़्रेमिंग (#21592 बंद करें) के लिए मूल्य-स्तरीय परीक्षण जोड़ें</li>
+<li>https://github.com/duckdb/duckdb/pull/25023 में @smvv द्वारा एकीकृत लिनक्स रिलीज़ बिल्ड</li>
+<li>https://github.com/duckdb/duckdb/pull/24578 में @krleonid द्वारा सूचियों के अद्यतन को ट्रिगर करने के लिए कॉलम का नाम बदलें</li>
+<li>[देव] https://github.com/duckdb/duckdb/pull/25042 में @Tishj द्वारा <code>completed</code> पर <code>PhysicalIEJoin</code> आउट-ऑफ-बाउंड एक्सेस को ठीक करें</li>
+<li>[देव] https://github.com/duckdb/duckdb/pull/25043 में @Tishj द्वारा पब्लिक-फेसिंग हेडर से यूनिटी बिल्ड को ठीक करें + थर्ड-पार्टी इनक्लूड को हटा दें</li>
+<li>https://github.com/duckdb/duckdb/pull/25034 में @Dtenwolde द्वारा आसन्न स्ट्रिंग को ठीक किया गया</li>
+<li>#25018 को ठीक करें: https://github.com/duckdb/duckdb/pull/25021 में @c0d3l0v3r-HeHe द्वारा थ्रेड सेटिंग्स शून्य होने पर उपयोगकर्ता-सामना वाली त्रुटि उत्पन्न करें</li>
+<li>https://github.com/duckdb/duckdb/pull/25032 में @p1p1bear द्वारा काउंटज़ीरोस लुकअप तालिकाओं के पुनर्निर्माण से बचें</li>
+<li>https://github.com/duckdb/duckdb/pull/24876 में @dentiny द्वारा <code>list_contains</code> फ़ंक्शन के लिए प्रून पंक्ति समूह</li>
+<li>https://github.com/duckdb/duckdb/pull/24997 में @dentiny द्वारा समग्र कार्यों के आँकड़े प्रचारित करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24861 में @jaiswalvikas9991 द्वारा NULL पंक्तियों पर स्ट्रीमिंग NTH_VALUE परिणाम को ओवरराइट करने से बचें</li>
+<li>https://github.com/duckdb/duckdb/pull/25047 में @lnkuiper द्वारा गैर-निष्क्रिय HTTP अनुरोधों का पुनः प्रयास न करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24587 में @dentiny द्वारा HTTP कैश नियंत्रण लागू करें</li>
+<li>https://github.com/duckdb/duckdb/pull/25053 में @smvv द्वारा अधिकांश CI नौकरियों के लिए क्लैंग का उपयोग करें</li>
+<li>https://github.com/duckdb/duckdb/pull/25061 में @dentiny द्वारा NOTEQUAL ऑपरेशन के लिए प्रून संख्यात्मक तुलना</li>
+<li>https://github.com/duckdb/duckdb/pull/25063 में @dentiny द्वारा FALSE_OR_NULL पर प्रून पंक्ति समूह</li>
+<li>https://github.com/duckdb/duckdb/pull/25064 में @dentiny द्वारा FALSE_OR_NULL पर प्रून सेगमेंट</li>
+<li>https://github.com/duckdb/duckdb/pull/25036 में @myrrc द्वारा मल्टीफ़ाइलरीडर के लिए फ़ाइनलाइज़स्कैन()</li>
+<li>स्टैटिक लिब जॉब्स को Linux, macOS और Windows में मर्ज करें, https://github.com/duckdb/duckdb/pull/25067 में @smvv द्वारा CI जॉब्स जारी करें</li>
+<li>[CAPI][एक्सटेंशन] https://github.com/duckdb/duckdb/pull/25055 में @Tishj द्वारा एक्सटेंशन लोडिंग API (V1 और V2) के इनलाइन डॉक्स में सुधार करें</li>
+<li>https://github.com/duckdb/duckdb/pull/25044 में @dentiny द्वारा <code>CREATE TABLE IF NOT EXISTS</code> में विदेशी कुंजी दुष्प्रभावों को ठीक करें</li>
+<li>https://github.com/duckdb/duckdb/pull/24777 में @hannes द्वारा बाहरी एक्सटेंशन रिपॉजिटरी</li>
+<li>#25006 पर विस्तार करें, https://github.com/duckdb/duckdb/pull/25077 में @carlopi द्वारा टाइप रिकर्सन की भी आवश्यकता है</li>
+<li>आरक्लोन एक्सटेंशन पुश को कस लें, https://github.com/duckdb/duckdb/pull/25080 में @बेनफ्लीस द्वारा प्री-पुट हेड कॉल से बचें</li>
+<li>https://github.com/duckdb/duckdb/pull/25079 में @dentiny द्वारा <code>list_position</code> फ़ंक्शन के लिए प्रून पंक्ति समूह</li>
+<li>https://github.com/duckdb/duckdb/pull/23570 में @sebastiaan-dev द्वारा <code>Index</code> लाइफटाइम रिफैक्टर</li>
+<li>https://github.com/duckdb/duckdb/pull/25076 में @HendrikLambert द्वारा ब्लॉक आवंटन आकार और वैधता मास्क को मान्य करें</li>
+<li>https://github.com/duckdb/duckdb/pull/25073 में @smvv द्वारा परिवर्तित फ़ाइलों के आधार पर मुख्य CI में osx वर्कफ़्लो चलाएँ</li>
+<li>अंक-21492: ऑप्टिमाइज़र: https://github.com/duckdb/duckdb/pull/25059 में @herbenderbler द्वारा तालिका सबस्क्रिप्ट के लिए <code>struct_extract(struct_pack(...))</code> को मोड़ें
+<strong>पूर्ण Changelog</strong>: https://github.com/duckdb/duckdb/compare/v1.5.6...v2.0.0</li>
+</ul>
+<hr />
+<blockquote>
+<p><strong>स्रोत</strong> <a href="https://github.com/duckdb/duckdb">डकडीबी/डकडीबी</a> · <code>v2.0.0</code> · 2026-10-21 · <a href="https://github.com/duckdb/duckdb/releases/tag/v2.0.0">अपस्ट्रीम रिलीज</a>
+<em>अनुक्रमण के लिए शब्दशः प्रतिबिंबित। सभी अधिकार अपस्ट्रीम प्रोजेक्ट के हैं।</em></p>
+</blockquote></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release note अपस्ट्रीम प्रोजेक्ट से आते हैं और नीचे पूरी तरह रखे जाते हैं। इस पृष्ठ पर अपग्रेड निर्णय, आरेख और विश्लेषण STAGS द्वारा लिखे गए हैं। कॉपीराइट अपस्ट्रीम लेखकों के पास रहता है। </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/duckdb/2.0.1"> <span class="k">← अगला</span> <span class="t">v2.0.1</span> </a> <a href="/releases/duckdb/1.5.6"> <span class="k">पहले का →</span> <span class="t">v1.5.6</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/duckdb/duckdb/releases/tag/v2.0.0" target="_blank" rel="noopener"> <span>GitHub पर मूल</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/duckdb/duckdb" target="_blank" rel="noopener"> <span>duckdb/duckdb</span> <span class="d">↗</span> </a> </li> </ul> </div>  <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">संस्करण इतिहास</summary> <ul class="rail-list"> <li> <a href="/releases/duckdb/2.0.1"> <span class="v">v2.0.1</span> <span class="d">26-11-20</span> </a> </li><li> <a href="/releases/duckdb/2.0.0" aria-current="true"> <span class="v">v2.0.0</span> <span class="d">26-10-21</span> </a> </li><li> <a href="/releases/duckdb/1.5.6"> <span class="v">v1.5.6</span> <span class="d">26-09-28</span> </a> </li><li> <a href="/releases/duckdb/1.5.5"> <span class="v">v1.5.5</span> <span class="d">26-07-22</span> </a> </li><li> <a href="/releases/duckdb/1.5.4"> <span class="v">v1.5.4</span> <span class="d">26-06-17</span> </a> </li><li> <a href="/releases/duckdb/1.4.5"> <span class="v">v1.4.5</span> <span class="d">26-06-17</span> </a> </li><li> <a href="/releases/duckdb/1.5.3"> <span class="v">v1.5.3</span> <span class="d">26-05-20</span> </a> </li><li> <a href="/releases/duckdb/1.5.2"> <span class="v">v1.5.2</span> <span class="d">26-04-13</span> </a> </li> </ul> <a href="/hi/releases/duckdb" class="mono rail-all"> सभी 20 देखें →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/hi/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>ओपन-सोर्स रिलीज़ इंटेलिजेंस, दैनिक प्रकाशित।</p> </div> <div class="footer-col"> <h3>रास्ता</h3> <ul> <li><a href="/hi/releases">विज्ञप्ति</a></li> <li><a href="/hi/projects">परियोजनाओं</a></li> <li><a href="/hi/releases.xml">आरएसएस फीड</a></li> </ul> </div> <div class="footer-col"> <h3>पुरालेख</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">चीनी पुरालेख</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">तकनीकी नोट्स</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>मेटा</h3> <ul> <li><a href="/privacy">गोपनीयता नीति</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release notes उनकी अपस्ट्रीम परियोजनाओं से संबंधित हैं।</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="खोज विज्ञप्ति"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="रिलीज़, प्रोजेक्ट, संस्करण खोजें..." autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

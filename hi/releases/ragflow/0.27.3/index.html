@@ -1,0 +1,714 @@
+<!DOCTYPE html><html lang="hi" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ragflow v0.27.3 — STAGS NextStack</title><meta name="description" content="Port agentic RAG to GO · Revert 'fix(ingestion): allow re-parsing a document whose parse was canceled at progress 0' · fix(agent/tool): translate MCP tool inputSchema.properties in Info()"><meta name="keywords" content="ओपन सोर्स release notes, रिलीज ट्रैकर, changelog एग्रीगेटर, ब्रेकिंग चेंजेस, डेप्रिकेशन ट्रैकर, काफ्का रिलीज, Spring Boot रिलीज, Kubernetes रिलीज"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/hi/releases/ragflow/0.27.3/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/hi/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="ragflow v0.27.3 — STAGS NextStack"><meta property="og:description" content="Port agentic RAG to GO · Revert 'fix(ingestion): allow re-parsing a document whose parse was canceled at progress 0' · fix(agent/tool): translate MCP tool inputSchema.properties in Info()"><meta property="og:url" content="https://www.stags.cn/hi/releases/ragflow/0.27.3/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="hi"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"hi","description":"STAGS बुनियादी ढांचे और AI परियोजनाओं से release note को अनुक्रमित करता है - परिवर्तन, बहिष्करण और माइग्रेशन को तोड़कर - एक अंग्रेजी-प्रथम फ़ीड में।","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/hi/releases/ragflow/0.27.3/#article","headline":"ragflow v0.27.3 release notes","datePublished":"2026-10-23","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/infiniflow/ragflow"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">सामग्री पर जाएं</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/hi/" class="brand" aria-label="STAGS NextStack — ओपन-सोर्स रिलीज़ इंटेलिजेंस"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/hi/releases">विज्ञप्ति</a><a href="/hi/projects">परियोजनाओं</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/hi/releases" class="navmenu-item">विज्ञप्ति</a><a href="/hi/projects" class="navmenu-item">परियोजनाओं</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="खोज विज्ञप्ति"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Search</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="भाषा"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">HI</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="भाषा"> <p class="langmenu-head">भाषा</p> <a class="langmenu-item" href="/releases/ragflow/0.27.3/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/ragflow/ragflow_0.27.3" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/ragflow/0.27.3/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/ragflow/0.27.3/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/ragflow/0.27.3/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/ragflow/0.27.3/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/ragflow/0.27.3/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/ragflow/0.27.3/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/ragflow/0.27.3/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/ragflow/0.27.3/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/ragflow/0.27.3/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/ragflow/0.27.3/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/ragflow/0.27.3/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/ragflow/0.27.3/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/ragflow/0.27.3/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/ragflow/0.27.3/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/ragflow/0.27.3/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/ragflow/0.27.3/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/ragflow/0.27.3/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/ragflow/0.27.3/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/ragflow/0.27.3/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/ragflow/0.27.3/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/ragflow/0.27.3/" hreflang="hi" lang="hi" aria-current="true" data-on="true"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/ragflow/0.27.3/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/ragflow/0.27.3/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/ragflow/0.27.3/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/ragflow/0.27.3/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/ragflow/0.27.3/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/ragflow/0.27.3/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/ragflow/0.27.3/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/ragflow/0.27.3/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/ragflow/0.27.3/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/ragflow/0.27.3/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/ragflow/0.27.3/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/ragflow/0.27.3/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/hi/">घर</a> <span class="sep">/</span> <a href="/hi/releases">विज्ञप्ति</a> <span class="sep">/</span> <a href="/hi/releases/ragflow">ragflow</a> </nav> <h1 class="detail-title"> <span class="p">ragflow</span> v0.27.3 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">संपादकीय</span>  <span class="sep" aria-hidden="true"></span> <span>9928 शब्द · 46 मिनट पढ़ा</span>  <span class="by-mode mode-mirror">शब्दशः दर्पण</span> </div> <div class="detail-meta"> <span class="chip chip--patch">पैबंद</span> <span><span class="k">प्रकाशित</span>Oct 23, 2026</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/infiniflow/ragflow" target="_blank" rel="noopener"> <span class="k">स्रोत</span>infiniflow/ragflow </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/ragflow/0.27.3/"> अंग्रेजी मूल </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/hi/releases/ragflow/0.27.3/">लिंक की प्रतिलिपि करें</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">यह पृष्ठ मशीनी अनुवादित है। अंग्रेज़ी मूल पाठ ही प्रामाणिक है।</p>      <section data-strength="weak" class="prose analysis-body"><h1>रैगफ्लो v0.27.3</h1>
+<h2>क्या बदला है</h2>
+<ul>
+<li>https://github.com/infiniflow/ragflow/pull/19500 में @qinling0210 द्वारा जाने के लिए पोर्ट एजेंटिक RAG</li>
+<li>&quot;फिक्स (अंतर्ग्रहण) को वापस लाएं: उस दस्तावेज़ को दोबारा पार्स करने की अनुमति दें जिसका पार्स प्रगति 0 पर रद्द कर दिया गया था&quot; https://github.com/infiniflow/ragflow/pull/19503 में @wangq8 द्वारा</li>
+<li>फिक्स (एजेंट/टूल): https://github.com/infiniflow/ragflow/pull/19244 में @mkaaad द्वारा Info() में MCP टूल इनपुटस्कीमा.प्रॉपर्टीज का अनुवाद करें</li>
+<li>ठीक करें: https://github.com/infiniflow/ragflow/pull/19449 में @Lynn-Inf द्वारा अप्रचलित कार्यों को हटा दें</li>
+<li>फिक्स(sdk): https://github.com/infiniflow/ragflow/pull/19365 में @AnnaSuSu द्वारा एजेंट उत्तर संदर्भों को संरक्षित करें</li>
+<li>फिक्स (एमसीपी): रीरैंक_कैंडिडेट्स_काउंट भेजें ताकि पुनर्प्राप्ति पेजिंग https://github.com/infiniflow/ragflow/pull/19018 में @xu-jia-ming द्वारा 64 परिणामों से पहले काम करे।</li>
+<li>फिक्स (एजेंट): https://github.com/infiniflow/ragflow/pull/19206 में @kabishou11 द्वारा कच्चे एम्बेड_आईडी नहीं, बल्कि हल किए गए एम्बेडिंग मॉडल द्वारा पुनर्प्राप्ति KB की तुलना करें</li>
+<li>जाओ: https://github.com/infiniflow/ragflow/pull/19485 में @JinHai-CN द्वारा एकीकरण परीक्षण जोड़ें</li>
+<li>ठीक करें: ट्रीसेलेक्ट घटक के टेक्स्ट रंग को संशोधित करें। https://github.com/infiniflow/ragflow/pull/19507 में @cike8899 द्वारा</li>
+<li>विकी में प्रवेश करने पर, शीर्ष-दाएं कोने से संकेत मिलता है कि संशोधन किए गए हैं, भले ही वास्तव में कोई बदलाव नहीं किया गया हो। https://github.com/infiniflow/ragflow/pull/19482 में @cike8899 द्वारा</li>
+<li>फिक्स(api): https://github.com/infiniflow/ragflow/pull/19359 में @Harsh23Kashyap द्वारा डेटासेट एक्सेस द्वारा कार्य रद्दीकरण को अधिकृत करें</li>
+<li>रेफ़ा: https://github.com/infiniflow/ragflow/pull/19437 में @buua436 द्वारा अप्रयुक्त ज्ञान संकलन कोड को हटा दें</li>
+<li>ठीक करें: https://github.com/infiniflow/ragflow/pull/19486 में @buua436 द्वारा नेस्टेड कंपाइलर पूल एम्बेडिंग गतिरोध से बचें</li>
+<li>ठीक करें (आह्वान करें): https://github.com/infiniflow/ragflow/pull/19481 में @6ba3i द्वारा रनटाइम में अमान्य हेडर को सहन करें</li>
+<li>फिक्स (विकी): MAP-निकाले गए टुकड़ों को https://github.com/infiniflow/ragflow/pull/19208 में @kabishou11 द्वारा गायब करने के बजाय कैश हिट के रूप में मानें</li>
+<li>फिक्स (वेब): https://github.com/infiniflow/ragflow/pull/19475 में @Souravrajvi0 द्वारा DOCX पूर्वावलोकन अनंत अपडेट लूप को रोकें</li>
+<li>फिक्स (वेब): https://github.com/infiniflow/ragflow/pull/18951 में @huyua9 द्वारा पारंपरिक चीनी चाइल्ड डिलीमीटर अनुवाद जोड़ें</li>
+<li>फिक्स (फिगर_पार्सर): https://github.com/infiniflow/ragflow/pull/19511 में @Taranum01 द्वारा विजनफिगर पार्सर (#17280) पर नामित पैरामीटर के रूप में लैंग को स्वीकार करें</li>
+<li>फिक्स (डेटा प्रवाह): https://github.com/infiniflow/ragflow/pull/18921 में @huyua9 द्वारा स्केलर टेक्स्ट आउटपुट आकार को संरक्षित करें</li>
+<li>फिक्स (i18n): https://github.com/infiniflow/ragflow/pull/18948 में @huyua9 द्वारा चीनी डिलीमीटर पूर्वावलोकन को स्थानीयकृत करें</li>
+<li>https://github.com/infiniflow/ragflow/pull/19446 में @xugangqiang द्वारा infiniflow/ragflow-build से ONNX रनटाइम नेटिव को 1.29.0 में एकीकृत करें</li>
+<li>फिक्स (दस्तावेज़): https://github.com/infiniflow/ragflow/pull/19444 में @taek105 द्वारा अपडेट पर अपरिवर्तनीय फ़ील्ड को मान्य करें</li>
+<li>फिक्स (संरचना-ग्राफ): https://github.com/infiniflow/ragflow/pull/19523 में @6ba3i द्वारा कच्ची पंक्तियों से बाल्टियाँ खोजें</li>
+<li>ठीक करें: https://github.com/infiniflow/ragflow/pull/18904 में @huyua9 द्वारा इनपुट के लिए नंबरइनपुट रेफरी को अग्रेषित करें</li>
+<li>फिक्स (ssrf): https://github.com/infiniflow/ragflow/pull/19517 में @aroh3006 द्वारा URL गार्ड में IPv6 ट्रांज़िशन एड्रेस को अनरैप करें</li>
+<li>सुविधा: पाइपलाइन में पार्सर ऑपरेटरों की फ़ाइलों को हटाने योग्य बनाएं। https://github.com/infiniflow/ragflow/pull/19384 में @cike8899 द्वारा</li>
+<li>फिक्स (टेम्पलेट): https://github.com/infiniflow/ragflow/pull/18958 में @huyua9 द्वारा डेटा विश्लेषण CodeExec प्रॉम्प्ट को संरेखित करें</li>
+<li>फिक्स (भंडारण): https://github.com/infiniflow/ragflow/pull/19526 में @6ba3i द्वारा क्षणिक S3 विफलताओं का पुनः प्रयास करें</li>
+<li>https://github.com/infiniflow/ragflow/pull/19527 में @qinling0210 द्वारा जाने के लिए पोर्ट एजेंटिक RAG PRs</li>
+<li>रेफ़ा: https://github.com/infiniflow/ragflow/pull/19519 में @buua436 द्वारा गो आर्टिफैक्ट विलोपन APIs हटाएं</li>
+<li>परीक्षण (अनंतता): https://github.com/infiniflow/ragflow/pull/18956 में @huyua9 द्वारा SQL शाब्दिक escaping को कवर करें</li>
+<li>फिक्स: सेलेक्टविथसर्च ड्रॉपडाउन मेनू में टेक्स्ट चेकमार्क आइकन द्वारा अस्पष्ट है। https://github.com/infiniflow/ragflow/pull/19534 में @cike8899 द्वारा</li>
+<li>फिक्स (बिल्ड): https://github.com/infiniflow/ragflow/pull/19152 में @xugangqiang द्वारा प्रत्यय संस्करणों के विरुद्ध एंकर पीडीएफ_ऑक्साइड संस्करण गेट</li>
+<li>करतब (एनएलपी): प्राकृतिक खंड पाठ पर पुन: रैंक करें, https://github.com/infiniflow/ragflow/pull/16961 में @vincentlambert द्वारा टोकनयुक्त content_ltks नहीं</li>
+<li>फिक्स (चंकर): https://github.com/infiniflow/ragflow/pull/18648 में @changshenhan द्वारा दो के बजाय प्रति हार्डस्प्लिटपीस पुनरावृत्ति एक BPE पास</li>
+<li>ठीक करें: https://github.com/infiniflow/ragflow/pull/19532 में @buua436 द्वारा दस्तावेज़ स्थिति परिवर्तन पर ज्ञान कलाकृतियों को अपडेट करें</li>
+<li>कैश बैकएंड को Valkey 8 से Apache/kvrocks:2.16.0 में @xugangqiang द्वारा https://github.com/infiniflow/ragflow/pull/19374 में माइग्रेट करें</li>
+<li>दस्तावेज़: https://github.com/infiniflow/ragflow/pull/19538 में @Yannnnnnnny द्वारा अक्सर पूछे जाने वाले प्रश्न अपडेट करें</li>
+<li>रिफैक्टर (पार्सर): https://github.com/infiniflow/ragflow/pull/19467 में @jay77721 द्वारा पार्सर आउटपुट को संरचित JSON आइटम में एकीकृत करें</li>
+<li>करतब (एजेंट): https://github.com/infiniflow/ragflow/pull/16938 में @huang-aoqin द्वारा पुनर्प्राप्ति नोड और टूल में document_ids का समर्थन करें</li>
+<li>फिक्स (अंतर्ग्रहण): https://github.com/infiniflow/ragflow/pull/19536 में @jay77721 द्वारा मल्टीलाइन टेबल सेल से QA जोड़े को छोड़ना बंद करें</li>
+<li>https://github.com/infiniflow/ragflow/pull/19267 में @yingfeng द्वारा ट्री/पेजइंडेक्स संकलन पाइपलाइन में दावा/सबूत जोड़ें</li>
+<li>फिक्स (पार्सर): https://github.com/infiniflow/ragflow/pull/19237 में @Souravrajvi0 द्वारा बड़ी विरल स्प्रेडशीट, JSON BOM और XLSX QA चंकिंग को संभालें</li>
+<li>फिक्स (विकी): https://github.com/infiniflow/ragflow/pull/19305 में @euvre द्वारा पेज-स्लग कुंजी बेमेल के कारण गो API पर संस्करण इतिहास हमेशा खाली रहता है</li>
+<li>https://github.com/infiniflow/ragflow/pull/19563 में @yingfeng द्वारा पोर्ट एजेंटिक RAG से गोलांग तक</li>
+<li>करतब (डेटा-स्रोत): https://github.com/infiniflow/ragflow/pull/19425 में @Gonghan-Princess द्वारा Feishu Wiki फ़ाइल कनेक्टर जोड़ें</li>
+<li>दस्तावेज़: https://github.com/infiniflow/ragflow/pull/19576 में @jrlprost द्वारा हटाए गए docker-compose-gpu.yml के मृत लिंक को ठीक करें</li>
+<li>फिक्स (ओलामा): https://github.com/infiniflow/ragflow/pull/19529 में @6ba3i द्वारा दृष्टि विवरण के लिए तर्क अक्षम करें</li>
+<li>फिक्स (भालू प्रकार): https://github.com/infiniflow/ragflow/pull/19531 में @6ba3i द्वारा पैकेज-वाइड आयात हुक हटाएं</li>
+<li>डीबी फ़ील्ड को सहेजते समय फ़ाइल एक्सटेंशन को कस्टम करें, और https://github.com/infiniflow/ragflow/pull/15998 में @wadefelix द्वारा केवल संपूर्ण HTML दस्तावेज़ ही नहीं बल्कि HTML फ़्रैगमेंट को भी पार्स करें</li>
+<li>फिक्स (api): https://github.com/infiniflow/ragflow/pull/19543 में @coderdailyone द्वारा Go API में किरायेदार द्वारा डेटासेट दस्तावेज़ डाउनलोड रूट को अधिकृत करें</li>
+<li>ठीक करें: https://github.com/infiniflow/ragflow/pull/18894 में @huyua9 द्वारा अप्रत्यक्ष पीडीएफ एनोटेशन सरणियों को संभालें</li>
+<li>फिक्स(sdk): https://github.com/infiniflow/ragflow/pull/19505 में @AnnaSuSu द्वारा टुकड़ों में छवि आईडी बनाए रखें</li>
+<li>ठीक करें: &quot;शीर्ष n&quot; के लिए न्यूनतम मान 1 पर सेट करें और इसे पूर्णांक तक सीमित रखें। https://github.com/infiniflow/ragflow/pull/19547 में @cike8899 द्वारा</li>
+<li>फिक्स: https://github.com/infiniflow/ragflow/pull/19546 में @cike8899 द्वारा वेबहुक फॉर्म को मान्य करें</li>
+<li>करतब (सिंकर): https://github.com/infiniflow/ragflow/pull/19453 में @mkaaad द्वारा गो बैकएंड के लिए फिशू विकी कनेक्टर जोड़ें</li>
+<li>उपलब्धि: https://github.com/infiniflow/ragflow/pull/19561 में @anonrouterai द्वारा AnonRouter मॉडल प्रदाता जोड़ें</li>
+<li>ठीक करें: सतह MinerU API त्रुटि निकाय और https://github.com/infiniflow/ragflow/pull/17308 में @huang-aoqin द्वारा पार्सर विफलताओं को फिर से बढ़ाएं</li>
+<li>फिक्स (मॉडल): https://github.com/infiniflow/ragflow/pull/19562 में @ming1523 द्वारा एक लेनदेन में प्रदाता मॉडल और उदाहरण हटाएं</li>
+<li>ठीक करें: https://github.com/infiniflow/ragflow/pull/19524 में @anupamme द्वारा ob_conn_base.py में सुरक्षा समस्या ठीक करें</li>
+<li>करतब (कनेक्टर): https://github.com/infiniflow/ragflow/pull/19466 में @mkaaad द्वारा MySQL/PostgreSQL सिंक के लिए फ़ाइल_एक्सटेंशन का समर्थन करें</li>
+<li>करतब (चैनल): WeCom एजेंट को @brucehu द्वारा https://github.com/infiniflow/ragflow/pull/18598 में बाइंड कर सकता है</li>
+<li>फिक्स (विकी): स्टांप पुनर्प्राप्ति फ़ील्ड ताकि संकलित पृष्ठ https://github.com/infiniflow/ragflow/pull/18787 में @Souravrajvi0 द्वारा खोजे जा सकें</li>
+<li>करतब(api): https://github.com/infiniflow/ragflow/pull/18889 में @Souravrajvi0 द्वारा चंक इमेज अपडेट के लिए image_update_mode जोड़ें</li>
+<li>ठीक करें: qqbot प्रेषण कार्य का संदर्भ रखें ताकि उत्तर https://github.com/infiniflow/ragflow/pull/19029 में @muhzuhaib द्वारा न छोड़े जाएं</li>
+<li>फिक्स (एजेंट): https://github.com/infiniflow/ragflow/pull/19091 में @T1mn द्वारा Python वेबहुक ट्रेस को एटोमिक बनाएं</li>
+<li>फिक्स (रैग): https://github.com/infiniflow/ragflow/pull/19559 में @Ritiky23 द्वारा बुक चंकिंग विधि (#19557) में टीबीएल को पीडीएफ पार्सर टेबल असाइन करें</li>
+<li>फिक्स (भंडारण): https://github.com/infiniflow/ragflow/pull/19580 में @6ba3i द्वारा पुनः प्रयास के बाद मूल त्रुटियों को संरक्षित करें</li>
+<li>फिक्स (वेब): https://github.com/infiniflow/ragflow/pull/18909 में @huyua9 द्वारा स्कोप पाइपलाइन लॉग डिटेल क्वेरी कुंजियाँ</li>
+<li>फिक्स(api): https://github.com/infiniflow/ragflow/pull/19574 में @Harsh23Kashyap द्वारा एम्बेडिंग चेक नमूना गिनती को मान्य करें</li>
+<li>फिक्स(api): https://github.com/infiniflow/ragflow/pull/19368 में @Harsh23Kashyap द्वारा एक खाली मेटाडेटा_कंडिशन.कंडीशन सूची को बिना फिल्टर के मानें।</li>
+<li>फिक्स (api): https://github.com/infiniflow/ragflow/pull/19353 में @Harsh23Kashyap द्वारा कॉलर के डॉक स्कोप के साथ मेटाडेटा फ़िल्टर परिणामों को इंटरसेक्ट करें</li>
+<li>https://github.com/infiniflow/ragflow/pull/19590 में @myf-bee द्वारा फिक्स CI नेटिव बैकएंड परीक्षण विफल रहा</li>
+<li>https://github.com/infiniflow/ragflow/pull/19591 में @qinling0210 द्वारा आंतरिक cli 'फ़ाइल से टुकड़े डालें' और 'फ़ाइल से मेटाडेटा डालें' हटाएं</li>
+<li>फिक्स (स्टोरेज): https://github.com/infiniflow/ragflow/pull/19578 में @6ba3i द्वारा बैकएंड रिट्रीट के दौरान त्रुटियों को सुरक्षित रखें</li>
+<li>ठीक करें: https://github.com/infiniflow/ragflow/pull/19525 में @buua436 द्वारा समान-नाम ज्ञान ग्राफ इकाइयों को मर्ज करें</li>
+<li>ठीक करें: https://github.com/infiniflow/ragflow/pull/19548 में @buua436 द्वारा ज्ञान संकलन लॉग को कार्य प्रकार के अनुसार विभाजित करें</li>
+<li>फिक्स (पार्सर): https://github.com/infiniflow/ragflow/pull/19509 में @xugangqiang द्वारा टाइप की गई तालिका के टुकड़ों के रूप में xlsx स्प्रेडशीट को उत्सर्जित करें</li>
+<li>फिक्स: यूआई चैट को 1.0 में pass_all_history_messages=false पास करना चाहिए, https://github.com/infiniflow/ragflow/pull/19602 में @cike8899 पर जाएं</li>
+<li>समाधान: चयनित अमान्य डेटासेट को हटाया नहीं जा सकता। https://github.com/infiniflow/ragflow/pull/19603 में @cike8899 द्वारा</li>
+<li>ठीक करें: https://github.com/infiniflow/ragflow/pull/19605 में @buua436 द्वारा इमेज यूटिल्स टेस्ट स्टब को अपडेट करें</li>
+<li>दस्तावेज़: https://github.com/infiniflow/ragflow/pull/19606 में @liang0417 द्वारा Python फ्रंटएंड प्रॉक्सी स्टार्टअप को ठीक करें</li>
+<li>ठीक करें: https://github.com/infiniflow/ragflow/pull/19579 में @buua436 द्वारा Python के साथ माइंडमैप संबंधों को संरेखित करें</li>
+<li>https://github.com/infiniflow/ragflow/pull/19618 में @wangq8 द्वारा &quot;फिक्स: यूआई चैट को 1.0 में pass_all_history_messages=false पास करना चाहिए&quot; को वापस लाएं।</li>
+<li>रिफैक्टर (अंतर्ग्रहण): https://github.com/infiniflow/ragflow/pull/19533 में @jay77721 द्वारा ingestion_task के पक्ष में document.run से दस्तावेज़ पार्सिंग स्थिति को अलग करें</li>
+<li>फिक्स (वेब): https://github.com/infiniflow/ragflow/pull/19587 में @dcc123456 द्वारा Go ingestion_status (#19533 पर निर्भर करता है) के लिए दस्तावेज़ पार्सिंग स्थिति को अनुकूलित करें</li>
+<li>सुविधा: विकी के गो संस्करण से संबंधित डिलीट और अपडेट बटन छुपाएं। https://github.com/infiniflow/ragflow/pull/19620 में @cike8899 द्वारा</li>
+<li>https://github.com/infiniflow/ragflow/pull/19615 में @yingfeng द्वारा एजेंटिक सर्च बग ठीक करें</li>
+<li>फिक्स (एजेंट): पुनर्प्राप्ति उपकरण चलने पर एजेंट का उत्तर खाली होता है - https://github.com/infiniflow/ragflow/pull/19483 में @spicyfishPro द्वारा नीड2साइट मिड-स्ट्रीम फ़्लिप करता है</li>
+<li>फिक्स (एजेंट): https://github.com/infiniflow/ragflow/pull/19499 में @LostSnowfluff द्वारा वेरिएबल असाइनर में बूलियन मानों को संरक्षित करें</li>
+<li>फिक्स (sdk): https://github.com/infiniflow/ragflow/pull/19506 में @AnnaSuSu द्वारा स्थिति लुकअप विफलताओं पर पार्सिंग प्रतीक्षा को रोकें</li>
+<li>उपलब्धि: https://github.com/infiniflow/ragflow/pull/19566 में @DennyHo0917 द्वारा मॉडल प्रदाता के रूप में API-रूट जोड़ें</li>
+<li>PY: https://github.com/infiniflow/ragflow/pull/19599 में @JinHai-CN द्वारा रिफैक्टर</li>
+<li>फिक्स (एजेंट/टूल्स): https://github.com/infiniflow/ragflow/pull/19584 में @MarMarLabs द्वारा GitHub और QWeather क्वेरी पैरामीटर को एन्कोड करें</li>
+<li>दस्तावेज़: https://github.com/infiniflow/ragflow/pull/19541 में @ग्लूटेडिया द्वारा पार्सर और ईमेल टेक्स्ट को स्पष्ट करें</li>
+<li>ठीक करें: https://github.com/infiniflow/ragflow/pull/19617 में @buua436 द्वारा दस्तावेज़ ग्राफ़ इकाई गणना दिखाएं</li>
+<li>विशेषता: टाइमलाइन कनेक्टर लाइनों की डिफ़ॉल्ट दूरी को छोटा करें। https://github.com/infiniflow/ragflow/pull/19612 में @cike8899 द्वारा</li>
+<li>फिक्स: https://github.com/infiniflow/ragflow/pull/19607 में @Lynn-Inf द्वारा api प्रतिक्रिया में मॉडल एक्स्ट्रा प्रदर्शित करें</li>
+<li>करतब (मेमोरी): https://github.com/infiniflow/ragflow/pull/19512 में @taek105 द्वारा गो मेमोरी निष्कर्षण कार्यों को टिकाऊ और फिर से शुरू करने योग्य बनाएं</li>
+<li>फिक्स (सीआई): डीपडॉक टेस्टडेटा को https://github.com/infiniflow/ragflow/pull/19594 में @xugangqiang द्वारा लिंक करने के बजाय प्री-सीडेड डीआईआर से पढ़ें</li>
+<li>परीक्षण: https://github.com/infiniflow/ragflow/pull/18898 में @huyua9 द्वारा टोकननाइज़रफ्रॉमअपस्ट्रीम खाली पेलोड अनुबंधों को कवर करें</li>
+<li>फिक्स (पुनर्प्राप्ति): https://github.com/infiniflow/ragflow/pull/19502 में @6ba3i द्वारा खाली हाइब्रिड खोज के बाद घने उम्मीदवारों को पुनर्प्राप्त करें</li>
+<li>https://github.com/infiniflow/ragflow/pull/19626 में @qinling0210 द्वारा GO में एंडपॉइंट GET / डेटासेट / टैग / एकत्रीकरण लागू करें</li>
+<li>दस्तावेज़: https://github.com/infiniflow/ragflow/pull/19633 में @Mnilax द्वारा पुराने आंतरिक लिंक और लाइसेंस संदर्भ की मरम्मत करें</li>
+<li>फिक्स (डीबी): https://github.com/infiniflow/ragflow/pull/19530 में @6ba3i द्वारा कनेक्शन हानि पर जहरीले लेनदेन को रोकें</li>
+<li>फिक्स: विकी ट्री पेज पर <code>children</code> और <code>graph</code> इंटरफेस को कॉल करते समय, <code>keywords</code> पैरामीटर शामिल किया जाना चाहिए। https://github.com/infiniflow/ragflow/pull/19627 में @cike8899 द्वारा</li>
+<li>https://github.com/infiniflow/ragflow/pull/19641 में @qinling0210 द्वारा GO में चैट बॉट रीजनिंग को ठीक करें</li>
+<li>फिक्स (एजेंट): https://github.com/infiniflow/ragflow/pull/19539 में @6ba3i द्वारा असमर्थित छवि इनपुट को स्पष्ट रूप से अस्वीकार करें</li>
+<li>करतब (माइनरू): https://github.com/infiniflow/ragflow/pull/18761 में @Taranum01 द्वारा चंक स्ट्रीम (#16978) में एम्बेडेड छवि हानि के लिए अवलोकनशीलता</li>
+<li>फिक्स (चंकर): https://github.com/infiniflow/ragflow/pull/19005 में @yzl0ng द्वारा कस्टम डिलीमीटर टेक्स्ट मेटाडेटा को संरेखित करें</li>
+<li>फिक्स (ओसीआर): क्लैंप द्वारा बड़े आकार की छवियों के साथ ओपनसीवी रीमैप क्रैश को रोकें... https://github.com/infiniflow/ragflow/pull/19419 में @lucasoffchan द्वारा</li>
+<li>फिक्स(api): https://github.com/infiniflow/ragflow/pull/18919 में @huyua9 द्वारा हटाए गए खाली प्रदाता इंस्टेंस को अस्वीकार करें</li>
+<li>फिक्स (अंतर्ग्रहण): https://github.com/infiniflow/ragflow/pull/19478 में @Souravrajvi0 द्वारा टेक्स्ट-ओनली प्री-इंडेक्स वायर अनुबंध लागू करें</li>
+<li>फिक्स (api): https://github.com/infiniflow/ragflow/pull/18949 में @huyua9 द्वारा आंशिक अपडेट पर पैरेंट-चाइल्ड कॉन्फ़िगरेशन को संरक्षित करें</li>
+<li>करतब (अंतर्ग्रहण): https://github.com/infiniflow/ragflow/pull/19494 में @jay77721 द्वारा कतार से टर्मिनल तक रन के पाइपलाइन लॉग को ट्रैक करें</li>
+<li>ठीक करें (बेवकूफ): https://github.com/infiniflow/ragflow/pull/19513 में @huang-aoqin द्वारा विज़न लेआउट मॉडल को MinerU पर रूट न करें</li>
+<li>ci: kvrocks-पैरिटी वर्कफ़्लो और https://github.com/infiniflow/ragflow/pull/19583 में @xugangqiang द्वारा चलाए गए एकीकरण परीक्षणों को छोड़ दें</li>
+<li>ठीक करें: https://github.com/infiniflow/ragflow/pull/19636 में @buua436 द्वारा जेनरेट किए गए विकी पेज संस्करणों को रिकॉर्ड करें</li>
+<li>ठीक करें: https://github.com/infiniflow/ragflow/pull/19645 में @buua436 द्वारा नेविगेशन APIs में कीवर्ड का समर्थन करें</li>
+<li>ठीक करें: https://github.com/infiniflow/ragflow/pull/19653 में @buua436 द्वारा दस्तावेज़ स्थिति के साथ नेविगेशन ट्री को सिंक करें</li>
+<li>बिल्ड(डिप्स): https://github.com/infiniflow/ragflow/pull/19659 में @dependabot[bot] द्वारा 3.1.2 से 3.1.3 तक बम्प फ्लास्क</li>
+<li>बिल्ड (डिप्स): https://github.com/infiniflow/ragflow/pull/19655 में @dependabot[bot] द्वारा /api/channels/whatsapp/gateway-node में 7.6.4 से 7.6.6 तक बम्प प्रोटोबफज</li>
+<li>बिल्ड (डिप्स): 11.16.0 से 11.16.1 तक /वेब में @dependabot[bot] द्वारा https://github.com/infiniflow/ragflow/pull/19657 में बम्प मरमेड</li>
+<li>बिल्ड (डिप्स): https://github.com/infiniflow/ragflow/pull/19660 में @dependabot[bot] द्वारा 0.3.6 से 0.3.15 तक बम्प लैंगग्राफ-sdk</li>
+<li>ठीक करें: 'छवि' पार्सिंग विधि कॉन्फ़िगर की गई है, लेकिन छवियां अपलोड करने पर अभी भी त्रुटि आती है। https://github.com/infiniflow/ragflow/pull/19667 में @cike8899 द्वारा</li>
+<li>फिक्स (इंजन): https://github.com/infiniflow/ragflow/pull/19665 में @qinling0210 द्वारा अपडेट-दर-क्वेरी में अनुरोधित आईडी के अनुसार टुकड़ों को फ़िल्टर करें</li>
+<li>रिफैक्टर (अंतर्ग्रहण): https://github.com/infiniflow/ragflow/pull/19611 में @jay77721 द्वारा सामान्य पार्सर और चंकर अनुबंध को माइग्रेट करें</li>
+<li>रिफैक्टर: चैट संदेश/संदर्भ को https://github.com/infiniflow/ragflow/pull/19577 में @wangq8 द्वारा समर्पित तालिकाओं में ले जाएं</li>
+<li>फिक्स (वेब): https://github.com/infiniflow/ragflow/pull/18892 में @huyua9 द्वारा प्रतिक्रियाशील रूप से बच्चों के डिलीमीटर फ़ील्ड को प्रस्तुत करें</li>
+<li>ठीक करें: https://github.com/infiniflow/ragflow/pull/18901 में @huyua9 द्वारा एजेंट टेम्पलेट विवरण पर सही हाइफ़न उपयोगिता</li>
+<li>फिक्स (पार्सर): https://github.com/infiniflow/ragflow/pull/19555 में @li872 द्वारा TCADP स्प्रेडशीट JSON आइटम पर स्थिति संलग्न करें</li>
+<li>ठीक करें: https://github.com/infiniflow/ragflow/pull/19640 में @buua436 द्वारा कीवर्ड ग्राफ़ खोज में टेम्पलेट नामों को हल करें</li>
+<li>ठीक करें: https://github.com/infiniflow/ragflow/pull/19666 में @buua436 द्वारा प्रकार के अनुसार फ़िल्टर संकलन स्थिति</li>
+<li>https://github.com/infiniflow/ragflow/pull/19406 में @JessYanCoding द्वारा प्रत्येक मल्टीपार्ट संदेश पर विफल होने वाले पाइपलाइन ईमेल पार्सर को ठीक करें</li>
+<li>फिक्स (एनएलपी): https://github.com/infiniflow/ragflow/pull/17012 में @च्यूनचेन309 द्वारा capiटैलाइज्ड टेबल-ऑफ-कंटेंट शीर्षकों का पता लगाएं</li>
+<li>PY: https://github.com/infiniflow/ragflow/pull/19669 में @JinHai-CN द्वारा पुनर्प्राप्ति मेमोरी मोड में क्रॉस_भाषा अनुवाद लागू करें</li>
+<li>कंपाइलर आईडी के बिना सेविंग एजेंट को ठीक करें, https://github.com/infiniflow/ragflow/pull/19672 में @wangq8 द्वारा त्रुटि की रिपोर्ट करनी चाहिए</li>
+<li>करतब (वेब): https://github.com/infiniflow/ragflow/pull/19676 में @jay77721 द्वारा पाइपलाइन फॉर्म में चंकर डिलीमीटर शब्दार्थ समझाएं
+*जाएँ: https://github.com/infiniflow/ragflow/pull/19675 में @JinHai-CN द्वारा मेल भेजकर सदस्य को आमंत्रित करें</li>
+<li>ठीक करें (जाएँ): माइग्रेशन क्लीनअप और https://github.com/infiniflow/ragflow/pull/19598 में @Lynn-Inf द्वारा DB संस्करण ट्रैकिंग जोड़ें</li>
+<li>ठीक करें: https://github.com/infiniflow/ragflow/pull/19677 में @Lynn-Inf द्वारा टेम्पलेट से बनाते समय खाली डेटासेट कॉन्फ़िगरेशन को अनदेखा करें</li>
+<li>ठीक करें (यादें): https://github.com/infiniflow/ragflow/pull/19537 में @dcc123456 द्वारा पुराने फ़िल्टर को रोकने के लिए पृष्ठ सूची क्वेरी से फ़िल्टर विकल्प प्राप्त करें</li>
+<li>फिक्स (वेब): https://github.com/infiniflow/ragflow/pull/19614 में @dcc123456 द्वारा चंक कार्ड सामग्री में टेबल स्टाइल जोड़ें</li>
+<li>करतब (वेब): https://github.com/infiniflow/ragflow/pull/19621 में @dcc123456 द्वारा CSV व्यूअर और चंक सूची में वर्चुअल स्क्रॉलिंग जोड़ें</li>
+<li>करतब (वेब): https://github.com/infiniflow/ragflow/pull/19624 में @dcc123456 द्वारा उपयोगकर्ता संदेशों के लिए LaTeX गणित रेंडरिंग अक्षम करें</li>
+<li>उपलब्धि: https://github.com/infiniflow/ragflow/pull/19560 में @seven7763 द्वारा DaoXE को OpenAI-संगत मॉडल प्रदाता के रूप में जोड़ें</li>
+<li>फिक्स (एजेंट): https://github.com/infiniflow/ragflow/pull/19637 में @6ba3i द्वारा टोकन और राउंड नियंत्रण को उजागर करें</li>
+<li>फिक्स (रैगकॉन): https://github.com/infiniflow/ragflow/pull/19476 में @6ba3i द्वारा आधिकारिक समापन बिंदु पर ड्रॉप_पैरम्स को एम्बेड करने का दायरा</li>
+<li>फिक्स (एजेंट): MCP टूल को वायर करें और https://github.com/infiniflow/ragflow/pull/19628 में @6ba3i द्वारा निष्पादन त्रुटियों को संरक्षित करें</li>
+<li>फिक्स: एजेंट: संस्करण इतिहास देखने के लिए कई बार Clicking और फिर प्रारंभिक संस्करण को clicking करने से त्रुटि उत्पन्न होती है। https://github.com/infiniflow/ragflow/pull/19674 में @cike8899 द्वारा</li>
+<li>फिक्स: गो-वर्जन नॉलेज बेस कॉन्फ़िगरेशन पेज से अनावश्यक पैरामीटर हटाएं। https://github.com/infiniflow/ragflow/pull/19668 में @cike8899 द्वारा</li>
+<li>करतब (यूआई): https://github.com/infiniflow/ragflow/pull/19658 में @dcc123456 द्वारा मल्टीसेलेक्ट घटक में लॉक विकल्प समर्थन जोड़ें</li>
+<li>समाधान: ज्ञान संकलन - ग्राफ़ - खोज के बाद इकाई गणना अपरिवर्तित रहती है। https://github.com/infiniflow/ragflow/pull/19652 में @cike8899 द्वारा</li>
+<li>फिक्स (वेब): https://github.com/infiniflow/ragflow/pull/19648 में @dcc123456 द्वारा गो बैकएंड पर टैग KB आईडी के लिए डेटासेट आईडी पर वापस जाएं</li>
+<li>फिक्स: जब एजेंट कंपाइलर &quot;अगला चरण&quot; कार्रवाई के माध्यम से एक नया चंक नोड जोड़ता है, तो यह कई बाद के नोड्स उत्पन्न कर सकता है। https://github.com/infiniflow/ragflow/pull/19644 में @cike8899 द्वारा</li>
+<li>फिक्स (एजेंट): https://github.com/infiniflow/ragflow/pull/19625 में @euvre द्वारा गो/एजेंट लिस्टिंग में बहु-चयन कैनवास श्रेणी फ़िल्टर का सम्मान करें</li>
+<li>फिक्स (एलएलएम): https://github.com/infiniflow/ragflow/pull/19288 में @Taranum01 द्वारा टोंगी-कियानवेन के ओपनएआई-संगत एंडपॉइंट के लिए डैशस्कोप/उपसर्ग को छोड़ें</li>
+<li>फिक्स(auth): https://github.com/infiniflow/ragflow/pull/19651 में @6ba3i द्वारा अलग OAuth JIT प्रावधान नीति</li>
+<li>फिक्स (वेब): https://github.com/infiniflow/ragflow/pull/18940 में @huyua9 द्वारा एंबेड ऐप मोडल में किरायेदार की जानकारी की सुरक्षा करें</li>
+<li>करतब (वेब/स्विच): https://github.com/infiniflow/ragflow/pull/15071 में @Khaostica द्वारा स्विच स्थिति (#14235) में डॉट-नोटेशन फ़ील्ड पथ की अनुमति दें</li>
+<li>फिक्स: https://github.com/infiniflow/ragflow/pull/19680 में @Lynn-Inf द्वारा इंस्टेंस नाम को अंकों, अंडरस्कोर और अक्षरों तक सीमित करें</li>
+<li>फिक्स (डेटा_सोर्स): Azure DevOps के लिए कस्टम बेस यूआरएल और HTTP का समर्थन करें... https://github.com/infiniflow/ragflow/pull/19407 में @ori-frenker द्वारा</li>
+<li>फिक्स (आधार): https://github.com/infiniflow/ragflow/pull/17374 में @Anai-Guo द्वारा JSONDecodeError (#17373) के बजाय अपेक्षित कुंजी स्कीमा की रिपोर्ट करें</li>
+<li>ठीक करें: https://github.com/infiniflow/ragflow/pull/19691 में @wangq8 द्वारा अनुलग्नक सामग्री को अंतिम उपयोगकर्ता संकेत में जोड़ें</li>
+<li>फिक्स (एलएलएम): बैच आकार का सम्मान करें BaiduYianEmbed पहले से ही https://github.com/infiniflow/ragflow/pull/19690 में @L4XB द्वारा घोषित किया गया है</li>
+<li>समाधान: https://github.com/infiniflow/ragflow/pull/19700 में @wangq8 द्वारा आईडी के बजाय घटक नाम का उपयोग करें</li>
+<li>डेव: एलएलएम अनुरोध और प्रतिक्रिया को डीबग करने के लिए LLM_DEBUG जोड़ें। https://github.com/infiniflow/ragflow/pull/19703 में @wangq8 द्वारा</li>
+<li>फिक्स (माइनरू): जब कई पृष्ठ श्रेणियां @devYRPouli द्वारा https://github.com/infiniflow/ragflow/pull/19183 में कॉन्फ़िगर की जाती हैं तो पीडीएफ को एक बार अपलोड करें</li>
+<li>फिक्स (पार्सर): https://github.com/infiniflow/ragflow/pull/19521 में @wang393 द्वारा _build_cks में तालिका/छवि खंडों से पहले लंबित टेक्स्ट को फ्लश करें</li>
+<li>करतब (अंतर्ग्रहण): https://github.com/infiniflow/ragflow/pull/19631 में @xugangqiang द्वारा पाइपलाइन ऑपरेशन-लॉग डीएसएल में व्यावसायिक डेटा को बनाए रखना बंद करें</li>
+<li>फिक्स (अंतर्ग्रहण): https://github.com/infiniflow/ragflow/pull/19678 में @jay77721 द्वारा चंक टेक्स्ट में छवि/तालिका संदर्भ विंडो शामिल करें</li>
+<li>फिक्स: https://github.com/infiniflow/ragflow/pull/19709 में @Lynn-Inf द्वारा इंस्टेंस_नाम में उपयोग की अनुमति दें</li>
+<li>फिक्स (डीएओ): https://github.com/infiniflow/ragflow/pull/19601 में @MarMarLabs द्वारा खोज, चैट, फ़ाइल और डेटासेट सूचियों पर कॉलम द्वारा अनुमति सूची</li>
+<li>फिक्स (api): https://github.com/infiniflow/ragflow/pull/19550 में @coderdailyone द्वारा एजेंट वेबहुक आईपी श्वेतसूची में प्रत्येक सहकर्मी से trusting X-Forwarded-For को रोकें</li>
+<li>ठीक करें: https://github.com/infiniflow/ragflow/pull/19701 में @buua436 द्वारा ज्ञान संकलक एलएलएम हैंडलिंग में सुधार करें</li>
+<li>फिक्स (डीपडॉक): वीएलएम निष्कर्षण के लिए टेक्स्ट रहित पीडीएफ आंकड़ों को संरक्षित करें (#19679) @Ritiky23 द्वारा https://github.com/infiniflow/ragflow/pull/19688 में</li>
+<li>समाधान: चयनित प्रकार के आधार पर आर्टिफैक्ट लॉग का अनुरोध करें। https://github.com/infiniflow/ragflow/pull/19716 में @cike8899 द्वारा</li>
+<li>https://github.com/infiniflow/ragflow/pull/19713 में @wangq8 द्वारा सिस्टम प्रॉम्प्ट में प्रभावी न होने वाले {date} को ठीक करें</li>
+<li>फिक्स (खंड): https://github.com/infiniflow/ragflow/pull/19704 में @dcc123456 द्वारा संकलन टेम्पलेट प्रकार द्वारा गेट दावे/साक्ष्य पैनल</li>
+<li>फिक्स: डेटासेट फ़ाइल अपलोड: असमर्थित फ़ाइल प्रकारों के लिए, उपयोगकर्ता को संबंधित फ़ाइल पार्सर को कॉन्फ़िगर करने के लिए संकेत दें। https://github.com/infiniflow/ragflow/pull/19710 में @cike8899 द्वारा</li>
+<li>फिक्स (पाइपलाइन-लॉग): https://github.com/infiniflow/ragflow/pull/18763 में @Taranum01 द्वारा पाइपलाइन पार्सर के पार्स_मेथड को रिकॉर्ड करें, न कि document.parser_id (#18306) को।</li>
+<li>समाधान: API द्वारा लौटाए गए स्व-संदर्भित डेटा के कारण माइंड मैप पेज फ़्रीज़ हो जाता है। https://github.com/infiniflow/ragflow/pull/19720 में @cike8899 द्वारा</li>
+<li>फिक्स (सीएसवी-पूर्वावलोकन): बॉर्डर को आंतरिक आवरण पर ले जाएं ताकि यह https://github.com/infiniflow/ragflow/pull/19715 में केवल @dcc123456 द्वारा सामग्री को लपेट सके</li>
+<li>ठीक करें: https://github.com/infiniflow/ragflow/pull/19718 में @wangq8 द्वारा डिफ़ॉल्ट रूप से व्यवस्थापक उपयोगकर्ता को सक्षम करें</li>
+<li>फिक्स (डीपडॉक): प्रत्येक अनुमान कॉल को https://github.com/infiniflow/ragflow/pull/19695 में @jay77721 द्वारा एक प्रक्रिया सीपीयू बजट के भीतर रखें</li>
+<li>जब टीका https://github.com/infiniflow/ragflow/pull/19692 में @JessYanCoding द्वारा .doc से कुछ भी नहीं निकालता है तो वन और बुक चंकर्स को ठीक करें</li>
+<li>पर्फ़ (चंकर): https://github.com/infiniflow/ragflow/pull/19712 में @changshenhan द्वारा सिंगल-एनकोड टोकन वॉक के साथ हार्डस्प्लिटपीस O(L) बनाएं</li>
+<li>फिक्स (पार्सर): शब्द सीमा को एक स्टाइल स्पेस में रखें जो https://github.com/infiniflow/ragflow/pull/19693 में @L4XB द्वारा मार्कडाउन में ले जाता है</li>
+<li>फिक्स (वेब): https://github.com/infiniflow/ragflow/pull/18911 में @huyua9 द्वारा सही मेटाडेटा फ़िल्टर बटन शब्दार्थ</li>
+<li>फिक्स (अंतर्ग्रहण): चाइल्ड टोकन की गिनती करें और https://github.com/infiniflow/ragflow/pull/19696 में @jay77721 द्वारा वाक्यों पर मीडिया संदर्भ में कटौती करें</li>
+<li>फिक्स: https://github.com/infiniflow/ragflow/pull/19632 में @ondery द्वारा बड़े कनेक्टर अंतर्ग्रहण के दौरान फ़ाइल API को उत्तरदायी रखें</li>
+<li>फिक्स (पार्सर): https://github.com/infiniflow/ragflow/pull/19705 में @L4XB द्वारा ड्रॉप करने के बजाय एक-पंक्ति स्लाइड टेबल रखें</li>
+<li>फिक्स (पार्सर): https://github.com/infiniflow/ragflow/pull/19706 में @L4XB द्वारा एक्सेल पांडा फ़ॉलबैक में एक-शीट निर्देश स्वीकार करें</li>
+<li>फिक्स (api): https://github.com/infiniflow/ragflow/pull/19686 में @ebarkhordar द्वारा /dify/पुनर्प्राप्ति से दस्तावेज़ मेटाडेटा लौटाएं</li>
+<li>https://github.com/infiniflow/ragflow/pull/19719 में @wangq8 द्वारा काम न करने वाले उपयोगकर्ता विवरण शो को ठीक करें</li>
+<li>फिक्स (एजेंट): https://github.com/infiniflow/ragflow/pull/19413 में @Harsh23Kashyap द्वारा वेरिएबल एग्रीगेटर में स्ट्रिंग वेरिएबल चयनकर्ताओं को स्वीकार करें</li>
+<li>ठीक करें: https://github.com/infiniflow/ragflow/pull/19721 में @buua436 द्वारा सेल्फ-लूप नॉलेज कंपाइलर संबंधों को फ़िल्टर करें</li>
+<li>दस्तावेज़: https://github.com/infiniflow/ragflow/pull/19734 में @Yannnnnnnny द्वारा ज्ञान संकलन दस्तावेज़ अपडेट करें</li>
+<li>दस्तावेज़: https://github.com/infiniflow/ragflow/pull/19730 में @Yannnnnnnny द्वारा MCP दस्तावेज़ अपडेट करें</li>
+<li>फिक्स (i18n): 'अधिकतम टोकन' का नाम बदलकर 'अधिकतम संदर्भ लंबाई' करें और https://github.com/infiniflow/ragflow/pull/19729 में @dcc123456 द्वारा भ्रामक डिफ़ॉल्ट को हटा दें।</li>
+<li>ठीक करें: दस्तावेज़-स्तरीय ग्राफ़ चयनकर्ता को स्विच करने से संबंधित कुल नोड गणना भी अपडेट होनी चाहिए। https://github.com/infiniflow/ragflow/pull/19732 में @cike8899 द्वारा</li>
+<li>ठीक करें: जब API को कॉल करने के लिए माइंड मैप के वर्चुअल रूट नोड को clicking किया जाता है तो एक त्रुटि उत्पन्न होती है। https://github.com/infiniflow/ragflow/pull/19731 में @cike8899 द्वारा</li>
+<li>फिक्स (फ़ाइल-कमिट): https://github.com/infiniflow/ragflow/pull/19654 में @MarMarLabs द्वारा संपूर्ण कमिट को क्रैश करने वाले डिलीट ऑपरेशन को रोकें</li>
+<li>https://github.com/infiniflow/ragflow/pull/19687 में @yingfeng द्वारा एजेंटिक RAG के लिए रिकॉल को अनुकूलित करना</li>
+<li>विशेषता: चैट संदेश और संदर्भ को @Lynn-Inf द्वारा https://github.com/infiniflow/ragflow/pull/19724 में माइग्रेट करें</li>
+<li>फिक्स (api): https://github.com/infiniflow/ragflow/pull/19723 में @6ba3i द्वारा गो प्रॉक्सी अनुबंध समता को संरेखित करें</li>
+<li>ठीक करें (जाएँ): https://github.com/infiniflow/ragflow/pull/19694 में @mkaaad द्वारा कनेक्टर SSRF को सख्त करें</li>
+<li>फिक्स (api): https://github.com/infiniflow/ragflow/pull/19739 में @coderdailyone द्वारा जुड़े हुए किरायेदारों के लिए क्लैंप मेमोरी सूची किरायेदार_आईडी फ़िल्टर</li>
+<li>फिक्स (सिंकर): शब्द सीमा को एक स्टाइल स्पेस में रखें जो https://github.com/infiniflow/ragflow/pull/19722 में @mkaaad द्वारा मार्कडाउन में ले जाया जाता है</li>
+<li>करतब (एमसीपी): https://github.com/infiniflow/ragflow/pull/19673 में @6ba3i द्वारा SDK-समर्थित देशी गो MCP रनटाइम जोड़ें</li>
+<li>सर्चबॉट रिटर्न 500 को ठीक करें, https://github.com/infiniflow/ragflow/pull/19763 में @wangq8 द्वारा त्रुटि संदेश के साथ 200 होना चाहिए</li>
+<li>फिक्स (एजेंट): https://github.com/infiniflow/ragflow/pull/19752 में @coderdailyone द्वारा प्रदाता पर पार्स कंपोजिट llm_id राइट-एंकर किया गया</li>
+<li>करतब (डीपडॉक): https://github.com/infiniflow/ragflow/pull/17669 में @HUAN2022A द्वारा चेक_इंस्टॉलेशन में पैडलओसीआर सेवा कनेक्टिविटी को सत्यापित करें</li>
+<li>फिक्स (एजेंट): https://github.com/infiniflow/ragflow/pull/19761 में @6ba3i द्वारा सहेजने और चलाने से पहले लापता मॉडल को अस्वीकार करें</li>
+<li>फिक्स (पार्सर): https://github.com/infiniflow/ragflow/pull/19708 में @L4XB द्वारा पुस्तक खोने के बजाय एक अपठनीय EPUB अध्याय को छोड़ दें</li>
+<li>दस्तावेज़: https://github.com/infiniflow/ragflow/pull/19776 में @QAQadws द्वारा गो सर्वर शुरू करने से पहले माइग्रेशन चलाएं</li>
+<li>विशेषता: यदि संकलन प्रकार का चयन नहीं किया गया है, तो पार्सर आउटपुट को पुनः विभाजित करने के लिए टॉगल प्रदर्शित नहीं होता है। https://github.com/infiniflow/ragflow/pull/19771 में @cike8899 द्वारा</li>
+<li>फिक्स (अंतर्ग्रहण): https://github.com/infiniflow/ragflow/pull/19764 में @jay77721 द्वारा निर्मित और शेड्यूल किए गए रनिंग ट्रांज़िशन को परमाणु बनाएं</li>
+<li>रेफ़ा: https://github.com/infiniflow/ragflow/pull/19760 में @buua436 द्वारा अंतर्निहित संकलन टेम्पलेट्स को डेटाबेस से बाहर रखें</li>
+<li>फिक्स (अनन्तता): https://github.com/infiniflow/ragflow/pull/19773 में @qinling0210 द्वारा रिपेयर चंक इंजेशन और डेटासेट सेव</li>
+<li>https://github.com/infiniflow/ragflow/pull/19772 में @wangq8 द्वारा काम न करने वाले कीवर्ड के साथ खंड खोज को ठीक करें</li>
+<li>ठीक करें: https://github.com/infiniflow/ragflow/pull/19781 में @Yannnnnnnny द्वारा उद्धरण लेबल को &quot;चित्र 1&quot; से &quot;[1]&quot; में बदलें</li>
+<li>https://github.com/infiniflow/ragflow/pull/19774 में @wangq8 द्वारा काम नहीं कर रहे कीवर्ड के साथ ट्री नेविगेशन खोज को ठीक करें</li>
+<li>https://github.com/infiniflow/ragflow/pull/19707 में @qinling0210 द्वारा एजेंटिक लॉग का रिफैक्टर थिंकिंग लॉग</li>
+<li>फिक्स (पार्सर): https://github.com/infiniflow/ragflow/pull/19491 में @wang393 द्वारा docx को पार्स करते समय सामग्री तालिका प्रविष्टियों को छोड़ें</li>
+<li>फिक्स (पार्सर): https://github.com/infiniflow/ragflow/pull/19552 में @AnnaSuSu द्वारा अलिखित मार्कडाउन कोड बाड़ को संरक्षित करें</li>
+<li>ठीक करें: https://github.com/infiniflow/ragflow/pull/19778 में @buua436 द्वारा ग्राफ़ कीवर्ड खोज को Python के साथ संरेखित करें</li>
+<li>फिक्स (बेंचमार्क): https://github.com/infiniflow/ragflow/pull/19498 में @ning-jl द्वारा विफल अनुरोधों और अपूर्ण स्ट्रीम के लिए खाता</li>
+<li>करतब (गो-सिंकर): https://github.com/infiniflow/ragflow/pull/19790 में @mkaaad द्वारा प्रति-वर्ग बजट के साथ सिंक कार्य त्रुटियों को पुनः प्रयास करें</li>
+<li>दस्तावेज़: https://github.com/infiniflow/ragflow/pull/19798 में @Yannnnnnnny द्वारा डेटा स्रोत दस्तावेज़ अपडेट करें</li>
+<li>ठीक करें: https://github.com/infiniflow/ragflow/pull/19793 में @Lynn-Inf द्वारा अपने ड्राइवर को रूट API-रूट करें</li>
+<li>करतब(एजेंटिक_रैग): स्लॉट-टेबल हार्नेस, टेबल रेंडरिंग + प्री-सर्च/मेटाडेटा चैनल @Caobaining1 द्वारा https://github.com/infiniflow/ragflow/pull/19780 में</li>
+<li>करतब (सैंडबॉक्स): गो सैंडबॉक्स सेटिंग्स को पूरा करें और https://github.com/infiniflow/ragflow/pull/19783 में @6ba3i द्वारा लाइव रिफ्रेश करें</li>
+<li>फिक्स (एडमिन): https://github.com/infiniflow/ragflow/pull/19770 में @6ba3i द्वारा सही सेवा विवरण लुकअप</li>
+<li>फिक्स (सीएसवी-पूर्वावलोकन): https://github.com/infiniflow/ragflow/pull/19785 में @dcc123456 द्वारा रैग्ड सीएसवी पंक्तियों के लिए स्थिर क्षैतिज स्क्रॉल</li>
+<li>फिक्स: एक अपुष्ट ऑडियो मॉडल के लिए टेक्स्ट को पार्स करने के लिए clicking करते समय प्रदर्शित प्रॉम्प्ट टेक्स्ट को अपडेट करें। https://github.com/infiniflow/ragflow/pull/19788 में @cike8899 द्वारा</li>
+<li>करतब (खंड): https://github.com/infiniflow/ragflow/pull/19794 में @dcc123456 द्वारा टैग आवृत्ति फ़ील्ड के लिए न्यूनतम/अधिकतम सत्यापन जोड़ें</li>
+<li>रिफैक्टर: RAGFlowSelect को SelectWithSearch से बदलें। https://github.com/infiniflow/ragflow/pull/19795 में @cike8899 द्वारा</li>
+<li>करतब (डेटास्रोत): https://github.com/infiniflow/ragflow/pull/19796 में @dcc123456 द्वारा डेटा स्रोत विवरण पृष्ठ हेडर में बैकबटन जोड़ें</li>
+<li>फिक्स: विकी ग्राफ़ ड्रॉपडाउन मेनू से एक विकल्प का चयन करने से नवीनतम डेटा लाने के लिए एक API अनुरोध भी ट्रिगर होता है। https://github.com/infiniflow/ragflow/pull/19801 में @cike8899 द्वारा</li>
+<li>फिक्स (वेब): https://github.com/infiniflow/ragflow/pull/19728 में @euvre द्वारा पूर्व फोकस के बिना प्रॉम्प्ट टूलबार आइकन से वैरिएबल ड्रॉपडाउन खोलें</li>
+<li>फ़ीचर: हाइलाइट करें python का अनुसरण करें, https://github.com/infiniflow/ragflow/pull/19792 में @wangq8 द्वारा #19488 का अनुसरण करें</li>
+<li>https://github.com/infiniflow/ragflow/pull/19791 में @qinling0210 द्वारा एजेंटिक रैग का उद्धरण ठीक करें</li>
+<li>https://github.com/infiniflow/ragflow/pull/19803 में @wangq8 द्वारा मेटाडेटा फ़िल्टर समस्या को ठीक करें</li>
+<li>फिक्स (डीपडॉक): https://github.com/infiniflow/ragflow/pull/19800 में @xugangqiang द्वारा पूल किए गए अनुमान सत्रों के लिए ORT BFC मेमोरी एरेना को अक्षम करें</li>
+<li>करतब (गो-सिंकर): https://github.com/infiniflow/ragflow/pull/19762 में @mkaaad द्वारा MySQL/PostgreSQL कनेक्टर्स के लिए चेकपॉइंट बायोडाटा जोड़ें</li>
+<li>फिक्स (api): https://github.com/infiniflow/ragflow/pull/19809 में @JinHai-CN द्वारा doc_ids फ़िल्टर खाली होने पर खाली दस्तावेज़ लौटाएँ</li>
+<li>https://github.com/infiniflow/ragflow/pull/19811 में @yingfeng द्वारा रीफैक्ट एजेंटिक खोज</li>
+<li>करतब: https://github.com/infiniflow/ragflow/pull/19777 में @mkaaad द्वारा स्थिति प्राथमिकता के आधार पर सिंक लॉग सूची को क्रमबद्ध करें</li>
+<li>LLM_DEBUG को पहले और पहले टोकन समय के साथ बढ़ाएं, https://github.com/infiniflow/ragflow/pull/19816 में @wangq8 द्वारा 3 फ्लोट में लघु एम्बेडिंग</li>
+<li>उपलब्धि: https://github.com/infiniflow/ragflow/pull/19748 में @aiapienthusiast द्वारा OpenAI-संगत मॉडल प्रदाता के रूप में सस्ता अनुमान जोड़ें</li>
+<li>फिक्स (पार्सर): https://github.com/infiniflow/ragflow/pull/19779 में @jay77721 द्वारा पीडीएफ टीओसी और हेडर/फुटर रिमूवल को बॉक्स स्तर पर ले जाएं</li>
+<li>फिक्स (दस्तावेज़): https://github.com/infiniflow/ragflow/pull/19786 में @jay77721 द्वारा बैच इंजेस्ट पर सक्रिय और पूर्ण किए गए कार्यों को छोड़ें</li>
+<li>फिक्स (कंपाइलर): https://github.com/infiniflow/ragflow/pull/19554 में @euvre द्वारा दस्तावेज़ पाइपलाइन कॉन्फ़िगरेशन को सहेजते समय एलएलएम रनटाइम पैरामीटर रखें</li>
+<li>https://github.com/infiniflow/ragflow/pull/19817 में @MQ-xz द्वारा OpenAI-संगत एजेंट पूर्णता के लिए प्राधिकरण को ठीक करें</li>
+<li>फिक्स: अधिकतम संख्या में प्रतिबिंब राउंड के लिए नकारात्मक मान दर्ज किए जा सकते हैं। https://github.com/infiniflow/ragflow/pull/19819 में @cike8899 द्वारा</li>
+<li>बिना प्रमाणीकरण प्रदाता के, सूची मॉडल https://github.com/infiniflow/ragflow/pull/19827 में @JinHai-CN द्वारा खाली लौटेंगे</li>
+<li>https://github.com/infiniflow/ragflow/pull/19822 में @yingfeng द्वारा एजेंटिक RAG के लिए उद्धरण को परिष्कृत करें</li>
+<li>फिक्स: पार्सर ऑपरेटर को प्रतिबंधित करें ताकि इसका अनुसरण केवल एक चंकर द्वारा किया जा सके, और एक चंकर का अनुसरण किसी अन्य चंकर द्वारा नहीं किया जा सके। https://github.com/infiniflow/ragflow/pull/19833 में @cike8899 द्वारा</li>
+<li>रिफैक्टर (एजेंट-फॉर्म): https://github.com/infiniflow/ragflow/pull/19830 में @dcc123456 द्वारा उप-एजेंट फॉर्म से मैक्सटोकेंस स्विच फ़ील्ड को हटा दें</li>
+<li>ठीक करें: https://github.com/infiniflow/ragflow/pull/19824 में एक्सट्रैक्टर मॉडल के लिए प्रदाता उपनामों को @buua436 द्वारा हल करें</li>
+<li>करतब (अंतर्ग्रहण): https://github.com/infiniflow/ragflow/pull/19775 में @jay77721 द्वारा रन-स्कोप्ड प्रगति ईवेंट जोड़ें</li>
+<li>फिक्स (पार्सर): https://github.com/infiniflow/ragflow/pull/19735 में @L4XB द्वारा Python चंकर्स में DOCX टेक्स्ट बॉक्स को पुनर्प्राप्त करें</li>
+<li>गो: https://github.com/infiniflow/ragflow/pull/19702 में @xugangqiang द्वारा जेनेरिक गो इंटीग्रेशन टेस्ट CI जॉब (अनन्तता) जोड़ें</li>
+<li>रेफ़ा: https://github.com/infiniflow/ragflow/pull/19820 में @buua436 द्वारा मॉडल रिज़ॉल्यूशन को मॉडलसॉल्वर पर माइग्रेट करें</li>
+<li>फिक्स (मॉडल): जेनेरिक प्रदाता प्रवाह से पैडलओसीआर api_key को हटाकर https://github.com/infiniflow/ragflow/pull/19823 में @euvre द्वारा ड्राइवरों में ले जाएं</li>
+<li>ठीक करें: https://github.com/infiniflow/ragflow/pull/19839 में @Yannnnnnnny द्वारा पार्सिंग और चंकिंग सेटिंग्स के लिए UI शब्दांकन और स्थानीयकरण में सुधार करें</li>
+<li>ठीक करें: &lt;थिंक&gt;कंटेंट&lt;/थिंक&gt; को https://github.com/infiniflow/ragflow/pull/19836 में @wangq8 द्वारा कन्वर्सेशन_मैसेज में स्टोर करें</li>
+<li>https://github.com/infiniflow/ragflow/pull/19837 में @wangq8 द्वारा &quot;feat(agent): पुनर्प्राप्ति नोड और टूल में document_ids का समर्थन करें&quot; को वापस लाएं</li>
+<li>फिक्स (एम्बेडिंग): https://github.com/infiniflow/ragflow/pull/19758 में @techpreneur-a द्वारा OVH AI एंडपॉइंट के लिए असमर्थित उपयोगकर्ता फ़ील्ड को छोड़ दें</li>
+<li>फिक्स(sdk): https://github.com/infiniflow/ragflow/pull/19551 में @AnnaSuSu द्वारा पूर्णता संदेश आईडी को सुरक्षित रखें</li>
+<li>फिक्स (टीटीएस): https://github.com/infiniflow/ragflow/pull/19812 में @euvre द्वारा सिलिकॉनफ्लो टीटीएस और सतह संश्लेषण विफलताओं के लिए आवश्यक वॉयस पेलोड भेजें</li>
+<li>फिक्स (दस्तावेज़): https://github.com/infiniflow/ragflow/pull/19845 में @qinling0210 द्वारा पुनर्प्राप्ति से अक्षम दस्तावेज़ के ज्ञान-संकलित हिस्सों को छुपाएं</li>
+<li>ठीक करें (जाएं): https://github.com/infiniflow/ragflow/pull/19832 में @QAQadws द्वारा संबंधित खोज और माइंडमैप के लिए सामान्य 500 के बजाय अंतर्निहित त्रुटि को सामने लाएं</li>
+<li>फिक्स (अंतर्ग्रहण): https://github.com/infiniflow/ragflow/pull/19849 में @jay77721 द्वारा रन अवधि और टाइमस्टैम्प पार्सिंग लॉग लाइनों को एकीकृत करें</li>
+<li>करतब (जाओ, वेब): https://github.com/infiniflow/ragflow/pull/19802 में @yuzhicang द्वारा पोर्ट टोकननाइज़र काउंटर, एम्बेडिंग सीमाएं और बहु-प्रदाता वेब खोज</li>
+<li>फिक्स: आर्टिफैक्ट ट्री के गो संस्करण को बिल्ड लॉग प्रदर्शित करने की भी आवश्यकता है। https://github.com/infiniflow/ragflow/pull/19841 में @cike8899 द्वारा</li>
+<li>फिक्स (एडमिन): https://github.com/infiniflow/ragflow/pull/19848 में @6ba3i द्वारा होस्ट और पोर्ट को सेवा स्थिति में दिखाएं</li>
+<li>रिफैक्टर (गो): डिफ़ॉल्ट गो कैश/क्यू बैकएंड को Kvrocks पर ले जाएं और https://github.com/infiniflow/ragflow/pull/19804 में @xugangqiang द्वारा डाउन होने पर तेजी से विफल हो जाएं</li>
+<li>ठीक करें: https://github.com/infiniflow/ragflow/pull/19861 में @Yannnnnnnny द्वारा UI में शब्दों को अपडेट करें</li>
+<li>फिक्स (मेमोरी): https://github.com/infiniflow/ragflow/pull/19840 में @6ba3i द्वारा सर्वर-साइड फ़िल्टर खोज को उजागर करें</li>
+<li>फिक्स (एजेंट): https://github.com/infiniflow/ragflow/pull/19831 में @6ba3i द्वारा स्पष्ट रूप से गायब संदेश चर की रिपोर्ट करें</li>
+<li>फिक्स (एडमिन): https://github.com/infiniflow/ragflow/pull/19867 में @xugangqiang द्वारा अपरिभाषित GetRedisConfig के बजाय GetKvrocksConfig का उपयोग करें</li>
+<li>करतब (मॉडल): https://github.com/infiniflow/ragflow/pull/19856 में @Souravrajvi0 द्वारा OpenAI GPT-5.6 मॉडल परिवार जोड़ें</li>
+<li>जाओ: https://github.com/infiniflow/ragflow/pull/19881 में @JinHai-CN द्वारा उच्च संगामिति के तहत MySQL कनेक्शन पोर्ट थकावट को ठीक करें</li>
+<li>जाएं: pprof जोड़ें, https://github.com/infiniflow/ragflow/pull/19858 में @JinHai-CN द्वारा चालू करने के लिए --profile का उपयोग करें</li>
+<li>जाएं: वैश्विक HTTP client का पुन: उपयोग करें और https://github.com/infiniflow/ragflow/pull/19888 में @JinHai-CN द्वारा पोर्ट थकावट को रोकने के लिए कनेक्शन पूल को ट्यून करें।</li>
+<li>फिक्स (मार्कडाउन): https://github.com/infiniflow/ragflow/pull/19846 में @dcc123456 द्वारा संदर्भ मार्करों में गैर-संख्यात्मक उद्धरण आईडी का समर्थन करें</li>
+<li>फिक्स (डेटासेट): https://github.com/infiniflow/ragflow/pull/19851 में @dcc123456 द्वारा गो पर दोबारा पार्स करने पर क्लियर-चंक पुष्टिकरण को छोड़ दें</li>
+<li>करतब/xiaomi सूची मॉडल https://github.com/infiniflow/ragflow/pull/19855 में @QAQadws द्वारा ताज़ा किए गए</li>
+<li>फिक्स (एजेंट): https://github.com/infiniflow/ragflow/pull/19829 में @euvre द्वारा टोस्ट पॉपअप के बजाय चैट स्ट्रीम में स्थगित एजेंट मॉडल विफलताओं को रखें</li>
+<li>फिक्स (डेटासेट): https://github.com/infiniflow/ragflow/pull/19893 में @dcc123456 द्वारा बल्क एक्शन मेनू में रन/रद्द के नीचे सक्षम/अक्षम को स्थानांतरित करें</li>
+<li>फिक्स (वेब): https://github.com/infiniflow/ragflow/pull/19835 में @euvre द्वारा एजेंट विजेट सेटिंग्स में पूर्ण एम्बेड संवाद स्थिति जारी रखें</li>
+<li>फिक्स बिल्ड-इन डेटासेट पार्सर_कॉन्फिग को https://github.com/infiniflow/ragflow/pull/19860 में @wangq8 द्वारा पाइपलाइन कॉन्फ़िगरेशन होना चाहिए</li>
+<li>ठीक करें: https://github.com/infiniflow/ragflow/pull/19847 में @buua436 द्वारा विज़न के साथ पीडीएफ फिगर कैप्शन को बढ़ाएं</li>
+<li>https://github.com/infiniflow/ragflow/pull/19898 में @wangq8 द्वारा समानता सीमा के शब्दों को ठीक करें</li>
+<li>ठीक करें: https://github.com/infiniflow/ragflow/pull/19863 में @Lynn-Inf द्वारा मेमोरी निकालने के लिए कॉल एलएलएम विफल होने पर मिरर python</li>
+<li>https://github.com/infiniflow/ragflow/pull/19904 में @wangq8 द्वारा आसान पहुंच के लिए KVROCKS को उजागर करें</li>
+<li>i18n: https://github.com/infiniflow/ragflow/pull/19891 में @bakiburakogun द्वारा शेष tr-TR अंतराल भरें</li>
+<li>फिक्स (वेब): https://github.com/infiniflow/ragflow/pull/19903 में @dcc123456 द्वारा एजेंट संस्करण इतिहास संवाद में फ्लेक्स बच्चों को बाधित करें</li>
+<li>करतब (मॉडल): @euvre द्वारा https://github.com/infiniflow/ragflow/pull/19862 में दूरस्थ API से Xiaomi मॉडल सूची प्राप्त करें</li>
+<li>फिक्स (गो-एजेंट): https://github.com/infiniflow/ragflow/pull/19852 में @mkaaad द्वारा संदेश अनुलग्नकों के रूप में सतह CodeExec सैंडबॉक्स कलाकृतियाँ</li>
+<li>फिक्स (एजेंट-रैग): जब चैट मॉडल https://github.com/infiniflow/ragflow/pull/19850 में @qinling0210 द्वारा उत्तर नहीं दे पाता तो तेजी से विफल हो जाता है</li>
+<li>जाओ: https://github.com/infiniflow/ragflow/pull/19901 में @JinHai-CN द्वारा उच्च संगामिति के तहत ES कनेक्शन पोर्ट थकावट को ठीक करें</li>
+<li>फिक्स: नॉलेज बेस में चित्र और ऑडियो चंकर अनावश्यक कॉन्फ़िगरेशन विकल्प प्रदर्शित करते हैं। https://github.com/infiniflow/ragflow/pull/19911 में @cike8899 द्वारा</li>
+<li>फिक्स (एजेंट): https://github.com/infiniflow/ragflow/pull/19853 में @euvre द्वारा चैट में बेस 64 को लीक करने के बजाय होस्ट कोड-एक्ज़ीक्यूटिव कलाकृतियों को होस्ट करें</li>
+<li>ठीक करें: https://github.com/infiniflow/ragflow/pull/19908 में @wangq8 द्वारा रीरैंक मॉडल त्रुटि को उजागर करें</li>
+<li>रिफैक्टर (जाएँ): https://github.com/infiniflow/ragflow/pull/19864 में @xugangqiang द्वारा ड्रॉप डेड KvrocksCheckpointExists जांच</li>
+<li>फिक्स (अंतर्ग्रहण): https://github.com/infiniflow/ragflow/pull/19639 में @euvre द्वारा बेयर माइनर OCR मॉडल UUID को MinerU PDF प्रेषण तक रूट करें</li>
+<li>फिक्स (वेब): https://github.com/infiniflow/ragflow/pull/19844 में @QAQadws द्वारा एजेंट चैट में टोस्ट के रूप में सतह मेमोरी-सेव विफलता</li>
+<li>https://github.com/infiniflow/ragflow/pull/19921 में @wangq8 द्वारा बिल्ड-इन पाइपलाइन नाम को ठीक करें</li>
+<li>फिक्स(api): https://github.com/infiniflow/ragflow/pull/19818 में @6ba3i द्वारा दस्तावेज़ छवि स्वामित्व प्राधिकरण लागू करें</li>
+<li>https://github.com/infiniflow/ragflow/pull/19922 में @wangq8 द्वारा &quot;फिक्स (गो-एजेंट): सतह CodeExec सैंडबॉक्स कलाकृतियों को संदेश अनुलग्नकों के रूप में वापस लाएं&quot;</li>
+<li>जाओ: https://github.com/infiniflow/ragflow/pull/19912 में @JinHai-CN द्वारा ES कनेक्टर में संसाधन रिसाव को ठीक करें</li>
+<li>ठीक करें: https://github.com/infiniflow/ragflow/pull/19518 में @georgeatparallel द्वारा आयात और संपादन के दौरान MCP कनेक्शन सेटिंग्स को सुरक्षित रखें</li>
+<li>जाओ: https://github.com/infiniflow/ragflow/pull/19920 में @JinHai-CN द्वारा अन्य मॉडल http clients को ठीक करें</li>
+<li>फिक्स (वेब): https://github.com/infiniflow/ragflow/pull/19926 में @dcc123456 द्वारा डेटासेट सेटिंग ImageMap में गुम ऑडियो और ईमेल छवियां जोड़ें</li>
+<li>फिक्स (एजेंट): https://github.com/infiniflow/ragflow/pull/19919 में @6ba3i द्वारा अमान्य वैरिएबल और डीडुप्लिकेट त्रुटियों को सामने लाएं</li>
+<li>पर्फ़ (डीपडॉक): https://github.com/infiniflow/ragflow/pull/19843 में @xugangqiang द्वारा प्रति सत्र पिन करने के बजाय प्रति रन मुफ़्त ONNX इन/आउट टेंसर</li>
+<li>ठीक करें: https://github.com/infiniflow/ragflow/pull/19892 में @buua436 द्वारा बल्क ओवरफ़्लो को रोकें और माइंडमैप परिणामों को संरक्षित करें</li>
+<li>फिक्स (वेब): https://github.com/infiniflow/ragflow/pull/19842 में @euvre द्वारा ऑडियो अटैचमेंट और संदर्भों को चलाने योग्य बनाएं</li>
+<li>फिक्स (मेमोरी): https://github.com/infiniflow/ragflow/pull/19925 में @6ba3i द्वारा फ़िल्टर विकल्प ऑर्डर को स्थिर करें</li>
+<li>CLAUDE.md को हटा दिया गया क्योंकि क्लाउड कोड https://github.com/infiniflow/ragflow/pull/19932 में @yuzhicang द्वारा AGENTS.md का समर्थन करता है</li>
+<li>https://github.com/infiniflow/ragflow/pull/19916 में @wangq8 द्वारा kvrocks होस्ट को कॉन्फ़िगर करने योग्य बनाएं</li>
+<li>फिक्स (सेवा): https://github.com/infiniflow/ragflow/pull/19931 में @xugangqiang द्वारा mcp_test.go में आम.AssertURLSafe का उपयोग करें</li>
+<li>ठीक करें: सुसंगत लेबल दिखाने के लिए पाइपलाइन टैब को अपडेट किया गया। https://github.com/infiniflow/ragflow/pull/19933 में @Yannnnnnnny द्वारा</li>
+<li>ठीक करें: https://github.com/infiniflow/ragflow/pull/19935 में @buua436 द्वारा पुन: उपयोग किए गए स्टेमर वातावरण को रिलीज़ करें</li>
+<li>फिक्स: https://github.com/infiniflow/ragflow/pull/19929 में @Lynn-Inf द्वारा ईमेल भेजने से पहले SMTP कॉन्फ़िगरेशन की जाँच करें</li>
+<li>ठीक करें: डेटासेट के एम्बेडिंग मॉडल को स्विच करने से ड्रॉपडाउन मेनू गायब हो जाता है। https://github.com/infiniflow/ragflow/pull/19927 में @cike8899 द्वारा</li>
+<li>https://github.com/infiniflow/ragflow/pull/19936 में @wangq8 द्वारा जाने के लिए पूर्ण दस्तावेज़ को पुनः पार्स करने की आवश्यकता को ठीक करें, डिलीट करें: सत्य को पास करें</li>
+<li>फिक्स (वेब): https://github.com/infiniflow/ragflow/pull/19940 में @dcc123456 द्वारा परिणाम सेट बदलने पर चंक वर्चुअल सूची को रीमाउंट करें</li>
+<li>रिफैक्टर (गो-इन्जेस्टन): https://github.com/infiniflow/ragflow/pull/19924 में @xugangqiang द्वारा चेकपॉइंट हटाएं/समर्थन फिर से शुरू करें</li>
+<li>फिक्स(api): https://github.com/infiniflow/ragflow/pull/19883 में @Harsh23Kashyap द्वारा मेमोरी सर्च न्यूमेरिक फिल्टर को मान्य करें</li>
+<li>https://github.com/infiniflow/ragflow/pull/19942 में @wangq8 द्वारा डेटासेट लॉग लीक को ठीक करें</li>
+<li>ठीक करें (जाएँ): https://github.com/infiniflow/ragflow/pull/19934 में @qinling0210 द्वारा Python के साथ पुनर्प्राप्ति और चैट पाइपलाइन को संरेखित करें</li>
+<li>समाधान: https://github.com/infiniflow/ragflow/pull/19943 में @Lynn-Inf द्वारा MinerU.net छिपाएँ</li>
+<li>फिक्स (कॉन्फ़िगरेशन): बूलियन एनवी फ़्लैग पढ़ें ताकि https://github.com/infiniflow/ragflow/pull/19689 में ऑफ का मतलब @L4XB हो</li>
+<li>करतब(एजेंटिक_रैग): https://github.com/infiniflow/ragflow/pull/19941 में @Caobaining1 द्वारा फ़ील्ड-संचालित मेटाडेटा_सर्च के साथ हार्नेस टेबल/मेटाडेटा पथ को गो में पोर्ट करें</li>
+<li>ठीक करें: https://github.com/infiniflow/ragflow/pull/19945 में @xugangqiang द्वारा @@ स्थिति टैग में नकारात्मक निर्देशांक पार्स करें</li>
+<li>कोर (सर्वर): https://github.com/infiniflow/ragflow/pull/19900 में @6ba3i द्वारा दस्तावेज़ में CLI और MCP विकल्प गायब हैं</li>
+<li>ठीक करें: https://github.com/infiniflow/ragflow/pull/19870 में @midilandlu द्वारा टर्मिनल त्रुटि के बाद SSE स्ट्रीम रोकें</li>
+<li>ठीक करें: https://github.com/infiniflow/ragflow/pull/19872 में @midilandlu द्वारा खाली अंतिम टूल उत्तरों को संभालें</li>
+<li>समाधान: https://github.com/infiniflow/ragflow/pull/19899 में @buua436 द्वारा केवल उद्धृत गो चैट दस्तावेज़ लौटाएँ</li>
+<li>फिक्स (डीपडॉक): जैप के माध्यम से पीडीएफ पार्स लॉग को रूट करें और https://github.com/infiniflow/ragflow/pull/19947 में @xugangqiang द्वारा प्रक्रिया में कोलस्पैन ई2ई को ड्राइव करें।</li>
+<li>फिक्स (एजेंट): https://github.com/infiniflow/ragflow/pull/19953 में @6ba3i द्वारा खाली स्विच इनपुट मूल्यांकन को संरक्षित करें</li>
+<li>फिक्स (पार्सर): https://github.com/infiniflow/ragflow/pull/19938 में @xugangqiang द्वारा पेज-ऑर्डर ब्रेक के बाद मीडिया पेज-कैश निष्कासन को जीवित रखें</li>
+<li>ठीक करें: https://github.com/infiniflow/ragflow/pull/19956 में @wangq8 द्वारा पुनः प्रयास करने के लिए एक क्षणिक त्रुटि जोड़ें</li>
+<li>https://github.com/infiniflow/ragflow/pull/19918 में @QAQadws द्वारा फिक्स/मिनियो गुम फ़ाइल त्रुटि संदेश</li>
+<li>ठीक करें: गो चैट उद्धरण सेटिंग्स का सम्मान करें और https://github.com/infiniflow/ragflow/pull/19797 में @QAQadws द्वारा अंतिम स्ट्रीम किए गए उद्धरणों को संरक्षित करें</li>
+<li>करतब (मॉडल): https://github.com/infiniflow/ragflow/pull/19885 में @अनुराग-M1 द्वारा हालिया जेमिनी मॉडल जोड़ें</li>
+<li>फिक्स (कोडएक्सईसी): https://github.com/infiniflow/ragflow/pull/19954 में @mkaaad द्वारा कोडएक्सेक आर्टिफैक्ट अटैचमेंट</li>
+<li>फिक्स (पार्सर): https://github.com/infiniflow/ragflow/pull/17672 में केवल @Taranum01 द्वारा API सर्वर होस्ट के लिए स्कोप TCADP बियरर टोकन</li>
+<li>ठीक करें (पुनर्प्राप्ति): https://github.com/infiniflow/ragflow/pull/19828 में @jay77721 द्वारा गो पेरेंट-चाइल्ड चंक व्यवहार को संरेखित करें</li>
+<li>फिक्स (पार्सर): पीडीएफ बेस64 मीडिया को इनलाइन करना बंद करें; VLM पर मांग पर फसल और https://github.com/infiniflow/ragflow/pull/19964 में @xugangqiang द्वारा चंकर</li>
+<li>फिक्स (अंतर्ग्रहण): https://github.com/infiniflow/ragflow/pull/19966 में @jay77721 द्वारा गो पार्सर में डेटासेट भाषा का सम्मान करें</li>
+<li>जाओ: https://github.com/infiniflow/ragflow/pull/19963 में @JinHai-CN द्वारा go.mod अपडेट करें</li>
+<li>CLI पर जाएं: https://github.com/infiniflow/ragflow/pull/19946 में @JinHai-CN द्वारा बेंचमार्क ठीक करें</li>
+<li>करतब (पार्सर): https://github.com/infiniflow/ragflow/pull/19957 में @jay77721 द्वारा 3डी कैस्केड फ़्यूज़न के साथ पीडीएफ हेडर/फुटर रिमूवल को अपग्रेड करें</li>
+<li>रिफैक्टर (पार्सर): https://github.com/infiniflow/ragflow/pull/19971 में @jay77721 द्वारा चित्र/ऑडियो पार्सर से केवल-लिखने योग्य सेटअप फ़ील्ड ड्रॉप करें</li>
+<li>फिक्स (स्ट्रिंग_यूटिल्स): https://github.com/infiniflow/ragflow/pull/17015 में @cuenchen309 द्वारा गैर-लैटिन शब्दों के बीच रिक्त स्थान रखें</li>
+<li>https://github.com/infiniflow/ragflow/pull/19969 में @qinling0210 द्वारा पोर्ट PR17015 से GO तक</li>
+<li>डॉक्स: https://github.com/infiniflow/ragflow/pull/19970 में @JHWu1117 द्वारा लॉन्च-फ्रॉम-सोर्स गाइड में macOS नोट्स जोड़ें</li>
+<li>फिक्स: https://github.com/infiniflow/ragflow/pull/19973 में @wangq8 द्वारा डेटासेट लॉग जोड़ने के लिए</li>
+<li>ठीक करें: https://github.com/infiniflow/ragflow/pull/19968 में @buua436 द्वारा एजेंटबॉट रिलीज़ फ़्लैग हैंडलिंग को संरेखित करें</li>
+<li>फिक्स (वेब): https://github.com/infiniflow/ragflow/pull/19977 में @jay77721 द्वारा गो बैकएंड पर अंतर्ग्रहण कैनवास परीक्षण रन बटन छुपाएं</li>
+<li>फिक्स (पाइपलाइन): https://github.com/infiniflow/ragflow/pull/19976 में @6ba3i द्वारा टर्मिनल डिटेक्शन के दौरान डिस्कनेक्ट किए गए नोड्स को अनदेखा करें</li>
+<li>फिक्स (डेटासेट): https://github.com/infiniflow/ragflow/pull/19978 में @QAQadws द्वारा पाइपलाइन स्विच पर पार्सर कॉन्फ़िगरेशन को संरक्षित करें</li>
+<li>करतब (अंतर्ग्रहण): https://github.com/infiniflow/ragflow/pull/19965 में @jay77721 द्वारा जमे हुए 20% के बजाय उप-घटक पार्सिंग प्रगति की रिपोर्ट करें</li>
+<li>करतब (एजेंटिक_रैग): https://github.com/infiniflow/ragflow/pull/19981 में @Caobaining1 द्वारा उत्तर के साक्ष्य में सदस्यता और दस्तावेज़ मेटाडेटा डालें</li>
+<li>फिक्स (पार्सर): https://github.com/infiniflow/ragflow/pull/19979 में @jay77721 द्वारा यूआई &quot;प्लेन टेक्स्ट&quot; पीडीएफ विधि को प्लेन-टेक्स्ट पार्सर पर रूट करें</li>
+<li>फिक्स एजेंट को https://github.com/infiniflow/ragflow/pull/19986 में @wangq8 द्वारा चैट के दौरान न दिखाए जाने का हवाला दिया गया</li>
+<li>फिक्स (एजेंट): https://github.com/infiniflow/ragflow/pull/19987 में @6ba3i द्वारा स्विच ऑपरेटरों और संख्यात्मक स्ट्रिंग्स को सामान्य करें</li>
+<li>फिक्स (टैग): https://github.com/infiniflow/ragflow/pull/19985 में @qinling0210 द्वारा गो टैग स्रोत इंडेक्स पर टैगिंग का पुनर्निर्माण करें</li>
+<li>फिक्स (मेमोरी): https://github.com/infiniflow/ragflow/pull/19906 में @euvre द्वारा एक विहित क्रम में मेमोरी फ़िल्टर पहलू विकल्पों को पिन करें</li>
+<li>काम: https://github.com/infiniflow/ragflow/pull/19990 में @Jinzhengxu द्वारा AGENTS.md का नाम बदलने के बाद पुराने CLAUDE.md संदर्भों को अपडेट करें</li>
+<li>CLI पर जाएं: https://github.com/infiniflow/ragflow/pull/19991 में @JinHai-CN द्वारा हार्डवेयर दिखाएं</li>
+<li>फिक्स (एम्बेडिंग): https://github.com/infiniflow/ragflow/pull/19997 में @yuzhicang द्वारा प्रत्येक पथ पर मॉडल विंडो में इनपुट काटें</li>
+<li>ठीक करें: कैनवास पर पाई गई त्रुटियों को प्रदर्शित करने के लिए एजेंट कैनवास में एक चेकलिस्ट जोड़ें। https://github.com/infiniflow/ragflow/pull/20000 में @cike8899 द्वारा</li>
+<li>https://github.com/infiniflow/ragflow/pull/19998 में @wangq8 द्वारा सेव चिल्रेन डिलीमीटर को ठीक करें</li>
+<li>ठीक करें: https://github.com/infiniflow/ragflow/pull/19999 में @Lynn-Inf द्वारा मेटाडेटा फ़ील्ड कुंजी को प्रतिबंधित करें</li>
+<li>CLI पर जाएं: https://github.com/infiniflow/ragflow/pull/20002 में @JinHai-CN द्वारा सीपीयू/मेमोरी/कॉनकरेंसी सेट/शो करें</li>
+<li>रिफैक्टर: https://github.com/infiniflow/ragflow/pull/20001 में @wangq8 द्वारा चेतावनी देने के लिए डिफ़ॉल्ट लॉग स्तर</li>
+<li>फिक्स (डेटासेट): https://github.com/infiniflow/ragflow/pull/19984 में @QAQadws द्वारा आईडी फ़िल्टर के लिए सुलभ डेटासेट लौटाएं</li>
+<li>जाएं: https://github.com/infiniflow/ragflow/pull/19988 में @JinHai-CN द्वारा डीपडॉक सर्वर फ्रेमवर्क जोड़ें</li>
+<li>रिफैक्टर (एमसीपी): https://github.com/infiniflow/ragflow/pull/20011 में @6ba3i द्वारा कॉन्फ़िगरेशन और ट्रांसपोर्ट वायरिंग को केंद्रीकृत करें</li>
+<li>करतब (कनेक्टर): https://github.com/infiniflow/ragflow/pull/19742 में @Souravrajvi0 द्वारा ज़ोटेरो को डेटा स्रोत के रूप में जोड़ें</li>
+<li>फिक्स (मार्कडाउन): https://github.com/infiniflow/ragflow/pull/19749 में @L4XB द्वारा एक कॉलम जोड़ने से टेबल सेल में एक पाइप रखें</li>
+<li>CLI पर जाएं: https://github.com/infiniflow/ragflow/pull/20021 में @JinHai-CN द्वारा शो उपयोगकर्ता को ठीक करें</li>
+<li>https://github.com/infiniflow/ragflow/pull/20023 में @yingfeng द्वारा वर्डनेट समवर्ती पैनिक त्रुटि को ठीक करें</li>
+<li>रिफैक्टर (हार्नेस): https://github.com/infiniflow/ragflow/pull/20012 में @6ba3i द्वारा सर्वर स्टार्टअप से पुनर्प्राप्ति वायरिंग निकालें</li>
+<li>फिक्स: दस्तावेज़ हटाएं, https://github.com/infiniflow/ragflow/pull/20022 में @wangq8 द्वारा मिनीओ में वास्तविक फ़ाइल को नहीं हटाया जाता है</li>
+<li>फिक्स (पार्सर-कॉन्फ़िगरेशन): https://github.com/infiniflow/ragflow/pull/20018 में @6ba3i द्वारा सेव पर चाइल्ड चंक सेटिंग्स को सुरक्षित रखें</li>
+<li>ठीक करें (अंतर्ग्रहण, वेब): रद्दीकरणों को तेजी से एकत्रित करें और उन्हें https://github.com/infiniflow/ragflow/pull/19992 में @jay77721 द्वारा त्रुटियों के रूप में लॉग करना बंद करें</li>
+<li>फिक्स: https://github.com/infiniflow/ragflow/pull/20024 में @wangq8 द्वारा डेटासेट हटाने से मिनियो में बकेट और फ़ाइलें नहीं हटतीं</li>
+<li>फिक्स (एजेंट): https://github.com/infiniflow/ragflow/pull/19915 में @euvre द्वारा DocsGenerator निर्यात के प्रत्येक पृष्ठ पर पीडीएफ वॉटरमार्क की मुहर लगाएं</li>
+<li>ठीक करें: https://github.com/infiniflow/ragflow/pull/20030 में @buua436 द्वारा दस्तावेज़ संकलन और नेविगेशन अनुमानों को सिंक्रनाइज़ करें</li>
+<li>जाओ: https://github.com/infiniflow/ragflow/pull/20036 में @JinHai-CN द्वारा लॉग स्तर ठीक करें</li>
+<li>फिक्स (कैनवास): https://github.com/infiniflow/ragflow/pull/20038 में @6ba3i द्वारा बेजोड़ स्विच रूटिंग त्रुटियों को स्पष्ट करें</li>
+<li>ठीक करें: https://github.com/infiniflow/ragflow/pull/20020 में @dcc123456 द्वारा पार्सर विधि लेबल का नाम बदलें</li>
+<li>फिक्स (संकलन): https://github.com/infiniflow/ragflow/pull/20037 में @dcc123456 द्वारा चलने वाले और विफल संकलन के लिए गो बैकएंड पर अपडेट/लॉग प्रविष्टि दिखाएं</li>
+<li>ठीक करें: https://github.com/infiniflow/ragflow/pull/20043 में @dcc123456 द्वारा डेटासेट पार्सर टैब में मैनुअल चंकर कॉन्फ़िगरेशन प्रस्तुत करें</li>
+<li>फिक्स (एजेंट): https://github.com/infiniflow/ragflow/pull/20046 में @dcc123456 द्वारा कैनवास चेकलिस्ट में शुरुआत से अलग किए गए ध्वज नोड समूह</li>
+<li>फिक्स (एजेंट): स्रोत द्वारा खींचे गए अगले चरण के मेनू को फ़िल्टर करें और https://github.com/infiniflow/ragflow/pull/20049 में @dcc123456 द्वारा खाली मेनू को छोड़ें</li>
+<li>फिक्स (एजेंट): https://github.com/infiniflow/ragflow/pull/20052 में @dcc123456 द्वारा इनपुट हैंडल से खींचते समय नोड न बनाएं</li>
+<li>ठीक करें: https://github.com/infiniflow/ragflow/pull/20042 में @buua436 द्वारा एजेंट संदेश टेम्पलेट फीडबैक को रोकें</li>
+<li>संदर्भ: https://github.com/infiniflow/ragflow/pull/20047 में @buua436 द्वारा स्टैंडअलोन टूल सपोर्ट रिज़ॉल्वर हटाएं</li>
+<li>रिफैक्टर (गो): https://github.com/infiniflow/ragflow/pull/20026 में @jay77721 द्वारा जैप लॉगर पर लॉगिंग को एकीकृत करें</li>
+<li>करतब (डीपडॉक): https://github.com/infiniflow/ragflow/pull/20044 में @xugangqiang द्वारा अनुमान समवर्ती को कॉन्फ़िगर करने योग्य बनाएं (डिफ़ॉल्ट 4)</li>
+<li>फिक्स: https://github.com/infiniflow/ragflow/pull/20039 में @Lynn-Inf द्वारा स्थानीय AI के लिए संकेत यूआरएल जोड़ें</li>
+<li>करतब (डीपडॉक): https://github.com/infiniflow/ragflow/pull/20035 में @xugangqiang द्वारा एकत्रित देशी सत्रों में ONNX मॉडल भार साझा करें</li>
+<li>फ़ीचर: https://github.com/infiniflow/ragflow/pull/20010 में @wangq8 द्वारा उपयोगकर्ता को हटाते समय उपयोगकर्ता की सभी चीज़ें हटा दें</li>
+<li>ठीक करें(api): https://github.com/infiniflow/ragflow/pull/20032 में @6ba3i द्वारा गो प्रॉक्सी रूट अनुबंधों को संरेखित करें</li>
+<li>फिक्स (दस्तावेज़): https://github.com/infiniflow/ragflow/pull/20061 में @jay77721 द्वारा रूट छवि और प्रस्तुति को उनके समर्पित पार्सर्स पर अपलोड किया जाता है</li>
+<li>फिक्स (अंतर्ग्रहण): https://github.com/infiniflow/ragflow/pull/20060 में @jay77721 द्वारा घटक स्कीमा से घटक परम श्वेतसूची प्राप्त करें</li>
+<li>फिक्स (पार्सर): https://github.com/infiniflow/ragflow/pull/20019 में @jay77721 द्वारा सटीक पेज नंबर और साइट-प्रोमो हेडर/फुटर पकड़ें</li>
+<li>रिफैक्टर (पार्सर): https://github.com/infiniflow/ragflow/pull/20053 में @jay77721 द्वारा XLSX तालिका आइटम से पहुंच योग्य हेडरकॉलएंड फ़ॉलबैक ड्रॉप करें</li>
+<li>संदर्भ: https://github.com/infiniflow/ragflow/pull/20055 में @buua436 द्वारा चैट मॉडल लक्ष्य रिज़ॉल्वर हटाएं</li>
+<li>फिक्स (क्यूए): https://github.com/infiniflow/ragflow/pull/19737 में @L4XB द्वारा एक्सेल द्वारा गणना किए गए मान को पढ़ें, न कि इसके पीछे के सूत्र को।</li>
+<li>फिक्स (पार्सर): https://github.com/infiniflow/ragflow/pull/20071 में @jay77721 द्वारा toc_header_footer में slog.Debug को Common.Debug+zap से बदलें</li>
+<li>पर्फ़ (डीपडॉक): https://github.com/infiniflow/ragflow/pull/20034 में @xugangqiang द्वारा सिंगल-कोर पीडीएफ थ्रूपुट + पीक-आरएसएस बेंचमार्क जोड़ें</li>
+<li>फिक्स (चंक): चंक सूची का दायरा और रूट के डेटा में APIs का विवरण... https://github.com/infiniflow/ragflow/pull/20059 में @qinling0210 द्वारा</li>
+<li>https://github.com/infiniflow/ragflow/pull/20075 में @wangq8 द्वारा &quot;फिक्स (api): एलाइन गो प्रॉक्सी रूट कॉन्ट्रैक्ट्स&quot; को वापस लाएं</li>
+<li>फिक्स (डीपडॉक): https://github.com/infiniflow/ragflow/pull/20041 में @xugangqiang द्वारा OCR-rec बैचिंग को Python (अनुपात के अनुसार क्रमबद्ध करें, &lt;=16, 96*1 पूल) के साथ संरेखित करें</li>
+<li>फिक्स: https://github.com/infiniflow/ragflow/pull/20048 में @Lynn-Inf द्वारा माइग्रेट को init फ़्लैग केस सूची में ले जाएं</li>
+<li><code>message</code> ऑपरेटर के प्रतिबंधित होने के बाद अन्य ऑपरेटरों को कनेक्ट करना ठीक करें। https://github.com/infiniflow/ragflow/pull/20076 में @cike8899 द्वारा</li>
+<li>https://github.com/infiniflow/ragflow/pull/20081 में @wangq8 द्वारा यूनिट परीक्षण ठीक करें</li>
+<li>https://github.com/infiniflow/ragflow/pull/20078 में @wangq8 द्वारा अंग्रेजी पीडीएफ उत्पन्न करने में सहायता के लिए फ़ॉन्ट जोड़ने को ठीक करें</li>
+<li>फिक्स (api): https://github.com/infiniflow/ragflow/pull/19661 में @ming1523 द्वारा प्रश्न और निकाले गए कीवर्ड के बीच लापता अल्पविराम सीमांकक जोड़ें</li>
+<li>https://github.com/infiniflow/ragflow/pull/20069 में @qinling0210 द्वारा पोर्ट PR19661 पर जाने के लिए (कीवर्ड डिलीमीटर)</li>
+<li>बिल्ड (श): https://github.com/infiniflow/ragflow/pull/20082 में @xugangqiang द्वारा ऑनलाइन लाने के बजाय ONNX रनटाइम आर्काइव sha256 को पिन करें</li>
+<li>फिक्स (पार्सर): https://github.com/infiniflow/ragflow/pull/20051 में @xugangqiang द्वारा pdf.TableItem से उत्सुक बेस 64 तालिका छवि ड्रॉप करें</li>
+<li>फिक्स(api): मान्य कनेक्टर https://github.com/infiniflow/ragflow/pull/19472 में @Harsh23Kashyap द्वारा पेलोड बनाएं</li>
+<li>कोर (डिप्स-देव): https://github.com/infiniflow/ragflow/pull/20086 में @dependabot[bot] द्वारा /वेब में 4.3.7 से 4.3.9 तक अपरिवर्तनीय बम्प</li>
+<li>https://github.com/infiniflow/ragflow/pull/20083 में @qinling0210 द्वारा rag_analyzer.cpp (इन्फिनिटी में PR3503 के साथ संरेखित) अपडेट करें</li>
+<li>परीक्षण (रैग): https://github.com/infiniflow/ragflow/pull/20072 में @Bruce-Yii द्वारा file_utils में कवर फ़ाइल मैजिक-बाइट हेल्पर्स</li>
+<li>परीक्षण (मॉडल_यूटिल्स): https://github.com/infiniflow/ragflow/pull/20068 में @Bruce-Yii द्वारा get_model_type_ human और संबंधित कार्यों के लिए व्यापक परीक्षण जोड़ें</li>
+<li>कोर (डिप्स): https://github.com/infiniflow/ragflow/pull/20085 में @dependabot[bot] द्वारा /एजेंट/सैंडबॉक्स में 4.9.0 से 4.14.2 तक किसी भी प्रकार की टक्कर</li>
+<li>कोर (डिप्स): https://github.com/infiniflow/ragflow/pull/20087 में @dependabot[bot] द्वारा 2.8.4 से 2.9 तक बंप सूपसिव</li>
+<li>कोई डिलीट स्किल ठीक न करें क्योंकि https://github.com/infiniflow/ragflow/pull/20094 में @wangq8 द्वारा गो के पास कोई स्किल नहीं है</li>
+<li>फिक्स (चैट): https://github.com/infiniflow/ragflow/pull/20097 में @dcc123456 द्वारा छवि यूआरएल तैयार नहीं होने पर रिक्त संदर्भ छवि पूर्वावलोकन को रोकें</li>
+<li>ठीक करें: बटन में एक लोडिंग स्थिति जोड़ें जो मेमोरी बनाता है। https://github.com/infiniflow/ragflow/pull/20098 में @cike8899 द्वारा</li>
+<li>कोर (डिप्स): https://github.com/infiniflow/ragflow/pull/20088 में @dependabot[bot] द्वारा 1.44.0 से 1.45.0 तक बम्प go.opentelemetry.io/otel/sdk</li>
+<li>टेस्ट (टर्म_वेट): https://github.com/infiniflow/ragflow/pull/20066 में @Bruce-Yii द्वारा _alphabetic_oov_frequence के लिए एज केस टेस्ट जोड़ें</li>
+<li>कोर (डिप्स): https://github.com/infiniflow/ragflow/pull/20104 में @dependabot[bot] द्वारा /tools/es-to-oceanbase-migration में 4.12.1 से 4.14.2 तक किसी भी प्रकार की टक्कर</li>
+<li>ठीक करें: https://github.com/infiniflow/ragflow/pull/20095 में @buua436 द्वारा गो पीडीएफ जेनरेशन के लिए स्टैंडअलोन सीजेके फ़ॉन्ट जोड़ें</li>
+<li>CI: फिक्स kvrocks पोर्ट पहले से ही https://github.com/infiniflow/ragflow/pull/20093 में @JinHai-CN द्वारा आवंटित किया गया है</li>
+<li>https://github.com/infiniflow/ragflow/pull/20099 में @wangq8 द्वारा व्यवस्थापक सेवाओं के प्रदर्शन को ठीक करें</li>
+<li>CLI पर जाएं: https://github.com/infiniflow/ragflow/pull/20112 में @JinHai-CN द्वारा --संस्करण ठीक करें</li>
+<li>फिक्स (मार्कडाउन): हेडर-रहित तालिका की पहली पंक्ति को https://github.com/infiniflow/ragflow/pull/19750 में @L4XB द्वारा हेडर के रूप में पढ़ें</li>
+<li>ठीक करें: कैनवास को एकल संकलन ऑपरेटर तक सीमित रखें। https://github.com/infiniflow/ragflow/pull/20120 में @cike8899 द्वारा</li>
+<li>फिक्स (एजेंट): https://github.com/infiniflow/ragflow/pull/19565 में @Bruce-Yii द्वारा मिश्रित संदेश शाखाओं के साथ सामग्री शब्दार्थ को संरक्षित करें</li>
+<li>फिक्स (डीपडॉक): https://github.com/infiniflow/ragflow/pull/20089 में @xugangqiang द्वारा क्रॉस-पेज विस्तार से बचने के लिए स्कोप टेबल/बॉक्स एक ही पेज पर ओवरलैप होता है</li>
+<li>कोर (डिप्स): https://github.com/infiniflow/ragflow/pull/20105 में @dependabot[bot] द्वारा 4.12.1 से 4.14.2 तक किसी भी प्रकार की टक्कर</li>
+<li>ठीक करें: https://github.com/infiniflow/ragflow/pull/20108 में @buua436 द्वारा स्कोप दस्तावेज़ विलोपन संकलित घटनाएँ</li>
+<li>ठीक करें: यदि एक्सट्रैक्टर किसी मॉडल के साथ कॉन्फ़िगर नहीं किया गया है, तो चेकलिस्ट में एक संकेत प्रदर्शित होता है। https://github.com/infiniflow/ragflow/pull/20113 में @cike8899 द्वारा</li>
+<li>फिक्स: पाइपलाइन मैनुअल चंकर के लिए कॉन्फ़िगरेशन प्रदर्शित नहीं किया जा सकता है। https://github.com/infiniflow/ragflow/pull/20106 में @cike8899 द्वारा</li>
+<li>समाधान: https://github.com/infiniflow/ragflow/pull/20116 में @buua436 द्वारा Elasticsearch खंड अपडेट की प्रतीक्षा करें</li>
+<li>https://github.com/infiniflow/ragflow/pull/20110 में @wangq8 द्वारा डिलीट डेटासेट को ठीक करें न कि बकेट को डिलीट करें</li>
+<li>ठीक करें: https://github.com/infiniflow/ragflow/pull/20114 में @buua436 द्वारा SSH सैंडबॉक्स के लिए कॉन्फ़िगर किए गए ज्ञात_होस्ट पथ का उपयोग करें</li>
+<li>ठीक करें: पाइपलाइन के अलग किए गए ऑपरेटरों को चेकलिस्ट में जोड़ें। https://github.com/infiniflow/ragflow/pull/20127 में @cike8899 द्वारा</li>
+<li>फिक्स: गो संस्करण के लिए माइंड मैप अपडेट बटन छुपाएं। https://github.com/infiniflow/ragflow/pull/20130 में @cike8899 द्वारा</li>
+<li>फिक्स (चंक): https://github.com/infiniflow/ragflow/pull/20107 में @jay77721 द्वारा चंक पैच एंडपॉइंट पर इमेज अपडेट का समर्थन करें</li>
+<li>ठीक करें: https://github.com/infiniflow/ragflow/pull/20129 में @Lynn-Inf द्वारा मॉडल जोड़ने में विफल होने पर रोलबैक जोड़ा गया उदाहरण</li>
+<li>फिक्स (एजेंट): https://github.com/infiniflow/ragflow/pull/20128 में @dcc123456 द्वारा भाषा स्विच के लिए प्रतिक्रियाशील फॉर्म मोड विकल्प शुरू करें</li>
+<li>पर्फ़ (डीपडॉक): https://github.com/infiniflow/ragflow/pull/20122 में @xugangqiang द्वारा पेज और कॉलम द्वारा बकेट सबस्ट्रिंग-डेडअप स्कैन</li>
+<li>फिक्स (डीपडॉक): https://github.com/infiniflow/ragflow/pull/20125 में @xugangqiang द्वारा MarkNoMergeTables पेज स्कोपिंग में उच्चतम-अनुक्रमित तालिका रखें</li>
+<li>फिक्स (भंडारण): https://github.com/infiniflow/ragflow/pull/20003 में @AnnaSuSu द्वारा Azure SPN ऑब्जेक्ट अस्तित्व की सही जांच</li>
+<li>फिक्स (मार्कडाउन): https://github.com/infiniflow/ragflow/pull/19747 में @L4XB द्वारा एक लिंक गंतव्य को परिसीमित करें जो एक स्थान या कोष्ठक रखता है</li>
+<li>फिक्स (चंकर): https://github.com/infiniflow/ragflow/pull/20132 में @xugangqiang द्वारा O(n^2) समन्वय विस्तार और अनावश्यक मर्ज प्रतियों को हटा दें</li>
+<li>फिक्स (डीपडॉक): https://github.com/infiniflow/ragflow/pull/20133 में @xugangqiang द्वारा बिल्डटेबल HTML में पेज के अनुसार बकेट टेबल बॉक्स</li>
+<li>i18n(az): https://github.com/infiniflow/ragflow/pull/20131 में @jamalkamaladdin द्वारा अज़रबैजानी (Azərbaycanca) अनुवाद जोड़ें</li>
+<li>फिक्स (सेवा): जब उत्तर रिपोर्ट न हो तो उद्धरण और संदर्भ छोड़ें... https://github.com/infiniflow/ragflow/pull/20111 में @Caobaining1 द्वारा</li>
+<li>फिक्स: https://github.com/infiniflow/ragflow/pull/20118 में @Lynn-Inf द्वारा अनिर्मित अद्वितीय इंडेक्स को न छोड़ें</li>
+<li>फिक्स (पार्सर): https://github.com/infiniflow/ragflow/pull/20028 में @imexlovery द्वारा टेबल निष्कर्षण के दौरान लंबे समय तक बंद होने वाली बाड़ को स्वीकार करें</li>
+<li>फिक्स (पार्सर): https://github.com/infiniflow/ragflow/pull/20029 में @imexlovery द्वारा केवल न्यूलाइन वर्णों पर JSONL रिकॉर्ड को विभाजित करें</li>
+<li>फिक्स (डिप्स): Python 3.13 (#19928) पर @Souravrajvi0 द्वारा https://github.com/infiniflow/ragflow/pull/20014 में सुन्न 2.x पहियों का उपयोग करें</li>
+<li>i18n: https://github.com/infiniflow/ragflow/pull/20004 में @bakiburakogun द्वारा हाल के एन परिवर्तनों के साथ tr-TR को सिंक करें</li>
+<li>ठीक करें: https://github.com/infiniflow/ragflow/pull/20153 में @wangq8 द्वारा अंतर्ग्रहण कार्य लॉग साफ़ करें</li>
+<li>फिक्स: GitHub API के बिना https://github.com/infiniflow/ragflow/pull/20159 में @Yannnnnnnny द्वारा नवीनतम रिलीज़ को हल करें</li>
+<li>गो सीआई: https://github.com/infiniflow/ragflow/pull/20157 में @JinHai-CN द्वारा पोर्ट विरोध को ठीक करें</li>
+<li>दस्तावेज़: KIBANA_USER / KIBANA_PASSWORD को छोड़ें, जिसे https://github.com/infiniflow/ragflow/pull/20150 में @lihongyuan99 द्वारा कुछ भी नहीं पढ़ा जाता है</li>
+<li>ठीक करें: https://github.com/infiniflow/ragflow/pull/20164 में @JinHai-CN द्वारा दस्तावेज़ अपडेट करें</li>
+<li>फिक्स (डेटासेट): https://github.com/infiniflow/ragflow/pull/20119 में @jay77721 द्वारा टैग एकत्रीकरण में दस्तावेज़-घोषित टैग स्रोत पढ़ें</li>
+<li>ठीक करें: https://github.com/infiniflow/ragflow/pull/20154 में @buua436 द्वारा विकी उत्पादों से अक्षम दस्तावेज़ों को बाहर करें</li>
+<li>https://github.com/infiniflow/ragflow/pull/20158 में @wangq8 द्वारा सर्चबॉट में खोज करने पर फिक्स रीरैंक मॉडल प्रभावी नहीं होता है</li>
+<li>https://github.com/infiniflow/ragflow/pull/20180 में @wangq8 द्वारा eval त्रुटि को ठीक करें</li>
+<li>ठीक करें: जब रीरैंक त्रुटि होती है तो https://github.com/infiniflow/ragflow/pull/20178 में @wangq8 द्वारा चैट बंद कर दें</li>
+<li>https://github.com/infiniflow/ragflow/pull/20182 में @wangq8 द्वारा एकाधिक मॉडल चैट में कोई पुन: उत्पन्न/हटाए गए संदेश को ठीक न करें</li>
+<li>ठीक करें: https://github.com/infiniflow/ragflow/pull/20167 में @Lynn-Inf द्वारा डिडअप मॉडल नाम</li>
+<li>फिक्स (पार्सर): पीडीएफ टेबल आइटम को &quot;टेबल&quot; तभी लेबल करें जब उनमें https://github.com/infiniflow/ragflow/pull/20092 में @devYRPouli द्वारा &lt;टेबल&gt; मार्कअप हो।</li>
+<li>रिफैक्टर (एजेंट): https://github.com/infiniflow/ragflow/pull/20168 में @6ba3i द्वारा सीधे चेकपॉइंट सहयोगियों को पास करें</li>
+<li>https://github.com/infiniflow/ragflow/pull/20184 में @QAQadws द्वारा मिनिमैक्स मॉडल आईडी ठीक करें</li>
+<li>रिफैक्टर (एजेंट): https://github.com/infiniflow/ragflow/pull/20169 में @6ba3i द्वारा अप्रयुक्त कैनवास स्ट्रीम एब्स्ट्रैक्शन को हटा दें</li>
+<li>रिफैक्टर (एजेंट): https://github.com/infiniflow/ragflow/pull/20170 में @6ba3i द्वारा अप्रचलित घटक फिक्स्चर को हटा दें</li>
+<li>रिफैक्टर (एजेंट): https://github.com/infiniflow/ragflow/pull/20171 में @6ba3i द्वारा पहुंच योग्य कैनवास सहायकों को हटा दें</li>
+<li>रिफैक्टर (एजेंट): https://github.com/infiniflow/ragflow/pull/20172 में @6ba3i द्वारा मृत दस्तावेज़ io मचान को हटा दें</li>
+<li>रिफैक्टर (एजेंट): https://github.com/infiniflow/ragflow/pull/20173 में @6ba3i द्वारा कंक्रीट कैनवास स्टेट एक्सेस का उपयोग करें</li>
+<li>फिक्स (एजेंट): https://github.com/infiniflow/ragflow/pull/20174 में @6ba3i द्वारा विकृत समानांतर चौकियों को अस्वीकार करें</li>
+<li>रिफैक्टर (एजेंट): https://github.com/infiniflow/ragflow/pull/20175 में @6ba3i द्वारा डेड स्विच मैप उपनाम हटाएं</li>
+<li>फिक्स (एजेंट): https://github.com/infiniflow/ragflow/pull/20176 में @6ba3i द्वारा मानक JSON एन्कोडिंग को संरक्षित करें</li>
+<li>फिक्स (सेटिंग): https://github.com/infiniflow/ragflow/pull/20189 में @dcc123456 द्वारा पैडलओसीआर फॉर्म ऑटोफिल और डिफ़ॉल्ट यूआरएल को पहले विकल्प पर दबाएं।</li>
+<li>करतब (सेटिंग): https://github.com/infiniflow/ragflow/pull/20177 में @dcc123456 द्वारा नए सूचीबद्ध मॉडलों को ड्राफ्ट इंस्टेंस में ऑटो-मर्ज करें</li>
+<li>करतब (सेटिंग): https://github.com/infiniflow/ragflow/pull/20195 में @dcc123456 द्वारा नए प्रदाता उदाहरणों के लिए डिफ़ॉल्ट टूल कॉलिंग</li>
+<li>ठीक करें: डेटासेट बनाते समय पार्सिंग मोड को स्विच करने से एम्बेडिंग मॉडल बदल जाएगा। https://github.com/infiniflow/ragflow/pull/20198 में @cike8899 द्वारा</li>
+<li>फिक्स (एनएवी): नेविगेशन ट्री खोज, एलएलएम क्लस्टर नामकरण, https://github.com/infiniflow/ragflow/pull/20188 में @qinling0210 द्वारा क्लस्टर गहराई</li>
+<li>पर्फ़ (चंकर): https://github.com/infiniflow/ragflow/pull/20183 में @xugangqiang द्वारा क्रॉपइमेजचंक्स को टुकड़ों में समानांतर करें</li>
+<li>https://github.com/infiniflow/ragflow/pull/20197 में @wangq8 द्वारा एजेंट पुनर्प्राप्ति में काम नहीं कर रहे रीरैंक को ठीक करें</li>
+<li>फिक्स: चेकलिस्ट लूप ऑपरेटरों को आंतरिक ऑपरेटरों के आउटपुट को संदर्भित करने की अनुमति देती है। https://github.com/infiniflow/ragflow/pull/20205 में @cike8899 द्वारा</li>
+<li>ठीक करें: दस्तावेज़ जेनरेटर - हेडर टेक्स्ट/फ़ुटर टेक्स्ट/वॉटरमार्क टेक्स्ट कॉन्फ़िगरेशन सहेजे नहीं जा सकते। https://github.com/infiniflow/ragflow/pull/20187 में @cike8899 द्वारा</li>
+<li>फिक्स (डेटासेट): पार्सिंग के दौरान पोल अंतर्ग्रहण लॉग और https://github.com/infiniflow/ragflow/pull/20206 में @dcc123456 द्वारा टर्मिनल के बाद रुकें</li>
+<li>बकेट यूजर-डाउनलोड को हटाने के लिए डिलीट यूजर को ठीक करें, तालिका: https://github.com/infiniflow/ragflow/pull/20199 में @wangq8 द्वारा file_commit, file_commit_item</li>
+<li>करतब (चंकर): https://github.com/infiniflow/ragflow/pull/20165 में @xugangqiang द्वारा बैचिंग के बजाय स्टोरेज में क्रॉप किए गए पूर्वावलोकन स्ट्रीम करें</li>
+<li>फिक्स (राउटर): https://github.com/infiniflow/ragflow/pull/20185 में @jay77721 द्वारा साझा चैट के लिए दस्तावेज़ छवि मार्गों पर बीटा टोकन स्वीकार करें</li>
+<li>विशेषता: डेटासेट के लॉग पेज पर विकी-संबंधित आइकन प्रदर्शित करें। https://github.com/infiniflow/ragflow/pull/20212 में @cike8899 द्वारा</li>
+<li>दस्तावेज़: https://github.com/infiniflow/ragflow/pull/20211 में @Lynn-Inf द्वारा डेटाबेस परिवर्तन लॉग जोड़ें</li>
+<li>फिक्स (डेटासेट): https://github.com/infiniflow/ragflow/pull/20210 में @dcc123456 द्वारा खंडों के साथ गो दस्तावेज़ों को दोबारा पार्स करने से पहले पुष्टि करें</li>
+<li>ठीक करें: डेटासेट के &quot;फ़ाइलें&quot; पृष्ठ से &quot;कॉन्फ़िगरेशन&quot; पृष्ठ पर स्विच करने पर स्क्रॉलबार शीर्ष पर दिखाई नहीं देता है। https://github.com/infiniflow/ragflow/pull/20179 में @cike8899 द्वारा</li>
+<li>ठीक करें: https://github.com/infiniflow/ragflow/pull/20155 में @buua436 द्वारा सैंडबॉक्स SSH होस्ट कॉन्फ़िगरेशन समायोजित करें</li>
+<li>फिक्स (डेटाफ्लो): make_encode_batch सिंक्रोनस ताकि thread_pool_exec इसे https://github.com/infiniflow/ragflow/pull/16760 में @wuisabel-gif द्वारा चला सके</li>
+<li>फिक्स (पार्सर): उस विभाजक को पढ़ें जिसके साथ CSV को https://github.com/infiniflow/ragflow/pull/19740 में @L4XB द्वारा लिखा गया था</li>
+<li>फिक्स (पार्सर): https://github.com/infiniflow/ragflow/pull/19814 में @L4XB द्वारा कुछ भी नहीं लौटाने के बजाय बिना पढ़ने योग्य अध्याय वाले EPUB को विफल करें</li>
+<li>फिक्स (एजेंट): https://github.com/infiniflow/ragflow/pull/20186 में @6ba3i द्वारा रनटाइम सीमा अनुबंध को सख्त करें</li>
+<li>ठीक करें: https://github.com/infiniflow/ragflow/pull/20203 में @buua436 द्वारा इन्फिनिटी पर समर्थन विकि मानचित्र लेखन</li>
+<li>ठीक करें: सैंडबॉक्स कॉन्फ़िगरेशन में 'स्थानीय' विकल्प छुपाएं। https://github.com/infiniflow/ragflow/pull/20269 में @cike8899 द्वारा</li>
+<li>फिक्स (उपकरण): mysql_माइग्रेशन ड्राई रन (#19570) के दौरान https://github.com/infiniflow/ragflow/pull/19623 में @Ritiky23 द्वारा अस्थायी तालिका निर्माण की सुरक्षा करें</li>
+<li>उपलब्धि: https://github.com/infiniflow/ragflow/pull/20264 में @senovr द्वारा उज़्बेक भाषा समर्थन जोड़ें</li>
+<li>फिक्स (पार्सर): https://github.com/infiniflow/ragflow/pull/19746 में @L4XB द्वारा अनुभवहीन, मैनुअल और qa चंकर्स में DOCX तालिका कोशिकाओं से बचें</li>
+<li>फिक्स (चंकर): https://github.com/infiniflow/ragflow/pull/20213 में @xugangqiang द्वारा गैर-पुनर्प्राप्ति योग्य खाली-पाठ मीडिया के लिए क्रॉप + अपलोड छोड़ें</li>
+<li>https://github.com/infiniflow/ragflow/pull/20272 में @wangq8 द्वारा कार्यस्थान APIs को ठीक करें</li>
+<li>जाओ: https://github.com/infiniflow/ragflow/pull/20271 में @JinHai-CN द्वारा अप्रयुक्त फ़ाइलों को हटा दें</li>
+<li>[कोडेक्स] https://github.com/infiniflow/ragflow/pull/19370 में @HUAN2022A द्वारा OpenAI-संगत ASR प्रदाता को ठीक करें</li>
+<li>फिक्स (अंतर्ग्रहण): https://github.com/infiniflow/ragflow/pull/20214 में @jay77721 द्वारा गो बैकएंड में Python लॉग पढ़ें</li>
+<li>फिक्स (ज्ञान_संकलन): https://github.com/infiniflow/ragflow/pull/20208 में @qinling0210 द्वारा संकलित पंक्तियों को इन्फिनिटी में लिखने योग्य बनाएं</li>
+<li>फिक्स (यूआई): https://github.com/infiniflow/ragflow/pull/20270 में @dcc123456 द्वारा संवाद खुलने के तुरंत बाद बाहरी clicks को अनदेखा करें</li>
+<li>फिक्स (पीडीएफ): https://github.com/infiniflow/ragflow/pull/20274 में @xugangqiang द्वारा गो लेआउट (अस्थायी वर्कअराउंड) में लाइन-ब्रेक हाइफ़न / स्ट्रिप यू + एफएफएफडी को फिर से जोड़ें</li>
+<li>फिक्स: पुनर्प्राप्ति ऑपरेटर में स्थिति के लिए डेटासेट मेटाडेटा मान का चयन करना संभव नहीं है। https://github.com/infiniflow/ragflow/pull/20280 में @cike8899 द्वारा</li>
+<li>https://github.com/infiniflow/ragflow/pull/20322 में @myf-bee द्वारा python रिलीज़ शेड्यूल वर्कफ़्लो को अक्षम करें</li>
+<li>PY: https://github.com/infiniflow/ragflow/pull/20366 में @JinHai-CN द्वारा गो संबंधित कोड हटाएं</li>
+<li>कोर (डिप्स): https://github.com/infiniflow/ragflow/pull/20357 में @dependabot[bot] द्वारा 46.0.7 से 50.0.0 तक बम्प क्रिप्टोग्राफी</li>
+<li>https://github.com/infiniflow/ragflow/pull/20384 में @xugangqiang द्वारा Python naive_merge ड्रॉपिंग बेयर डिलीमीटर (#20276 समता) को ठीक करें</li>
+<li>फिक्स (पार्सर): https://github.com/infiniflow/ragflow/pull/20090 में @devYRPouli द्वारा किसी भी स्थिति में .eml एक्सटेंशन से मिलान करें</li>
+<li>कोर(डिप्स): https://github.com/infiniflow/ragflow/pull/20356 में @dependabot[bot] द्वारा 4.1.0 से 4.2.0 तक बंप एचपैक</li>
+<li>फिक्स (एनएलपी): https://github.com/infiniflow/ragflow/pull/20473 में @xugangqiang द्वारा _build_cks (docx वन-चंक रिग्रेशन) में नंगे डिलीमीटर पर फ्लश बफर</li>
+<li>फिक्स (डीपडॉक): https://github.com/infiniflow/ragflow/pull/19952 में @lihongyuan99 द्वारा Python पक्ष पर @@ स्थिति टैग में नकारात्मक निर्देशांक को पार्स करें</li>
+<li>फिक्स (उद्धरण): https://github.com/infiniflow/ragflow/pull/20458 में @dcc123456 द्वारा सीधे बाहरी वेब दस्तावेज़ खोलें</li>
+<li>करतब (विशालबेस): https://github.com/infiniflow/ragflow/pull/20064 में @FengYikai710 द्वारा वास्टबेस G100 दस्तावेज़ इंजन समर्थन जोड़ें</li>
+<li>i18n(वेब): https://github.com/infiniflow/ragflow/pull/20608 में @dcc123456 द्वारा सभी स्थानों पर एजेंट उद्धरण स्विच लेबल को स्पष्ट करें</li>
+<li>फिक्स (एलएलएम): API में केवल अनुमान-प्रोफ़ाइल बेडरॉक मॉडल की सूची बनाएं-https://github.com/infiniflow/ragflow/pull/20163 में @kimnamu द्वारा कुंजी मॉडल खोज</li>
+<li>ठीक करें: https://github.com/infiniflow/ragflow/pull/20031 में @yangyachen द्वारा चैट_ओपनाई में वास्तविक टोकन उपयोग (चैट + एम्बेडिंग) की रिपोर्ट करें</li>
+<li>फिक्स: https://github.com/infiniflow/ragflow/pull/17030 में @iwasiki1112 द्वारा onnxruntime-gpu से मिलान करने के लिए CUDA 12.x बिल्ड में टॉर्च पिन करें</li>
+<li>फिक्स: https://github.com/infiniflow/ragflow/pull/20224 में @jclin0311 द्वारा OLLAMA_KEEP_ALIVE में ओलामा अवधि स्ट्रिंग स्वीकार करें</li>
+<li>फिक्स (डेटा_स्रोत): Google OAuth env फ़्लैग पढ़ें ताकि https://github.com/infiniflow/ragflow/pull/20009 में @lihongyuan99 द्वारा ऑफ का मतलब ऑफ हो</li>
+<li>फिक्स: https://github.com/infiniflow/ragflow/pull/18668 में @shoemoney द्वारा लॉ ट्री चंकर में चंक_टोकन_नम का सम्मान करें</li>
+<li>फिक्स (कार्य): https://github.com/infiniflow/ragflow/pull/20136 में @devYRPouli द्वारा PaddleOCR, SoMark और TCADP के लिए एक पीडीएफ कार्य को कतारबद्ध करें</li>
+<li>फिक्स: अनावश्यक फ़ाइलें हटाएं और llm_factories.json में @Lynn-Inf द्वारा https://github.com/infiniflow/ragflow/pull/20681 में कॉन्फ़ रैंक करें</li>
+<li>फिक्स (वेबडाव): https://github.com/infiniflow/ragflow/pull/19967 में @leilei3167 द्वारा वृद्धिशील मतदान में अंतिम-संशोधित घड़ी तिरछा सहन करें</li>
+<li>https://github.com/infiniflow/ragflow/pull/20664 में @qinling0210 द्वारा इन्फिनिटी को v0.7.4 तक बढ़ाएं</li>
+<li>फिक्स (api): https://github.com/infiniflow/ragflow/pull/19436 में @Harsh23Kashyap द्वारा Dify पुनर्प्राप्ति समापन बिंदु के लिए टॉप_k रेंज को मान्य करें</li>
+<li>बगफिक्स: https://github.com/infiniflow/ragflow/pull/21078 में @wangq8 द्वारा प्रदाता का नाम प्रतिबंधित करें</li>
+<li>https://github.com/infiniflow/ragflow/pull/21089 में @wangq8 द्वारा क्वेरी डेटासेट करते समय आईडी की लंबाई को प्रतिबंधित न करने को ठीक करें</li>
+<li>https://github.com/infiniflow/ragflow/pull/21118 में @wangq8 द्वारा env अपडेट करें</li>
+<li>https://github.com/infiniflow/ragflow/pull/21120 में @wangq8 द्वारा docker कंपोज़ फ़ाइल को अपडेट करें</li>
+<li>फिक्स: एजेंट ऑपरेटर के लिए ऐतिहासिक संदेश विंडो का आकार पूर्णांक होना चाहिए। https://github.com/infiniflow/ragflow/pull/21123 में @cike8899 द्वारा</li>
+<li>एएसआर मॉडल 1 के साथ पार्स करते समय ठीक करें, कोई डिफ़ॉल्ट मॉडल कॉन्फ़िगर नहीं, त्रुटि की रिपोर्ट करें; 2. मॉडल रिपोर्ट त्रुटि, त्रुटि की रिपोर्ट करनी चाहिए, इसके बजाय https://github.com/infiniflow/ragflow/pull/21125 में @wangq8 द्वारा त्रुटि संदेश को खंड सामग्री के रूप में डालना चाहिए</li>
+<li>फिक्स (पार्सर): https://github.com/infiniflow/ragflow/pull/21124 में @jay77721 द्वारा txt पार्सर में बैकटिक-लिपटे कस्टम डिलीमीटर का सम्मान करें</li>
+<li>फिक्स (प्रवाह): https://github.com/infiniflow/ragflow/pull/21121 में @jay77721 द्वारा JSON क्रमांकन से पहले पाइपलाइन आउटपुट में सुन्न प्रकारों को साफ करें</li>
+<li>ठीक करें: शीर्षलेख और पादलेख हटाएं, और सामग्री की मूल तालिका हटाएं। केवल PDF और DOCX फ़ाइलें रखें; अन्य सभी फ़ाइल प्रकार हटाएँ. https://github.com/infiniflow/ragflow/pull/21133 में @cike8899 द्वारा</li>
+<li>फिक्स (पाइपलाइन): https://github.com/infiniflow/ragflow/pull/21137 में @6ba3i द्वारा Python में निरंतर पार्सिंग घटकों को लोड करें</li>
+<li>फिक्स (एजेंट): अधूरे ड्राफ्ट की अनुमति दें और https://github.com/infiniflow/ragflow/pull/21138 में @6ba3i द्वारा सत्यापन त्रुटियों को स्पष्ट करें</li>
+<li>फिक्स (पार्सर): https://github.com/infiniflow/ragflow/pull/21139 में @6ba3i द्वारा सादे पाठ पीडीएफ विधि को पहचानें</li>
+<li>फिक्स (एजेंट): https://github.com/infiniflow/ragflow/pull/21148 में @6ba3i द्वारा अंतर्ग्रहण पाइपलाइन पृष्ठ पर रन बटन छुपाएं</li>
+<li>फिक्स (वेब): https://github.com/infiniflow/ragflow/pull/21151 में @dcc123456 द्वारा सफल सेव के बाद केवल नाम बदलें मोडल को बंद करें</li>
+<li>ठीक करें: पार्स किए गए खंड के भीतर <code>&lt;th&gt;</code> तत्वों को बाईं ओर संरेखित करें। https://github.com/infiniflow/ragflow/pull/21142 में @cike8899 द्वारा</li>
+<li>फिक्स (स्टोरेज): https://github.com/infiniflow/ragflow/pull/20382 में @errmakov द्वारा क्रिप्टो कॉन्फिगरेशन को तोड़ने पर प्लेनटेक्स्ट को स्टोर करने के बजाय तेजी से विफल हो जाता है</li>
+<li>फिक्स (mws): टूल-कॉल इतिहास को संभालें और https://github.com/infiniflow/ragflow/pull/20307 में @nikminer द्वारा अनबाउंड टूल निष्पादन को रोकें</li>
+<li>करतब(llm): https://github.com/infiniflow/ragflow/pull/21154 में @6ba3i द्वारा Radeon Cloud प्रदाता समर्थन जोड़ें</li>
+<li>समाधान: https://github.com/infiniflow/ragflow/pull/21165 में @Lynn-Inf द्वारा केस-असंवेदनशील डुप्लिकेट प्रदाता नाम की अनुमति न दें</li>
+<li>फिक्स (चंकिंग): https://github.com/infiniflow/ragflow/pull/21152 में @jay77721 द्वारा DOCX टेक्स्ट खंडों पर कॉन्फ़िगर ओवरलैप लागू करें</li>
+<li>https://github.com/infiniflow/ragflow/pull/21168 में @wangq8 द्वारा लॉगिन पेज पर रीरैंक मॉडल की गलत कुंजी रीडायरेक्ट को ठीक करें</li>
+<li>फिक्स (खंडन): https://github.com/infiniflow/ragflow/pull/21167 में @jay77721 द्वारा बड़े आकार के खंडों को विभाजित करते समय शीर्षक पदानुक्रम को संरक्षित करें</li>
+<li>फिक्स (विकी): https://github.com/infiniflow/ragflow/pull/20930 में @cclucky द्वारा पुनः प्रयास करने के बाद क्षणिक पृष्ठ-लेखक विफलताओं को पुनर्प्राप्त करें</li>
+<li>फिक्स (माइग्रेशन): https://github.com/infiniflow/ragflow/pull/21157 में @qinling0210 द्वारा प्रति-किरायेदार मेटाडेटा स्टोर में document.meta_fields को बैकफ़िल करें</li>
+<li>https://github.com/infiniflow/ragflow/pull/21197 में @wangq8 द्वारा 3 सर्च कॉन्फिगरेशन (#20955) के लिए एलएलएम सेटिंग ठीक करें</li>
+<li>ठीक करें: https://github.com/infiniflow/ragflow/pull/21195 में @buua436 द्वारा संरचना खोज से KNN फ़ॉलबैक हटाएं</li>
+<li>फिक्स (चंक): https://github.com/infiniflow/ragflow/pull/21164 में @qinling0210 द्वारा प्रत्येक अंतर्ग्रहण पथ पर चंक_ऑर्डर_इंट लिखें</li>
+<li>फिक्स: नॉलेज बेस फ़ाइलें https://github.com/infiniflow/ragflow/pull/21200 में @wangq8 द्वारा पूर्वावलोकन नहीं की जा सकतीं</li>
+<li>फिक्स (क्यूए): जब एक फ़ील्ड https://github.com/infiniflow/ragflow/pull/20925 में @devYRPouli द्वारा TAB रखती है तो एक अल्पविराम CSV अल्पविराम को अलग रखें</li>
+<li>परीक्षण: https://github.com/infiniflow/ragflow/pull/20926 में @devYRPouli द्वारा बाद के परीक्षणों में लीक होने वाले आयात-समय मॉड्यूल स्टब्स को हटा दें</li>
+<li>परीक्षण (रैग): https://github.com/infiniflow/ragflow/pull/20927 में @devYRPouli द्वारा DOCX तालिका कोलस्पैन लूप में गैर-आसन्न दोहराया कोशिकाओं को कवर करें</li>
+<li>फिक्स (पार्सर): https://github.com/infiniflow/ragflow/pull/20027 में @imexlovery द्वारा HTML तालिकाओं में एस्केप किए गए टेक्स्ट को संरक्षित करें</li>
+<li>ठीक करें: https://github.com/infiniflow/ragflow/pull/21207 में @cike8899 द्वारा चंक आईडी द्वारा फ़िल्टर करते समय कैप चंक सूची पृष्ठ आकार</li>
+<li>परीक्षण (पार्सर): https://github.com/infiniflow/ragflow/pull/20928 में @devYRPouli द्वारा 0 और गलत के JSONL रिकॉर्ड को कवर करें</li>
+<li>फिक्स: मल्टी-मॉडल तुलना पृष्ठ पर, जब भी कोई मॉडल आउटपुट उत्पन्न कर रहा हो तो &quot;लागू करें,&quot; &quot;हटाएं,&quot; और &quot;जोड़ें&quot; बटन अक्षम कर दिए जाने चाहिए।  https://github.com/infiniflow/ragflow/pull/21224 में @cike8899 द्वारा</li>
+<li>फिक्स (वेब): https://github.com/infiniflow/ragflow/pull/21223 में @dcc123456 द्वारा मेमोरी संदेश स्विच स्थिति को संदेश से बांधें</li>
+<li>फिक्स: एजेंट - प्रारंभ घटक - जब एक इनपुट वैरिएबल को वैकल्पिक पर सेट किया जाता है: यदि कोई मान दर्ज किया जाता है और फिर हटा दिया जाता है, तो clicking &quot;अगला&quot; एक &quot;आवश्यक फ़ील्ड&quot; त्रुटि को ट्रिगर करता है। https://github.com/infiniflow/ragflow/pull/21225 में @cike8899 द्वारा</li>
+<li>फिक्स एजेंट द्वारा बनाई गई फ़ाइलें https://github.com/infiniflow/ragflow/pull/21231 में @wangq8 द्वारा डाउनलोड नहीं की जा सकतीं</li>
+<li>ठीक करें: https://github.com/infiniflow/ragflow/pull/21227 में @buua436 द्वारा सभी डेटासेट संकलन लॉग रिकॉर्ड करें</li>
+<li>फिक्स (रैग): https://github.com/infiniflow/ragflow/pull/20647 में @cclucky द्वारा 0.27.x पर पुनर्प्राप्त साक्ष्य के साथ एजेंटिक उत्तरों की अनुमति दें</li>
+<li>फिक्स (डीपडॉक): https://github.com/infiniflow/ragflow/pull/18650 में @Harsh23Kashyap द्वारा कार्य कॉलबैक के माध्यम से VisionParser से खाली पेज-बैच परिणाम सामने लाएं</li>
+<li>फिक्स (डीपडॉक): https://github.com/infiniflow/ragflow/pull/20282 में @ResidualBlood द्वारा दुर्घटना को रोकने के लिए फसल से पहले निर्देशांक को सामान्य करें</li>
+<li>फिक्स (एजेंट): https://github.com/infiniflow/ragflow/pull/21235 में @cike8899 द्वारा टेम्पलेट ब्लॉकों में साझा डेटासेट की अनुमति दें</li>
+<li>फिक्स (पुनर्प्राप्ति): https://github.com/infiniflow/ragflow/pull/21242 में @qinling0210 द्वारा फ़िल्टर-केवल फ़ॉलबैक को छोड़ें</li>
+<li>वीएलएम मॉडल विफल होने पर ठीक करें, कार्य https://github.com/infiniflow/ragflow/pull/21249 में @wangq8 द्वारा विफल होना चाहिए</li>
+<li>ठीक करें: https://github.com/infiniflow/ragflow/pull/21246 में @Lynn-Inf द्वारा संयुक्त कुंजी द्वारा मेमोरी संदेशों को क्रमबद्ध करें</li>
+<li>फिक्स (api): https://github.com/infiniflow/ragflow/pull/20191 में @ebarkhordar द्वारा डॉक स्टोर में मौजूद कार्य खंडों का पुन: उपयोग न करें</li>
+<li>फिक्स (वेब): https://github.com/infiniflow/ragflow/pull/21110 में @surlymochan द्वारा डेटासेट सेटिंग्स फॉर्म में शून्य टेबल_कॉलम_* फ़ील्ड स्वीकार करें</li>
+<li>https://github.com/infiniflow/ragflow/pull/21253 में @wangq8 द्वारा डीपसीक वीएलएम मॉडल के काम न करने को ठीक करें</li>
+<li>फिक्स (एलएलएम): कन्वर्स के माध्यम से बेडरॉक ओपनएआई जीपीटी-5.x/जीपीटी-6 को रूट करें और https://github.com/infiniflow/ragflow/pull/20161 में @kimnamu द्वारा तापमान/टॉप_पी/स्टॉप गिराएं।</li>
+<li>फिक्स(api): https://github.com/infiniflow/ragflow/pull/19471 में @Harsh23Kashyap द्वारा गैर-संख्यात्मक सर्चबॉट पुनर्प्राप्ति_परीक्षण पैरामीटर के लिए 400 लौटाएं</li>
+<li>ठीक करें: https://github.com/infiniflow/ragflow/pull/16147 में @helloxjade द्वारा लीगेसी स्थितीय कार्य निष्पादक सूचकांक स्वीकार करें</li>
+<li>फिक्स (डीबी): https://github.com/infiniflow/ragflow/pull/18781 में @Souravrajvi0 द्वारा मॉडल_टाइप और किरायेदार_*_आईडी के लिए इन-प्लेस अपग्रेड पोस्टग्रेज</li>
+<li>फिक्स (रैग/ऐप): https://github.com/infiniflow/ragflow/pull/19586 में @MarMarLabs द्वारा अलग-अलग पार्स प्रगति गिनती</li>
+<li>फिक्स (एजेंट): सत्यापन विफलताओं को लॉग करें और https://github.com/infiniflow/ragflow/pull/20201 में @kabishou11 द्वारा कंपैट डॉकस्ट्रिंग को ट्रिम करें</li>
+<li>फिक्स: https://github.com/infiniflow/ragflow/pull/21264 में @wangq8 द्वारा सभी एजेंट संदेश दिखाएं</li>
+<li>समाधान: अक्षम उद्धरण को https://github.com/infiniflow/ragflow/pull/21268 में @wangq8 द्वारा संदर्भ नहीं दिखाना चाहिए</li>
+<li>फिक्स (api): https://github.com/infiniflow/ragflow/pull/19958 में @MarMarLabs द्वारा फ़ाइल सूची पर एक अज्ञात ऑर्डरबी के लिए create_time पर वापस आएं</li>
+<li>फिक्स (api): https://github.com/infiniflow/ragflow/pull/19685 में @MarMarLabs द्वारा फ़ाइल-कमिट त्रुटि उत्तर में कीवर्ड द्वारा संदेश पास करें</li>
+<li>फिक्स (पुनर्प्राप्ति): https://github.com/infiniflow/ragflow/pull/19375 में @noooooooookro द्वारा दस्तावेज़ द्वारा स्कोप मदर विखंडन</li>
+<li>फिक्स (अनन्तता): *_kwd फ़ील्ड्स को सामान्य करें जिन्हें इन्फिनिटी https://github.com/infiniflow/ragflow/pull/21265 में @qinling0210 द्वारा सूचियों के रूप में लौटाता है</li>
+<li>फिक्स: https://github.com/infiniflow/ragflow/pull/21272 में @Lynn-Inf द्वारा इंस्टेंस बनाते और अपडेट करते समय डुप्लिकेट नाम की जाँच करें</li>
+<li>फिक्स (खुली खोज): https://github.com/infiniflow/ragflow/pull/21280 में @yosimasu द्वारा 3072 और 3584 वेक्टर आयाम पंजीकृत करें</li>
+<li>फिक्स (चंकिंग): https://github.com/infiniflow/ragflow/pull/21270 में @jay77721 द्वारा शीर्षक पता लगाने से पहले मल्टीलाइन रिकॉर्ड को विभाजित करें</li>
+<li>फिक्स (डीपडॉक): https://github.com/infiniflow/ragflow/pull/21254 में @ResidualBlood द्वारा जेनरेट की गई स्थिति और घुमाए गए OCR पेज इंडेक्स को सामान्य करें</li>
+<li>फिक्स (docker): https://github.com/infiniflow/ragflow/pull/21276 में @yosimasu द्वारा nginx में MCP सर्वर पर प्रॉक्सी / mcp</li>
+<li>फिक्स(api): https://github.com/infiniflow/ragflow/pull/19784 में @Taranum01 द्वारा int() (#19479) से पहले उपलब्ध/उपलब्ध_int खंड को मान्य करें</li>
+<li>फिक्स (विकी): https://github.com/infiniflow/ragflow/pull/21296 में @cclucky द्वारा नेस्टेड प्रगति को डेटासेट कार्यों को पूरा करने से रोकें</li>
+<li>फिक्स (विकी): https://github.com/infiniflow/ragflow/pull/21290 में @qinling0210 द्वारा मूक खाली परिणामों के बजाय इन्फिनिटी पर विकी पेज जेनरेट करें</li>
+<li>फिक्स (एजेंट): https://github.com/infiniflow/ragflow/pull/19698 में @kabishou11 द्वारा डेटाऑपरेशंस क्वेरी रेफरी के लिए स्पष्ट किनारों की आवश्यकता है</li>
+<li>फिक्स (स्ट्रक्चर-ग्राफ): पेज डेटासेट को https://github.com/infiniflow/ragflow/pull/20400 में @errmakov द्वारा ES max_result_window से पहले मर्ज किया जाता है</li>
+<li>फिक्स (क्यूए): https://github.com/infiniflow/ragflow/pull/21299 में @ResidualBlood द्वारा आंशिक पीडीएफ श्रेणियों के लिए तालिका पृष्ठों को स्थानीयकृत करें</li>
+<li>फिक्स (एजेंट): https://github.com/infiniflow/ragflow/pull/21318 में @6ba3i द्वारा साझा डेटासेट मेटाडेटा लुकअप की अनुमति दें</li>
+<li>https://github.com/infiniflow/ragflow/pull/21321 में @wangq8 द्वारा ईमेल पार्सर ठीक करें</li>
+<li>फिक्स (वेब): https://github.com/infiniflow/ragflow/pull/21322 में @dcc123456 द्वारा शोल्डर रेंडर गलत होने पर फॉर्म फ़ील्ड को अनमाउंट करें</li>
+<li>फिक्स (वेब): https://github.com/infiniflow/ragflow/pull/20266 में @Taranum01 द्वारा रीसेट (#17050) पर एजेंट लॉग दोबारा प्राप्त करें</li>
+<li>फिक्स (एलएलएम): api_बेस रूटिंग को एकीकृत करें और https://github.com/infiniflow/ragflow/pull/15826 में @211250105 द्वारा बेडरॉक ऑथ_मोड संगतता को ठीक करें</li>
+<li>करतब (माइनरू): https://github.com/infiniflow/ragflow/pull/19980 में @huang-aoqin द्वारा आधिकारिक minru.net API का समर्थन करें</li>
+<li>फिक्स (एजेंट): मार्ग https://github.com/infiniflow/ragflow/pull/19411 में @Harsh23Kashyap द्वारा सबसे विशिष्ट श्रेणी के नाम से संबंधों को वर्गीकृत करता है</li>
+<li>फिक्स (अनंतता): https://github.com/infiniflow/ragflow/pull/21338 में @qinling0210 द्वारा 8192-पंक्ति कथन सीमा से ऊपर विभाजित आवेषण</li>
+<li>फिक्स (चंकिंग): https://github.com/infiniflow/ragflow/pull/21337 में @qinling0210 द्वारा पीडीएफ आंकड़ों और तालिकाओं को पढ़ने के क्रम में रखें</li>
+<li>फिक्स (एजेंट): https://github.com/infiniflow/ragflow/pull/21378 में @6ba3i द्वारा शाखा चयन के बाद चैट आउटपुट को पुनर्स्थापित करें</li>
+<li>https://github.com/infiniflow/ragflow/pull/21382 में @myf-bee द्वारा रिलीज-python वर्कफ़्लो जोड़ें</li>
+<li>दस्तावेज़: READMEs में v0.27.3 के संस्करण संदर्भ अपडेट करें और https://github.com/infiniflow/ragflow/pull/21354 में @asiroliu द्वारा दस्तावेज़</li>
+</ul>
+<h2>नए योगदानकर्ता</h2>
+<ul>
+<li>@kabishou11 ने https://github.com/infiniflow/ragflow/pull/19206 में अपना पहला योगदान दिया</li>
+<li>@huyua9 ने https://github.com/infiniflow/ragflow/pull/18951 में अपना पहला योगदान दिया</li>
+<li>@aoh3006 ने https://github.com/infiniflow/ragflow/pull/19517 में अपना पहला योगदान दिया</li>
+<li>@wadefelix ने https://github.com/infiniflow/ragflow/pull/15998 में अपना पहला योगदान दिया</li>
+<li>@coderdailyone ने https://github.com/infiniflow/ragflow/pull/19543 में अपना पहला योगदान दिया</li>
+<li>@anonrouterai ने https://github.com/infiniflow/ragflow/pull/19561 में अपना पहला योगदान दिया</li>
+<li>@brucehu ने https://github.com/infiniflow/ragflow/pull/18598 में अपना पहला योगदान दिया</li>
+<li>@Ritiky23 ने https://github.com/infiniflow/ragflow/pull/19559 में अपना पहला योगदान दिया</li>
+<li>@spicyfishPro ने https://github.com/infiniflow/ragflow/pull/19483 में अपना पहला योगदान दिया</li>
+<li>@DennyHo0917 ने https://github.com/infiniflow/ragflow/pull/19566 में अपना पहला योगदान दिया</li>
+<li>@ग्लूटेडिया ने https://github.com/infiniflow/ragflow/pull/19541 में अपना पहला योगदान दिया</li>
+<li>@lucasoffchan ने https://github.com/infiniflow/ragflow/pull/19419 में अपना पहला योगदान दिया</li>
+<li>@seven7763 ने https://github.com/infiniflow/ragflow/pull/19560 में अपना पहला योगदान दिया</li>
+<li>@ओरी-फ्रेन्केल ने https://github.com/infiniflow/ragflow/pull/19407 में अपना पहला योगदान दिया</li>
+<li>@wang393 ने https://github.com/infiniflow/ragflow/pull/19521 में अपना पहला योगदान दिया</li>
+<li>@HUAN2022A ने https://github.com/infiniflow/ragflow/pull/17669 में अपना पहला योगदान दिया</li>
+<li>@ning-jl ने https://github.com/infiniflow/ragflow/pull/19498 में अपना पहला योगदान दिया</li>
+<li>@aiapienthusiast ने https://github.com/infiniflow/ragflow/pull/19748 में अपना पहला योगदान दिया</li>
+<li>@MQ-xz ने https://github.com/infiniflow/ragflow/pull/19817 में अपना पहला योगदान दिया</li>
+<li>@georgeatparallel ने https://github.com/infiniflow/ragflow/pull/19518 में अपना पहला योगदान दिया</li>
+<li>@अनुराग-M1 ने https://github.com/infiniflow/ragflow/pull/19885 में अपना पहला योगदान दिया</li>
+<li>@JHWu1117 ने https://github.com/infiniflow/ragflow/pull/19970 में अपना पहला योगदान दिया</li>
+<li>@jamalkamaladdin ने https://github.com/infiniflow/ragflow/pull/20131 में अपना पहला योगदान दिया</li>
+<li>@imexlovery ने https://github.com/infiniflow/ragflow/pull/20028 में अपना पहला योगदान दिया</li>
+<li>@lihongyuan99 ने https://github.com/infiniflow/ragflow/pull/20150 में अपना पहला योगदान दिया</li>
+<li>@senovr ने https://github.com/infiniflow/ragflow/pull/20264 में अपना पहला योगदान दिया</li>
+<li>@yangyachen ने https://github.com/infiniflow/ragflow/pull/20031 में अपना पहला योगदान दिया</li>
+<li>@jclin0311 ने https://github.com/infiniflow/ragflow/pull/20224 में अपना पहला योगदान दिया</li>
+<li>@shoemoney ने https://github.com/infiniflow/ragflow/pull/18668 में अपना पहला योगदान दिया</li>
+<li>@ccclucky ने https://github.com/infiniflow/ragflow/pull/20930 में अपना पहला योगदान दिया</li>
+<li>@ResidualBlood ने https://github.com/infiniflow/ragflow/pull/20282 में अपना पहला योगदान दिया</li>
+<li>@surlymochan ने https://github.com/infiniflow/ragflow/pull/21110 में अपना पहला योगदान दिया</li>
+<li>@nooooooooocro ने https://github.com/infiniflow/ragflow/pull/19375 में अपना पहला योगदान दिया</li>
+<li>@yosimasu ने https://github.com/infiniflow/ragflow/pull/21280 में अपना पहला योगदान दिया</li>
+<li>@211250105 ने https://github.com/infiniflow/ragflow/pull/15826 में अपना पहला योगदान दिया
+<strong>पूर्ण Changelog</strong>: https://github.com/infiniflow/ragflow/compare/v0.27.2...v0.27.3</li>
+</ul>
+<hr />
+<blockquote>
+<p><strong>स्रोत</strong> <a href="https://github.com/infiniflow/ragflow">infiniflow/ragflow</a> · <code>v0.27.3</code> · 2026-10-23 · <a href="https://github.com/infiniflow/ragflow/releases/tag/v0.27.3">अपस्ट्रीम रिलीज</a>
+<em>अनुक्रमण के लिए शब्दशः प्रतिबिंबित। सभी अधिकार अपस्ट्रीम प्रोजेक्ट के हैं।</em></p>
+</blockquote></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release note अपस्ट्रीम प्रोजेक्ट से आते हैं और नीचे पूरी तरह रखे जाते हैं। इस पृष्ठ पर अपग्रेड निर्णय, आरेख और विश्लेषण STAGS द्वारा लिखे गए हैं। कॉपीराइट अपस्ट्रीम लेखकों के पास रहता है। </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/ragflow/1.0.0-rc3"> <span class="k">← अगला</span> <span class="t">v1.0.0-rc3</span> </a> <a href="/releases/ragflow/1.0.0-rc2"> <span class="k">पहले का →</span> <span class="t">v1.0.0-rc2</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/infiniflow/ragflow/releases/tag/v0.27.3" target="_blank" rel="noopener"> <span>GitHub पर मूल</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/infiniflow/ragflow" target="_blank" rel="noopener"> <span>infiniflow/ragflow</span> <span class="d">↗</span> </a> </li> </ul> </div>  <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">संस्करण इतिहास</summary> <ul class="rail-list"> <li> <a href="/releases/ragflow/1.0.0"> <span class="v">v1.0.0</span> <span class="d">26-11-06</span> </a> </li><li> <a href="/releases/ragflow/1.0.0-rc3"> <span class="v">v1.0.0-rc3</span> <span class="d">26-10-30</span> </a> </li><li> <a href="/releases/ragflow/0.27.3" aria-current="true"> <span class="v">v0.27.3</span> <span class="d">26-10-23</span> </a> </li><li> <a href="/releases/ragflow/1.0.0-rc2"> <span class="v">v1.0.0-rc2</span> <span class="d">26-10-16</span> </a> </li><li> <a href="/releases/ragflow/1.0.0-rc1"> <span class="v">v1.0.0-rc1</span> <span class="d">26-09-29</span> </a> </li><li> <a href="/releases/ragflow/0.27.2"> <span class="v">v0.27.2</span> <span class="d">26-09-10</span> </a> </li><li> <a href="/releases/ragflow/0.27.1"> <span class="v">v0.27.1</span> <span class="d">26-08-28</span> </a> </li><li> <a href="/releases/ragflow/0.27.0"> <span class="v">v0.27.0</span> <span class="d">26-08-19</span> </a> </li> </ul> <a href="/hi/releases/ragflow" class="mono rail-all"> सभी 33 देखें →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/hi/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>ओपन-सोर्स रिलीज़ इंटेलिजेंस, दैनिक प्रकाशित।</p> </div> <div class="footer-col"> <h3>रास्ता</h3> <ul> <li><a href="/hi/releases">विज्ञप्ति</a></li> <li><a href="/hi/projects">परियोजनाओं</a></li> <li><a href="/hi/releases.xml">आरएसएस फीड</a></li> </ul> </div> <div class="footer-col"> <h3>पुरालेख</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">चीनी पुरालेख</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">तकनीकी नोट्स</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>मेटा</h3> <ul> <li><a href="/privacy">गोपनीयता नीति</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release notes उनकी अपस्ट्रीम परियोजनाओं से संबंधित हैं।</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="खोज विज्ञप्ति"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="रिलीज़, प्रोजेक्ट, संस्करण खोजें..." autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

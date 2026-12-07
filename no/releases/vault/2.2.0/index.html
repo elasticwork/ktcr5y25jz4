@@ -1,0 +1,695 @@
+<!DOCTYPE html><html lang="no" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>vault v2.2.0 — STAGS NextStack</title><meta name="description" content="containers: Remove cap_ipc_lock capability on vault at build time to allow running Vault in common container runtimes. Vault in containers will no longer be able to call mlock() to lock memory."><meta name="keywords" content="åpen kildekode release notes, release tracker, changelog aggregator, breaking change, deprecation tracker, Kafka releases, Spring Boot releases, Kubernetes releases"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/no/releases/vault/2.2.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/no/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="vault v2.2.0 — STAGS NextStack"><meta property="og:description" content="containers: Remove cap_ipc_lock capability on vault at build time to allow running Vault in common container runtimes. Vault in containers will no longer be able to call mlock() to lock memory."><meta property="og:url" content="https://www.stags.cn/no/releases/vault/2.2.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="no"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"no","description":"STAGS indekserer release note-er fra infrastruktur- og AI-prosjekter – brytende endringer, avskrivninger og migreringer – i én engelsk-første feed.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/no/releases/vault/2.2.0/#article","headline":"vault v2.2.0 release notes","datePublished":"2026-10-15","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/hashicorp/vault"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">Gå til innhold</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/no/" class="brand" aria-label="STAGS NextStack — Åpen kildekode utgivelsesinformasjon"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/no/releases">Utgivelser</a><a href="/no/projects">Prosjekter</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/no/releases" class="navmenu-item">Utgivelser</a><a href="/no/projects" class="navmenu-item">Prosjekter</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Søk etter utgivelser"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Search</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Språk"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">NO</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Språk"> <p class="langmenu-head">Språk</p> <a class="langmenu-item" href="/releases/vault/2.2.0/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/vault/vault_v2.2.0" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/vault/2.2.0/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/vault/2.2.0/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/vault/2.2.0/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/vault/2.2.0/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/vault/2.2.0/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/vault/2.2.0/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/vault/2.2.0/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/vault/2.2.0/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/vault/2.2.0/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/vault/2.2.0/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/vault/2.2.0/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/vault/2.2.0/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/vault/2.2.0/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/vault/2.2.0/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/vault/2.2.0/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/vault/2.2.0/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/vault/2.2.0/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/vault/2.2.0/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/vault/2.2.0/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/vault/2.2.0/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/vault/2.2.0/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/vault/2.2.0/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/vault/2.2.0/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/vault/2.2.0/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/vault/2.2.0/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/vault/2.2.0/" hreflang="no" lang="no" aria-current="true" data-on="true"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/vault/2.2.0/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/vault/2.2.0/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/vault/2.2.0/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/vault/2.2.0/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/vault/2.2.0/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/vault/2.2.0/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/vault/2.2.0/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/no/">He</a> <span class="sep">/</span> <a href="/no/releases">Utgivelser</a> <span class="sep">/</span> <a href="/no/releases/vault">vault</a> </nav> <h1 class="detail-title"> <span class="p">vault</span> v2.2.0 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">Redaksjonell</span>  <span class="sep" aria-hidden="true"></span> <span>12053 ord · 55 min lest</span>  <span class="by-mode mode-mirror">Ordrett speil</span> </div> <div class="detail-meta"> <span class="chip chip--minor">me</span> <span><span class="k">Publisert</span>Oct 15, 2026</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/hashicorp/vault" target="_blank" rel="noopener"> <span class="k">Kilde</span>hashicorp/vault </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/vault/2.2.0/"> Engelsk original </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/no/releases/vault/2.2.0/">Kopier lenken</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">Denne siden er maskinoversatt. Den engelske originalteksten er referansen.</p>      <section data-strength="weak" class="prose analysis-body"><h1>hvelv v2.2.0</h1>
+<h3>15. oktober 2026</h3>
+<p>BRUKENDE ENDRINGER:</p>
+<ul>
+<li>containere: Fjern <code>cap_ipc_lock</code>-funksjonen på <code>vault</code> ved byggetid for å tillate å kjøre Vault i vanlige containerkjøringer. Vault in containers vil ikke lenger kunne ringe <code>mlock()</code> for å låse minne. Operatører bør sette <code>disable_mlock = true</code> i Vaults konfigurasjon. Driftstidsoperatører anbefales å deaktivere bytte for å garantere datasikkerhet.</li>
+<li>containere: Følgende pakker er fjernet fra UBI-baserte containerbilder: gnupg, openssl, procps.</li>
+<li>containere: sett cap_ipc_lock-kapasitet på hvelv ved byggetidspunkt. Beholderkjøringstider må legge til <code>IPC_LOCK</code>-funksjoner når du kjører hvelvbeholderen.</li>
+<li>fysisk/postgresql: brytende endring - PostgreSQL lagringsbackend-autentisering foretrekker nå Azure Workload Identity fremfor Managed Identity. Oppdater <code>go-pgmultiauth</code> til v1.1.0. Eksisterende Managed Identity-baserte PostgreSQL-konfigurasjoner kan slutte å fungere hvis Workload Identity er konfigurert.  Berørte brukere må migrere PostgreSQL-autentisering til Workload Identity.</li>
+<li>pki: ACME-avslutning med standard <code>sign-verbatim</code>-katalogpolicy avviser nå CSR-er som inneholder URI-SAN-er, e-post-SAN-er eller andre SAN-er. ACME-utfordringer verifiserer kun DNS-navn og IP-adresser; disse SAN-typene blir aldri validert og må ikke vises i utstedte sertifikater. Operatører som krever den tidligere oppførselen, kan sette <code>default_directory_policy = &quot;sign-verbatim-unsafe&quot;</code> i <code>config/acme</code>, og aksepterer at de resulterende sertifikatene kan inneholde ubekreftede identitetskrav.</li>
+<li>sdk/helpers/docker: Migrer docker-hjelpere fra github.com/docker/docker til github.com/moby/moby. Dette var nødvendig siden github.com/docker/docker ikke lenger vedlikeholdes. Løser GHSA-x744-4wpc-v9h2 og GHSA-pxq6-2prw-chj9.
+SIKKERHET:</li>
+<li>Oppgrader <code>cloudflare/circl</code> til v1.6.3 for å løse CVE-2026-1229</li>
+<li>Oppgrader <code>filippo.io/edwards25519</code> til v1.1.1 for å løse GO-2026-4503</li>
+<li>acl: Fiks privilegieeskaleringssårbarhet der en <code>denied_parameters</code>-begrensning på <code>policies</code>-forespørselsfeltet kan omgås ved å sende inn et policynavn med blandede saker (f.eks. &quot;Super-Admin&quot; i stedet for &quot;super-admin&quot;). Vault normaliserer nå <code>policies</code>-parameteren til små bokstaver før <code>allowed_parameters</code>/<code>denied_parameters</code>-begrensninger evalueres.</li>
+<li>api/auth/gcp: Oppdater go.opentelemetry.io/otel/sdk for å fikse CVE-2026-39883.</li>
+<li>api/auth: Oppdater github.com/go-jose/go-jose for å fikse sikkerhetssårbarheten CVE-2026-34986 og GHSA-78h2-9frx-2jm8.</li>
+<li>api: Oppdater golang.org/x/net for å løse GO-2026-4918</li>
+<li>auth/aws: Løs et problem der en bruker kan være i stand til å omgå autentisering til Vault på grunn av feil hurtigbufring av AWS client</li>
+<li>auth/cert: Sørg for at sertifikatet som fornyes samsvarer med sertifikatet som er knyttet til økten.</li>
+<li>auth/radius: Lagt til case_insensitive_names veksler for å forhindre brukernavnkollisjoner og aktiverer case-insensitive brukerhåndtering.</li>
+<li>core (enterprise): Forhindre omgåelser av kanonisering av policynavn i ACL-parameterbegrensninger.</li>
+<li>core/acl: Fiks LIST ACL-bypass der en etterfølgende skråstrek-forespørsel kan hoppe over en mer spesifikk avvisningsregel.</li>
+<li>kjerne/identitet: Avvis jokertegn i gjengitte identitetsmaler.</li>
+<li>kjerne/plugin: Fiks plugin-katalogoppføringer gjenopprettet fra et raft-øyeblikksbilde, skrevet gjennom <code>sys/raw</code>, eller replikert ved å kunne kjøre en binær fil utenfor <code>plugin_directory</code>.</li>
+<li>kjerne/policy: Forsterk ACL-konstruksjonen for forespørselstid for å ignorere misformete eldre policyreferanser som inneholder banenavigasjonssegmenter (<code>.</code> eller <code>..</code>), slik at navn i kryssstil aldri blir løst eller brukt.</li>
+<li>kjerne: Fjern alle Vault-tokens på riktig måte fra autorisasjonsoverskriften når denne overskriften videresendes til plugin-backends. Overskriften vil bare bli videresendt hvis &quot;Autorisasjon&quot; er eksplisitt inkludert i listen over forespørselshoder for passthrough.</li>
+<li>kjerne: Rettet en bypass av eksakt-nekt ACL-policyer der case-variant AppRole, AWS, Azure, GCP, Kubernetes, SCEP eller TPM-rollenavn, GitHub-team- eller brukerpolicy-tilordningsnøkler, sertifikat- eller CRL-navn, ACL/RGP/EGP-policynavnene kunne endret brukernavnene til og tilbakeført brukernavnene til samme beskyttede ressurs. Okta-gruppenavn, LDAP- og RADIUS-navn på mounts som er igjen i standardkonfigurasjonen som ikke skiller mellom store og små bokstaver, og Enterprise SCIM client-navn (<code>identity/scim/client/&lt;name&gt;</code>, der en skriving av store og små bokstaver overskriver den eksisterende client) dekkes ikke av denne løsningen og forblir underlagt den samme bypass; unngå å kombinere et jokertegn tillat med en eksakt avvisning på disse monteringene og banene.</li>
+<li>kjerne: Løs GHSA-j88v-2chj-qfwx ved å fjerne vår avhengighet av github.com/jackc/pgx/v3 og github.com/jackc/pgx/v4</li>
+<li>kjerne: Løs GO-2026-4518 og GHSA-jqcq-xjh3-6g23 ved å oppgradere til github.com/jackc/pgx/v5</li>
+<li>kjerne: Oppdater github.com/Azure/go-ntlmssp for å fikse sikkerhetssårbarheten v0.1.1.</li>
+<li>kjerne: Oppdater github.com/apache/thrift for å fikse sikkerhetssårbarhet GHSA-wf45-q9ch-q8gh</li>
+<li>kjerne: Oppdater github.com/apache/thrift til v0.24.0 for å fikse sikkerhetssårbarheten ghsa-8wv5-x4w7-5gww.</li>
+<li>kjerne: Oppdater github.com/aws/aws-sdk-go-v2/ for å fikse sikkerhetssårbarheten GHSA-xmrv-pmrh-hhx2.</li>
+<li>kjerne: Oppdater github.com/go-jose/go-jose for å fikse sikkerhetssårbarheten CVE-2026-34986 og GHSA-78h2-9frx-2jm8.</li>
+<li>kjerne: Oppdater github.com/hashicorp/go-getter for å fikse sikkerhetssårbarheten GHSA-92mm-2pjq-r785.</li>
+<li>kjerne: Oppdater github.com/jackc/pgx/v5 for å fikse sikkerhetssårbarheten GHSA-j88v-2chj-qfwx.</li>
+<li>kjerne: Oppdater go.etcd.io/etcd/client/pkg/v3 til v3.7.1 for å fikse sikkerhetssårbarheten GO-2026-6107.</li>
+<li>kjerne: Oppdater go.opentelemetry.io/otel/sdk for å fikse CVE-2026-39883.</li>
+<li>kjerne: Oppdater golang.org/x/crypto til v0.56.0 for å fikse sikkerhetssårbarheter GO-2026-6354 og GO-2026-6355.</li>
+<li>kjerne: Oppdater golang.org/x/net for å løse GO-2026-4918&quot;</li>
+<li>kjerne: Oppdater google.golang.org/grpc til v1.83.2 for å fikse sikkerhetsproblemet GHSA-2v4p-qf9q-27wj.</li>
+<li>kjerne: Oppdater software.sslmate.com/src/go-pkcs12 til v0.7.2 for å fikse sikkerhetssårbarheten GO-2026-5052.</li>
+<li>kjerne: Bruk konstant-tidsgjenopprettingstoken sammenligning.</li>
+<li>kjerne: Valider både <code>path</code> og <code>file_path</code> kan ikke være tomme for forespørsler til <code>sys/audit/{path}</code></li>
+<li>kjerne: Avvis URL-kodede baner som ikke spesifiserer en kanonisk bane.</li>
+<li>http: Legg til konfigurerbart <code>max_token_header_size</code>-lytteralternativ (standard 8 KB) for å begrense størrelsen på autentiseringstoken-headere (<code>X-Vault-Token</code> og <code>Authorization: Bearer</code>), og forhindrer et potensielt tjenestenektangrep via overdimensjonert overskriftsinnhold. Stdlib-nivå <code>MaxHeaderBytes</code> backstop er nå også satt på HTTP-serveren. Sett <code>max_token_header_size = -1</code> for å deaktivere grensen.</li>
+<li>identitet/scim (enterprise): <code>identity/entity/merge</code>-endepunktet avviser nå forespørsler som involverer enhver SCIM-administrert enhet, og forhindrer privilegerte operatører fra å omgå SCIM-eierskapsrekkverk for å overføre aliaser, gruppemedlemskap eller policyer på tvers av SCIM-grenser.</li>
+<li>identitet: Hindre entiteten batch-delete-endepunktet (identity/entity/batch-delete) fra å slette den underliggende lagringen av enheter som tilhører et annet navneområde.</li>
+<li>identitet: Oppdateringer av enhetsnavn avviser nå feilaktige id- eller ekstern_id-velgere for å forhindre retargeting-oppdateringer til en annen enhet.</li>
+<li>sdk: Løs GHSA-j88v-2chj-qfwx ved å fjerne vår avhengighet av github.com/jackc/pgx/v3 og github.com/jackc/pgx/v4</li>
+<li>sdk: Løs GO-2026-4518 og GHSA-jqcq-xjh3-6g23 ved å oppgradere til github.com/jackc/pgx/v5</li>
+<li>sdk: Oppdater github.com/Azure/go-ntlmssp for å fikse sikkerhetssårbarheten v0.1.1.</li>
+<li>sdk: Oppdater github.com/go-jose/go-jose for å fikse sikkerhetssårbarheten CVE-2026-34986 og GHSA-78h2-9frx-2jm8.</li>
+<li>sdk: Oppdater github.com/jackc/pgx/v5 for å fikse sikkerhetssårbarheten GHSA-j88v-2chj-qfwx.</li>
+<li>sdk: Oppdater golang.org/x/net for å løse GO-2026-4918&quot;</li>
+<li>hemmeligheter/spiffe (enterprise): Sørg for at malverdier er riktig escaped.</li>
+<li>transform (enterprise): Legg til passende db-spesifikke siteringer og escaping.</li>
+<li>ui: Oppgrader dompurify til 3.4.0</li>
+<li>ui: Deaktiver skjerfanalyse for ui-bygg.</li>
+<li>hvelv/sdk: Oppgrader <code>cloudflare/circl</code> til v1.6.3 for å løse CVE-2026-1229</li>
+<li>hvelv/sdk: Oppgrader <code>go.opentelemetry.io/otel/sdk</code> til v1.40.0 for å løse GO-2026-4394
+ENDRINGER:</li>
+<li>Lisens: Legg til Agentic IAM-vilkår til client-lisensieringsmodellen og oppdater vilkårene for Vault Platform-lisensieringsmodellen.</li>
+<li>api: Fjernet <code>hcp_link_status</code>- og <code>hcp_link_resource_ID</code>-feltene fra <code>sys/seal-status</code>-svaret.</li>
+<li>revisjon: En ny nøkkel på toppnivå kalt <code>supplemental_audit_data</code> kan nå vises i revisjonsoppføringer av typen &quot;svar&quot; i forespørsels- og svardatastrukturene. Disse nye feltene kan inneholde data som ytterligere beskriver forespørsel/svar-data og brukes hovedsakelig for ikke-JSON-baserte forespørsler og svar for å hjelpe revisjon. <code>audit-non-hmac-request-keys</code> og <code>audit-non-hmac-response-keys</code> gjelder nøkler i <code>supplemental_audit_data</code> for å fjerne HMAC for feltverdiene hvis ønskelig.</li>
+<li>auth/alicloud: Oppdater plugin til <a href="https://github.com/hashicorp/vault-plugin-auth-alicloud/releases/tag/v0.24.0">v0.24.0</a></li>
+<li>auth/azure: Oppdater plugin til <a href="https://github.com/hashicorp/vault-plugin-auth-azure/releases/tag/v0.25.1">v0.25.1</a></li>
+<li>auth/cf: Oppdater plugin til <a href="https://github.com/hashicorp/vault-plugin-auth-cf/releases/tag/v0.24.0">v0.24.0</a></li>
+<li>auth/gcp: Oppdater plugin til <a href="https://github.com/hashicorp/vault-plugin-auth-gcp/releases/tag/v0.24.1">v0.24.1</a></li>
+<li>auth/jwt: Oppdater plugin til <a href="https://github.com/hashicorp/vault-plugin-auth-jwt/releases/tag/v0.27.1">v0.27.1</a></li>
+<li>auth/kerberos: Oppdater plugin til <a href="https://github.com/hashicorp/vault-plugin-auth-kerberos/releases/tag/v0.18.0">v0.18.0</a></li>
+<li>auth/kubernetes: Oppdater plugin til <a href="https://github.com/hashicorp/vault-plugin-auth-kubernetes/releases/tag/v0.25.0">v0.25.0</a></li>
+<li>auth/oci: Oppdater plugin til <a href="https://github.com/hashicorp/vault-plugin-auth-oci/releases/tag/v0.22.0">v0.22.0</a></li>
+<li>auth/saml: Oppdater plugin til <a href="https://github.com/hashicorp/vault-plugin-auth-saml/releases/tag/v0.9.0">v0.9.0</a></li>
+<li>auth/token: JWT-tilbakekallelse via <code>auth/token/revoke-self</code> og <code>auth/token/revoke-accessor</code> støttes ikke lenger. <code>auth/token/revoke</code> og <code>auth/token/revoke-orphan</code> krever nå hele JWT for å tilbakekalle en OAuth JWT og avvise det internt lagrede JWT ID-skjemaet. Ikke-JWT Vault-tokenoppførsel er uendret.</li>
+<li>cli: <code>vault operator diagnose</code> kjører ikke lenger en HCP Link-tilkoblingskontroll, og <code>vault status</code> viser ikke lenger HCP Link-status.</li>
+<li>cli/status: <code>vault status</code> tvinger ikke lenger rotnavneområdet når det spørres om seglstatus. Den respekterer nå navneområdet satt via <code>VAULT_NAMESPACE</code> eller <code>-namespace</code>-flagget, i samsvar med andre CLI-kommandoer.</li>
+<li>core/acl: LIST forespørsler med en etterfølgende skråstrek respekterer nå mer spesifikke avvisningspolicyer. Tidligere kunne en avvisning på <code>path &quot;kv/*&quot; { deny }</code> omgås for <code>LIST kv/private/</code> hvis en bredere tillatelse <code>path &quot;kv/*&quot;</code> også eksisterte. Retningslinjer som er avhengige av tidligere (feil) oppførsel kan nå bli avvist.</li>
+<li>kjerne/administrerte nøkler (bedrift): Svaret på API endepunkt GET sys/administrerte nøkler/:type/:navn nå
+returnerer en matrise med strengverdier for nøkkelbruk, i stedet for en matrise med heltallsverdier. Strengene som brukes er 'encrypt' (1), 'decrypt' (2), 'sign' (3), 'verify' (4), 'wrap' (5), 'unwrap' (6), 'generate_random' (7) og 'mac' (8).</li>
+<li>core/oauth-resource-server (enterprise): Skrivesvaret for <code>sys/config/oauth-resource-server/:name</code> returnerer nå HTTP 200 med hele profilobjektet i stedet for HTTP 204 med en tom kropp. Valideringsadvarsler returneres sammen med profildataene i stedet for i stedet for dem.</li>
+<li>kjerne/plugin: Plugin-katalogoppføringer blir nå sjekket mot <code>plugin_directory</code> når de brukes, ikke bare ved registrering. En oppføring hvis kommando løses utenfor katalogen, inkludert gjennom en symbolkobling, blir avvist med <code>plugin command is outside of configured plugin directory</code>, og mounts som bruker den hoppes over ved oppstart mens dataene deres beholdes. Slike plugins må registreres på nytt med deres binære inne i <code>plugin_directory</code>.</li>
+<li>kjerne/policy: Arkiv validerer nå policynavn med segmentbevisste kontroller. Tomme navn og navn som inneholder <code>.</code>- eller <code>..</code>-banesegmenter avvises for ny policyskriving og -tilordninger, mens navn som inneholder <code>/</code> og <code>\</code> fortsatt støttes. Under konstruksjon av tilgangskontrollister på forespørselstid, brukes ikke referanser i eldre gjennomløpsstil (behandles som ugyldige og uløste), noe som kan redusere effektive token-tillatelser. Operatører bør revidere og gi nytt navn til berørte retningslinjer før oppgradering.</li>
+<li>kjerne/flåte: Begrenset samtidige forsøk på å bli med på nytt til 20. Eventuelle ytterligere forsøk på å bli med på nytt mens 20 pågår vil resultere i en feil (<code>too many concurrent raft retry joins in progress</code>).</li>
+<li>kjerne: ACL- og Sentinel EGP-regelstier som er målrettet mot en spesifikk AppRole, AWS, Azure, GCP, Kubernetes, SCEP eller TPM-rolle, GitHub-team- eller brukerpolicytilordningsnøkkel, sertifikat eller CRL-navn, ACL/RGP/EGP-policynavn eller brukerpassbrukernavn, siden disse resursnavnene nå matches mot ressourcenavnet, saksuavhengig. En regel skrevet med et ressursnavn med blandede bokstaver (for eksempel <code>auth/approle/role/MyRole</code>) samsvarer ikke lenger med forespørsler for den ressursen og må skrives om med små bokstaver (<code>auth/approle/role/myrole</code>). Små bokstaver er også det Sentinel RGP- og EGP-policyer observerer som <code>request.path</code>, så policyregler som sammenligner denne verdien med en bane med blandede bokstaver (for eksempel <code>request.path is &quot;auth/approle/role/MyRole&quot;</code>) må også oppdateres. Eksterne autentiserings- og hemmelige plugins påvirkes ikke av denne normaliseringen og fortsetter å motta forespørsler med sitt originale hus. Eksisterende avvisningsregler som bruker ressursnavn med blandede store og små bokstaver, vil ikke åpne (bli tillat-alle) etter oppgradering til de blir skrevet om med små bokstaver.</li>
+<li>kjerne: Bump Go-versjon til 1.27.1.</li>
+<li>kjerne: Krev sudo-evne for <code>sys/mounts/auth/&lt;path&gt;/tune</code>, matchende <code>sys/auth/&lt;path&gt;/tune</code>.</li>
+<li>kjerne: Vault avviser nå baner som ikke er kanoniske, for eksempel baner som inneholder doble skråstreker (<code>path//to/resource</code>)</li>
+<li>kjerne: Vault vil nå omdirigere ikke-kanoniserte baner (som inneholder <code>/./</code>, <code>/../</code> eller <code>//</code>) til en renset bane, i stedet for å avvise disse forespørslene</li>
+<li>kjerne: bump github.com/hashicorp/cap til v0.12.0</li>
+<li>kjerne: fjern støtte for dupliserte attributter i HCL-konfigurasjonsfiler og policydefinisjoner. Parsing av HCL med dupliserte attributter mislykkes nå alltid, og miljøvariabelen VAULT_ALLOW_PENDING_REMOVAL_DUPLICATE_HCL_ATTRIBUTES som tidligere gjenopprettet den eldre oppførselen er fjernet.</li>
+<li>kjerne: sekundære DR-forespørsler kan nå autentiseres ved hjelp av et rottoken generert på primæren.</li>
+<li>core: sys/generate-root og sys/rplication/dr/secondary/generate-operation-token-endepunkter er nå autentisert som standard, med den gamle uautentiserte virkemåten aktivert ved å sette den nye HCL-konfigurasjonsnøkkelen enable_unauthenticated_access til å inkludere verdien &quot;generate-rootation&quot; eller &quot;generate-root&quot; respektivt.</li>
+<li>kjerne: sys/rekey-endepunkter er nå autentisert som standard, med den gamle uautentiserte virkemåten aktivert ved å sette den nye HCL-konfigurasjonsnøkkelen enable_unauthenticated_access til å inkludere verdien &quot;rekey&quot;.</li>
+<li>kjerne: Fjernet støtte for HCP Link, som koblet selvadministrerte Vault-klynger til HashiCorp Cloud Platform (HCP). Vault starter ikke lenger en HCP Link-tilkobling, og <code>cloud</code>-strofen i serverkonfigurasjonen har ikke lenger noen effekt og vil ikke bli gjenkjent.</li>
+<li>database/couchbase: Oppdater plugin til <a href="https://github.com/hashicorp/vault-plugin-database-couchbase/releases/tag/v0.17.0">v0.17.0</a></li>
+<li>database/elasticsearch: Oppdater plugin til <a href="https://github.com/hashicorp/vault-plugin-database-elasticsearch/releases/tag/v0.21.0">v0.21.0</a></li>
+<li>database/mongodbatlas: Oppdater plugin til <a href="https://github.com/hashicorp/vault-plugin-database-mongodbatlas/releases/tag/v0.18.0">v0.18.0</a></li>
+<li>database/redis-elasticache: Oppdater plugin til <a href="https://github.com/hashicorp/vault-plugin-database-redis-elasticache/releases/tag/v0.9.1">v0.9.1</a></li>
+<li>database/redis: Oppdater plugin til <a href="https://github.com/hashicorp/vault-plugin-database-redis/releases/tag/v0.9.0">v0.9.0</a></li>
+<li>database/snøfnugg: Oppdater plugin til <a href="https://github.com/hashicorp/vault-plugin-database-snowflake/releases/tag/v0.17.0">v0.17.0</a></li>
+<li>http: Returner 431-statuskode i stedet for 400 når validering av token-hodestørrelse mislykkes.</li>
+<li>identitet/scim (bedrift): Lagt til &quot;allow_group_adoption&quot;-bryter for å tillate eller forby en SCIM client fra å adoptere grupper.</li>
+<li>identitet/scim (enterprise): Lagt til en sjekk for saksdupliserte identitetsressurser som, hvis oppdaget, vil føre til at SCIM-operasjonen mislykkes med en feilmelding. For å deduplisere identiteter, vennligst bruk <code>force-identity-deduplication</code> aktiveringsflagget.</li>
+<li>identitet/scim (bedrift): Lasting av SCIM clients vil nå teste for og fjerne dupliserte client-navn. SCIM clients skiller nå ikke mellom store og små bokstaver.</li>
+<li>identitet/scim: Fjern SCIM-aktiveringsflagget; SCIM v2-endepunkter er nå alltid tilgjengelige uten forutgående aktivering</li>
+<li>identitet: Krev <code>sudo</code>-evne for å påkalle identitetsenhetssammenslåingen API-endepunkt (<code>identity/entity/merge</code>).</li>
+<li>Rapportering av lisensbruk (bedrift): Manuelle rapporteringspakker generert av <code>vault operator utilization</code> har endret format. Spesielt inneholder de en rekke <code>snapshot_records</code> i stedet for <code>snapshots</code>. <code>decoded_snapshot</code>-feltet i hver post inneholder de menneskelig lesbare dataene som tidligere var i <code>snapshots</code>-matrisen.</li>
+<li>mfa/duo: Oppgrader duo_api_golang client til 0.2.0 for å inkludere de nye Duo-sertifikatmyndighetene</li>
+<li>oauth-resource-server: Hindre issuer_id fra å bli mutert etter opprettelse av OAuth Resource Server-profil. Operatører må slette og gjenskape profiler for å endre issuer_id.</li>
+<li>oauth-resource-server: Hindre at unique_id_claim blir mutert etter opprettelse av OAuth Resource Server-profil. Operatører må slette og gjenskape profiler for å endre den unike_id_kravet.</li>
+<li>oauth-resource-server: OAuth Resource Server-funksjonen krever ikke lenger aktivering via <code>sys/activation-flags/oauth-resource-server/activate</code>-endepunktet.</li>
+<li>oauth-resource-server: Oppdater OAuth Resource Server-konfigurasjon for å inkludere tilpassede kravalternativer for tokens unike identifikator og aktør.</li>
+<li>emballasje: Beholderbilder eksporteres nå ved hjelp av et komprimert OCI-bildeoppsett.</li>
+<li>emballasje: UBI-beholderbilder er nå bygget på UBI 10-minimalbildet.</li>
+<li>hemmeligheter/annonse: Oppdater plugin til <a href="https://github.com/hashicorp/vault-plugin-secrets-ad/releases/tag/v0.23.0">v0.23.0</a></li>
+<li>hemmeligheter/alicloud: Oppdater plugin til <a href="https://github.com/hashicorp/vault-plugin-secrets-alicloud/releases/tag/v0.23.0">v0.23.0</a></li>
+<li>hemmeligheter/azurblå: Oppdater azurblå enterprise secrets-plugin for å inkludere statiske roller.</li>
+<li>hemmeligheter/azurblå: Oppdater plugin til <a href="https://github.com/hashicorp/vault-plugin-secrets-azure/releases/tag/v0.28.3+ent">v0.28.3+ent</a></li>
+<li>hemmeligheter/gcp: Oppdater plugin til <a href="https://github.com/hashicorp/vault-plugin-secrets-gcp/releases/tag/v0.25.0">v0.25.0</a></li>
+<li>hemmeligheter/gcpkms: Oppdater plugin til <a href="https://github.com/hashicorp/vault-plugin-secrets-gcpkms/releases/tag/v0.25.0">v0.25.0</a></li>
+<li>secrets/keymgmt: Oppdater plugin til <a href="https://github.com/hashicorp/vault-plugin-secrets-keymgmt/releases/tag/v0.20.1+ent">v0.20.1+ent</a></li>
+<li>hemmeligheter/kmip: Oppdater plugin til v0.20.0</li>
+<li>hemmeligheter/kubernetes: Oppdater plugin til <a href="https://github.com/hashicorp/vault-plugin-secrets-kubernetes/releases/tag/v0.14.0">v0.14.0</a></li>
+<li>hemmeligheter/kv: Oppdater plugin til <a href="https://github.com/hashicorp/vault-plugin-secrets-kv/releases/tag/v0.27.0">v0.27.0</a></li>
+<li>hemmeligheter/ldap (enterprise): Statiske roller vil bli migrert fra en plugin-administrert kø til Vault Enterprise Rotation Manager-systemet. Statisk rollemigreringsfremgang kan kontrolleres og administreres gjennom et nytt statisk migreringsendepunkt. Se <a href="https://developer.hashicorp.com/vault/docs/secrets/ldap#static-role-migration-to-rotation-manager">LDAP-dokumentasjonen</a> for mer informasjon om denne prosessen.</li>
+<li>hemmeligheter/mongodbatlas: Oppdater plugin til <a href="https://github.com/hashicorp/vault-plugin-secrets-mongodbatlas/releases/tag/v0.18.0">v0.18.0</a></li>
+<li>hemmeligheter/openldap: Oppdater plugin til <a href="https://github.com/hashicorp/vault-plugin-secrets-openldap/releases/tag/v0.19.3+ent">v0.19.3+ent</a></li>
+<li>hemmeligheter/pki: sign-orbatim-endepunkter ignorerer ikke lenger grunnleggende begrensningsforlengelse i CSR-er, bruker dem i genererte sertifikater hvis isCA=false eller returnerer en feil hvis isCA=true</li>
+<li>hemmeligheter/ssh: RSA-nøkkelstørrelser er nå begrenset til en maksimal størrelse på 8192 biter som adresserer CVE-2026-39829</li>
+<li>hemmeligheter/terraform: Oppdater plugin til <a href="https://github.com/hashicorp/vault-plugin-secrets-terraform/releases/tag/v0.15.0">v0.15.0</a></li>
+<li>secure-plugin-api: Oppdater til v0.2.0</li>
+<li>Lagring: Oppgrader aerospike client-biblioteket til v8.</li>
+<li>ui/secrets: Secrets-motorers url-baner omdøpt fra '/secrets' til '/secrets-engines'</li>
+<li>ui: Fjern HCP Link-statusindikator etter avvikling av HCP Link.</li>
+<li>ui: Fjern muligheten til å masseslette hemmelighetsmotorer fra listevisningen.
+FUNKSJONER:</li>
+<li><strong>Transform FF1 Support (Enterprise)</strong>: Legg til støtte for den NIST-godkjente FF1-formatbevarende krypteringsalgoritmen (FPE), og en ny omviklingsoperasjon for å hjelpe overgangen
+fra FF3-1 til FF1.</li>
+<li><strong>PKI External CA (Enterprise)</strong>: En ny plugin som gir muligheten til å skaffe PKI-sertifikater fra offentlige CA-leverandører gjennom ACME-protokollen</li>
+<li><strong>AI Agent Support (Beta/Enterprise)</strong>: Legger til betastøtte for førsteklasses AI-agenter. Legger til et agentregister for å registrere agenter, og legger til støtte for bruk av Vault som en OAuth-ressursserver for registrerte agentenheter. Når den er konfigurert, lar OAuth 2.0 JWT-er brukes til å autorisere forespørsler direkte til Vault, uten å trenge et Vault-token.</li>
+<li><strong>AI Agent Support (Enterprise)</strong>: Vaults støtte for førsteklasses AI-agenter er nå generelt tilgjengelig. Legger til et agentregister for å registrere agenter, og legger til støtte for bruk av Vault som en OAuth-ressursserver for registrerte agentenheter. Når den er konfigurert, lar OAuth 2.0 JWT-er brukes til å autorisere forespørsler direkte til Vault, uten å trenge et Vault-token.</li>
+<li><strong>Agent Registry UI (Enterprise)</strong>: Legger til en ny Agentic Security-seksjon til den primære navigasjonen med en Agent Registry-side der operatører kan se, søke i og administrere registrerte AI-agenter, deres tilknyttede Vault-enheter og aliaser, tildelte policyer og driftsstatus.</li>
+<li><strong>Automatisk DNS-01-utfordringsoppfyllelse for PKI ekstern CA</strong>: Integrer med følgende DNS-leverandører for automatisk oppfyllelse av DNS-01-utfordringer: AWS Route53, Azure DNS, Google Cloud DNS og BIND og andre RFC2136-kompatible servere.</li>
+<li><strong>Automatisk TLS-sertifikatinnlasting</strong>: TCP-lyttere godtar et nytt <code>tls_reload_interval</code>-alternativ. Når den er angitt, sjekker Vault <code>tls_cert_file</code> og <code>tls_key_file</code> med jevne mellomrom for endringer og laster automatisk inn sertifikatet på nytt, slik at roterte sertifikater plukkes opp uten å starte noden på nytt eller sende SIGHUP.</li>
+<li><strong>Kontrollpanel for faktureringsberegninger</strong>: Lag et nytt faktureringsoversikt med responsiv layout for å vise beregningsdata.</li>
+<li><strong>Mørk modus (beta)</strong>: Lagt til støtte for mørk modus til Vault-grensesnittet. Brukere kan nå velge mellom lyse, mørke eller systemforetrukne temaer fra Utseende-delen i brukerpreferansene.</li>
+<li><strong>Health Check Manager</strong>: Legger til et dedikert system for å administrere og overvåke helsen til Vault Enterprise-plugins. Dette gir operatører og plattformingeniører en eksplisitt mekanisme for å verifisere tilkobling og autentisering mot eksterne systemer.</li>
+<li><strong>IBM PAO-lisensintegrasjon</strong>: Lagt til støtte for IBM PAO-lisens, som tillater bruk av Vault Enterprise med en IBM PAO-lisensnøkkel. En ny konfigurasjonsstrofe <code>license_entitlement</code> kreves i Vault-konfigurasjonen for å bruke en IBM-lisens. For mer informasjon, se <a href="https://developer.hashicorp.com/vault/docs/license#ibm-pao-license-keys">Lisensdokumentasjon</a>.</li>
+<li><strong>KMIP Bring Your Own CA</strong>: Legg til nye API for å administrere flere CAer for client-verifisering og gjør det mulig å importere eksterne CAer.</li>
+<li><strong>LDAP Secrets Engine Enterprise Plugin</strong>: Legg til den nye LDAP Secrets Engine Enterprise-pluginen. Denne bedriftsversjonen legger til støtte for selvadministrerte statiske roller og Rotation Manager-støtte for automatisk statisk rollerotasjon. Nye plugin-konfigurasjoner kan settes som &quot;selv administrert&quot;, og hopper over kravet til et bindpass-felt og lar statiske roller bruke sitt eget passord for å rotere legitimasjonen. Automatisert rotasjon av statisk rollelegitimasjon støtter finmaskede planlagte rotasjoner og retningslinjer for forsøk på nytt gjennom Vault Enterprise.</li>
+<li><strong>LDAP Secrets Engine Rotate on Read (Enterprise)</strong>: Legg til rotasjon-på-les-støtte for statiske roller i LDAP Secrets-motoren, og utløser en umiddelbar legitimasjonsrotasjon ved lesing, med en konfigurerbar nedkjølingsperiode og per-rolle-overstyring.</li>
+<li><strong>Login MFA TOTP Self-Enrollment (Enterprise)</strong>: Forenkle opprettelsen av MFA TOTP-legitimasjon for pålogging for brukere, slik at de selv kan registrere MFA TOTP ved hjelp av en QR-kode (TOTP-hemmelighet) generert under pålogging. Den nye funksjonaliteten kan konfigureres på konfigurasjonsskjermen for TOTP-pålogging MFA-metoden og via <code>enable_self_enrollment</code>-parameteren i API.</li>
+<li><strong>ML-DSA-støtte i PKI</strong>: Legg til støtte for post-kvantesignaturer med ML-DSA-nøkler i PKI-hemmelighetsmotoren.</li>
+<li><strong>Navneområde (Enterprise)</strong>: Legg til <code>operator_namespace_path</code> til lytterkonfigurasjon for å begrense HTTP-tilgang til et spesifikt navneområdeundertre, noe som muliggjør isolering av navneområde per lytter.</li>
+<li><strong>PKI BYOK CA Key Migration (enterprise)</strong>: Et nytt sudo-beskyttet <code>POST /pki/keys/:uuid/export</code>-endepunkt omslutter en CA-privat nøkkel med en oppringerlevert offentlig nøkkel ved å bruke RSA-OAEP-SHA256, ECDH-ES eller ML-KEM. Destinasjonshvelvforekomsten kan importere blokken via <code>POST /pki/keys/import</code> ved å bruke <code>wrapped_key</code> og <code>export_key_hmac</code>. Eksporthendelser registreres som manipulasjonsklare revisjonsposter tastet inn på SPKI-fingeravtrykket til CA-nøkkelen, som overlever slette-og-reimport-sykluser og vises som advarsler på utstederles.</li>
+<li><strong>PKI PKCS#12 og JKS Support</strong>: Legger til støtte for PKCS#12 (PFX) og Java keytool (JKS) sertifikatbunter til relevante PKI-endepunkter. Bunter returneres som base64-kodede, passordbeskyttede filer.</li>
+<li><strong>PKI Secure Key Export (Enterprise)</strong>: Legg til eksportnøkkeladministrasjon CRUD-endepunkt (LIST/WRITE/READ/DELETE /pki/export) for å støtte sikker CA-privatnøkkelmigrering mellom PKI-monteringer.</li>
+<li><strong>Plugins (Enterprise)</strong>: Tillat overstyring av festet versjon når du oppretter og oppdaterer databasemotorer</li>
+<li><strong>Plugins (Enterprise)</strong>: Tillat overstyring av festet versjon når du aktiverer og justerer godkjennings- og hemmeligheter-backends</li>
+<li><strong>Rotasjonspolicyer</strong>: Legg til støtte for automatiserte rotasjonsparametere til rotasjonspolicyer</li>
+<li><strong>SCIM 2.0 Identity Provisioning Beta (Beta/Enterprise)</strong>: Legger til betastøtte for Vault for å fungere som en SCIM 2.0-server, som tillater ekstern administrasjon av Vault-enheter, aliaser og grupper.</li>
+<li><strong>SCIM Token Support (Enterprise)</strong>: Legg til støtte for SCIM-tokens via <code>token_type=scim</code> med per-client aktive token-grenser og maksimale TTL-tak.</li>
+<li><strong>SLH-DSA-støtte for hybridsignering/verifisering i Transit-motor (Enterprise)</strong>: Legg til støtte for SLH-DSA som PQC-komponenten for hybridsignerings-/verifiseringsoperasjoner. Dette er kompatibelt med både ECDSA (p-256, P-384, P-521) og Ed25519.</li>
+<li><strong>Secrets Sync UI</strong>: Lagt til Workload Identity Federation (WIF)-støtte i brukergrensesnittet for synkroniseringsdestinasjoner for AWS, Azure og GCP</li>
+<li><strong>Secrets Sync UI</strong>: Legger til støtte for å synkronisere statiske databaseroller</li>
+<li><strong>Secrets Sync UI</strong>: Implementerer AWS KMS-nøkkel-ID og støtte for regional KMS-nøkler</li>
+<li><strong>Secrets Sync UI</strong>: Implementerer GCP-replikaregioner og krypteringsstøtte</li>
+<li><strong>Revisjon av katalogen for hemmelige motorer UI</strong>: Redesignet visning av hemmelighetsmotorkatalogen når du aktiverer en motor, legger til flere motorbeskrivelser og muligheten til å søke i katalogen etter den ideelle motoren å bruke.</li>
+<li><strong>Telemetrisamtykkebanner</strong>: Legg til et samtykkebanner som lar brukere godta eller decline anonym bruksdatainnsamling for å forbedre Vault.</li>
+<li><strong>Malintegrasjon for PublicPKICA</strong>: Vault Agent-maler blir nå automatisk gjengitt på nytt når et eksternt PKI CA-sertifikat utstedes eller fornyes.</li>
+<li><strong>Terraform Code Generator</strong>: Legger til TFVP-kodebiter til ACL-policyoverflater (vis, flyout og form), drevet av en ny gjenbrukbar kartleggingsmotor for å generere HCL fra Vault API nyttelast.</li>
+<li><strong>Transit Crypto Agility</strong>: Lar kunder endre kryptografiske primitiver i transittmotoren. Dette legger til nye endepunkter <code>/transit/keys/:name/algorithm</code> og <code>/transit/keys/:name/import_version</code>.</li>
+<li><strong>UI ACL Policies intro</strong>: Onboarding intro som gir funksjonskontekst til brukere.</li>
+<li><strong>UI Authentication methods intro</strong>: Onboarding intro som gir funksjonskontekst til brukere.</li>
+<li><strong>UI Namespace Wizard (Enterprise)</strong>: Onboarding-veiviser som gir råd til brukere basert på tiltenkt bruk og veileder dem gjennom opprettelse av navnerom.</li>
+<li><strong>UI Policy Generator (Enterprise)</strong>: Legger til policygenerator flyout til KV V2- og PKI-hemmelighetsmotorer forhåndsutfylt med relevante API-forespørsler for hver side.</li>
+<li><strong>UI Secret engines intro</strong>: Onboarding intro som gir funksjonskontekst til brukere.</li>
+<li><strong>UI TLS-sertifikatpålogging</strong>: Legg til UI-påloggingsstøtte for TLS-sertifikat (cert)-autentisering.</li>
+<li><strong>UI: Hashi-bygget ekstern plugin-støtte</strong>: Gjenkjenne og støtte Hashi-bygde plugins når de kjøres som eksterne binære filer</li>
+<li><strong>UI: Hashi-Built External Plugin Support</strong>: Støtt eksterne plugin-versjonsoppdateringer via GUI.</li>
+<li><strong>UI: Monter versjonerte eksterne plugins</strong>: Legger til muligheten til å montere tidligere registrerte, eksterne plugins og spesifisere en versjon når du aktiverer hemmelige motorer.</li>
+<li><strong>UI: PKI External CA</strong>: Legger til visninger for å inspisere ACME-ordrer (aktive bestillinger etter rolle, oppslag etter ordre-ID eller sertifikat), ACME-konto, DNS-leverandør og rollekonfigurasjoner, og hente bufrede sertifikater.</li>
+<li><strong>Brukerinnstillinger</strong>: Lagt til en brukerpreferanseside (<code>/vault/&lt;cluster&gt;/user-preferences</code>) tilgjengelig fra kontomenyen. Inkluderer en data- og personvernseksjon med en telemetrisamtykkebryter som vedvarer per nettleser i localStorage.</li>
+<li><strong>Vault Agent: ACME-protokollstøtte</strong>: Legg til støtte for å støtte offentlig CA ACME-arbeidsflyt</li>
+<li><strong>Vault Client (Enterprise)</strong>: Introduser <code>vault-client</code>, en mindre binær som inkluderer Vault Agent, Vault Proxy og CLI-kommandoene for samhandling med en Vault-server, men ikke selve serveren. Den er tilgjengelig som zip-bunter og alpine containerbilder.</li>
+<li><strong>oauth-resource-server</strong>: Lagt til <code>oauth_denylist.entries.gauge</code>-metrikk for å overvåke aktive OAuth-token-avvisningslisteoppføringer.</li>
+<li><strong>secrets-sync (enterprise)</strong>: Lagt til støtte for Database Secrets-motoren som en synkroniseringskilde, slik at legitimasjon for statiske roller kan synkroniseres til eksterne destinasjoner.</li>
+<li>oauth-resource-server: Lagt til OAuth Protected Resource Metadata-endepunkt (RFC 9728) for publisering av autorisasjonsdetaljer-typer og muliggjør automatisk oppdagelse av autorisasjonsservere via /.well-known/oauth-protected-resource</li>
+<li>secrets-sync: implementert støtte for arbeidsbelastningsidentitetsføderasjon for hemmeligheter-synkroniseringsflyter.</li>
+<li>hemmeligheter: Lagt til muligheten til å se hemmeligheter i YAML-format
+FORBEDRINGER:</li>
+<li><strong>Secrets Engines UI-forbedring</strong>: Oppdaterte konfigurasjonsvisninger og lagt til tune-støtte for konfigurasjoner på tvers av alle kompatible hemmelighetsmotorer.</li>
+<li><strong>Forbedring av sidefeltets brukergrensesnitt</strong>: Legg til toppnavigasjonslinjen, oppdater navigasjonsstrukturen i sidefeltet og oppdater sideoverskrifter.</li>
+<li>Oppdater github.com/dvsekhvalnov/jose2go for å fikse sikkerhetssårbarheten CVE-2025-63811.</li>
+<li>aktivitet (bedrift): Legg til et kumulativt navneområde clientantall API ved <code>sys/internal/counters/activity/cumulative</code>. For hvert navneområde i svaret returnerer det summen av sine egne client-antall og alle sine underordnede navnerom.</li>
+<li>agent-register (bedrift): Legg til et <code>local</code>-flagg til agentregistreringer. Når <code>local=true</code>, blir ikke registreringer replikert til andre ytelsesreplikeringsklynger og holdes lokale for gjeldende klynge.</li>
+<li>agent-register (enterprise): Fjernet begrensningen som ikke tillot bruken av &quot;deny&quot; i takpolicyer, noe som resulterte i forespørselsfeil.</li>
+<li>agent/pkiexternalca: Erstatt go.uber.org/atomic med sync/atomic (stdlib) for atomic boolean-operasjoner i pkiexternalca-pakken.</li>
+<li>api: Legg til <code>start_month</code> og <code>end_month</code> parametere til <code>/sys/billing/overview</code> endepunkt for å tillate spørring av faktureringsdata for spesifikke tidsperioder.</li>
+<li>api: Legg til et SHA256-sumfelt til json-listesvaret for eksterne plugins.</li>
+<li>api: Legg til migration_done_at_epoch til sys/seal-status-svar.</li>
+<li>api: Lagt til sudo-tillatelse <code>sys/reporting/scan</code>-endepunkt som vil sende ut et sett med filer som inneholder informasjon om Vault-tilstand til plasseringen spesifisert av <code>reporting_scan_directory</code>-konfigurasjonselementet.</li>
+<li>auth/aws: Lagt til manglende OpenAPI-metadata for aws auth-endepunktene</li>
+<li>auth/aws: Migrer AWS auth-metoden, dens offentlige API client (<code>api/auth/aws</code>) og den delte påloggingsdatahjelperen (<code>internal/awsutil/v2</code>) fra AWS SDK for Go v1 til v2.</li>
+<li>auth/cert: Støtte innlogging via x-videresendte cert-headere selv med tls deaktivert på hvelvlytteren.</li>
+<li>auth/jwt (OAuth RS): Legg til EdDSA/Ed25519-støtte til OAuth-ressursserverens JWT-valideringssti. Ed25519 offentlige nøkler kan nå registreres via <code>public_keys</code> og <code>supported_algorithms = [&quot;EdDSA&quot;]</code> er nå akseptert ved konfigurasjonstid og kjøretid.</li>
+<li>auth/jwt: Legg til parameterbegrensningsfelt (allowed_parameters, denied_parameters, required_parameters) til vault:path_access RAR-typeskjema og metadata for fullstendig støtte for forespørsel om OAuth-ressursautorisering</li>
+<li>auth/ldap: Krev ikke-tomme passord ved påloggingskommando for å forhindre uautentisert tilgang til Vault.</li>
+<li>auth/okta: Legg til manglende OpenAPI-banebeskrivelse for /auth/{okta_mount_path}/verify/{nonce}-banen.</li>
+<li>auth/okta: Lagt til manglende OpenAPI-metadata for auth Okta-plugin-endepunkter</li>
+<li>auth/spiffe (enterprise): Legg til SPIFFE-pålogging cli-behandler.</li>
+<li>auth/token: Legg til global avvisningsliste for å tilbakekalle OAuth JWT-er for å forhindre autorisasjon av spesifikke tokens på tvers av alle navneområder.</li>
+<li>auth/token: Legg til <code>revoke-oauth</code>-endepunktet for å tilbakekalle et eksternt OAuth-token av dets utsteder og unike ID.</li>
+<li>auth/token: auth/token/revoke-accessor støtter nå tilbakekalling av JWT-tokens av accessor</li>
+<li>ci (enterprise): Last opp beregninger for byggefasevarighet til Instana for CI-observasjon.</li>
+<li>cli: Flytt spiff og tpm CLI påloggingsmetoder til CE.</li>
+<li>kommando/agent: Migrer AWS client fra aws-sdk-go v1 til aws-sdk-go-v2.</li>
+<li>config/listener: logger advarsler om ugyldige x-forwarded-for-konfigurasjoner.</li>
+<li>forbruksfakturering: Legg til et nytt <code>sys/billing/config</code>-endepunkt for å tillate konfigurasjon av oppbevaring av faktureringsdata (min. 13 måneder, maks. 6 år).</li>
+<li>forbruksfakturering: Legg til faktureringssporing for LDAP- og OpenLDAP-tjenestekontoer
+biblioteksett som en del av både HWM-rollemålinger og løpende produktbruksmåling.</li>
+<li>forbruksfakturering: Legg til faktureringssporing for statiske roller for OS Local Account for å støtte forbruksbaserte faktureringsberegninger og high-water mark (HWM) sporing.</li>
+<li>forbruksfakturering: Lagt til beregninger for forbruksfakturering for GCP KMS-databeskyttelsesoperasjoner.</li>
+<li>Forbruksfakturering: Lagt til beregninger for forbruksfakturering for OIDC-tokens.</li>
+<li>forbruksfakturering: Lagt til forbruksfaktureringsberegninger for PKI eksterne CA-sertifikater.</li>
+<li>forbruksfakturering: Lagt til forbruksfaktureringsberegninger for SPIFFE JWT-tokens.</li>
+<li>forbruksfakturering: Legger til et nytt <code>sys/billing/overview</code>-endepunkt som returnerer gjeldende og forrige måneds forbruksfaktureringsberegninger. Tilgjengelig via API client-metoden <code>client.Sys().BillingOverview()</code>.</li>
+<li>forbruksfakturering: Aktivert <code>sys/billing/overview</code>-endepunkt i admin-navneområdet.</li>
+<li>forbruksfakturering: Float64-verdier returnert av <code>sys/billing/overview</code> er nå avrundet til 4 desimaler.</li>
+<li>forbruksfakturering: Økt oppbevaring av faktureringsdata fra 2 måneder til 37 måneder. <code>/sys/internal/billing/overview</code> API-endepunktet returnerer nå 37 måneder med historisk forbruksfaktureringsdata som standard.</li>
+<li>forbruksfakturering: Monteringsattribusjonsdata er nå lagret for forbruksfaktureringsberegninger. Oppbevaringsperioden kan konfigureres via den nye <code>attribution_retention_months</code>-parameteren på <code>sys/billing/config</code> (0–72 måneder, standard 37). Innstilling til 0 deaktiverer attribusjonslagring og sletter umiddelbart alle eksisterende attribusjonsdata.</li>
+<li>forbruksfakturering: <code>/sys/internal/billing/overview</code> API-endepunktet returnerer nå alltid alle metriske typer i svaret, selv når verdiene deres er null. Dette sikrer konsistent responsstruktur for enklere client-sideparsing.</li>
+<li>core (enterprise): Gjør dødlåsdeteksjon i sealwrap konfigurerbar ved å legge til &quot;sealwrap&quot; til eksisterende konfigurasjon detect_deadlocks.</li>
+<li>core (enterprise): Sanitized config viser nå kms_library config.</li>
+<li>core (enterprise): Legg til OAuth-ressurstjener authorization_details type discovery-endepunkter og juster vault:path_access-kravmatchende semantikk med bane-/kapasitetsevaluering; oppdagelsesendepunkter er uautentisert.</li>
+<li>kjerne (bedrift): Legg til <code>disallow_env_vars</code> i PKCS#11 for å tillate per nøkkelkonfigurasjon for RSA-krypteringsalgoritme.</li>
+<li>kjerne (bedrift): Legg til <code>sys/config/ui/checklist-state</code>-endepunkt for å vedvare og hente fremgang i sjekklisten for onboarding.</li>
+<li>kjerne (bedrift): Legg til et endepunkt ved <code>sys/config/oauth-resource-server/id/:config_id</code> for å lese oauth-ressursserverprofiler av <code>config_id</code></li>
+<li>core (enterprise): Legg til common_criteria_mode feature_flags-innstilling som begrenser lytterens TLS-chiffersuiter.</li>
+<li>kjerne (bedrift): Lagt til en ny telemetrimetrikk <code>vault.core.license.termination_time_epoch</code>.</li>
+<li>kjerne (bedrift): Gjør OAuth-ressursserveren JWT <code>typ</code>-validering mer tillatelig for tokens fra IdP-er som Okta ved å tillate en manglende <code>typ</code>-header, mens du begrenser nåværende <code>typ</code>-verdier til <code>at+jwt</code>, ZZPH127ZPH1 og ZZPH127ZPH1.</li>
+<li>core (enterprise): tillat at secretmounts' seal wrap-konfigurasjon kan endres via auth og/eller mount tune i stedet for bare ved opprettelse av mount.</li>
+<li>kjerne (bedrift): gjør det mulig for rotasjonsbehandling å sende rotasjonsinformasjon som kreves av plugin-backends under registrering og rotasjonsoperasjoner. Dette lar plugin-backends ha den nødvendige konteksten for å administrere rotasjonstilstanden sin effektivt.</li>
+<li>kjerne (bedrift): gjør det mulig for rotasjonsbehandling å bruke konfigurerbare retningslinjer for gjenforsøk for å begrense oppførselen til gjenforsøk for rotasjonsoppføringer og inkludere en foreldreløs mekanisme for å håndtere oppføringer som overskrider maksimalt antall gjenforsøk.</li>
+<li>kjerne (enterprise): forbedre rotasjonshåndteringsfeilhåndteringen ved å implementere en backoff når du setter mislykkede rotasjoner i kø på nytt</li>
+<li>kjerne (bedrift): Ameriolate sealwrap-låsestrid for kjernebaner.</li>
+<li>core/acl: Legger til et globalt <code>deny_slash_in_templated_path</code>-konfigurasjonsalternativ for å avvise tilstedeværelsen av skråstreker i gjengitte identitetsmaler i policyer, som standard er <code>false</code>.</li>
+<li>kjerne/folketelling: Legg til <code>vault.secret.engine.transform.role.count</code>-produktbruksberegning som rapporterer antall Transform-hemmelige motorroller.</li>
+<li>kjerne/folketelling: Legg til produktbruksberegninger <code>vault.auth.method.cert.role.count</code>, <code>vault.auth.method.cert.crl.count</code>, <code>vault.auth.method.spiffe.role.count</code> og <code>vault.auth.method.scep.role.count</code> som rapporterer antall sertifiserte autentiseringsroller og CRL-er, SPIFFE-autentiseringsroller og SCEP-autenteringsroller på tvers av alle navneområder og mounts, og SPZIF-rapporter er en13d.</li>
+<li>kjerne/telling: Legg til produktbruksberegninger som rapporterer antall Transform hemmelige motortransformasjoner, maler, alfabeter og butikker, og KMIP hemmelige motoromfang, omfangsroller og CAer.</li>
+<li>kjerne/identitet: Legg til to nye felt til aliaset API, ekstern_id og utsteder. Disse feltene gjør ikke i seg selv noe meningsfullt, og er en del av en fremtidig funksjon.</li>
+<li>kjerne/identitet: Legger til et globalt <code>deny_slash_in_templated_path</code>-konfigurasjonsalternativ for å avvise tilstedeværelsen av skråstreker i gjengitte identitetsmaler i policyer, som standard er <code>false</code>.</li>
+<li>kjerne-/administrerte nøkler (bedrift): Tillat GCP-administrerte nøkler å utnytte legitimasjon for arbeidsbelastningsidentitet</li>
+<li>core/managed-keys/PKCS#11 (enterprise): Legg til PKCS#11 backend-parameter <code>rsa_oaep_hash</code> for bruk for RSA-OAEP-kryptering med CKM_RSA_PKCS_OAEP-mekanisme.</li>
+<li>core/managed-keys/PKCS#11 (enterprise): Oppgi en ikke-tom verdi for ett felt mens det andre allerede er lagret, avvises. For å bytte adresseringsmodus, må du eksplisitt tømme det gamle feltet ved å sende det som en tom streng (&quot;&quot;) i samme forespørsel ved siden av den nye verdien.</li>
+<li>core/managed-keys/PKCS#11 (enterprise): spor og token_label håndheves nå strengt som gjensidig eksklusive identifikatorer for et HSM-token</li>
+<li>kjerne/metrikk: Lesing og oppføring fra et øyeblikksbilde spores nå via <code>vault.route.read-snapshot.{mount_point}</code>- og <code>vault.route.list-snapshot.{mount_point}</code>-beregningene.</li>
+<li>core/oauth-resource-server (enterprise): Les og lister svarene for <code>sys/config/oauth-resource-server</code> inkluderer nå et <code>mount_accessor</code>-felt som inneholder den forhåndsmonterte syntetiske accessor-strengen (<code>oauth-resource-server_&lt;namespace_id&gt;_&lt;config_id&gt;</code>). Dette er tilgangskoden som er rapportert for profilstøttede aliaser i identitets- og revisjonsutdata, og verdien som brukes til å velge disse aliasene i malte policyer.</li>
+<li>core/oauth-resource-server (enterprise): Støtte for å angi et alternativt kravnavn i en OAuth-ressurskonfigurasjon som spesifiserer hvor autorisasjonsdetaljer skal leses i en presentert JWT. Det nye alternativet &quot;authorization_details_claim&quot; er standard til &quot;authorization_details&quot;.</li>
+<li>core/oauth-resource-server (enterprise): Listesvaret for <code>sys/config/oauth-resource-server</code> inkluderer nå et <code>key_info</code>-kart tastet inn etter profilnavn, hver oppføring har <code>config_id</code> og <code>mount_accessor</code>. Listede profilnavn er nå sortert, og profiler hvis detaljer ikke kan leses, rapporteres i en svaradvarsel.</li>
+<li>core/oauth-resource-server: Støttedatalokalitet for OAuth Resource Server-konfigurasjonsprofiler (ikke-replikerte profiler).</li>
+<li>kjerne/forsegling (enterprise): Gjør det mulig for nye noder å bli med i en klynge konfigurert med Seal High Availability.</li>
+<li>kjerne/forsegling (bedrift): Oppdater Oracle Cloud-biblioteket for å muliggjøre seglintegrering med nyere regioner.</li>
+<li>core/seal: Forbedre sys/seal-backend-status for å gi mer informasjon om seal backends.</li>
+<li>kjerne: Legg til en <code>ui_settings</code>-konfigurasjonsstrofe med et <code>ui_telemetry</code>-alternativ, dukket opp til brukergrensesnittet via <code>sys/internal/ui/settings</code>-endepunktet, som porterer anonym brukergrensesnitt-telemetri.</li>
+<li>kjerne: Skriv automatisk en goroutinedump til en midlertidig katalog ved avslutning (SIGTERM/SIGINT). Utdatakatalogen kan overstyres med <code>VAULT_STACKTRACE_FILE_PATH</code>, og dumpen kan undertrykkes med konfigurasjonsfeltet <code>disable_goroutine_trace_dump</code>.</li>
+<li>kjerne: Håndhev OAuth authorization_details vault:path_access-begrensninger med strenge bane/egenskaper og kontroller på parameternivå.</li>
+<li>kjerne: Forbedre goroutineterminering under forhåndsforsegling.</li>
+<li>kjerne: sjekk køen for rotasjonsadministrator hvert 5. sekund i stedet for 10. sekund for å forbedre responsen</li>
+<li>dockerfile: container vil nå kjøre som hvelvbruker som standard</li>
+<li>Begivenheter (bedrift): Legg til støtte for hendelsesvarsler for leasinghendelser.</li>
+<li>hendelser (bedrift): Videresend hendelsesvarsler fra primære til sekundære klynger</li>
+<li>hendelser: Legg til <code>VAULT_EVENT_NOTIFICATIONS_BOUNDED_QUEUE_SIZE</code> miljøvariabel for å konfigurere avgrensede hendelseskøer for hendelsesvarslingsabonnenter. Sett til et positivt heltall (f.eks. 16) for å aktivere bufrede kanaler av den størrelsen (maksimalt 1000). Dette forhindrer ressursbruk i distribusjoner med høyt antall abonnenter, men kommer på bekostning av potensialet for at abonnenter går glipp av arrangementer. Standard er 0 (ubuffret) for bakoverkompatibilitet.</li>
+<li>hendelser/sqs: Migrer SQS event abonnement plugin fra aws-sdk-go v1 til aws-sdk-go-v2.</li>
+<li>go: oppdater til golang/x/crypto til v0.45.0 for å løse GHSA-f6x5-jh6r-wrfv, GHSA-j5w8-q4qc-rx2x, GO-2025-4134 og GO-2025-4135.</li>
+<li>identitet/enhetsalias: Lagt til <code>profile_name</code>- og <code>config_id</code>-felt som snarveier for å løse en OAuth Resource Server-profil når du oppretter enhetsaliaser, uten å kreve en <code>mount_accessor</code>. Å løse en profil binder også aliaset til profilens utsteder, som OAuth Resource Server-autentisering krever. Feltene er gjensidig utelukkende med hverandre og med <code>mount_accessor</code>.</li>
+<li>identitet/scim (bedrift): Legg til <code>POST identity/scim/client/&lt;client-name&gt;/link-entity</code>-endepunkt for å gjenopprette SCIM-eierskap over en ikke-administrert enhet, gjenopprette administrerte aliaser og gruppemedlemskap.</li>
+<li>identitet/scim (bedrift): Legg til <code>POST identity/scim/client/&lt;client-name&gt;/link-group</code> og <code>POST identity/scim/client/&lt;client-name&gt;/unlink-group</code> admin endepunkter. <code>link-group</code> overfører eierskapet til en eksisterende ikke-administrert Vault-identitetsgruppe til den navngitte SCIM client; alle nåværende gruppemedlemmer må allerede eies av den client. <code>unlink-group</code> fjerner SCIM-eierskap fra en gruppe client eier for øyeblikket, og returnerer den til uadministrert status.</li>
+<li>identitet/scim (enterprise): Legg til <code>POST identity/scim/client/&lt;client-name&gt;/unlink-entity</code>-endepunkt for å fjerne SCIM-eierskapskoblingen fra en enhet uten å slette den.</li>
+<li>identitet/scim (enterprise): Legg til <code>allow_user_adoption</code>-feltet til SCIM client-konfigurasjonen. Når satt til <code>true</code>, vil en <code>POST /Users</code>-forespørsel hvis <code>userName</code> samsvarer med et eksisterende påloggingsalias, ta i bruk den eksisterende enheten i stedet for å returnere en konflikt. Standard er <code>false</code>.</li>
+<li>identitet/scim (enterprise): Legg til støtte for <code>attributes</code> og <code>excludedAttributes</code> spørringsparametere på SCIM-bruker- og gruppeendepunkter, slik at innringere kan be om et undersett eller ekskludering av attributter i svar i henhold til RFC 7644.</li>
+<li>identitet/scim (bedrift): Lagt til filtreringsstøtte til <code>GET /scim/v2/Users</code>- og <code>GET /scim/v2/Groups</code>-endepunktene per RFC 7644. Støttede filtre: <code>userName eq</code>, <code>externalId eq</code>, <code>active eq</code> og <code>meta.lastModified gt/ge/lt/le</code> for brukere; <code>displayName eq</code> og <code>meta.lastModified gt/ge/lt/le</code> for grupper. Ustøttede filteruttrykk returnerer HTTP 400. <code>ServiceProviderConfig</code> annonserer nå <code>filter.supported: true</code>.</li>
+<li>identitet/scim (enterprise): Fiks Group PATCH for å støtte filtrerte medlemsbaner av formen <code>members[value eq &quot;uuid&quot;]</code> for <code>add</code>- og <code>replace</code>-operasjoner, som samsvarer med baneformatet som allerede støttes for <code>remove</code>. Dette løser en Okta-feil (&quot;ikke-støttet bane&quot;) under Group Push-medlemskapsoppdateringer. Uoverensstemmelser i gruppeeierskap returnerer nå 403 Forbidden (tidligere 404 Not Found); forsøk på å legge til/erstatte medlemmer som eies av en annen SCIM client, ​​returnerer nå 403 (tidligere 400 med en ikke funnet-stil detalj).</li>
+<li>identitet/scim (enterprise): Forbedre SCIM-bruker- og gruppeoppføringsytelse ved å bruke prefikssortering i stedet for et separat sorteringspass.</li>
+<li>identitet/scim (bedrift): Omdøpte <code>unlink_aliases</code>-samtykkeparameteren til <code>unlink_secondary_aliases</code> og skilte responsnyttelasten inn i <code>unlinked_main_alias_id</code> og <code>unlinked_secondary_alias_ids</code>.</li>
+<li>identitet/scim (bedrift): 2.1-brukerutvidelsen støtter nå et client-administrert <code>aliases</code>-attributt. SCIM clients kan pushe en rekke <code>{mount_accessor, name}</code>-oppføringer på <code>POST</code>, <code>PUT</code> og <code>PATCH /Users</code> for å opprette, gi nytt navn til eller fjerne sekundære aliaser på en enhet utover det primære aliaset kontrollert av <code>alias_mount_accessor</code>.</li>
+<li>identitet/scim (enterprise): Oppdater PATCH-operasjoner på scim/v2/brukere for å tillate flere modifikasjoner i samme patch-anrop, støtte for patch-operasjoner på brukermetadata og navn i tillegg til aktiv status, og tillat å spesifisere <code>path</code>-verdi i patch-operasjoner</li>
+<li>identitet/scim: Nye SCIM-utvidelser for brukere og grupper støttes, men gjensidig utelukkende med brukermetadatautvidelse.</li>
+<li>identitet/scim: POST /Brukere for en client med alias_mount_accessor tar nå i bruk en eksisterende enhet når brukernavnet samsvarer med et eksisterende påloggingsalias på målmonteringen, i stedet for å mislykkes med en konflikt.</li>
+<li>identitet/scim: Uadministrerte grupper (ingen SCIM-eier) er nå synlige for alle SCIM clients via GET /Groups og GET /Groups/&lt;id&gt;. Grupper som eies av en annen client forblir skjult (403 på direkte lesing). For ikke-administrerte grupper filtreres medlemsmatrisen på lesing til kun medlemmene som eies av den forespørrende client.</li>
+<li>identitet/scim: <code>externalId</code> er nå valgfritt på <code>POST /Users</code> og er ikke lenger nødvendig å være unik i et navneområde. Flere brukere kan dele den samme <code>externalId</code>-verdien.</li>
+<li>identitet/scim: tillat adopsjon av uadministrerte Vault-grupper kun på PUT- eller PATCH SCIM-forespørsler.</li>
+<li>identitet: Inkluder enhetsstatus og tidsstempeldetaljer for enhet/alias i entitetslisten key_info-svar.</li>
+<li>jwt/oauth-resource-server: Profiloppløsning går nå i stamfarkjeden for navneområdet, slik at en JWT hvis OAuth-ressursserverkonfigurasjonsprofil er registrert i et overordnet navneområde, kan autentisere forespørsler rettet mot ressurser i underordnede navneområder.</li>
+<li>kmip (bedrift): Legg til eksperimentell API for å utføre KMIP-forespørsler.</li>
+<li>Rapportering av lisensutnyttelse (bedrift): Legg til beregninger for antall utstedte PKI-sertifikater.</li>
+<li>Rapportering av lisensbruk (bedrift): Bruksrapporter inkluderer nå nye lisensmetadatafelt <code>issuer</code>, <code>edition</code>, <code>add_ons</code>, <code>license_start_time</code>, <code>license_expiration_time</code> og <code>license_termination_time</code>.</li>
+<li>Rapportering av lisensbruk: Lagt til beregninger for forbruksfakturering.</li>
+<li>oauth-resource-server: Legg til støtte for finmaskede policykontrollalternativer (parameterbegrensninger) i Rich Authorization Requests (RAR), inkludert <code>allowed_parameters</code>, <code>denied_parameters</code> og <code>required_parameters</code> inne i <code>authorization_details</code>.</li>
+<li>oauth-resource-server: Legg til støtte for identitetsmaluttrykk (f.eks. <code>{{identity.entity.id}}</code>) i Rich Authorization Requests (RAR).</li>
+<li>oauth-resource-server: Forbedret feiltekst returneres når tillatelse nektes av takpolicyer for å indikere at takpolicyer var det som nektet forespørselen (<code>CEILING_POLICY_DENIED</code>).</li>
+<li>pki: Avvis åpenbart usikre valideringsmål under ACME HTTP-01 og TLS-ALPN-01 utfordringsverifisering</li>
+<li>retningslinjer: legg til advarsel om listesammenligning når du bruker allow_parameters eller denied_parameters</li>
+<li>produktbruksrapportering (bedrift): Legg til <code>vault.secure_hub_connected</code> Census-produktbruksberegning for å rapportere om en klynge er koblet til Secure Hub.</li>
+<li>rotasjon: Sørg for at rotasjoner for delte baner kun utføres på primærklyngens aktive node. Sørg for at rotasjoner for lokale baner utføres på den klyngelokale aktive noden.</li>
+<li>scim: SCIM Group PATCH-behandleren støtter nå banefeltet i skjemaet medlemmer[verdi eq &quot;id&quot;] på fjernoperasjoner.</li>
+<li>scim: Brukerressurser inkluderer nå et skrivebeskyttet <code>groups</code>-felt som viser direkte gruppemedlemskap administrert av den forespørrende SCIM client, i henhold til RFC 7643.</li>
+<li>sdk/helper/keysutil: Låsemanagerens GetPolicy-funksjon returnerer nå alltid en låst policy, selv når caching er aktivert. PolicyRequest-strukturen har et nytt felt for å indikere om den som ringer krever en skrivelås på policyen.</li>
+<li>sdk/rotasjon: Forhindre rotasjonsforsøk på skrivebeskyttet lagring</li>
+<li>sdk: Legg til NewTestDockerCluster-støtte for å kjøre eksterne plugins i samme beholder som serveren.  Legg også til støtte for disse pluginene for å avsløre sine egne lyttere, slik KMIP gjør.</li>
+<li>sdk: Legg til alias_metadata i tokenutil-felt som autentiseringsmetoderoller bruker.</li>
+<li>sdk: Utvid støtten for docker testklyngealternativer som forseglinger, kms-biblioteker og entropiforstørrelse. DockerClusterNode.UpdateConfig tar nå et komplett sett med klyngealternativer i stedet for bare nodekonfig.</li>
+<li>sdk: legg til WIF- og rotasjonshjelpere for å sjekke om parametere ble oppdatert for å la forbrukeren vite når endringer må fortsette til lagring</li>
+<li>hemmelig synkronisering (enterprise): Lagt til telemetritellere for avstemmingssløyfeoperasjoner, inkludert antall oppdagede korreksjoner, forsøk på nytt og operasjonsresultater (suksess eller feil med interne/eksterne årsaksetiketter).</li>
+<li>hemmelig synkronisering (enterprise): Lagt til telemetritellere for synkroniserings-/avsynkroniseringsoperasjoner med statusoppdeling etter destinasjonstype, og eksponerte operasjonstellere i destinasjonslisten API-svar.</li>
+<li>hemmelig synkronisering: legg til parallelliseringsstøtte for synkroniserings- og avsynkroniseringsoperasjoner for granularitetstilknytninger for hemmelig nøkkel</li>
+<li>import av hemmeligheter: Legg til støtte for <code>allowed_ipv4_cidrs</code> i <code>source_aws</code> og <code>source_azure</code> konfigurasjonsblokker for å tillate tilkoblinger til eksplisitt tillatte private IPv4-områder.</li>
+<li>secrets-pki (enterprise): Legg til svardata i et parset format til revisjonsloggen for registreringsprotokoller.</li>
+<li>secrets-sync (enterprise): Lagt til støtte for et boolsk force_delete-flagg (standard: false). Når satt til true, tillater dette flagget sletting av en destinasjon selv om assosiasjonene ikke kan synkroniseres. Dette alternativet bør kun brukes som en siste utveisslettingsmekanisme, siden alle hemmeligheter som allerede er synkronisert med den eksterne leverandøren vil forbli foreldreløse og kreve manuell opprydding.</li>
+<li>secrets-sync (enterprise): Forbedret brukeropplevelsen under livssyklusendringer for montering ved å utløse umiddelbar avsynkronisering av eksterne hemmeligheter når et hemmelig motorfeste slettes eller deaktiveres. Ved å flytte denne logikken fra bakgrunnsavstemmingssløyfen til en direkte tilbakeringing, forhindrer systemet oppfattede &quot;lekkasjer&quot; og sikrer at eksterne hemmelige ressurser blir ryddet opp synkront med avmontering av hvelvet.</li>
+<li>secrets-sync: Legger til støtte for kundekontrollert (CSP Managed) kryptering i hemmeligheter-synkroniseringsflyter for AWS-destinasjon.</li>
+<li>hemmeligheter/aws: Lagt til manglende OpenAPI-metadata for aws hemmelige motorendepunkter</li>
+<li>hemmeligheter/aws: Migrer AWS client fra aws-sdk-go v1 til aws-sdk-go-v2.</li>
+<li>hemmeligheter/database: Legg til rotrotasjonsstøtte for Snowflake-databasehemmelighetsmotorer ved å bruke nøkkelpar-legitimasjon.</li>
+<li>secrets/keymgmt (enterprise): Legg til støtte for multi-region AWS KMS-nøkler.</li>
+<li>hemmeligheter/kmip (bedrift): Følg konfigurert best_effort_wal_wait_duration når du videresender kmip-forespørsler.</li>
+<li>hemmeligheter/kv (enterprise): Støtte lesing og gjenoppretting av KVv2-hemmeligheter fra et innlastet øyeblikksbilde, inkludert gjenoppretting på stedet og kopiering fra bane innenfor samme montering og navneområde.</li>
+<li>hemmeligheter/ldap: Brukere kan nå fullstendig administrere og justere LDAP-hemmelighetsmotoren. Dette inkluderer muligheten til å vise, redigere og konfigurere LDAP-motoren.</li>
+<li>hemmeligheter/pki (enterprise): Tillat SCEP å bruke en utsteder som er støttet av en RSA-basert PKCS#11 administrert nøkkel</li>
+<li>hemmeligheter/pki (enterprise): Returner POSTPKIO-driftsevnen i SCEP GetCACaps-endepunkt for bedre eldre client-støtte.</li>
+<li>hemmeligheter/pki (enterprise): Valider hele kjeden i felleskriteriemodus; legg til felt for å aktivere tidssjekker ved validering</li>
+<li>secrets/pki (enterprise): Når funksjonsflagget common_criteria_mode er aktivert, vil NotBefore alltid bli behandlet som null.</li>
+<li>hemmeligheter/pki (enterprise): Når funksjonsflagget common_criteria_mode er aktivert, håndhever du et minimumssett med nøkkelbruk for hvert eksternt nøkkelbrukssett basert på RFC 5280 Seksjon 4.2.1.12 under PKI-rolleoppdateringer.</li>
+<li>secrets/pki: Legg til ACME-konfigurasjonsfelt challenge_permitted_ip_ranges og challenge_excluded_ip_ranges-konfigurasjon for å kontrollere hvilke IP-adresser som er tillatt eller ikke tillatt for utfordringsvalidering.</li>
+<li>hemmeligheter/pki: Legg til ferskeste CRL-utvidelse (Delta CRL-distribusjonspunkter) til basis-CRL-er</li>
+<li>secrets/pki: Legg til <code>extra_subject_names_oids</code>-feltet til roller for å tillate spesifisering av ytterligere OID-emnenavnkomponenter.</li>
+<li>hemmeligheter/pki: Unngå å laste inn utstederinformasjon flere ganger per sertifikatsignering</li>
+<li>hemmeligheter/pki: Inkluder sertifikatets AuthorityKeyID i svarfeltene for API-endepunkter som utsteder, signerer eller henter sertifikater.</li>
+<li>hemmeligheter/pki: OCSP fyller ut detaljer om svaret i den nye <code>supplemental_audit_data</code>-delen av revisjonsloggsvaroppføringer. Detaljer som issuer_id, next_update, ocsp_status, serial_number, revoked_at vil vises som hmac-verdier som standard med mindre de legges til monteringens <code>audit-non-hmac-response-keys</code> sett med nøkler.</li>
+<li>hemmeligheter/pki: legg til et ekstra felt for å inkludere en RFC 5280 tilbakekallingsårsak for (/pki/revoke) og (/pki/revoke-with-key).</li>
+<li>hemmeligheter/pki: når du er i felleskriteriemodus, ikke tillat opplasting av sertifikater uten en kjede av trust.</li>
+<li>hemmeligheter/transport (bedrift): Implementer OAEP/PKCS1v15-polstringsstøtte for å kryptere/dekryptere operasjoner for administrerte nøkler.</li>
+<li>hemmeligheter/transit, kjerne: Øk grensen for tilfeldige byte som kan hentes via tilfeldig byte APIs.  Og legg til muligheten for å få PRNG tilfeldige byte seedet av tilfeldige kilder. Merk at forespørsler om et stort antall byte vil øke Vault-minnebruken tilsvarende.</li>
+<li>hemmeligheter/transit: Legg til hash_algorithm-parameter i krypterings-/dekrypteringsoperasjoner for RSA-nøkler.</li>
+<li>hemmeligheter/transit: Bytt til å bruke Trail of Bits-biblioteker for PQC-signaturimplementering i Transit</li>
+<li>hemmeligheter/transport: Forbedre importfeil for ikke-PKCS#8-nøkler for å tydelig kreve PKCS#8.</li>
+<li>Storage/dynamodb: Migrer DynamoDB-lagringsbackend fra aws-sdk-go v1 til aws-sdk-go-v2.</li>
+<li>lagring/s3: Migrer S3 fysisk lagring backend og autosnapshot tester fra AWS SDK v1 til AWS SDK v2.</li>
+<li>sys (enterprise): Legg til sys/fakturering/sertifikater API endepunkt for å hente antall utstedte PKI-sertifikater.</li>
+<li>token: Legg til feilsøkingslogging for konsekvent tokenhåndtering på utenlandsk serverside</li>
+<li>transitt (enterprise): Legg til kontekstparameter til datanøkler og avledede nøkler endepunkt, for å tillate avledet nøkkelkryptering av DEK-ene.</li>
+<li>transitt (bedrift): Kryptering/dekryptering støttes nå for administrerte nøkler for alle
+støttede administrerte nøkkelbackends.</li>
+<li>ui (enterprise): Legg til sjekkliste-widget for ombordstigning til dashbordet som veileder nye operatører gjennom de innledende Vault-oppsetttrinnene, med fremdriftssporing og fullføringsstatus på trinnnivå.</li>
+<li>ui (enterprise): Agentregistret nav-element er nå skjult basert på at lisensmodulen er til stede.</li>
+<li>ui (enterprise): Migrer diagrammer fra lineal- til karbondiagrammer i Client-bruksoversikten og Vault-bruksoversikten.</li>
+<li>ui/aktivitet (enterprise): Legg til en klargjørende tekst for å forklare kolonnen &quot;Initial Usage&quot; vil kun ha tidsstempler for clients som opprinnelig ble brukt etter oppgradering til versjon 1.21</li>
+<li>ui/aktivitet (enterprise): Tillat manuell spørring av client-bruk hvis det er et problem med å hente lisensens starttidspunkt.</li>
+<li>ui/aktivitet (bedrift): Reduser forespørsler til aktivitetseksporten API ved kun å hente nye data når dashbordet først lastes inn eller oppdateres manuelt.</li>
+<li>ui/aktivitet (bedrift): Støtte nedtrekksmenyen for filtrering av måneder etter ISO-tidsstempel eller visningsverdi.</li>
+<li>ui/aktivitet: Vis total i stedet for nye månedlige clients for HCP-administrerte klynger</li>
+<li>ui/dashboard: Omorganiserte dashbord-widgeter for å forbedre layout og brukervennlighet. Oppdaterte widgets for å bruke HDS-tabellkomponenter for bedre konsistens. Forbedret Quick Actions-kortet med ofte brukte lenker sammen med eksisterende handlinger.</li>
+<li>ui/pki: Legger til støtte for å konfigurere <code>server_flag</code>, <code>client_flag</code>, <code>code_signing_flag</code> og <code>email_protection_flag</code> parametere for å opprette/oppdatere en rolle.</li>
+<li>ui/secrets-sync: Forbedre statiske roller for synkronisering av databaser ved å prefiksere innskrevne rollenavn med &quot;static-roles/&quot; og koble synkroniserte roller til deres korrekte monteringsbane.</li>
+<li>ui/secrets-sync: Fjern tomme undertekst- og brødsmuleelementer fra Secrets sync-sideoverskrifter.</li>
+<li>ui: Legg til delen &quot;Om denne motoren&quot; i skjemaet for montering av hemmeligheter for motorer for KV-, AWS-, Azure-, GCP- og databasemotorer.</li>
+<li>ui: Legg til feltene &quot;Konfigurasjonsbane&quot; og &quot;Konfigurasjonsmetadatabane&quot; til KV v2 hemmelige stier-siden som viser stier uten /v1/-prefiks for bruk i policyer, Vault Agent-konfigurasjoner og andre verktøy som refererer til den logiske banen.</li>
+<li>ui: Legg til en &quot;Send tilbakemelding&quot;-knapp til venstre navigasjonssidefelt og rullegardinmenyen i hjelpemenyen som åpner en tilbakemeldingsundersøkelse i en ny fane. Tilgjengelig i Community, Enterprise og HVD.</li>
+<li>ui: Legg til et skrivebeskyttet YAML-visningsalternativ på siden med hemmelige KV v2-detaljer, sammen med de eksisterende UI- og JSON-visningene.</li>
+<li>ui: Legg til hendelser på opt-in nettlesertelemetri, sendt til segment når brukergrensesnitttelemetri er aktivert og brukeren har samtykket. Dekker navneområdeveiviseren, ressursoppretting (hemmelige motorer, autentiseringsmetoder og retningslinjer), hurtighandlinger på dashbordet, hemmelighetsmotor-widget og intro-sider.</li>
+<li>ui: Legg til støtte for lesing og gjenoppretting av KV v2-hemmeligheter fra øyeblikksbilder. Legg til YAML visningsformatalternativ når du leser fra øyeblikksbildet.</li>
+<li>ui: Legg til støtte for selvadministrerte statiske LDAP-roller, inkludert å angi kontopassordet på opprettings- og redigeringssidene og vise det fra siden med rolledetaljer.</li>
+<li>ui: Legg til testdekning for å hevde at automatiseringskodebiter forblir synlige når du redigerer en eksisterende tilgangskontrollpolicy</li>
+<li>ui: Lagt til side::Tabs-komponent og migrerte alle HDs::Tabs-bruk til den</li>
+<li>ui: Legger til en onboarding-intro for Entities som gir funksjonskontekst til brukere.</li>
+<li>ui: Legger til en onboarding-intro for grupper som gir funksjonskontekst til brukere.</li>
+<li>ui: Legger til en onboarding-intro for OIDC Provider som gir funksjonskontekst til brukere.</li>
+<li>ui: Etter at clicking har lagret eller forkastet i modalen for ulagrede endringer, vil brukeren nå navigere til den tiltenkte destinasjonslenken.</li>
+<li>ui: Analytics-identitet bufres nå og brukes når brukeren godtar samtykkebanneret, noe som sikrer at økter blir korrekt identifisert selv når samtykke er gitt etter at klyngeruten er lastet inn.</li>
+<li>ui: Bump <code>@hashicorp/design-system-components</code> fra 4.24.1 til 5.2.0 og migrér utdaterte side-nav SCSS-tokens.</li>
+<li>ui: Bump <code>dompurify</code> fra <code>3.4.6</code> til <code>3.4.13</code>.</li>
+<li>ui: Bump dompurify til 3.4.15 for å adressere SECVULN-rådgivning</li>
+<li>ui: Bump js-yaml fra 5.2.1 til 5.4.1</li>
+<li>ui: Bump pnpm.overstyrer oppføring for <code>tmp</code> fra 0.2.6 til 0.2.7.</li>
+<li>ui: Bump pnpm.overstyrer oppføring for <code>ws</code> fra 8.20.1 til 8.21.0.</li>
+<li>ui: Bump shell-quote fra 1.8.4 til 1.9.0.</li>
+<li>ui: Avbryting av en LDAP-rolle- eller bibliotekredigering går nå tilbake til detaljsiden i stedet for listen.</li>
+<li>ui: Dashboard-funksjonen spotlight-widget går nå gjennom flere &quot;Hva er nytt&quot;-kort med tilfeldig startposisjon og tilbake/neste paginering.</li>
+<li>ui: Vis feil konsekvent på tvers av applikasjonen og vis API-meldinger der de er tilgjengelige.</li>
+<li>ui: Aktiver segmentanalyse for selvadministrerte Vault-klynger i produksjon</li>
+<li>ui: Eksponering av RSA Private Key-feltet i brukergrensesnittet når du genererer legitimasjon med motoren for snowflake-databasehemmeligheter. Tidligere ble dette feltet kun vist i cli.</li>
+<li>ui: Øk bredden på listeelementer når du legger til policyer i grupper eller enheter for å vise lengre navn og legg til et verktøytips for å vise hele etiketter.</li>
+<li>ui: Migrert ExternalLink-komponent til HDS-koblinger.</li>
+<li>ui: Pass persona i begivenhetens nyttelast og avgi &quot;ukjent&quot; når ingen persona er angitt.</li>
+<li>ui: Avgrens segmentanalyseleverandør for å bruke klynge-ID som instans-ID, utelat abonnements-ID for fellesskapsklynger. Legg til hendelsessporing og beskjær ubrukte hendelsesegenskaper.</li>
+<li>ui: Fjern ubrukte Vercel Storybook-artefakter (<code>vercel.json</code>, <code>metadata.json</code>) som er igjen etter Storybook-fjerningen i 2022</li>
+<li>ui: Gi nytt navn til brukerpreferanserute, komponenter og statiske ressurser til preferanser for konsistens</li>
+<li>ui: Erstatt PostHog med Segment som den eneste telemetrileverandøren for HVD-klynger, og skille HVD versus selvadministrerte distribusjoner i segmentanalysetrekk.</li>
+<li>ui: Erstatt eldre rullegardinkomponent med HDS-rullegardinmenyen i kopieringshemmelig rullegardin.</li>
+<li>ui: Erstatt eldre dropdown-komponenter med HDS Dropdown på PKI-utstedersider.</li>
+<li>ui: Rull til toppen av siden når du laster inn trinn 3 i veiviseren for opprettelse av navnerom</li>
+<li>ui: Modal for bekreftelse av sletting av Secrets-motoren krever nå å skrive <code>delete-engine</code> for å bekrefte, viser motornavnet, hemmeligtellingen (kun KV-motorer), og en liste over hva som vil bli permanent slettet. ConfirmModal har nå blitt oppdatert for å inkludere en valgfri type for å bekrefte.</li>
+<li>ui: Sett pagineringsstørrelse til 10 for egendefinert meldingslistevisning og veksle mellom &quot;Bruk filtre&quot;-knappens synlighet basert på filtervalg.</li>
+<li>ui: Vis en advarsel når en bruker oppretter en policy uten noen muligheter i policy-utfyllingen.</li>
+<li>ui: Oppgi lenke til dokumentasjon for UI-telemetrihendelser i samtykkebanneret for UI-telemetri</li>
+<li>ui: Spor analytisk hendelse når brukeren endrer fargeskjemapreferansene</li>
+<li>ui: Oppdater ACL/EGP/RGP-policy, identitetsgrupper, gruppealiaser, navnerom og hemmelighetsmotorlistevisninger.</li>
+<li>ui: Oppdater listesiden for identitetsenheter med ny tabellkomponent og panel med uttrekksdetaljer.</li>
+<li>ui: Oppdater rullegardinmenyen for KV-versjon for å bruke HDS-komponenter.</li>
+<li>ui: Oppdater rullegardinmenyen for automatisk fullføring av inndata for å bruke HDS-rullegardinkomponenten.</li>
+<li>ui: Oppdater kopi og stiler på brukerpreferansesiden</li>
+<li>ui: Oppdater kopi på siden for sammenslåing av enheter for å spesifisere enhets-ID er den nødvendige datainndata når du slår sammen enheter.</li>
+<li>ui: Oppdater sidenav-designet og legg til toppnavigeringslinjen.</li>
+<li>ui: Oppdatert sidebeholderjustering og maksimal bredde for å redusere mellomrom i store visningsporter</li>
+<li>ui: Oppgrader HashiCorp Design System (HDS) til 6.5.0 og design-tokens til 5.1.0.</li>
+<li>ui: Upgrade Path Analyzer velger siste tilgjengelige versjon som standard og viser statusmelding når brukeren allerede er oppdatert.</li>
+<li>ui: Oppgrader Path Analyzer overflater API feil</li>
+<li>ui: Brukerinnstillinger-siden inkluderer nå en &quot;Din rolle&quot;-personavelger slik at brukere kan identifisere seg som utvikler, plattformingeniør/hvelvadministrator, sikkerhetsanalytiker eller annet.</li>
+<li>ui: Siden med brukerpreferanser viser ikke lenger delen Data og personvern (telemetri) for HVD-administrerte klynger, der segmentvekslingen ikke er aktuelt.</li>
+<li>ui: <code>unsafe-inline</code> er ikke lenger inkludert i <code>style-src</code> CSP-direktivet.</li>
+<li>ui: legg til valideringer i redigeringsprogrammet for visuelle retningslinjer for ACL for å forhindre at det lagrer policyer med tomme baner eller funksjoner.</li>
+<li>ui: la sidenavigasjonslinjen være sammenleggbar</li>
+<li>diverse: Bytt ut bruk av patrickmn/go-cache med jellydator/ttlcache for å ha mer kontroll over vaktmestergoroutinen som håndterer vareutløp.</li>
+<li>vault/acl_util_ent vault/policy_util_ent vault/logical_system_helpers_ent: Oppdaterer github.com/hashicorp/sentinel fra v0.26.3 til siste for å migrere fra aws-sdk-go v1 til aws-v-ZZ-go.</li>
+<li>vault/managed_key: Migrer AWS client fra aws-sdk-go v1 til aws-sdk-go-v2.
+FEILRETTING:</li>
+<li>Proxy/Agent: Rettet en feil der auth-metodehoder samlet seg på den delte API client på tvers av re-auth-sykluser.</li>
+<li>Proxy: Rettet en feil der Vault-token-headeren akkumulerte dupliserte verdier på tvers av WebSocket kobler til på nytt i den statiske hemmelige cache-oppdateringen.</li>
+<li>Secrets Recovery (enterprise): Ikke omdiriger til den aktive noden for listeforespørsler til <code>sys/storage/raft/snapshot-load</code> eller lese/slette forespørsler til <code>sys/storage/raft/snapshot-load/{id}</code>. Hvis mulig, håndter disse forespørslene på ytelsesberedskapen, ellers videresend forespørslene til den aktive noden.</li>
+<li>Secrets Recovery (enterprise): Fikser Vault-panikk i cli når du kjører <code>vault recover</code> uten bane.</li>
+<li>Activity (enterprise): sys/internal/counters/activity gir ut riktig monteringstype når det kalles fra et ikke-rotnavnområde</li>
+<li>agent/gcp: hente tjenestekonto fra <code>GOOGLE_APPLICATION_CREDENTIALS</code> i stedet for hardkoding av <code>&quot;default&quot;</code> når <code>service_account</code> ikke er eksplisitt konfigurert, fikser <code>Error 400: Invalid form of account ID</code> på Cloud Run og GCE med ikke-standard tjenestekontoer</li>
+<li>agent/pki-external-ca: Fiks CA-kjedeutvinning fra Vault PKI API-svar der <code>ca_chain</code>-feltet alltid var tomt i maler på grunn av feil type håndtering av array-svar</li>
+<li>agent/pkiexternalca: Fiks token-distribusjon til PKI-systemet og avslutning av HTTP-01-utfordringsserver som forhindrer sertifikatinnhenting og gjenforsøk</li>
+<li>agent: Fiks Vault Agent som forkaster bufrede tokens på forbigående serverfeil i stedet for å prøve på nytt</li>
+<li>agent: Fikset en permanent vranglås i <code>AuthHandler.Run</code> når <code>pki_external_ca</code> er konfigurert, der token-kanalsendinger kunne blokkeres på ubestemt tid etter re-autentisering, og stille stoppet all sertifikatfornyelse og malgjengivelse.</li>
+<li>api: Ta hensyn til HTTP Age-overskriften når du beregner en leieavtales gjenværende levetid, slik at leieavtaler som leses eller fornyes gjennom en hurtigbufferproxy, for eksempel Vault Agent, fornyes før de utløper.</li>
+<li>revisjon/fil: Logikken som hindrer innstilling av kjørbare biter på revisjonsenheter ble håndhevet ved unseal i stedet for bare ved opprettelse av ny revisjonsenhet, noe som forårsaket en feil ved unseal hvis en eksisterende revisjonsenhet hadde exec-tillatelser.  Logikken advarer og sletter nå exec-biter for å forhindre unseal-feil.</li>
+<li>revisjon: Rett opp en regresjon fra CVE-2025-6000 som brøt aktivering av revisjonsenheter på Windows når en plugin-katalog ble konfigurert.</li>
+<li>revisjon: gjør fil- og socketrevisjonsvask-serialisering kontekstbevisst, så kansellerte eller utløpte forespørsler slutter å vente bak blokkerte revisjonsskrivinger, reduserer opphopning av goroutiner, minne, tilkoblinger og filbeskrivelser under revisjonsvaskkonflikter</li>
+<li>auth/approle (enterprise): Rettet feil som forhindret periodisk ryddekjøring på sekundær ytelse</li>
+<li>auth/approle (enterprise): Rolleparameter <code>alias_metadata</code> fyller nå alias tilpasset metadatafelt i stedet for alias metadata.</li>
+<li>auth/approle: Fiks <code>token_bound_cidrs</code>-validering ved bruk av /128 blokker for rolle og hemmelig ID</li>
+<li>auth/aws (enterprise): Rolleparameter <code>alias_metadata</code> fyller nå alias tilpasset metadatafelt i stedet for alias metadata.</li>
+<li>auth/aws: Fiks et par tilfeller der rollebufferen ikke ble brukt, og i stedet gikk vi direkte til lagring.</li>
+<li>auth/aws: fiks feil der rotasjons- og wif-konfigurasjonsoppdateringer ikke ble overført til lagring</li>
+<li>auth/cert (enterprise): Rolleparameter <code>alias_metadata</code> fyller nå alias tilpasset metadatafelt i stedet for alias metadata.</li>
+<li>auth/cert: Legg til støtte for x-videresendte cert-hoder som kommer fra AWS ALB-er.</li>
+<li>auth/gcp: Reparer intermitterende kontekstavbrutt feil for Workload Identity Federation (WIF) autentisering</li>
+<li>auth/github (enterprise): Rolleparameter <code>alias_metadata</code> fyller nå alias tilpasset metadatafelt i stedet for aliasmetadata.</li>
+<li>auth/jwt: Løs tre kritiske OAuth/RAR-problemer: autorisasjonsdetaljer logges ikke på auth-delen av revisjonslogger, RAR-obligatorisk logikk som krever feil at både profil og registrering eksisterer, og rar_types_metadata_endpoint-bane i OAuth Protected Resource Metadata</li>
+<li>auth/jwt: Rettet feil HTTP-statuskoder returnert under evaluering av agenttakspolicy.</li>
+<li>auth/jwt: Valider JWT <code>typ</code> kun fra JOSE-overskriften, så spesifikke overskriftskrav (som <code>typ</code>) som vises i JWT-nyttelasten ignoreres fra JWT-validering.</li>
+<li>auth/ldap (enterprise): Rolleparameter <code>alias_metadata</code> fyller nå alias tilpasset metadatafelt i stedet for aliasmetadata.</li>
+<li>auth/okta (enterprise): Rolleparameter <code>alias_metadata</code> fyller nå alias tilpasset metadatafelt i stedet for alias metadata.</li>
+<li>auth/radius (enterprise): Rolleparameter <code>alias_metadata</code> fyller nå alias tilpasset metadatafelt i stedet for alias metadata.</li>
+<li>auth/scep (enterprise): Rolleparameter <code>alias_metadata</code> fyller nå alias tilpasset metadatafelt i stedet for alias metadata.</li>
+<li>auth/spiffe (enterprise): Bruk hele peer-sertifikatkjeden når du verifiserer sertifikater.</li>
+<li>auth/spiffe: Løs et problem med å oppdatere en rolle med overlappende workload_id_pattern-verdier den tidligere inneholdt.</li>
+<li>auth/token: Fiks feil som hoppet over lokal token-statusopprydding på PR-sekundære klynger etter tilbakekalling av JWT</li>
+<li>auth/token: Rettet en feil der <code>auth/token/lookup</code> og <code>auth/token/lookup-self</code> returnerte 403 for JWT-tokens i et navneområde som ikke er rot.</li>
+<li>auth/token: Hindre ytelse sekundær node fra å skrive til OAuth JWT denylist.</li>
+<li>auth/tpm: Reparer ødelagt implementering av alias-lookahead og resolve-rolle-operasjoner.</li>
+<li>auth/tpm: Forbedre låsing under påloggingsoperasjoner.  Returtillatelse nektet for fornyelse av pålogging med ugyldig rolle.  Rett opp inkonsekvent saksbehandling på innloggingsendepunkter.</li>
+<li>auth/tpm: Bruk sealwrap for CAer i lagring.</li>
+<li>auth/userpass (enterprise): Rolleparameter <code>alias_metadata</code> fyller nå alias tilpasset metadatafelt i stedet for alias metadata.</li>
+<li>auth: fiksert panikk når du leverer heltall som en lease_id ved fornyelse.</li>
+<li>aws/auth: Rediger EC2-forekomstens metadataverdier fra AWS auth-feilmeldinger.</li>
+<li>cli/pålogging: Fiks håndtakslekkasje i <code>vault login -method=tpm</code> når du bruker en rå tpm-enhet som /dev/tpm0.</li>
+<li>client/ocsp: Legger til en frist for å fornye den bufrede oppføringen for OCSP-svar.</li>
+<li>Forbruksfakturering: Fiks OIDC-identitetstoken-faktureringsenheter som blir beregnet feil over periodiske skyllesykluser. Faktureringsskalaren bruker nå varighetsjustering per token, slik at den rapporterte skalaren og attribusjonsfordelingen per montering alltid er konsistente.</li>
+<li>Forbruksfakturering: Rett opp feil der PKI-, SSH- og SSH OTP-sertifikatfaktureringsenheter fra ytelsesberedskapsnoder ikke ble videresendt til aktive noder for lagring, noe som førte til at faktureringshendelser på standbynoder gikk tapt.</li>
+<li>Forbruksfakturering: Rett opp feilen der SPIFFE JWT-tokenfaktureringsenheter fra ytelsesberedskapsnoder ikke ble videresendt til aktive noder for lagring, noe som førte til at faktureringshendelser på standbynoder gikk tapt.</li>
+<li>forbruksfakturering: Rettet en feil der SSH-varighetsjusterte sertifikateteller og OTP-tellinger hvis desimalrepresentasjon begynte med '4' ikke kunne leses tilbake fra lagringen, noe som førte til at <code>sys/billing/overview</code> returnerte en 500-feil med &quot;lz4: dårlig magisk tall&quot;. Lagringskodingen bruker nå vanlige desimalstrenger i samsvar med andre faktureringsberegninger, og unngår feilidentifikasjon som lz4-komprimerte data.</li>
+<li>Forbruksfakturering: Rettet feil der OIDC-tokenvarighettellinger fra ytelsesberedskapsnoder ikke ble videresendt til aktive noder for lagring, noe som førte til at faktureringshendelser på standbynoder gikk tapt.</li>
+<li>Forbruksfakturering: Fastlåste blokkeringer i KMIP og faktureringsveier for monteringsskanning ved å unngå innhenting av nestede låser under montering og oppregning av plugin-moduler.</li>
+<li>forbruksfakturering: Retter dynamisk og statisk rolletelling for LDAP og OpenLDAP i brukstilfellefakturering for å bruke dedikerte telleendepunkter (rolletelling, statisk rolletelling) i stedet for LIST-basert telling, som var undertelling av roller.</li>
+<li>Forbruksfakturering: Retter feil der deserialisering av nye linjetegn i hentede tellinger forårsaker panikk. Fjerner nå ledende og etterfølgende mellomrom fra hentede tellinger.</li>
+<li>kjerne (bedrift): fiks ujustert atompanikk i replikeringskode på 32-biters plattformer.</li>
+<li>kjerne (enterprise): Unngå duplikat ominnpakning av forseglinger, og sørg for at klyngesekundærer pakkes inn på nytt etter en seglmigrering.</li>
+<li>kjerne (enterprise): Buffer POST-kroppen på binære baner for å tillate omlesing ved ikke-logiske videresendingsforsøk. Løser et problem for SCEP-, EST- og CMPv2-sertifikatutstedelser med langsom replikering av enheter</li>
+<li>kjerne (enterprise): Fiks en feil som forårsaker unødvendig ompakking av forseglinger.</li>
+<li>kjerne (enterprise): Fiks et datakappløp og potensiell panikk under forsegling/avlukking</li>
+<li>kjerne (enterprise): Fiks et datakappløp og potensiell panikk under forsegling/avlukking</li>
+<li>kjerne (enterprise): Fiks krasj når forseglingen HSM er frakoblet</li>
+<li>kjerne (enterprise): Fiks panikk i <code>collectOperatorImportMetrics</code> når <code>router.Route</code> returnerer en null-respons uten feil under KVv2-metadatalesing på ytelsessekundære noder. Denne tilstanden oppstår under WAL-stream-delsynkroniseringsfasen av en innledende sammenføyning.</li>
+<li>kjerne (enterprise): Bevar innpakningsmetadata når kontrollgruppeutpakning spiller av en godkjent forespørsel som returnerer et pakket svar.</li>
+<li>kjerne (enterprise): Oppdater tilstandskontroll av Sever-Side Consistent Token (SSCT) når den brukes på sekundære ytelsesklynger. 403 svarkoder vil bli foretrukket fremfor 412 for ugyldige, kryssklyngetokenforespørsler til sekundære aktive noder.</li>
+<li>kjerne-/aktivitetslogg (bedrift): Fiks en panikk i CensusReport ACL-policyberegninger ved å trygt håndtere forbigående manglende policyer og ingen policybane/tillatelsesdata mens policyer endres.</li>
+<li>kjerne-/aktivitetslogg (enterprise): Løs et stabilitetsproblem der Vault Enterprise kan få panikk under faktureringsaktivitet ved månedsskiftet.</li>
+<li>kjerne/identitet (bedrift): Korriger overdreven logging når du oppdaterer eksisterende aliaser</li>
+<li>kjerne/pålogging: Fiks panikk på feilaktige påloggingsforespørsler. Vault returnerer nå en feil for misformet påloggingsnyttelast i stedet for å slippe client-tilkoblingen (ingen datatap).</li>
+<li>kjerne/administrerte nøkler (enterprise): Tillat spornummer over 32 biter i PKCS#11 administrerte nøkler.</li>
+<li>kjerne/administrerte nøkler (enterprise): Rett opp en feil som hindret max_parallel-feltet til PKCS#11 administrerte nøkler fra å bli oppdatert.</li>
+<li>kjerne/administrerte nøkler (enterprise): Løs et problem som hindret 'mac' og 'generate_random' nøkkelbruk fra å bli satt.</li>
+<li>kjerne-/administrerte nøkler (enterprise): client-legitimasjon bør ikke kreves når du bruker Azure Managed Identities i administrerte nøkler.</li>
+<li>kjerne/metrics: Rettet en feil der log_format = &quot;json&quot; ikke hadde noen effekt på telemetri-sinkfeil fra statsd og statssite-backends.</li>
+<li>kjerne/monteringer: Fikset <code>vault secrets move</code> (og <code>vault auth move</code>) ved feil plassering av en montering i rotnavneområdet når destinasjonsbanen har en innledende skråstrek.</li>
+<li>kjerne/rotasjon: unngå å skifte tidssoner ved å ignorere cron.SpecSchedule</li>
+<li>core/rotationMgr: Fiks lagringsruting for lokale monteringer i navnerom for å forhindre replikering av metadata og sikre GDPR-samsvar.</li>
+<li>kjerne/forsegling: Fikset goroutinlekkasje som oppstår når krypterings- og dekrypteringsfunksjonene tidsavbrutt.</li>
+<li>kjerne/øyeblikksbilder: Løs problemer under gjenopprettingsoperasjoner for øyeblikksbilder av enkeltelementer der øyeblikksbildelåser ble sjekket før autentisering, noe som resulterte i at noen mislykkede forespørsler ikke ble revidert.</li>
+<li>core/wrapping: sys/wrapping/wrap håndhever nå uuid-format wrapping-tokens, og ignorerer alle oppringer-forespurte wrap-formater.</li>
+<li>kjerne: Fiks <code>vault operator migrate -start</code>-kommandoen ved migrering til flåteintegrert lagring.</li>
+<li>kjerne: Fiks feil der bakgrunnstråden for å rense MFA-responsauth-køen kjører på PR- og DR-sekundærer.</li>
+<li>kjerne: Rett opp feil ved å oppdage feil under lagringsskriving av totp-nøkler.</li>
+<li>kjerne: Bevar URL-spørringsparametere når du omdirigerer API-forespørsler som inneholder dupliserte skråstreker til deres kanoniske bane. Tidligere har omdirigeringen droppet parametere som <code>?list=true</code>, noe som potensielt endret resultatet av forespørselen.</li>
+<li>kjerne: Standby-klynger fyller nå <code>cluster:</code>-feltet når <code>sys/metrics</code> kalles.</li>
+<li>kjerne: tolk alle nye rotasjonsmanager rotasjonsplaner som UTC for å unngå utilsiktet bruk av tz-local</li>
+<li>kjerne: hvelv kv put/get fungerer nå med eksterne OAuth-tokens.</li>
+<li>cubbyhole: Fiks cubbyhole-skrivinger for JWT-tokens i ikke-rootnavneområder</li>
+<li>database/mssql: Fiks &quot;sysadmin&quot;-kravet under tilbakekalling av leieavtalen ved å erstatte den udokumenterte <code>sp_msloginmappings</code>-prosedyren med en granulær metadataspørring. Dette lar plugin-en fungere med <code>VIEW ANY DEFINITION</code> i stedet for fulle <code>sysadmin</code>-privilegier.</li>
+<li>database/mssql: Fiks dynamisk hemmelig tilbakekall ved å kjøre egendefinerte uttalelser som en enkelt batch i stedet for å dele på semikolon</li>
+<li>Database/snøfnugg: Løs WAL-tilbakeføringsproblem for rotasjon av rotlegitimasjon for nøkkelpar.</li>
+<li>database: hindre statisk rollerotasjon og tilkoblingsinit fra å henge på ubestemt tid når databaseanrop blokkeres ved å legge til tidsavbrudd rundt UpdateUser og Initialize</li>
+<li>default-auth: Løs problemet når du spesifiserer &quot;root&quot; eksplisitt i Default Auth UI</li>
+<li>default-auth: Løs problemer med eldre standard-auth-konfigurasjoner som ville bryte som en del av oppgradering til en nyere versjon av Vault.</li>
+<li>hendelser (enterprise): Rett opp en feil der hendelser sluttet å bli videresendt til ytelsessekundære etter at den aktive noden startet på nytt eller hadde en endringshendelse (forsegling/avforsegling osv.).</li>
+<li>hendelser (enterprise): Fiks tapte hendelser når flere hendelser clients spesifiserer samme navneområde og hendelsestypefiltre og én client kobler fra.</li>
+<li>hendelser (enterprise): Fiks panikk når du replikerer leiehendelser.</li>
+<li>eksport API: Normaliser end_time-parameteren i aktivitetseksporten API til slutten av måneden for å matche oppførselen som er angitt i dokumentasjonen.</li>
+<li>go-plugin: Oppgrader go-plugin for å fikse en feil der filbeskrivelser kan lekke når eksterne plugins skapes</li>
+<li>http: hopp over JSON grenseparsing på klyngelytter</li>
+<li>identitet/entitetsalias (bedrift): Avvis opprettelse av alias når en eksplisitt <code>mount_accessor</code> navngir en OAuth Resource Server-profil hvis utsteder er forskjellig fra den medfølgende <code>issuer</code>. Et slikt alias ble tidligere lagret uten klage og bundet deretter utstederen det navnga i stedet for profilen tilgangsleverandøren pekte på. Aliaser som allerede er lagret med den motsetningen fortsetter å fungere og blir ikke validert på nytt, men å sende en på nytt til <code>identity/entity-alias</code> er nå avvist; oppdater den gjennom <code>identity/entity-alias/id/{id}</code> i stedet, som er upåvirket.</li>
+<li>identitet/enhet: Rettet et problem der <code>from_entity</code>s enhetsaliaser ikke ble riktig slettet under enhetssammenslåinger.</li>
+<li>identitet/scim (enterprise): Fiks gruppesvar slik at 2.1-utvidelsesskjemaet returneres i henhold til clients standardskjemaversjon eller eksplisitt etterspurte skjema.</li>
+<li>identitet/scim (enterprise): Fiks SCIM <code>meta.location</code> og <code>Location</code> svarhode som returnerer en intern klyngeadresse i stedet for adressen som brukes av client. Posisjons-URLer er nå utledet fra den innkommende forespørselens <code>Host</code>-overskrift, noe som sikrer riktige verdier når Vault får tilgang via en lastbalanser eller omvendt proxy som HVD.</li>
+<li>identitet: Rett opp dupliserte member_entity_ids-oppføringer i eksterne grupper når et JWT/OIDC-påloggingstoken har gjentatte gruppenavnoppføringer i gruppekravet.</li>
+<li>identitet: Løs problem der Vault kan bruke mer minne enn beregnet under stor autentiseringsbelastning.</li>
+<li>identitet: Rettet et problem der sammenslåing av enheter via en sekundærklynge for ytelsesreplikering forlot kildeenheten som et spøkelse på den primære klyngen.</li>
+<li>identitet: Rettet oppretting av enhetsalias mislykket med &quot;mount accessor namespace matches not request namespace&quot; når du bruker en syntetisk monteringstilgang i en navneområdekontekst</li>
+<li>identitet: Normaliser gruppe- og enhetsnavnstier til små bokstaver før ACL-evaluering for å forhindre omgåelse av avvisningspolicy via kasusvariasjon</li>
+<li>identitet: Reparer integriteten til dupliserte og/eller dinglende enhetsaliaser.</li>
+<li>identitet: fikset et sjeldent, men mulig dataraseproblem med identiteter.</li>
+<li>identitet: håndtere å opprette/oppdatere et alias uten ekstern_id eller utsteder</li>
+<li>jwt/oauth-resource-server: Kontroll av tokens evner støtter nå OAuth JWT-er og returnerer tillatelser basert på tokens tillatte tilgang.</li>
+<li>kmip (enterprise): Rett opp en feil som hindrer den eldre CA fra å fungere på en navngitt lytter.</li>
+<li>kmip (enterprise): Rett opp en feil som ville forårsake panikk på Create Key Pair-operasjoner som ikke spesifiserer attributter for den private eller den offentlige nøkkelen.</li>
+<li>ldap auth (enterprise): Fiks rotasjon av rotpassord for Active Directory ved å implementere UTF-16LE-koding og skjemaspesifikk håndtering. Legger til nytt 'skjema'-konfigurasjonsfelt (standard til 'openldap' for bakoverkompatibilitet).</li>
+<li>logging: Rettet et problem der <code>log_requests_level</code>-konfigurasjonen ikke ble respektert ved en SIGHUP-innlasting når satt til &quot;av&quot; eller fjernet fra konfigurasjonsfilen.</li>
+<li>oauth-resource-server (enterprise): Løs problem der RAR-håndhevelse ble hoppet over når tokenets <code>iss</code>-påstand hadde kosmetiske forskjeller (f.eks. forskjellig casing eller etterfølgende skråstrek) sammenlignet med utstederen lagret i ressursserverprofilen.</li>
+<li>oauth-resource-server (enterprise): Løs problem der <code>optional_authorization_details</code> ble feilaktig ignorert for delegerte (OBO) arbeidsflyter når emnet ikke har noen agentregistrering, noe som resulterer i at RAR ikke er obligatorisk i disse forespørslene.</li>
+<li>oauth-resource-server (bedrift): OAuth Resource Server-autorisasjon behandler nå en tom <code>authorization_details</code>-matrise som et fraværende krav når autorisasjonsdetaljer er valgfrie. Tidligere ble tokens som inneholdt en tom matrise avvist med <code>RAR_NO_MATCH</code> i stedet for å fortsette gjennom normal identitet og policyautorisasjon.</li>
+<li>oauth-resource-server (enterprise): Fiks <code>vault:path_access</code>-autorisasjonsdetaljer som nekter tillatte forespørsler med <code>RAR_NO_MATCH</code> i ikke-rotnavneområder og behandler <code>*</code> og <code>+</code> jokertegn som bokstavelige tegn. Baner matches nå som ACL-policybaner i navneområdet til OAuth-ressursserverprofilen som validerte tokenet, inkludert når tokenet brukes i et underordnet navneområde.</li>
+<li>plugins (enterprise): Fiks feil der forespørsler til eksterne plugins som endrer lagring ikke fylte ut X-Vault-Index svaroverskriften.</li>
+<li>plugins/database/hana: Rettet en SQL-injeksjonsrisiko i standard DeleteUser-tilbakekallingsbanen ved trygt å sitere brukernavn som SQL-identifikatorer før ALTER USER og DROP USER-setninger.</li>
+<li>plugins/database/redshift: Rettet en SQL-injeksjonsrisiko i standard DeleteUser-tilbakekallingsbanen ved trygt å sitere brukernavn som SQL-strengbokstaver ved påkalling av terminateloop(...), og forhindret manipulasjon av setningsstruktur.</li>
+<li>Plugins: Løs problemet med <code>vault plugin reload -mounts</code>-kommandoen når den kjøres i rotnavneområdet</li>
+<li>plugins: Rett opp plugin signaturverifiseringsfeil med utløpt pgp-nøkkel når du registrerer en plugin.</li>
+<li>plugins: Fiks regresjon i plugin sdk der eksterne plugins kan få panikk når du skriver/sletter lagring.</li>
+<li>plugins: Ved å lese en plugin som kun er versjonsbasert uten å spesifisere <code>-version</code>, velges den nå automatisk når bare én versjon eksisterer, eller returnerer en feil med tilgjengelige versjoner, i stedet for en stille 404.</li>
+<li>proxy/cache (enterprise): Rettet en feil i den statiske hemmelige cachen der <code>GET</code>-forespørsler med <code>?list=true</code> ble feil bufret og servert foreldet.</li>
+<li>kvoter: Vault beskytter nå plugins med ResolveRole-operasjoner mot panikk
+om kvoteoppretting.</li>
+<li>replikering (enterprise): Tillat operatører å administrere automatiserte øyeblikksbildekonfigurasjoner på en DR sekundær node ved hjelp av et DR-operasjonstoken.</li>
+<li>replikering (enterprise): fiks sjelden panikk på grunn av rase når du aktiverer en sekundær med Consul-lagring.</li>
+<li>rotasjon: Fiks en feil der en ytelse sekundær ville få panikk hvis en skriving ble gjort til en lokal mount</li>
+<li>sdk/ldaputil: Rett opp feilmeldinger som innebygde den bokstavelige <code>{{err}}</code>-plassholderen og en <code>%!(EXTRA ...)</code>-markør, og pakk den underliggende feilen slik at <code>errors.Is</code>/<code>errors.As</code> fungerer.</li>
+<li>sdk/rotasjon: Etterfølgende anrop vil ikke lenger tillate at både <code>rotation_period</code>- og <code>rotation_schedule</code>-feltene stilles inn samtidig. SDK tømmer nå eksplisitt det motsatte feltet for å garantere gjensidig ekskludering.</li>
+<li>sdk/testcluster: Rediger rottokenverdi fra sporingsnivå-loggmeldinger i Docker-testklyngehjelperen.</li>
+<li>sdk: Små feilrettinger knyttet til docker-testbeholderopprydding og bildebygging.</li>
+<li>hemmelig synkronisering (enterprise): fiks panikk i sett-tilknytning API når du bruker Vault Proxy med token-bundne CIDR-er. Panikken oppsto på grunn av manglende tilkoblingsinformasjon under CIDR-validering.</li>
+<li>hemmelig synkronisering (enterprise): fast panikk på grunn av null peker-dereferanse ved avstemming av assosiasjoner. Lagt til vaktsjekker for å hindre tilgang til nullreferanser, noe som gjør assosiasjonshåndteringen mer robust.</li>
+<li>hemmelig synkronisering (enterprise): Korriger GCP Secret Manager-replikeringspolicy-persistens på tvers av omstart av Arkiv.</li>
+<li>Secret-sync (enterprise): Fiks rasetilstand i secretsSetRemoveHandler ved å serialisere MemDB-transaksjonstilgang.</li>
+<li>Secret-sync (enterprise): Forbedret usynkroniseringsfeilhåndtering ved å behandle tilfeller der destinasjonen ikke lenger eksisterer som vellykket.</li>
+<li>hemmelig/pki: Fiks ACME-ordreavsluttende løpstilstand der samtidige forespørsler kan doble utstedelse av sertifikater og foreldreløse sertifikater fra ordrenøkkelsporing</li>
+<li>hemmelighet/pki: forhindre at nøkkelnavn aksepterer et navn som allerede holdes av en annen nøkkel.</li>
+<li>hemmeligheter (pki): Tillat utstedelse av sertifikater uten server_flag-nøkkelbruk fra SCEP-, EST- og CMPV2-protokoller.</li>
+<li>secrets-sync (enterprise): Rettet en feil der slettingen av den siste hemmelige KV-V2-versjonen førte til at den tilhørende eksterne hemmeligheten ble slettet helt. Synkroniseringsjobben implementerer nå en versjonsreservemekanisme for å finne og synkronisere den høyest tilgjengelige aktive versjonen, og sikrer kontinuitet og forhindrer utilsiktet sletting av den eksterne hemmelige ressursen.</li>
+<li>secrets-sync (enterprise): Fiks <code>LIST /v1/sys/sync/associations</code> som periodisk returnerer null assosiasjoner/hemmeligheter ved å videresende forespørselen til den aktive noden i stedet for å la den betjenes lokalt av en ytelsesberedskap eller ytelsessekundær.</li>
+<li>secrets-sync (enterprise): Fiks destinasjons-PATCH-håndtering for WIF identity_token_ttl-normalisering og GCP service_account_email-dekoding.</li>
+<li>secrets-sync (enterprise): Reparer destinasjoner som er konfigurert med <code>allowed_ipv4_addresses</code> eller <code>allowed_ipv6_addresses</code> som feiler med <code>INTERNAL_VAULT_ERROR</code> etter et lederskifte, inntil destinasjonskonfigurasjonen ble brukt på nytt.</li>
+<li>secrets-sync (enterprise): Løs problem der hemmeligheter ikke ble riktig avsynkronisert etter endring av destinasjonskonfigurasjon.</li>
+<li>secrets-sync (enterprise): Løs problem der sletting av synkroniseringsbutikk kunne forsøkes når synkronisering er deaktivert.</li>
+<li>secrets-sync (enterprise): fikset feil svarkodetilordning for GCP Secrets Sync Customer Controlled Encryption-valideringer, som ble returnert som 500 Internal Server Error i stedet for 400 Bad Request.</li>
+<li>secrets-sync: Fiks GCP Secret Manager-destinasjoner som mister KMS-nøkkelen per region ved omstart av Arkiv.</li>
+<li>secrets-sync: Retter tilpassede tagger-feltet i detaljvisningen for å vise nøkler med tom verdi</li>
+<li>secrets-sync: secrets-sync APIs returnerer passende client side feilkoder når forespørselen er ugyldig.</li>
+<li>hemmeligheter/aws: fiks gjenbruk av STS HTTP-tilkobling etter AWS SDK v2-migrering</li>
+<li>secrets/azure: Sørg for riktig installasjon av Azure enterprise secrets-plugin.</li>
+<li>hemmeligheter/database (bedrift): Rett opprydding av databaseplugin-underprosesser og ressurser når initialisering av databasetilkoblingen mislykkes.</li>
+<li>hemmeligheter/database/mssql: Avregistrer foreldede TLS-konfigurasjoner når TLS-innstillingene for MySQL-tilkoblingen endres eller tilkoblingen lukkes, noe som forhindrer at beholdte sertifikatpooler samler seg.</li>
+<li>hemmeligheter/database: Fiks WAL-CV for statiske rsa_private_key-roller; en avbrutt rotasjon ville forkaste nøkkelparet ombord i stedet for å rulle det fremover.</li>
+<li>hemmeligheter/database: Korriger feil med manglende legitimasjon for databasetyper uten selvadministrert støtte som feilaktig foreslår det selvadministrerte alternativet.</li>
+<li>hemmeligheter/database: Rens det oppringerkontrollerte DisplayName før det brukes i genererte brukernavn for å forhindre SQL-injeksjon via brukernavnmaler. Legger til en konfigurasjonsadvarsel når en brukernavnmal refererer til DisplayName uten en avkortingsfunksjon.</li>
+<li>secrets/kmip (enterprise): Adresser en null-peker i invalideringsbehandleren for administrerte objekter.</li>
+<li>secrets/ldap: aktiver riktig lisenskontroll på 'openldap' plugin-alias. Dette aktiverer bedriftsfunksjoner når du konfigurerer monteringer med 'openldap'-aliaset.</li>
+<li>hemmeligheter/ldap (bedrift): Manuell statisk rollerotasjon tilbakestiller <code>TTL</code>- og <code>next_vault_rotation</code>-tidsstemplet korrekt og justerer dens automatiske rotasjonskadens tilsvarende</li>
+<li>hemmeligheter/nomad: Fiks tilkoblingsutmattelse under høy samtidighet ved å introdusere en delt, samlet HTTP client med en tilkoblingsgrense per vert. Tidligere ble en ny TCP-tilkobling åpnet for hver legitimasjonsforespørsel, noe som førte til at Nomad returnerte HTTP 429 &quot;for mange samtidige tilkoblinger&quot;-feil når mer enn 100 leieavtaler ble generert samtidig.</li>
+<li>hemmeligheter/pki (enterprise): Ta opp problemer med cache-ugyldiggjøring med CMPv2 på standby-noder for ytelse.</li>
+<li>hemmeligheter/pki (enterprise): Løs problemer ved å bruke SCEP på ytelsesberedskapsnoder som svikter på grunn av ugyldighetsproblemer med konfigurasjon sammen med feil ved skriving til lagring</li>
+<li>hemmeligheter/pki (enterprise): Fiks SCEP uten å logge inn revisjonsdata.</li>
+<li>hemmeligheter/pki (enterprise): Fiks SCEP-relaterte sammendragsfeil når forespørsler inneholdt sammensatte oktettstrenger</li>
+<li>secrets/pki (enterprise): Fiks panikk i CMPv2 sentinel field parsing når cert request-meldinger er tomme.</li>
+<li>hemmeligheter/pki (enterprise): Korriger enhetlig CRL som ikke gjenoppbygges etter at bakgrunnsoverføringen kopierer lokalt tilbakekalte sertifikater til enhetlig lagring.</li>
+<li>hemmeligheter/pki (enterprise): Inkluder rot-CA i kjeden for CIEPS-endepunkter når root er den direkte utstederen, med mindre <code>remove_roots_from_chain</code> er sant.</li>
+<li>hemmeligheter/pki (enterprise): Endre SCEP GetCACaps-endepunktet for å dynamisk gjenspeile de konfigurerte krypterings- og sammendragsalgoritmene.</li>
+<li>hemmeligheter/pki: Fiks PKI-sertifikatutstedelse ikke_etter tid for å respektere maks. TTL.</li>
+<li>secrets/pki: Fjern ugyldig verdi fra den støttede listen over ACME-algoritmer.</li>
+<li>hemmeligheter/pki: Returner feil ved utstedelse/signering av sertifikater hvis NotAfter er før NotBefore eller hvis gyldighetsperiode ikke er inneholdt av CA'ene.</li>
+<li>hemmeligheter/pki: Rot/tegn-mellomsluttpunkt max_path_length parameteren er nå begrenset av signerende CAs max_path_length hvis satt.</li>
+<li>hemmeligheter/pki: Rot/tegn-mellomendepunktet skal ikke svikte når det leveres en CSR med en grunnleggende begrensningsutvidelse som inneholder isCa satt til true</li>
+<li>hemmeligheter/pki: Advar hvis Land-feltet på roller og ved generering av CA-er ikke er ISO 3166-kompatibelt</li>
+<li>hemmeligheter/pki: tillat glob-stil DNS-navn i alt_navn.</li>
+<li>hemmeligheter/transport (bedrift): Legg til administrert nøkkelstøtte til CSR-signering og angi endepunkter for sertifikatkjeden.</li>
+<li>hemmeligheter/transport (bedrift): Adresser panikk når du bruker Azure-administrerte nøkler for kryptering og dekryptering.</li>
+<li>hemmeligheter/transport (bedrift): Rett opp feil som forhindrer bruk av ML-DSA og SLH-DSA-nøkler etter å ha lest policyen fra lagring.</li>
+<li>hemmeligheter/transit: Legg til administrert nøkkelstøtte til Transit rewrap-endepunktet.</li>
+<li>hemmeligheter/transport: Fiks null pekerpanikk når du gjenoppretter feilaktige sikkerhetskopidata.</li>
+<li>hemmeligheter/transit: fiks CSR-resignering for å bevare utvidelseskritiske flagg og forhindre misformet ASN.1-utdata når alternative emnenavn og ekstra utvidelser er tilstede.</li>
+<li>tjenesteregistrering/konsul: Rettet et problem der Vault ville avregistrere seg permanent fra Consul-tjenestekatalogen når et SIGHUP/reload-signal ble sendt og konfigurasjonen brukte Consul som lagringsbackend uten en eksplisitt <code>service_registration</code>-strofe.</li>
+<li>lagring/flåte: avvis <code>performance_multiplier</code>-verdier mindre enn eller lik null</li>
+<li>tpm cli: Rett opp feil når du bruker en eksplisitt -tpm-device-path som ikke er en socket med <code>vault tpm</code>- og <code>vault login -method=tpm</code>-kommandoer.</li>
+<li>ui (enterprise): Fiks KV v2 som ikke viser hemmeligheter i navneområder.</li>
+<li>ui (enterprise): Fix Secrets Sync landingssideinstruksjoner som feilaktig begrenset støttede hemmelighetsmotorer til KV v2</li>
+<li>ui (enterprise): Retter påloggingsskjemaet slik at inndata gjengis riktig når token er en foretrukket påloggingsmetode for et navneområde.</li>
+<li>ui (enterprise): fiks dashbordet henger ved første belastning på grunn av null lagring i sjekklisteStateManager</li>
+<li>ui/pki: Retter sertifikatparsing av <code>key_usage</code>-utvidelsen slik at detaljer gjenspeiler sertifikatverdier nøyaktig.</li>
+<li>ui/pki: Retter oppretting og oppdatering av en rolle slik at <code>basic_constraints_valid_for_non_ca</code> er riktig satt.</li>
+<li>ui/secrets/pki: Fiks utstederlistesiden som ikke kan lastes når utstederantallet overstiger 10</li>
+<li>ui/transit: Fix nøkkel versjon rullegardin valgt tilstand når du redigerer en transit key.</li>
+<li>ui: Legg til navnefeltvalidering i LDAP-opprettings- og rediger roller-skjemaer.</li>
+<li>ui: Håndter strengverdier (&quot;true&quot;/&quot;false&quot;) for <code>tls_disable</code> riktig når TLS-status vises i klyngekonfigurasjonswidgeten.</li>
+<li>ui: Fix 403-feil på auth-metoden Konfigurasjonsside for policyer som gir lesing på sys/auth*, men ikke sys/auth/*.</li>
+<li>ui: Reparer generering av DR-operasjonstoken som mislykkes med en 403-feil ved å sende det primære rottokenet som X-Vault-Token-overskriften.</li>
+<li>ui: Fix KV v2-metadatalisteforespørsel som mislykkes for policyer uten en etterfølgende skråstrek i banen.</li>
+<li>ui: Fix Kubernetes autentiseringsmetode lagrer ikke <code>token_reviewer_jwt</code> — feil OpenAPI-skjemanøkkel (<code>KubernetesConfigureRequest</code>) ble brukt i stedet for <code>KubernetesConfigureAuthRequest</code>, noe som førte til at JWT-feltet ble utelatt fra skjemaet og API nyttelast ved lagring.</li>
+<li>ui: Fiks LDAP hierarkisk rollenavigasjon i brukergrensesnittet</li>
+<li>ui: Korriger grenseregler for agentregister som ikke vises på grunn av feil egenskapsnavn</li>
+<li>ui: Reparer kantlinje clipping på dashbord-widgettabeller ved å bruke overflyt-skjult stil.</li>
+<li>ui: Fix entities side for å vise suksessmelding etter vellykket redigering av en enhet.</li>
+<li>ui: Rett opp åpen omdirigeringsfeil i OIDC-leverandørruten.</li>
+<li>ui: Korriger automasjonskodebiter for opprettelse av retningslinjer som ikke oppdateres når du bytter fra visuell editor til koderedigerer</li>
+<li>ui: Fix policy generator flyout avvisning av lagringer når ingen funksjoner er valgt for en regel.</li>
+<li>ui: Korriger regresjon der client count faktureringskonfigurasjonsforespørselen utelot rotnavneromsoverskriften, noe som forårsaket 404s på overvåking &gt; Client Count når den ble sett fra et underordnet navneområde</li>
+<li>ui: Korriger paginering av hemmeligheter i tabellen når du bytter sidestørrelse.</li>
+<li>ui: Fiks hemmeligheter til hemmeligheter-motorer omdirigering for bokmerkede URL-er.</li>
+<li>ui: Fiks den selvadministrerte statiske LDAP-rolledetaljersiden som viser et tomt passord etter manuell rotering av legitimasjon.</li>
+<li>ui: Fix totalt antall hemmeligheter som binder på hemmeligheter-synkroniseringsoversiktssiden for å matche API-svarnøkkelen.</li>
+<li>ui: Rettet et problem der aktivering av en KV Secrets-motor fra en ytelsesberedskap eller ytelsessekundær viste en feil selv om monteringen ble opprettet. Brukergrensesnittet venter nå på at forespørselen skal videresendes og festet blir tilgjengelig før den nye motoren lastes inn.</li>
+<li>ui: Fast analyseidentitet som vedvarer ved utlogging ved å ringe tilbakestill på segmentleverandøren.</li>
+<li>ui: Fast tilpasset meldingsliste for å vise utløpstiden på inaktive meldingsmerker.</li>
+<li>ui: Fast redigeringskodeblokk for å synkronisere med brukerpolicyinndata.</li>
+<li>ui: Fikset problemer med navigasjonsanimasjon i sidefeltet</li>
+<li>ui: Retter PKI generere root så ikke gyldig etter korrekt kontrollerer sertifikat utløp input.</li>
+<li>ui: Retter påloggingsskjemaet slik at <code>?with=&lt;path&gt;</code> spørringsparam viser bare den spesifiserte monteringen når flere monteringer av samme auth-type er konfigurert med <code>listing_visibility=&quot;unauth&quot;</code></li>
+<li>ui: Skjul Administrer-menyen på LDAP-rolle- og bibliotekdetaljer-sidene når tokenet ikke har noen tillatte handlinger, og vis Roter-legitimasjonen bare når tokenet kan oppdatere rotasjonsrollebanen.</li>
+<li>ui: Rens Segment localStorage-nøkler når analytics-samtykke er declined slik at sporede data aldri beholdes etter at en bruker har valgt bort</li>
+<li>ui: Rapporter navnet på bedriftsplanen fra versjonstjenesten i stedet for å utlede fra lisens-ID</li>
+<li>ui: Løs flimringen på påloggingssiden når en etterfølgende skråstrek legges til navneområdet i feltet.</li>
+<li>ui: Løste en regresjon som forhindret brukere med opprettelses- og oppdateringstillatelser på KV v1-hemmeligheter fra å åpne redigeringsvisningen. Brukergrensesnittet gjenkjenner nå disse funksjonene på riktig måte og tillater redigering uten å kreve full lesetilgang.</li>
+<li>ui: Gjenopprett kolonner som kan endres størrelse for hemmeligheter og navneromstabeller.</li>
+<li>ui: Tilbakestiller Kubernetes CA-sertifikatautentiseringsmetode konfigurasjonsskjemafelttype til filvelger</li>
+<li>ui: Oppdater generering av DR-operasjonstoken for å godta et primært rottoken for autentisering.</li>
+<li>ui: Oppdater KV max_version-validering for å ikke tillate negative verdier.</li>
+<li>ui: Oppdater LDAP-kontoer som er sjekket inn, for å vise hierarkiske LDAP-biblioteker</li>
+<li>ui: Oppdater antallet LDAP-biblioteker for å gjenspeile det totale antallet noder i stedet for antall kataloger</li>
+<li>ui: Advar på LDAP Opprett rolle-siden når tokenet ikke kan lese motorkonfigurasjonen, skjul Opprett rolle når tokenet ikke kan opprette roller, og hold det lagrede passordet når det står tomt på Rediger rollesiden.</li>
+<li>ui: legg til totalItems-egenskapen for å fikse filtrert listepaginering som viser feil totalt antall sider</li>
+<li>ui: fiks gjengivelse av fornyelse token-knapp for nektet fornye-selv.</li>
+<li>ui: fiks det falske «Ingen tilgang»-banner når du navigerer til Vault UI med <code>?namespace=root</code> i URL-en</li>
+<li>ui: hindre oppretting av en policy med et navn som kun består av mellomrom, og trim innledende/etterfølgende mellomrom fra policynavn.</li>
+<li>ui: fjern unødvendig &quot;legitimasjonstype&quot;-skjemainndata når du genererer AWS-hemmeligheter</li>
+</ul>
+<hr />
+<blockquote>
+<p><strong>Kilde</strong> <a href="https://github.com/hashicorp/vault">hashicorp/hvelv</a> · <code>v2.2.0</code> · 2026-10-15 · <a href="https://github.com/hashicorp/vault/releases/tag/v2.2.0">oppstrømsutgivelse</a>
+<em>Speilet ordrett for indeksering. Alle rettigheter tilhører oppstrømsprosjektet.</em></p>
+</blockquote></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release note-er kommer fra oppstrømsprosjektet og holdes i sin helhet nedenfor. Oppgraderingsdommen, diagrammet og analysen på denne siden er skrevet av STAGS. Opphavsretten forblir hos oppstrømsforfatterne. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/vault/2.2.1"> <span class="k">← Neste</span> <span class="t">v2.2.1</span> </a> <a href="/releases/vault/2.1.2"> <span class="k">Tidligere →</span> <span class="t">v2.1.2</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/hashicorp/vault/releases/tag/v2.2.0" target="_blank" rel="noopener"> <span>Original på GitHub</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/hashicorp/vault" target="_blank" rel="noopener"> <span>hashicorp/vault</span> <span class="d">↗</span> </a> </li> </ul> </div>  <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">Versjonshistorikk</summary> <ul class="rail-list"> <li> <a href="/releases/vault/2.2.2"> <span class="v">v2.2.2</span> <span class="d">26-11-12</span> </a> </li><li> <a href="/releases/vault/2.2.1"> <span class="v">v2.2.1</span> <span class="d">26-10-22</span> </a> </li><li> <a href="/releases/vault/2.2.0" aria-current="true"> <span class="v">v2.2.0</span> <span class="d">26-10-15</span> </a> </li><li> <a href="/releases/vault/2.1.2"> <span class="v">v2.1.2</span> <span class="d">26-10-07</span> </a> </li><li> <a href="/releases/vault/2.1.1"> <span class="v">v2.1.1</span> <span class="d">26-09-16</span> </a> </li><li> <a href="/releases/vault/2.1.0"> <span class="v">v2.1.0</span> <span class="d">26-09-01</span> </a> </li><li> <a href="/releases/vault/2.0.4"> <span class="v">v2.0.4</span> <span class="d">26-08-04</span> </a> </li><li> <a href="/releases/vault/2.0.3"> <span class="v">v2.0.3</span> <span class="d">26-06-17</span> </a> </li> </ul> <a href="/no/releases/vault" class="mono rail-all"> Vis alle 20 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/no/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Åpen kildekode utgivelsesinformasjon, publisert daglig.</p> </div> <div class="footer-col"> <h3>Spor</h3> <ul> <li><a href="/no/releases">Utgivelser</a></li> <li><a href="/no/projects">Prosjekter</a></li> <li><a href="/no/releases.xml">RSS-feed</a></li> </ul> </div> <div class="footer-col"> <h3>Arkiv</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">Kinesisk arkiv</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">Tekniske merknader</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>Meta</h3> <ul> <li><a href="/privacy">Personvernerklæring</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release notes tilhører deres oppstrømsprosjekter.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Søk etter utgivelser"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Søk etter utgivelser, prosjekter, versjoner..." autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

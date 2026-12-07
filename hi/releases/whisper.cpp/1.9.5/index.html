@@ -1,0 +1,358 @@
+<!DOCTYPE html><html lang="hi" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>whisper.cpp v1.9.5 — STAGS NextStack</title><meta name="description" content="Maintenance release. Updates to ggml v0.26.0."><meta name="keywords" content="ओपन सोर्स release notes, रिलीज ट्रैकर, changelog एग्रीगेटर, ब्रेकिंग चेंजेस, डेप्रिकेशन ट्रैकर, काफ्का रिलीज, Spring Boot रिलीज, Kubernetes रिलीज"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/hi/releases/whisper.cpp/1.9.5/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/hi/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="whisper.cpp v1.9.5 — STAGS NextStack"><meta property="og:description" content="Maintenance release. Updates to ggml v0.26.0."><meta property="og:url" content="https://www.stags.cn/hi/releases/whisper.cpp/1.9.5/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="hi"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"hi","description":"STAGS बुनियादी ढांचे और AI परियोजनाओं से release note को अनुक्रमित करता है - परिवर्तन, बहिष्करण और माइग्रेशन को तोड़कर - एक अंग्रेजी-प्रथम फ़ीड में।","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/hi/releases/whisper.cpp/1.9.5/#article","headline":"whisper.cpp v1.9.5 release notes","datePublished":"2026-10-06","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/ggml-org/whisper.cpp"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">सामग्री पर जाएं</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/hi/" class="brand" aria-label="STAGS NextStack — ओपन-सोर्स रिलीज़ इंटेलिजेंस"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/hi/releases">विज्ञप्ति</a><a href="/hi/projects">परियोजनाओं</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/hi/releases" class="navmenu-item">विज्ञप्ति</a><a href="/hi/projects" class="navmenu-item">परियोजनाओं</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="खोज विज्ञप्ति"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Search</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="भाषा"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">HI</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="भाषा"> <p class="langmenu-head">भाषा</p> <a class="langmenu-item" href="/releases/whisper.cpp/1.9.5/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/whisper.cpp/whisper.cpp_1.9.5" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/whisper.cpp/1.9.5/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/whisper.cpp/1.9.5/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/whisper.cpp/1.9.5/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/whisper.cpp/1.9.5/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/whisper.cpp/1.9.5/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/whisper.cpp/1.9.5/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/whisper.cpp/1.9.5/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/whisper.cpp/1.9.5/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/whisper.cpp/1.9.5/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/whisper.cpp/1.9.5/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/whisper.cpp/1.9.5/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/whisper.cpp/1.9.5/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/whisper.cpp/1.9.5/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/whisper.cpp/1.9.5/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/whisper.cpp/1.9.5/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/whisper.cpp/1.9.5/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/whisper.cpp/1.9.5/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/whisper.cpp/1.9.5/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/whisper.cpp/1.9.5/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/whisper.cpp/1.9.5/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/whisper.cpp/1.9.5/" hreflang="hi" lang="hi" aria-current="true" data-on="true"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/whisper.cpp/1.9.5/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/whisper.cpp/1.9.5/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/whisper.cpp/1.9.5/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/whisper.cpp/1.9.5/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/whisper.cpp/1.9.5/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/whisper.cpp/1.9.5/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/whisper.cpp/1.9.5/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/whisper.cpp/1.9.5/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/whisper.cpp/1.9.5/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/whisper.cpp/1.9.5/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/whisper.cpp/1.9.5/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/whisper.cpp/1.9.5/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/hi/">घर</a> <span class="sep">/</span> <a href="/hi/releases">विज्ञप्ति</a> <span class="sep">/</span> <a href="/hi/releases/whisper.cpp">whisper.cpp</a> </nav> <h1 class="detail-title"> <span class="p">whisper.cpp</span> v1.9.5 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">संपादकीय</span>  <span class="sep" aria-hidden="true"></span> <span>3728 शब्द · 17 मिनट पढ़ा</span>  <span class="by-mode mode-mirror">शब्दशः दर्पण</span> </div> <div class="detail-meta"> <span class="chip chip--patch">पैबंद</span> <span><span class="k">प्रकाशित</span>Oct 6, 2026</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/ggml-org/whisper.cpp" target="_blank" rel="noopener"> <span class="k">स्रोत</span>ggml-org/whisper.cpp </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/whisper.cpp/1.9.5/"> अंग्रेजी मूल </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/hi/releases/whisper.cpp/1.9.5/">लिंक की प्रतिलिपि करें</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">यह पृष्ठ मशीनी अनुवादित है। अंग्रेज़ी मूल पाठ ही प्रामाणिक है।</p>      <section data-strength="weak" class="prose analysis-body"><p>#whisp.cpp v1.9.5</p>
+<h2>अवलोकन</h2>
+<p>रखरखाव रिलीज. <a href="https://github.com/ggml-org/ggml/releases/tag/v0.26.0">ggml v0.26.0</a> में अपडेट।
+<strong>रात्रिकालीन निर्माण:</strong> <a href="https://github.com/ggml-org/whisper.cpp/releases/tag/b5454">b5454</a>
+<strong>अधिक जानकारी:</strong> <a href="https://github.com/ggml-org/ggml/discussions/1579">जिला: जीजीएमएल-ओआरजी परियोजनाओं की रिलीज और संस्करण</a></p>
+<h2>Changelog v1.9.4 से</h2>
+<h2>d1be6fde फुसफुसाहट: 1.9.5 के लिए बम्प संस्करण (#4102)
+4afec37b टॉक-llama : llama.cpp को v0.6.0 में अपडेट करें
+3d451abe सिंक: ggml
+47f1c7dc ggml : 0.26.0 (ggml/1652) का बम्प संस्करण
+e71b7844 CUDA: alloc_deps चेक बैच को स्वतंत्र बनाएं (llama/29986)
+सीडीसी87302 वल्कन: फ्लैश अटेंशन को ठीक करें शमेम सीमा से बाहर लिखें (लामा/29988)
+563a9f7a वल्कन: mul_mat_id टाइल चयन को वापस लाएं पीआर #29182 (llama/29936)
+ebb8a170 cuda: MUSA (llama/29990) पर वेक्टर लाइटनिंग इंडेक्सर कर्नेल का उपयोग करें
+8c6ca4ab CUDA: NVFP4 प्रकार (llama/29857) के लिए mmq में संचय को अनुकूलित करें
+82fa9df7 वल्कन: फ्लैश अटेंशन और सॉफ्ट_मैक्स (llama/29591) में बासी prealloc_y पुन: उपयोग को ठीक करें
+f6915422 वल्कन: परिमाणित K/V (llama/29639) के लिए विरल फ़्लैश ध्यान
+d477de3c लामा: के-पूल मॉडल में अप्रत्याशित ग्राफ पुनर्आवंटन ठीक करें (लामा/29958)
+95283ca7 ggml-cpu: SpacemiT X60 (llama/28479) के लिए Q8_0 IME1 मैट्रिक्स कर्नेल जोड़ें
+155c5c28 वल्कन : -DGGML_VULKAN_RUN_TESTS=ON (llama/29912) होने पर अघोषित पहचानकर्ताओं को ठीक करें
+7091d4a2 वेबजीपीयू: Q1_0/Q5_0/Q5_1/Q3_K/Q5_K/Q6_K/MXFP4 (llama/29483) के लिए MMVQ समर्थन जोड़ें
+4cc62b81 cuda: 4 हेड के लिए चाबियों और टोकन पर लाइटनिंग इंडेक्सर को टाइल करें (llama/29901)
+7ई576सीबीडी धातु: कुछ-पंक्ति एमएमए मैट-मुल (लामा/29869)
+91da4702 CUDA: छोटे बैच आकार में पतले f16/bf16 mul_mat के लिए MMVF का उपयोग करें (llama/29633)
+8बीबी85डी96 सीयूडीए: कुशल दो-चरण कर्नेल के लिए संपूर्ण-टाइल फ्लैशअटेंशन शेड्यूलिंग को प्राथमिकता दें (लामा/29435)
+CE6552EF CUDA: रिफैक्टर स्विज़लिंग कोड (llama/29612)
+bfe3dc63 ggml-cpu: x86 (llama/29806) पर tinyBLAS में BF16/FP16/FP32 K टेल्स को सपोर्ट करता है
+25453c0a cuda : neu_padded को वहां ले जाएं जहां इसका उपयोग किया जाता है (llama/29940)
+7914776ए क्यूडा: ब्लॉक्स_पर_कॉल को वहां ले जाएं जहां इसका उपयोग किया जाता है (llama/29939)
+6421d2c1 CUDA: यदि n_expert &gt;&gt; n_ubatch (llama/29941) तो MMQ मेमोरी दोष को ठीक करें
+05d4d89a वल्कन: rdna4 mat_vec ट्यूनिंग ठीक करें (llama/29934)
+51बीएफबीडी61 वेबजीपीयू: पंक्तियों को भरने/सेट करने के लिए एफ16 समर्थन जोड़ें (llama/29897)
+f2aa80ad ggml-openvino: 2026.4.1 पर अपडेट करें, प्रदर्शन को अनुकूलित करें, ऑप्स का विस्तार करें, डिवाइस लिस्टिंग में सुधार करें। (लामा/29852)
+7f4a67a5 qwen4exp : इंडेक्सर स्कोर मेमोरी को आधा करें (llama/29825)
+cf5d9e30 CUDA: फ्यूज ने विशेषज्ञों को MMVQ (llama/29184) में साझा किया
+d7682b58 ggml-cuda : गैर-सन्निहित डीएसटी (llama/27663) को दूषित करने वाले cpy ट्रांसपोज़्ड पथ को ठीक करें
+6बी704713 जीजीएमएल-मात्राएं: क्यूकेएक्स3 स्केल खोज में अमान्य पूर्णांकन से बचें (लामा/29817)
+0b35d1f3 ggml-cpu : dst उपनाम src1 (llama/27096) होने पर Soft_max_back गलत आउटपुट को ठीक करें
+d0dc4363 मेटल: F16 KV (llama/29570) के लिए टेंसर API फ्लैश अटेंशन कर्नेल जोड़ें
+cca8f72b opencl: bf16 (llama/29787) के लिए सिग्मॉइड f16 का उपयोग करें
+cd1bee52 SYCL: Q8_0 DMMV ESIMD और MMVQ वाइड लोड (llama/29186)
+95a05ed4 वल्कन: 32KB साझा मेमोरी (llama/28531) के साथ सैमसंग GPU पर बड़े matmul टाइल को अक्षम करें
+c4051a33 sycl: D=512 FA vec कर्नेल के लिए बड़ी रजिस्टर फ़ाइल (llama/29062)
+ae92605f sycl: धीमे oneDNN संदर्भ मैटमुल और फ़ैटन (llama/28985) का उपयोग न करें
+9c968f7e qwen4exp : मास्क निर्माण को अनुकूलित करें (llama/29824)
+4435763सी जीजीएमएल: बफर प्रकार इंटरफ़ेस में <code>alloc_buffer_n</code> जोड़ें (llama/23671)
+8291ab84 वल्कन: पाइपलाइन संकलन समस्याओं में लॉगिंग जोड़ें (llama/29794)
+eaadab3d हेक्सागोन: पुनर्निर्मित HTP स्केल स्थापित करें (llama/29828)
+0295ef68 हेक्सागोन: q2_k और q3_k मात्रा प्रकार समर्थन जोड़ें (llama/29717)
+396f68d3 CUDA: 2 टूटे हुए वोल्टा एफए मामलों को ठीक करें (llama/29803)
+3ए3598सीसी लामा: खंड दस्तावेज़ देखें [कोई सीआई नहीं] (लामा/29074)
+15229एसी9 हेक्सागोन: सीपीवाई और कॉनकैट के लिए साझा स्ट्राइडेड डीएमए कॉपी, डीएमए के माध्यम से कोई भी मंद कॉनकैट (लामा/29685)
+aa538005 cuda: ट्यूरिंग MMVQ nwarps तालिका के लिए sm70 को रूट करें (llama/29753)
+81ca4f81 धातु: अस्थायी निजी स्थानांतरण बफ़र्स जारी करें (llama/29777)
+88948बीडीबी वेबजीपीयू: MUL_MAT/MUL_MAT_ID/GET_ROWS- #29358 (llama/29358) के लिए bfloat16 समर्थन जोड़ें
+10872be7 CUDA: क्यूबलास पथ पर NVFP4 के लिए गणना प्रकार संभालें (llama/29173)
+3b68f901 CUDA: CCCL को कॉन्फ़िगर करने योग्य बनाएं + CI नौकरियों के लिए इसे 3.4.3 पर पिन करें (llama/29792)
+56500f4f मेटा: निष्क्रिय AllReduce शार्ड को FILL से साफ़ करें, SCALE से नहीं (llama/29793)
+817294ए9 एचआईपी: Fattn_mma dqk 576 (llama/29572) में gqa_ratio 20 के लिए CDNA को dgx स्पार्क मानने से बचें
+b4a085a0 हेक्स-वर्कक्यू: idx_read/write (llama/29785) के साथ सिंक से बाहर होने पर seqn में दौड़ की स्थिति को ठीक करें
+0ecc317e BLAS: दस्तावेज़ AOCL-BLAS डिवाइस को बनाएं और लेबल करें AOCL-BLAS (llama/29640)
+67ad86d0 ओपनसीएल: वीईसी उपसमूह बीकास्ट को एड्रेनो ई17 कंपाइलर (लामा/29698) के लिए समर्थित के रूप में चिह्नित करें
+61ea5027 धातु: mxfp4 mul-mat (llama/29770) के लिए bf16 गणित का उपयोग करें
+d371e376 वेबजीपीयू: SSM_SCAN बाइंडिंग एलियासिंग को ठीक करें (llama/29750)
+c1c13908 ggml-opencl : alloca() को std::vector से बदलें (llama/29765)
+bffb6e4b cuda: iq4_nl डिक्वांटाइज़ पंक्ति कर्नेल को छोटी पंक्तियों से सुरक्षित रखें (llama/29683)
+6773ef87 हेक्सागोन: सुरक्षित स्कैटर मोड (llama/29757) के समर्थन के साथ ALLREDUCE को अनुकूलित करें
+02ea0c2e ggml/gguf : पूर्णांक अतिप्रवाह को ठीक करें (llama/29384)
+067बीबी06बी जीजीएमएल-ईटी: बेकार एलोका हटाएं () (लामा/29663)
+fd66b6ec ggml : BF16 यूनरी, GLU, बाइनरी और स्केल ऑप्स (CPU, CUDA) जोड़ें (llama/29675)
+c1b3fb10 सीपीयू: mul_mat (llama/28937) के src1 में BF16 स्वीकार करें
+d0af734d openvino: बेस कॉन्स्टेंट (llama/28381) से वजन दृश्य पर GET_ROWS परोसें
+1cbf7e79 मूसा: डिवाइस पास के लिए <strong>CUDA_ARCH</strong> परिभाषित करें (llama/29508)
+d03bfd7f SYCL: टेंसर को कम करें, पिन किए गए होस्ट बफ़र्स के साथ सिंक को कम करें (llama/29604)
+66e8b957 ggml-zdnn: impl बफ़र रीसेट, मेमोरी लीक को ठीक करें (llama/29637)
+b8051db8 हेक्सागोन f16 सक्रियण ऑप्स (llama/29209)
+6e48a365 gguf : पैडिंग के बाद लपेटे जाने वाले टेंसर आकार को अस्वीकार करें (llama/26979)
+14423995 ggml : get_rows_back (llama/29575) में पंक्ति की सीमाएं जांचें
+8d2a2cb4 हेक्सागोन: कॉनकैट ऑप को अनुकूलित करें (llama/29673)
+45093एफसी8 सीयूडीए: बिटोनिक आर्गसॉर्ट एक ब्लॉक से अधिक चौड़ी पंक्तियों को संभालता है (लामा/28957)
+482baacd ggml-cuda: HIP: पैक्ड बाइट घटाव को अनुकूलित करें (<code>__vsubss4</code> -&gt; <code>__vsub4</code>) (llama/29478)
+3b86cabd ci: zdnn बैकएंड बिल्ड जोड़ें लेकिन परीक्षण नहीं (llama/29541)
+9f12c9fe ओपनसीएल: q5_K एड्रेनो जेम_नॉनशफल कर्नेल के लिए get_tensor को ठीक करें (llama/29555)
+5439f3d9 वल्कन: जीडीएन कर्नेल को ट्यून करें, इंटेल प्रदर्शन को ठीक करें (llama/29476)
+6c07d821 वल्कन: F32 A मैट्रिक्स 2 को उस समय लोड करें जब यह 2-संरेखित हो (llama/29254)
+8cc3ca48 वल्कन: MOE जागरूक mat_mul_id टाइल चयन (llama/29182)
+deae6f34 ggml : GGML_COMMON_DECL_CPP (llama/29504) का उचित उपयोग करके c++ odr को ठीक करें
+b97d4193 ggml : AVX512-FP16 (llama/29545) पर f32 में f16 डॉट उत्पाद संचित करें
+4d4817ed ggml: इनपुट टेंसर को GGML_OP_NONE (llama/29647) होना आवश्यक है
+5e1914a7 हेक्सागोन: FP32 GELU_ERF और GEGLU_ERF समर्थन जोड़ें (llama/29631)
+763बी67एफडी जीजीएमएल: सभी इनपुट टेंसरों को ग्राफ़_इनपुट्स (llama/29634) में एकत्रित करें
+84781290 ggml-zdnn: 0-पंक्ति टेंसर क्रैश को ठीक करें (llama/29636)
+f449de94 ggml : मॉडल लोडिंग तेज करें (llama/29598)
+b30ef05f धातु: FWHT पूर्ण अनुकूलन (llama/29602)
+eecee67b वल्कन: बाइंडिंग स्थिर होने पर डिस्क्रिप्टर सेट का पुन: उपयोग करें (llama/29280)
+97690105 वल्कन: कार्यात्मक हेडर शामिल करें (llama/29597)
+830dc664 ggml-openvino: असंरेखित बैच-स्ट्राइड दृश्यों को चिह्नित करें असमर्थित (llama/29603)
+81b951e0 वेबजीपीयू: ggml_backend_webgpu_buffer_set_tensor (llama/29471) में असंरेखित लेखन को संभालें
+ee86a150 परीक्षण: रिफैक्टर परीक्षण-आवर्ती-राज्य-रोलबैक (llama/29426)
+83एफडी1554 जीजीएमएल-सीपीयू: x86 (लामा/29423) पर गैर-वेक्टर-मल्टीपल हेड डिम्स के लिए टाइल फ्लैश अटेंशन सक्षम करें
+65449डीबीसी वल्कन: फ्यूज क्वेन4एक्सपी का स्केल -&gt; सिग्मॉइड -&gt; स्केल -&gt; एचसी_पोस्ट चेन (लामा/29520)
+0c17f7d6 HIP: DKQ &gt; 256 mfma कर्नेल (llama/29559) के लिए टेम्प्लेट स्किप को ठीक करें
+0e537510 धातु: GGML_OP_PAD (llama/29561) में बाएँ और गोलाकार पैडिंग का समर्थन करें
+b7b84950 MSVC cl.exe (llama/28362) के साथ Windows ARM64 बिल्ड को सक्षम करता है
+85f69261 वल्कन: जब mul_mat बड़े कैश का एक टुकड़ा पढ़ता है तो गलत परिणाम ठीक करें (llama/28956)
+51db4755 opencl: बिन कर्नेल लोडिंग स्थिति को परिष्कृत करें (llama/29503)
+55a695da sycl: 512 से ऊपर ब्लॉक चौड़ाई के लिए FWHT कर्नेल (llama/29243)
+846एएफ526 सीयूडीए: हेड साइज 40-112 (लामा/26289) के लिए एफपी16 टाइल फ्लैशअटेंशन कॉन्फ़िगरेशन को ट्यून करें
+743f1ad2 HIP: बड़े बैच आकार (llama/28907) के लिए dkq &gt; 256 के लिए सीडीएनए पर फ़ैटन-एमएमए कर्नेल सक्षम करें
+14d1aa70 वल्कन: एड्रेनो (llama/29469) के लिए आर्गसॉर्ट कर्नेल चयन को ठीक करें
+24सीएफ265बी आरपीसी: स्पिन न करने के लिए आरडीएमए पूर्णता चैनल का उपयोग करें (लामा/29440)
+7eea5188 षट्भुज: समर्थन टाइल Q4_0 और Q8_0 GET_ROWS (llama/29511)
+fe06027d हेक्सागोन: बैकएंड सैंपलर के लिए समर्थन (llama/29502)
+fc1ebfab cuda: एसएसएम स्कैन के लिए नेमोट्रॉन 3 पहेली स्थिति आकार 96 का समर्थन करें (लामा/28717)
+dfe8fbd7 cuda: FWHT में F16 इनपुट जोड़ें (llama/29096)
+447ए7751 जीजीएमएल-सीपीयू: के-मात्रा के लिए टाइलयुक्त mul_mat (llama/27851)
+bf1d787a opencl: A8 Q8_0 गैर-MoE dp4a बाइनरी कर्नेल जोड़ें (llama/29439)
+9731f6fd हेक्सागोन: बाइनरी निरीक्षण उपकरण (llama/29449) का उपयोग करके सॉफ़्टवेयर डिवाइड कॉल ढूंढें
+2d91497a opencl: बिन कर्नेल जोड़ें <code>kernel_gemm_noshuffle_q5_k_f32_32b_trans_ila_a8_bin</code>, <code>kernel_gemm_noshuffle_q5_k_q8_1_dp4a_ila_a8_bin</code> (llama/29401)
+669188ईएफ पुराने जीएलएसएलसी संस्करण के वल्कन बिल्ड मुद्दे को ठीक करना जिसमें कोई सहकारी मैट्रिक्स API समर्थन नहीं है (https://github.com/ggml-org/llama.cpp/issues/29373) (llama/29409)
+9ए919424 धातु: 512 से ऊपर ब्लॉक चौड़ाई के लिए एफडब्ल्यूएचटी कर्नेल (लामा/29095)
+331डी3सी8ए सिंक: जीजीएमएल
+4बी0998एडी धातु: एफए कर्नेल को प्रति-डीटाइप पुस्तकालयों में विभाजित करें (लामा/29329)
+Bad9b546 सिंक: ggml
+afc10c26 llama : <code>llama_prec_policy</code> + मॉडल-चालित W4A4 पथ जोड़ें (llama/24364)
+d7e83b18 HIP: 6.2 (llama/29231) में __hip_fp8_e4m3 समर्थन गायब होने से बचने के लिए fp8 के लिए बम्प HIP_VERSION की आवश्यकता है
+26bfdc66 rpc: get_alloc_size कैश कुंजी में nb शामिल करें और परिणाम को ggml_nbytes (llama/29283) पर फ़्लोर करें
+93सी4308ए समर्थन विरल एफए (लामा/28796)
+f7d5bf38 मूसा: PH1 (MTT S5000) ऑपरेटर विफलताओं को ठीक करें और समस्याओं का निर्माण करें (llama/29193)
+40c872b2 CUDA: RMS_NORM + SCALE को एक कर्नेल में फ़्यूज़ करें (llama/29393)
+0458c9eb हेक्सागोन: q5_k मात्रा प्रकार समर्थन जोड़ें (llama/29123)
+eea9aa63 षट्भुज: सन्निहित dim1 CONCAT (llama/29404) के लिए DMA का उपयोग करें
+4550b9db मेटल: ग्राफ़ कैप्चर को ठीक करें और खाली ग्राफ़ को संभालें (llama/29390)
+e1b93a51 धातु: विरल एफए + सफाई को अनुकूलित करें (लामा/29377)
+61032a2b षट्भुज: concat_2d (llama/29344) में बहु-अनुक्रम संभालें
+845d1c02 षट्कोण: गतिशील क्वांटाइज़र सुधार (llama/29395)
+e5a88776 षट्भुज: I32 CPY और CONT (llama/29379) का समर्थन करें
+5a9a3c06 cuda: CONV_2D_DW (llama/29064) के लिए F16 कर्नेल समर्थन जोड़ें
+cf0852d2 वल्कन: AMD RDNA3 और RDNA4 (llama/27952) के लिए int8 coopmat1 matmul कार्यान्वयन
+6d0197cc ggml : बंप संस्करण से 0.25.3 (ggml/1645)
+a2b9a22e ggml : <code>ggml_graph_nbytes</code> (ggml/1644) में ubsan त्रुटि को ठीक करें
+7ab1529b ggml : 0.25.2 (ggml/1642) का बम्प संस्करण
+f938f319 वल्कन: conv_2d और conv_3d (llama/29365) में गलत संरेखण को संभालें
+bf8128ec वल्कन: एड्रेनो जीपीयू के लिए केएचआर सहकारी मैट्रिक्स समर्थन ट्यून करें (llama/29328)
+3ef6a832 cuda: अंतर्निहित GEMM (llama/29137) के साथ conv3D जोड़ें
+6f2a84af षट्कोण: जब src1 परिशुद्धता F32 (llama/29348) हो तो MUL_MAT_ID को अस्वीकार करें
+0adffd58 opencl: A8 Q6_K गैर-MoE dp4a बाइनरी कर्नेल जोड़ें (llama/29057)
+60c0be6a फुसफुसाहट : फुसफुसाहट और तोते में टीटाइप के लिए चेक जोड़ें (#4091)
+6e4ab854 cli : फ़ाइलें विफल होने पर गलत त्रुटि कोड ठीक करें (#4080)
+d09f61a7 ci : ubuntu-22-clang-arm64 (#4047) में GGML_BACKEND_DL को कवर करें
+a664346e सिंक: ggml
+84f080e9 ggml : 0.25.1 (ggml/1637) का बम्प संस्करण
+8f5ac2a6 CUDA: पुराने GCC बिल्ड पर नकली चेतावनी से बचने के लिए एक रिज़र्व जोड़ें (llama/29317)
+8917ea04 धातु: लापता f32 x bf16 mul_mv वेरिएंट जोड़ें (llama/28741)
+f48aebe2 CUDA: dsv4 प्रीफ़िल के लिए स्पार्स-एफए सक्षम करें (फिर से) (llama/29298)
+6bc51cc7 धातु: SKU (llama/29075) के बजाय परिवार द्वारा fa-vec ट्यून की गई तालिका को कुंजीबद्ध करें
+18521323 वल्कन: IQ4_XS MMQ/MMV matmul कर्नेल जोड़ें (llama/28415)
+ed1339a5 सिंक: ggml
+3e7723fe ggml : 0.25.0 (ggml/1635) का बम्प संस्करण
+711ईएफ844 सामान्य: जब टॉप_के शब्दावली आकार से अधिक हो जाए तो दो कार्यों के लिए ठीक करें। (जीजीएमएल/1633)
+f6b039ff sycl : संकलित चेतावनियों को ठीक करें
+431ecf57 ggml-meta: मल्टी बफ़र दृश्यों का समाधान करें (llama/29266)
+e0ca36d0 cuda: टॉप-के MoE को हमेशा फायर करना चाहिए (llama/28432)
+d6075ffc sycl: mul_mat_hadamard fp16 (llama/29218) के लिए नए UT केस का समर्थन करें
+6570b79e sycl: MMVQ GLU फ़्यूज़न का विस्तार करें, rms_norm+scale और ssm_conv+silu फ़्यूज़न जोड़ें (llama/28931)
+a1c7f973 sycl : get_rows_back को सपोर्ट करें, केवल fp32/fp16 को सपोर्ट करें (llama/25266)
+fbcb94d0 वल्कन: डुप्लिकेट-dlopen राज्य विनाश को रोकने के लिए आंतरिक प्रतीकों को छुपाएं (llama/29139)
+बी18बैड0डी हेक्स-डीएमए: डायरेक्ट-मैप्ड डीएमए कैश पेश करें जो एचवीएक्स एफए मास्क हैंडलिंग के लिए बेहतर अनुकूल है (लामा/29282)
+e59366ba HIP: SWAR (llama/27962) का उपयोग करके IQ2/IQ3 (<code>__vsub4</code> <code>__vcmpne4</code>) को अनुकूलित करें
+736efcf9 opencl: बिन कर्नेल जोड़ें <code>kernel_gemm_noshuffle_q4_k_q8_1_dp4a_ila_a8_bin</code> (llama/29056)
+e900c888 वल्कन: Intel Xe फ्लैश अटेंशन ऑप्टिमाइज़ेशन कर्नेल जोड़ें (2/3, Xe-LPG Plus/Xe2/Xe3) (llama/24406)
+ad0058be मेटल: गेट mul_mm_id src1 ggml_prec के पीछे रीस्केल (llama/29029)
+ff565cf3 ggml : IQ1_M प्रति ब्लॉक एक बार उपसर्ग योग बनाता है (llama/28706)
+0409ed26 जेम्मा4-26बी-ए4बी फ़्लैश अटेंशन शेप के लिए प्रदर्शन ट्यून। (लामा/28450)
+dd67678e opencl: A8 Q4_0 गैर-MoE dp4a बाइनरी कर्नेल जोड़ें (llama/29055)
+898392बी7 षट्कोण: नया एचएमएक्स-अनुकूलित GATED_DELTA_NET (llama/29199)
+63412डी34 धातु: फ्लैश अटेंशन ब्लॉक प्री-पास में मास्क सीमा को ठीक करें (लामा/29220)
+0e640a18 cuda: sm_70 टाइल संकलन त्रुटि ठीक करें (llama/29224)
+9a7d43df ggml-cuda : सन्निहित टेंसरों को एक समय में चार तत्वों में परिवर्तित करें (llama/29155)
+86ef1b15 cuda: अंतर्निहित GEMM (llama/29135) के साथ conv2d को तेज करें
+d18a4222 ggml : ggml_permute (llama/29227) में आयाम और स्ट्राइड ट्रंकेशन को ठीक करें
+eb279cf6 sycl: गेटेड DSV4_HC_PRE और वैकल्पिक HC_POST कंघी मैट्रिक्स (llama/29132) का समर्थन करें
+0ecf57d7 sycl: पिन की गई मेमोरी 0 के बजाय सही डिवाइस संदर्भ का उपयोग करती है (llama/28895)
+34ए4सी124 सीयूडीए: #25635 का अनुसरण, एफए साझा स्मेम स्विज़ल को रिफैक्टर करना (लामा/28536)
+b7b1fe47 ggml-metal : फ़्यूज़न पैटर्न ऑप सूची घोषणा को सरल बनाएं (llama/29206)
+42c873a2 sycl: प्रति पंक्ति एक कार्य-आइटम के बजाय MKL-FA सॉफ्टमैक्स लोड को संयोजित करें (llama/28918)
+b0c51495 ggml-cpu: Q1_0 के लिए ARM रिपैक कर्नेल (llama/23492)
+b50d5c31 हेक्सागोन: 64 बिट मैपिंग + सुधारों का समर्थन करने के लिए बफर और डीएमए हैंडलिंग का ओवरहाल (llama/29197)
+76d02a12 cuda: SM70 (वोल्टा) (llama/28912) के लिए MMVQ को MMQ क्रॉसओवर पर ट्यून करें
+87b6876b धातु: macOS 27 SDK (llama/29136) से अप्रचलन चेतावनियाँ ठीक करें
+29e710c4 वेबजीपीयू: फ़्यूज्ड जीडीएन + सीपीवाई जोड़ें (लामा/28976)
+4ef9fd70 CUDA: एम्पीयर या नए (llama/29152) पर जेम्मा 4 के लिए FA ट्यून करें
+984e400c धातु: dsv4_hc_pre (llama/29169) में मनमाना hc का समर्थन करें
+3d949a36 CUDA: qwen4 (llama/28770) के लिए विरल एफए सक्षम करें
+c77f6bbe धातु: FWHT में F16 इनपुट जोड़ें (llama/29094)
+7f5ac73e षट्भुज: I32 GET_ROWS सक्षम करें (llama/29116)
+232डी7189 हेक्सागोन: GEGLU_QUICK (llama/29114) के लिए समर्थन जोड़ें
+099090cf हेक्सागोन: TOP_K op (llama/29113) के लिए समर्थन सक्षम करें
+a00fa32e धातु: MoE और SSM_CONV फ़्यूज़न अनुकूलन जोड़ें (llama/28948)
+47456एफ6एफ धातु: एफए समर्थन जांच ठीक करें (लामा/29122)
+4f1cce14 मेटल: समर्थन qwen4exp एचसी ऑप्स (llama/29000)
+58844बी02 क्यूडीए: इन-प्लेस कुंजियों के कारण होने वाले सीयूबी आर्गसॉर्ट भ्रष्टाचार को ठीक करें (लामा/28389)
+97dc0171 opencl: बिन कर्नेल <code>flash_attn_f32_f16_bin</code> (llama/29046) के लिए समर्थन जोड़ें
+b29b4398 षट्कोण: रोल ऑप समर्थन जोड़ें (llama/29105)
+e2358dff षट्कोण: im2col अद्यतन (llama/29103)
+c01abcec हेक्सागोन: HMX फ्लैश-अटेंशन हेड_डिम पैडिंग (समर्थन DK=DV=72) (llama/26539)
+1b6c6a95 opencl: बिन कर्नेल जोड़ें <code>kernel_gemm_noshuffle_q6_k_f32_32b_trans_ila_a8_bin</code> (llama/28678)
+8f386039 ggml-cpu: FWHT में F16 इनपुट जोड़ें (llama/27779)
+bdf289e0 ggml-webgpu: GET_ROWS (llama/28978) के लिए support_op स्थिति ठीक करें
+26d6dcfc ggml : ग्राफ़ बफ़र आरक्षण विफलता को संभालें (llama/26070)
+8e336cd0 वल्कन: IQ3_S MMQ matmul कर्नेल जोड़ें (llama/28822)
+6बी752ई5ई वल्कन: mul_mat_id के लिए बढ़ी हुई पंक्ति-आईडी सीमा को 256 से बढ़ाकर 512 विशेषज्ञ (llama/28501) करें
+f455712a openvino : OpenVINO को 2026.4 पर अपडेट करें; क्लैंगड, MSVC चेतावनियों को ठीक करें; (लामा/29009)
+fbdbbc78 वल्कन: बफ़र्स और डिबग कोड को अलग-अलग फ़ाइलों में विभाजित करें, साझा हेडर जोड़ें (llama/28732)
+78264220 जीजीयूएफ: जीजीयूएफ प्रारंभ के सापेक्ष डेटा अनुभाग को संरेखित करें, फ़ाइल को नहीं (llama/28993)
+b9e5f3ac sycl: &gt;19.3GB (llama/28953) होने पर B70 मेम आवंटन त्रुटि को ठीक करें
+84a020e3 वल्कन: mul_mm coopmat1 पथ (llama/25483) में अनावश्यक MoE कार्य छोड़ें
+cb44896d sycl: ssm_conv: SiLU उपसंहार को ssm_conv कर्नेल में फ़्यूज़ करें (llama/28929)
+d4b9101e opencl: विभिन्न चेतावनियाँ ठीक करें (llama/28984)
+d375e3c1 वल्कन: im2col शेडर्स में बफ़र_रेफ़रेंस संरेखण ठीक करें (llama/28996)
+31c972a9 वल्कन: समर्थन qwen4exp एचसी ऑप्स (llama/28988)
+d673fbac <code>ggml_backend_sycl_split_buffer_type</code> (llama/28981) के लिए फ़ंक्शन हस्ताक्षर ठीक करें
+67cf515a वल्कन: argsort_large.comp (llama/28975) के साथ NV बग के आसपास काम करें
+6e220ab6 हेक्सागोन: K-क्वांट्स Q4_K और Q6_K (llama/28994) के लिए समर्थन
+6ca20bb3 षट्कोण: support_op (llama/28995) में शून्य रस्सी जांच स्वीकार करें
+94d6e24e CUDA/HIP: im2col (llama/28013) में एक्सेस पैटर्न में सुधार करें
+af5153ce स्पेसमिट: int16 डेटा के लिए गलत ट्रांसपोज़ फ़ंक्शन को ठीक करें (llama/25161)
+dce52b19 rpc : संदर्भित बफ़र मुक्त होने पर कैश्ड कंप्यूट ग्राफ़ को अमान्य करें (llama/24292)
+fa2c801c qwen4exp: एचसी ऑप्स जोड़ें (llama/28901)
+f9ad9868 HIP: RDNA3.5 आर्किटेक्चर पर MoE ncols_opt टाइल अनुमानी को विस्तृत करें (llama/28935)
+0b9fb0f2 वल्कन: MUL_MAT_ID BN/2 टेल को बिना शर्त बनाएं (llama/28923)
+edbb13e4 धातु: सक्रियण f16 रेंज (llama/26223) से अधिक होने पर mul_mm_id में NaN को ठीक करें
+7dd0ce90 षट्भुज: प्रत्येक रन के लिए गुम सन्निहित फास्ट-पाथ और hvx_copy_uu को वापस जोड़ें (llama/28886)
+9e6e308e हेक्स-सीपीवाई: यदि स्रोत और डीएसटी सन्निहित हैं तो डीएमए का उपयोग करें (लामा/28906)
+43f7501f HIP: ROCm के लिए AllReduce सक्षम करें (llama/27825)
+bae0f977 opencl: सट्टा डिकोडिंग/MTP (llama/27637) के लिए बैच आकार के आधार पर MoE विशेषज्ञ matmul चुनें
+1एफसी756ए2 आरपीसी: केवल हैश-कैश वजन (लामा/28789)
+6189e6fc cuda: पंक्ति-सन्निहित SUM_ROWS (llama/26308) का समर्थन करें
+f69f5904 वल्कन: विरल फ़्लैश ध्यान का समर्थन करें (llama/28105)
+4c341e28 OpenVINO: स्टेटफुल डिकोड और GPU MoE अनुमान को अनुकूलित करें (llama/28638)
+67630d00 opencl: सामान्य ssm_scan जोड़ें (llama/28881)
+4be99fe7 धातु: HSK=96, HSV=64 (MiniCPM3) (llama/28599) के लिए FA कर्नेल जोड़ें
+b1fd0cab cuda: DUP के लिए i16 और i32 सक्षम करें (llama/28897)
+50ई4ईईडीडी एचआईपी: फैटएन-एमएमए: एमएफएमए उपकरणों पर एफपी32 संचय का उपयोग करें (लामा/28576)
+398997ed फुसफुसाहट: लैंग डिटेक्शन पर abort_callback जोड़ें (#4077)
+a44e0784 vad: मॉडल लोड में 4 के अलावा अन्य n_encoder_layers को अस्वीकार करें (#4064)
+307869एएफ डिवॉप्स: वल्कन Docker छवि को उसके मूल आकार के 39.4% तक कम करें (अब 692 एमबी) (#4038)
+5670d5c0 फिक्स(yt-wsp): GNU रियलपाथ के बिना स्क्रिप्ट पथ का समाधान करें (#4072)
+b27fbff4 cli : इनपुट फ़ाइलों को मान्य करने के बाद बैकएंड लोड करें (#4069)
+fd7d8abb ci : एंड्रॉइड-एक्शन को v4.0.4 पर अपडेट करें (#4074)
+d5d6e59b दस्तावेज़: VAD मोड टाइमस्टैम्प और CWD मॉडल पथ त्रुटियों को स्पष्ट करें (#4019)
+7a2ceef9 रीडमी: ANEForge एनकोडर बैकएंड दस्तावेज़ (#4073)
+4afa0094 फुसफुसाहट: वैकल्पिक ANEForge एनकोडर बैकएंड (Apple न्यूरल इंजन) (#3905)
+da545722 व्हिस्पर: व्हिस्पर_फुल_पैरेलल चंक ऑफसेट्स में इंट ओवरफ्लो को ठीक करें (#4044)
+1d549b3c सिंक: ggml
+CE5c557b ggml : 0.24.0 (ggml/1627) का बम्प संस्करण
+950a4a42 परीक्षण(s390x): परीक्षणों में गैर-वीएक्सई बिल्ड जोड़ें (llama/28776)
+0ए866737 एसवाईसीएल: आरएफसी: टॉप_के (लामा/28670) के लिए मूलांक चयन का उपयोग करें
+a3d26001 ggml-cpu : ढेर भ्रष्टाचार को ठीक करने के लिए PCH को अक्षम करें और CACHE_LINE_SIZE अस्पष्टता को ठीक करें (llama/28882)
+0bea2893 sycl: पूल को तोड़ने वाले oneDNN स्क्रैचपैड को ठीक करें निःशुल्क ऑर्डर (llama/28704)
+ac78ae98 ggml-cuda: BF16 हार्डवेयर एक्सेलेरेशन के बिना डिवाइस पर F32 पर फ़ॉलबैक (llama/28846)
+8f4cd19c ggml-cpu(s390x): गार्ड VXE-ओनली रीपैक हेल्पर्स (llama/28775)
+51ee9279 sycl : प्राप्त मेम त्रुटि को ठीक करें (llama/28227)
+f59047cf वल्कन: समाधान एनवी क्यू सबमिट ड्राइवर बग (llama/28830)
+17e63925 opencl: नोशफ़ल पंक्ति-संरेखण नियम को q4_K, q5_K और q8_0 पर लागू करें, न कि केवल q6_K (llama/28575) पर
+8751eaeb ggml-cuda: AMD GCN (llama/27841) के लिए विशिष्ट कॉन्फ़िगरेशन तालिका जोड़ें
+24035835 syscl : हैंडल (शानदार ढंग से विफल) असमर्थित tq1_0 क्वांट्स (llama/28681)
+df31856c rpc: BUILD_SHARED_LIBS=OFF (llama/28492) के साथ संकलित करते समय लिंकिंग को ठीक करें
+07825dc1 opencl: कई बग ठीक करें जहां बैकएंड बंद हो जाता है (llama/27630)
+ec82a96f opencl: बिन कर्नेल जोड़ें <code>kernel_gemm_noshuffle_q4_k_f32_32b_trans_ila_a8_bin</code> (llama/28677)
+b0e076d6 वेबजीपीयू: टेंसर बाइंडिंग को टाइप ब्लॉक आकार में संरेखित करें (llama/28382)
+ea3ef8f5 हेक्सागोन: मल्टी-डिवाइस मॉडल स्प्लिट (उर्फ रो-स्प्लिट) के लिए समर्थन (llama/28589)
+b1779413 ggml-webgpu: डॉन के नवीनतम संस्करण में अद्यतन (llama/28683)
+2सी1बी5257 जीजीएमएल: चयनित विशेषज्ञों को उतारते समय 0-आकार के आईडी टेंसर को छोड़ें (लामा/28739)
+5f310fa1 धातु: mul_mm_id टोकन टाइल के खाली आधे हिस्से को छोड़ें (llama/28301)
+76da3529 सीएमके: निर्माण समय में सुधार के लिए पीसीएच और यूनिटी बिल्ड जोड़ें (लामा/28091)
+9d70ac2f मेटल: सिंगल-सोर्स फ़्यूज़न टेबल + फ़्यूज़न डिबग रीवर्क (llama/28164)
+59cca2c7 धातु: ne00 &lt;1024 (llama/28692) के लिए शेष iq mul_mv कर्नेल में निष्क्रिय थ्रेड्स को ठीक करें
+61बी318एफ4 सीयूडीए/एचआईपी: फ्लैश अटेंशन ट्यूनिंग (जीएफएक्स1201) (लामा/28102)
+468710सीसी वल्कन: आर्गसॉर्ट (बड़े) में डेटा रेस और ओओबी एक्सेस को ठीक करें (लामा/28705)
+e5369a69 opencl: A8 Q4_0 मिमी बाइनरी कर्नेल समर्थन जोड़ें (llama/28268)
+14e868eb वल्कन: यदि संदर्भ निष्क्रिय है तो ggml_backend_vk_cpy_tensor_async में CPU राइट्स का उपयोग करें (llama/28618)
+fb8f4274 वल्कन: प्रीफिल के लिए टॉपके_मो फ़्यूज़न को सक्षम करने के लिए add_alloc_dep का उपयोग करें (llama/28422)
+e955658बी वल्कन: क्वेन के लिए छोटा एम मैट्रिक्स अनुकूलन (लामा/28457)
+d374147d वल्कन: PowerVR (llama/28341) पर dmmv के लिए साझा-मेमोरी कटौती पर वापस जाएँ
+a6e85dd5 वल्कन: GPU प्रोफाइलर्स के लिए कमांड-बफर डिबग लेबल जोड़ें (llama/28101)
+9f7331f7 ggml-cpu(s390x): q4_0 (llama/28667) के लिए रीपैक समर्थन जोड़ें
+d3945bf9 ggml-cpu(s390x): Q1_0 वेक्टर आंतरिक समर्थन जोड़ें (llama/28606)
+3a54d53e वल्कन: मैट्रिक्स मैट्रिक्स गुणन ए-प्रकार (llama/25773) के लिए विशिष्ट स्थिरांक का उपयोग करें
+bafeaca8 षट्कोण: रस्सी अद्यतन (llama/28628)
+84b8db90 वल्कन: maxComputeWorkGroupCount (llama/28592) से अधिक होने से बचने के लिए कार्यसमूहों को 2D में वितरित करने के लिए FILL को कनवर्ट करें
+f55b67f0 CUDA: RDNA3 (llama/28552) पर विशिष्ट विशेषज्ञ चौड़ाई से रूट किए गए MoE MMQ N-टाइल्स का आकार
+4d506f58 CUDA: GGML_FA_ALL_QUANTS को GGML_FA_QUANTS से बदलें, जो संकलित है उस पर अधिक नियंत्रण (llama/28079)
+dca2df42 वल्कन: समर्पित iq4_xs mat-vec शेडर जोड़ें (llama/28426)
+355डी90बी4 वल्कन: इंटेल कॉपमैट1 (लामा/27471) के लिए एफ16 बी-टाइप मैटमुल पाइपलाइन और वार्प टाइल आकार ट्यूनिंग जोड़ें
+facf4b50 MoE के लिए IQ प्रकार की हैंडलिंग जोड़ें (llama/28476)
+32a749dc ggml : msvc+clang ठीक करें ggml_vld1q_u32 (llama/28284)
+006e53e4 &quot;ggml-cuda: HIP बिल्ड (llama/24233) पर प्रोप.इंटीग्रेटेड को पुनर्स्थापित करें&quot; (llama/28604) को वापस लाएं
+5बी984949 धातु: ne00 &lt;1024 (llama/28086) के लिए mul_mv_iq3_xxs में निष्क्रिय धागों को ठीक करें
+8bae0820 लामा : लुप्त हेडर जोड़ें (llama/28566)
+b1275431 वल्कन: फ़्यूज़ यूनरी(GELU|SIGMOID|SILU|SOFTPLUS) + MUL (llama/27220)
+69एफसीईसी3बी 32-बिट लक्ष्यों पर वल्कन-एचपीपी हैंडल उपयोग को ठीक करें। (लामा/22892)
+37b210d8 opencl: conv2d (llama/28503) में गैर-सन्निहित इनपुट को ठीक से संभालें
+33cadde1 ggml : अद्यतन ggml_prec विशिष्टता (llama/26675)
+707c3ee1 षट्भुज: RELU और LEAKY_RELU ऑप्स जोड़ें (llama/28585)
+34f53363 &quot;CUDA: RDNA3 (#24546) पर विशिष्ट विशेषज्ञ चौड़ाई से रूट किए गए MoE MMQ N-टाइल्स का आकार&quot; वापस लाएं (llama/28551)
+0f9591a1 वेबजीपीयू: GET_ROWS केस ब्लॉक को प्रारूपित करें (llama/28542)
+b61186de sycl: एक बैचयुक्त L2_NORM कर्नेल जोड़ें (llama/28222)
+8ce432f1 वल्कन: डीपसीक-V4 हाइपर-कनेक्शन फ़्यूज्ड ऑप्स जोड़ें (DSV4_HC_COMB/PRE/POST) (llama/26578)
+4c5a9a02 CUDA: RDNA3 (llama/24546) पर विशिष्ट विशेषज्ञ चौड़ाई से रूट किए गए MoE MMQ N-टाइल्स का आकार
+f15e1a67 ggml: gfx90c HIP समर्थन जोड़ें (llama/26454)
+a11d16a8 CUDA: mmvq को तेज करने के लिए शाखा रहित Q4_K/Q5_K अनपैक, DGX स्पार्क पर L2 प्रीफ़ेच (llama/26705)
+60e475f2 वल्कन: समर्थन प्रकार-संरेखित GET_ROWS (llama/28253)
+c6135ac2 ggml-cuda: f16 फ़्लैश अटेंशन में अपसारी अवरोध को ठीक करें (llama/27870)
+1da558c5 ggml: बैकएंड इनपुट को एक और विभाजन न बनाने की अनुमति दें (llama/28387)
+8d3ed200 वल्कन: rms_norm फ़्यूज़न अवसर (llama/28024)
+088b3b4a वल्कन: TQ1_0 समर्थन जोड़ें (मिमी, mat-vec, mat-vec-id, dequant, get_rows) (llama/27765)
+ad344d16 opencl: q4_K, q5_K mul_mat (llama/28402) के लिए वज़न पैक ठीक से चुनें
+a0e75c84 cuda: mmid और mmf में दौड़ को ठीक करता है (llama/28475)
+1299ईबी6सी धातु: एम2 मैक्स (लामा/28458) के लिए शेष एफए-वेक ट्यूनिंग जोड़ें
+614सी74एबी मेटल: शीघ्र वापसी में मेमोरी लीक को ठीक करें (लामा/28399)
+0006e3e2 sycl: टेस्ट-बैकएंड-ऑप्स CI ब्रेक को ठीक करें और क्रोनकर उत्पाद FWHT समर्थन को पुनर्स्थापित करें (#28016) (llama/28254)
+07796107 sycl: साइट द्वारा विशेषता उपकरण आवंटन (GGML_SYCL_MEMTRACE) (llama/27631)
+ad218df4 धातु: M3 (llama/28396) के लिए शेष fa-vec ट्यूनिंग जोड़ें
+25सी6एबी5डी ओपनसीएल: एलिमेंटवाइज और डेटा-मूवमेंट ऑप कवरेज का विस्तार करें (#27633)
+7fb2dafc opencl: एड्रेनो xmem SDPA पथ जोड़ें (llama/26331)
+70598ईईई स्क्रिप्ट: सिंक ठीक करें (#0)
+f133970बी सीआई: एनपीयू-एएमडी-विंडोज़ के लिए डेवलैब-डिस्पैच का उपयोग करें (#4060)
+1da4dc82 ci : रिलीज.वाईएमएल में क्यूबलास का नाम बदलकर क्यूडा कर दें (#4057)
+02612981 सीआई: एनपीयू-एएमडी-लिनक्स (#4056) के लिए डेवलैब-डिस्पैच का उपयोग करें</h2>
+<blockquote>
+<p><strong>स्रोत</strong> <a href="https://github.com/ggml-org/whisper.cpp">ggml-org/whisper.cpp</a> · <code>v1.9.5</code> · 2026-10-06 · <a href="https://github.com/ggml-org/whisper.cpp/releases/tag/v1.9.5">अपस्ट्रीम रिलीज</a>
+<em>अनुक्रमण के लिए शब्दशः प्रतिबिंबित। सभी अधिकार अपस्ट्रीम प्रोजेक्ट के हैं।</em></p>
+</blockquote></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release note अपस्ट्रीम प्रोजेक्ट से आते हैं और नीचे पूरी तरह रखे जाते हैं। इस पृष्ठ पर अपग्रेड निर्णय, आरेख और विश्लेषण STAGS द्वारा लिखे गए हैं। कॉपीराइट अपस्ट्रीम लेखकों के पास रहता है। </p> <nav class="pager" aria-label="Release navigation"> <span></span> <a href="/releases/whisper.cpp/1.9.4"> <span class="k">पहले का →</span> <span class="t">v1.9.4</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/ggml-org/whisper.cpp/releases/tag/v1.9.5" target="_blank" rel="noopener"> <span>GitHub पर मूल</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/ggml-org/whisper.cpp" target="_blank" rel="noopener"> <span>ggml-org/whisper.cpp</span> <span class="d">↗</span> </a> </li> </ul> </div>  <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">संस्करण इतिहास</summary> <ul class="rail-list"> <li> <a href="/releases/whisper.cpp/1.9.5" aria-current="true"> <span class="v">v1.9.5</span> <span class="d">26-10-06</span> </a> </li><li> <a href="/releases/whisper.cpp/1.9.4"> <span class="v">v1.9.4</span> <span class="d">26-09-11</span> </a> </li><li> <a href="/releases/whisper.cpp/1.9.2"> <span class="v">v1.9.2</span> <span class="d">26-08-04</span> </a> </li><li> <a href="/releases/whisper.cpp/1.9.1"> <span class="v">v1.9.1</span> <span class="d">26-06-19</span> </a> </li><li> <a href="/releases/whisper.cpp/1.9.0"> <span class="v">v1.9.0</span> <span class="d">26-06-17</span> </a> </li><li> <a href="/releases/whisper.cpp/1.8.7"> <span class="v">v1.8.7</span> <span class="d">26-06-16</span> </a> </li><li> <a href="/releases/whisper.cpp/1.8.6"> <span class="v">v1.8.6</span> <span class="d">26-06-02</span> </a> </li><li> <a href="/releases/whisper.cpp/1.8.5"> <span class="v">v1.8.5</span> <span class="d">26-05-29</span> </a> </li> </ul> <a href="/hi/releases/whisper.cpp" class="mono rail-all"> सभी 15 देखें →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/hi/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>ओपन-सोर्स रिलीज़ इंटेलिजेंस, दैनिक प्रकाशित।</p> </div> <div class="footer-col"> <h3>रास्ता</h3> <ul> <li><a href="/hi/releases">विज्ञप्ति</a></li> <li><a href="/hi/projects">परियोजनाओं</a></li> <li><a href="/hi/releases.xml">आरएसएस फीड</a></li> </ul> </div> <div class="footer-col"> <h3>पुरालेख</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">चीनी पुरालेख</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">तकनीकी नोट्स</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>मेटा</h3> <ul> <li><a href="/privacy">गोपनीयता नीति</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release notes उनकी अपस्ट्रीम परियोजनाओं से संबंधित हैं।</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="खोज विज्ञप्ति"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="रिलीज़, प्रोजेक्ट, संस्करण खोजें..." autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

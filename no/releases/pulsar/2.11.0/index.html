@@ -1,0 +1,624 @@
+<!DOCTYPE html><html lang="no" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>pulsar v2.11.0 — STAGS NextStack</title><meta name="description" content="Rename Pulsar txn metrics to specify OpenMetrics #16581 · Rename Pulsar schema metrics to specify OpenMetrics #16610 · Rename Pulsar lb metrics to specify OpenMetrics #16611 · Remove jul-to-slf4j #16320 #16320"><meta name="keywords" content="åpen kildekode release notes, release tracker, changelog aggregator, breaking change, deprecation tracker, Kafka releases, Spring Boot releases, Kubernetes releases"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/no/releases/pulsar/2.11.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/no/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="pulsar v2.11.0 — STAGS NextStack"><meta property="og:description" content="Rename Pulsar txn metrics to specify OpenMetrics #16581 · Rename Pulsar schema metrics to specify OpenMetrics #16610 · Rename Pulsar lb metrics to specify OpenMetrics #16611 · Remove jul-to-slf4j #16320 #16320"><meta property="og:url" content="https://www.stags.cn/no/releases/pulsar/2.11.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="no"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"no","description":"STAGS indekserer release note-er fra infrastruktur- og AI-prosjekter – brytende endringer, avskrivninger og migreringer – i én engelsk-første feed.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/no/releases/pulsar/2.11.0/#article","headline":"pulsar v2.11.0 release notes","datePublished":"2023-01-13","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/apache/pulsar"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">Gå til innhold</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/no/" class="brand" aria-label="STAGS NextStack — Åpen kildekode utgivelsesinformasjon"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/no/releases">Utgivelser</a><a href="/no/projects">Prosjekter</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/no/releases" class="navmenu-item">Utgivelser</a><a href="/no/projects" class="navmenu-item">Prosjekter</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Søk etter utgivelser"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Search</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Språk"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">NO</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Språk"> <p class="langmenu-head">Språk</p> <a class="langmenu-item" href="/releases/pulsar/2.11.0/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/pulsar/pulsar_v2.11.0" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/pulsar/2.11.0/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/pulsar/2.11.0/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/pulsar/2.11.0/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/pulsar/2.11.0/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/pulsar/2.11.0/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/pulsar/2.11.0/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/pulsar/2.11.0/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/pulsar/2.11.0/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/pulsar/2.11.0/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/pulsar/2.11.0/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/pulsar/2.11.0/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/pulsar/2.11.0/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/pulsar/2.11.0/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/pulsar/2.11.0/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/pulsar/2.11.0/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/pulsar/2.11.0/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/pulsar/2.11.0/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/pulsar/2.11.0/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/pulsar/2.11.0/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/pulsar/2.11.0/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/pulsar/2.11.0/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/pulsar/2.11.0/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/pulsar/2.11.0/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/pulsar/2.11.0/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/pulsar/2.11.0/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/pulsar/2.11.0/" hreflang="no" lang="no" aria-current="true" data-on="true"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/pulsar/2.11.0/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/pulsar/2.11.0/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/pulsar/2.11.0/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/pulsar/2.11.0/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/pulsar/2.11.0/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/pulsar/2.11.0/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/pulsar/2.11.0/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/no/">He</a> <span class="sep">/</span> <a href="/no/releases">Utgivelser</a> <span class="sep">/</span> <a href="/no/releases/pulsar">pulsar</a> </nav> <h1 class="detail-title"> <span class="p">pulsar</span> v2.11.0 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">Redaksjonell</span>  <span class="sep" aria-hidden="true"></span> <span>4974 ord · 23 min lest</span>  <span class="by-mode mode-mirror">Ordrett speil</span> </div> <div class="detail-meta"> <span class="chip chip--minor">me</span> <span><span class="k">Publisert</span>Jan 13, 2023</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/apache/pulsar" target="_blank" rel="noopener"> <span class="k">Kilde</span>apache/pulsar </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/pulsar/2.11.0/"> Engelsk original </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/no/releases/pulsar/2.11.0/">Kopier lenken</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">Denne siden er maskinoversatt. Den engelske originalteksten er referansen.</p>      <section data-strength="weak" class="prose analysis-body"><h1>pulsar v2.11.0</h1>
+<h3>Viktig merknad</h3>
+<ul>
+<li>Gi nytt navn til Pulsar txn-beregninger for å spesifisere OpenMetrics <a href="https://github.com/apache/pulsar/pull/16581">#16581</a>
+– Gi nytt navn til Pulsar-skjemaberegninger for å spesifisere OpenMetrics <a href="https://github.com/apache/pulsar/pull/16610">#16610</a>
+– Gi nytt navn til Pulsar lb-beregninger for å spesifisere OpenMetrics <a href="https://github.com/apache/pulsar/pull/16611">#16611</a></li>
+<li>Fjern jul-to-slf4j #16320 <a href="https://github.com/apache/pulsar/pull/16320">#16320</a>
+– Løs problemer med å få ikke-vedvarende emner i navneområder <a href="https://github.com/apache/pulsar/pull/16170">#16170</a>
+– Fix produsent/forbrukstillatelse kan ikke hente skjema <a href="https://github.com/apache/pulsar/pull/15956">#15956</a>
+– Legg til bekreftelse for konfigurert standard backlog-kvote og oppbevaring <a href="https://github.com/apache/pulsar/pull/15441">#15441</a>
+– Rett opp ineffektiv megler LoadBalance <a href="https://github.com/apache/pulsar/pull/15314">#15314</a>
+– Sørg for at emnet og skjemaet blir slettet <a href="https://github.com/apache/pulsar/pull/14608">#14608</a>
+– Transaksjon kumulativ ack-omleveringsendring <a href="https://github.com/apache/pulsar/pull/14371">#14371</a></li>
+<li>Bump prometheus client-versjon fra 0.5.0 til 0.15.0 <a href="https://github.com/apache/pulsar/pull/13785">#13785</a></li>
+<li>[PIP-158] Delt client TLS-transportkryptering fra autentisering <a href="https://github.com/apache/pulsar/pull/15634">#15634</a></li>
+<li>[PIP-155] Fjern støtte for Python 2 <a href="https://github.com/apache/pulsar/pull/15376">#15376</a></li>
+<li>[PIP-156] Bygg Pulsar Server på Java 17 <a href="https://github.com/apache/pulsar/pull/15264">#15264</a></li>
+<li>[PIP-162] Aktiver systememne som standard <a href="https://github.com/apache/pulsar/pull/15619">#15619</a></li>
+</ul>
+<h3>PIP-er</h3>
+<ul>
+<li>[PIP 37] Støtte chunking med delt abonnement <a href="https://github.com/apache/pulsar/pull/16202">#16202</a></li>
+<li>[PIP-74] Pulsar client minnegrenser <a href="https://github.com/apache/pulsar/pull/14400">#14400</a></li>
+<li>[PIP-81] Del createNewMetadataLedger i flere metoder for gjenbruk <a href="https://github.com/apache/pulsar/pull/15425">#15425</a></li>
+<li>[PIP 97] Oppdater autentiseringsgrensesnitt for å inkludere asynkroniserte autentiseringsmetoder <a href="https://github.com/apache/pulsar/pull/12104">#12104</a></li>
+<li>[PIP-100] Støtte pluggbar emnefabrikk <a href="https://github.com/apache/pulsar/pull/12235">#12235</a></li>
+<li>[PIP-105] Store abonnementsegenskaper <a href="https://github.com/apache/pulsar/pull/15757">#15757</a></li>
+<li>[PIP-117] Endre Pulsar frittstående standard <a href="https://github.com/apache/pulsar/pull/15478">#15478</a></li>
+<li>[PIP-132] Inkluder meldingshodestørrelse når du sjekker maxMessageSize for ikke-batchmeldinger på client-siden <a href="https://github.com/apache/pulsar/pull/14007">#14007</a></li>
+<li>[PIP-136] Synkroniser Pulsar-metadata på tvers av flere skyer <a href="https://github.com/apache/pulsar/pull/16425">#16425</a></li>
+<li>[PIP-143] Støtt delt bunt etter spesifiserte grenser <a href="https://github.com/apache/pulsar/pull/13796">#13796</a></li>
+<li>[PIP-145] Forbedre ytelsen til regulære uttrykksabonnementer <a href="https://github.com/apache/pulsar/pull/14505">#14505</a></li>
+<li>[PIP-146] ManagedCursorInfo-komprimering <a href="https://github.com/apache/pulsar/pull/14542">#14542</a></li>
+<li>[PIP 149] Gjør REST Admin API fullstendig asynkron <a href="https://github.com/apache/pulsar/issues/14365">#14365</a></li>
+<li>[PIP-152] Støtte for sendingshastighetsbegrenser for abonnementsnivå <a href="https://github.com/apache/pulsar/issues/15295">#15295</a></li>
+<li>[PIP-153] Optimaliser metadataposisjoner i MLPendingAckStore <a href="https://github.com/apache/pulsar/pull/15137">#15137</a></li>
+<li>[PIP-160] Få transaksjoner til å fungere mer effektivt ved å aggregere operasjoner for transaksjonslogg og ventende ack-lager <a href="https://github.com/apache/pulsar/issues/15370">#15370</a></li>
+<li>[PIP-161] Eksklusiv produsent: muligheten til å skjerme en eksisterende produsent <a href="https://github.com/apache/pulsar/pull/15488">#15488</a></li>
+<li>[PIP-163] Legg til lowWaterMark-sjekk før du legger til oppføring i TB <a href="https://github.com/apache/pulsar/pull/15424">#15424</a></li>
+<li>[PIP-166] Legg til MANUELL leveringssemantikk for funksjoner <a href="https://github.com/apache/pulsar/pull/16279">#16279</a></li>
+<li>[PIP-179] Støtt admin API for å sjekke ukjente forespørselsparametere <a href="https://github.com/apache/pulsar/issues/16135">#16135</a></li>
+<li>[PIP-181] Pulsar Shell <a href="https://github.com/apache/pulsar/issues/16250">#16250</a></li>
+<li>[PIP-184] Emnespesifikk forbrukerprioritetsnivå <a href="https://github.com/apache/pulsar/issues/16715">#16715</a></li>
+<li>[PIP-187] Legg til API for å analysere en abonnementsreserve og gi en nøyaktig verdi <a href="https://github.com/apache/pulsar/issues/16545">#16545</a></li>
+<li>[PIP-189] Ingen batching hvis bare én melding i batch <a href="https://github.com/apache/pulsar/issues/18548">#18548</a></li>
+<li>[PIP-201] Utvidelsesmekanisme for Pulsar Admin CLI-verktøy <a href="https://github.com/apache/pulsar/issues/17158">#17158</a></li>
+</ul>
+<h3>Megler</h3>
+<ul>
+<li>[PIP 81] Del opp de individuelle bekreftelsene i flere oppføringer
+<ul>
+<li>Legg til områdesett-omslag for å støtte skitne regnskap <a href="https://github.com/apache/pulsar/pull/15607">#15607</a>
+– Varsler for raskere emneoppdagelse <a href="https://github.com/apache/pulsar/pull/16062">#16062</a></li>
+</ul>
+</li>
+<li>Del createNewMetadataLedger i flere metoder for gjenbruk <a href="https://github.com/apache/pulsar/pull/15425">#15425</a></li>
+<li>[PIP 105] Lagre abonnementsegenskaper
+– Butikkabonnementegenskaper <a href="https://github.com/apache/pulsar/pull/15757">#15757</a>
+<ul>
+<li>Pulsar Admin: opprett abonnement med egenskaper <a href="https://github.com/apache/pulsar/pull/15503">#15503</a>
+– Rett opp feil på resirkulert SubscriptionPropertiesList <a href="https://github.com/apache/pulsar/pull/15335">#15335</a></li>
+</ul>
+</li>
+<li>[PIP 160] Få transaksjoner til å fungere mer effektivt ved aggregeringsoperasjon for transaksjonslogg og ventende ack-lager
+– Ventende ack log store aktiverer batch-funksjonen <a href="https://github.com/apache/pulsar/pull/16707">#16707</a>
+– Beregningsstatistikk for transaksjonsbuffret forfatter <a href="https://github.com/apache/pulsar/pull/16758">#16758</a>
+– Transaksjonsbuffret skriver støtter Timer <a href="https://github.com/apache/pulsar/pull/16727">#16727</a>
+– Transaksjonslogglager aktiverer batch-funksjonen <a href="https://github.com/apache/pulsar/pull/16685">#16685</a>
+– Protokollendringer og konfigurasjonsendringer for batchlogg for transaksjoner <a href="https://github.com/apache/pulsar/pull/16617">#16617</a>
+<ul>
+<li>Txn bufret skriver for transaksjonsloggbatch <a href="https://github.com/apache/pulsar/pull/16428">#16428</a></li>
+</ul>
+</li>
+<li>[PIP 145] Forbedre ytelsen til regex-abonnementer
+– Aktiver evaluering av abonnementsmønsteret på meglersiden <a href="https://github.com/apache/pulsar/pull/14804">#14804</a>
+– Varsler for raskere emneoppdagelse <a href="https://github.com/apache/pulsar/pull/16062">#16062</a></li>
+<li>[PIP-156] Bygg Pulsar Server på Java 17
+– Bygg endringer ved å droppe noen nødvendige kontroller <a href="https://github.com/apache/pulsar/pull/15496">#15496</a>
+– Bygg Pulsar Server på Java 17 <a href="https://github.com/apache/pulsar/pull/15264">#15264</a>
+– Legg til logger for hvorfor navneromspakken ble delt <a href="https://github.com/apache/pulsar/pull/19003">#19003</a></li>
+<li>Unnlat å lage en kopi av CommandAck når det ikke er noen megleravskjærere <a href="https://github.com/apache/pulsar/pull/18997">#18997</a>
+– Fiks vranglås i PendingAckHandleImpl <a href="https://github.com/apache/pulsar/pull/18989">#18989</a></li>
+<li>Kopier proto-kommandofelt til endelige variabler i ServerCnx <a href="https://github.com/apache/pulsar/pull/18987">#18987</a>
+– Transaksjonen venter på ack store future ikke helt problem <a href="https://github.com/apache/pulsar/pull/18943">#18943</a>
+– Oppdater unntak for avskjæringshåndtering <a href="https://github.com/apache/pulsar/pull/18940">#18940</a>
+– Krever ikke kryptering på systememner <a href="https://github.com/apache/pulsar/pull/18898">#18898</a></li>
+<li>Rett opp feil Nic-bruk samlet av pulsar <a href="https://github.com/apache/pulsar/pull/18882">#18882</a></li>
+<li>Fix PendingAckHandleImpl when pendingAckStoreProvider.checkInitializedBefore failed <a href="https://github.com/apache/pulsar/pull/18859">#18859</a>
+– Ignorer unntaket for å opprette navneområde <a href="https://github.com/apache/pulsar/pull/18837">#18837</a>
+– Reparasjon kan ikke slette navneområde med makt <a href="https://github.com/apache/pulsar/pull/18826">#18826</a></li>
+<li>Unngå at OOM ikke utløser PulsarByteBufAllocator outOfMemoryListener når du bruker ByteBufAllocator.DEFAULT.heapBuffer <a href="https://github.com/apache/pulsar/pull/18747">#18747</a>
+– Systememneforfatter/leserforbindelse telles ikke <a href="https://github.com/apache/pulsar/pull/18603">#18603</a>
+– DnsResolverUtil.TTL skal være større enn null <a href="https://github.com/apache/pulsar/pull/18565">#18565</a></li>
+<li>Vedvarende riktig markDeletePosition for å forhindre tap av meldinger <a href="https://github.com/apache/pulsar/pull/18237">#18237</a>
+– Fix delete_when_subscriptions_caught_up fungerer ikke mens du har aktive forbrukere <a href="https://github.com/apache/pulsar/pull/18320">#18320</a>
+– Les lokal informasjonskapsel når du starter pulsar frittstående <a href="https://github.com/apache/pulsar/pull/18260">#18260</a></li>
+<li>Fjern den overflødige vurderingslogikken til ManagedCursorImpl <a href="https://github.com/apache/pulsar/pull/18205">#18205</a>
+– Rett opp uventet oppførsel ved å påkalle PulsarConfigurationLoader#convertFrom <a href="https://github.com/apache/pulsar/pull/18816">#18816</a>
+– Rett opp feil oppførsel når satt overstyringBrokerNicSpeedGbps <a href="https://github.com/apache/pulsar/pull/18818">#18818</a>
+– Fiks den brytende endringen av frittstående metadatainitialisering <a href="https://github.com/apache/pulsar/pull/18909">#18909</a>
+– Gjenoppretting av transaksjonsbuffer blokkert av readNext <a href="https://github.com/apache/pulsar/pull/18969">#18969</a>
+– Rett opp dupliserte skjemaer <a href="https://github.com/apache/pulsar/pull/18701">#18701</a>
+– Les lokal informasjonskapsel når du starter pulsar frittstående <a href="https://github.com/apache/pulsar/pull/18260">#18260</a></li>
+<li>Pulsar frittstående bookie får ikke bestått konfigurasjonen fra standalone.conf <a href="https://github.com/apache/pulsar/pull/18126">#18126</a></li>
+<li>Reduser unødvendig anropsspenn() ved filtrering av leseoppføringer <a href="https://github.com/apache/pulsar/pull/18106">#18106</a>
+– Endre autentisering av oppdateringsskjema fra leietaker til produksjon <a href="https://github.com/apache/pulsar/pull/18074">#18074</a>
+– Fikset forsinket levering etter leseoperasjonsfeil <a href="https://github.com/apache/pulsar/pull/18098">#18098</a>
+– Rett opp minnelekkasje mens du laster av regnskap <a href="https://github.com/apache/pulsar/pull/18500">#18500</a>
+– Buffer ugyldig på grunn av samtidig tilgang <a href="https://github.com/apache/pulsar/pull/18076">#18076</a>
+– Fix kan ikke starte flere bookmakere for BKCluster <a href="https://github.com/apache/pulsar/pull/18072">#18072</a>
+– Sammenlign batchindeks når du akkumulerer acks og oppdaterer batchDeletedIndexes <a href="https://github.com/apache/pulsar/pull/18042">#18042</a>
+– Begrens minnet som brukes av lesing ende-til-ende <a href="https://github.com/apache/pulsar/pull/18245">#18245</a>
+– Retningslinjer for utkastelse av forbrukeretterslep skal ikke tilbakestille leseposisjon for forbruker <a href="https://github.com/apache/pulsar/pull/18037">#18037</a></li>
+<li>Tillat å konfigurere og deaktivere størrelsen på blikket for å oppdage faste forsinkelser i meldinger <a href="https://github.com/apache/pulsar/pull/17907">#17907</a>
+– Rett opp opprette ns <a href="https://github.com/apache/pulsar/pull/17864">#17864</a>
+– Fiks feil NIC-hastighetsenhet <a href="https://github.com/apache/pulsar/pull/17890">#17890</a>
+– Rett opp numerisk overløpsfeil mens du leser data fra lagdelt lagring <a href="https://github.com/apache/pulsar/pull/18595">#18595</a></li>
+<li>Støtt nedre grenseavfall for ThresholdShedder <a href="https://github.com/apache/pulsar/pull/17456">#17456</a></li>
+<li>Unngå unødvendig oppretting av BitSetRecyclable-objekter <a href="https://github.com/apache/pulsar/pull/17998">#17998</a></li>
+<li>Korriger utkastelse av meglerbuffer for oppføringer lest av aktive markører <a href="https://github.com/apache/pulsar/pull/17273">#17273</a>
+– Løs et problem der ledermeglerinformasjon ikke er tilgjengelig etter 10 minutter <a href="https://github.com/apache/pulsar/pull/17401">#17401</a>
+– Fiks NPE når ResourceGroupService utfører planlagt oppgave <a href="https://github.com/apache/pulsar/pull/17840">#17840</a></li>
+<li>Få BookieId til å fungere med PulsarRegistrationDriver <a href="https://github.com/apache/pulsar/pull/17762">#17762</a>
+– Fiks etter kvotekontroll for navneområde med oppbevaring <a href="https://github.com/apache/pulsar/pull/17706">#17706</a>
+– Oppryddingstilstand når låsevalidering får LockBusyException <a href="https://github.com/apache/pulsar/pull/17700">#17700</a>
+– Fiks parsing partisjonert nøkkel med Base64-kodeproblem <a href="https://github.com/apache/pulsar/pull/17687">#17687</a></li>
+<li>Frittstående Legg til param av --metadata-url for kjøring med metadata <a href="https://github.com/apache/pulsar/pull/17077">#17077</a>
+– Riktig angitt byte- og meldingsouttotal per abonnement <a href="https://github.com/apache/pulsar/pull/18451">#18451</a>
+– Implementering av forsinkede transaksjonsmeldinger <a href="https://github.com/apache/pulsar/pull/17548">#17548</a></li>
+<li>Sett revalidateAfterReconnection true for visse feil <a href="https://github.com/apache/pulsar/pull/17664">#17664</a>
+– Avregistrer emnepolicy-lytteren hvis lukking av administrert hovedbok mislyktes <a href="https://github.com/apache/pulsar/pull/17652">#17652</a>
+– Håndter listekonfigurasjonsverdier på riktig måte <a href="https://github.com/apache/pulsar/pull/17661">#17661</a></li>
+<li>Avbryt loadShedding-oppgaven når du stenger pulsar-tjenesten <a href="https://github.com/apache/pulsar/pull/17632">#17632</a>
+– Forbrukeren kan ikke konsumere meldinger fordi det har to samme emner i én megler <a href="https://github.com/apache/pulsar/pull/17526">#17526</a>
+– Forhindre partisjonert metadataoppslagsforespørsel når megleren stenger <a href="https://github.com/apache/pulsar/pull/17315">#17315</a>
+– Forhindre ny tilkoblingsforespørsel når megleren stenger <a href="https://github.com/apache/pulsar/pull/17314">#17314</a>
+– Ledger-håndtakslekkasje ved oppdatering av skjema <a href="https://github.com/apache/pulsar/pull/17283">#17283</a>
+– Legg til beregninger for innsetting av oppføringsbuffer, utkastelse <a href="https://github.com/apache/pulsar/pull/17248">#17248</a>
+– Ikke send dupliserte avlesninger til BK/offloaders <a href="https://github.com/apache/pulsar/pull/17241">#17241</a>
+– Fiks systemtjenestenavneområde opprette internt hendelsesemne <a href="https://github.com/apache/pulsar/pull/17867">#17867</a>
+– Fiks getPositionAfterN uendelig loop <a href="https://github.com/apache/pulsar/pull/17971">#17971</a></li>
+<li>Rett opp minnelekkasje i tilfelle feiltilstander i PendingReadsManager <a href="https://github.com/apache/pulsar/pull/17995">#17995</a>
+– Etter at megleren er startet på nytt, er den dynamiske hurtigkonfigurasjonen ugyldig <a href="https://github.com/apache/pulsar/pull/17035">#17035</a></li>
+<li>Fiks hvis dynamicConfig-elementet i ZK ikke eksisterer i meglerårsak NPE <a href="https://github.com/apache/pulsar/pull/17705">#17705</a>
+– Løs problemet med avslutning av megler etter at Zookeeper-noden krasjet <a href="https://github.com/apache/pulsar/pull/17909">#17909</a>
+– Fiks meglerens irrasjonelle oppførsel når den stenger <a href="https://github.com/apache/pulsar/pull/17085">#17085</a></li>
+<li>ServerCnx: logg på advarselsnivå når emnet ikke ble funnet <a href="https://github.com/apache/pulsar/pull/16225">#16225</a>
+– Optimaliser innhenting av hovedbok og oppførings-ID fra oppføring <a href="https://github.com/apache/pulsar/pull/17108">#17108</a>
+– Leseren av emneregler kan ikke gjenopprette når du får unntak <a href="https://github.com/apache/pulsar/pull/17562">#17562</a>
+– Flere forbrukerekspeditører sitter fast når unackedMessages større enn maxUnackedMessages <a href="https://github.com/apache/pulsar/pull/17483">#17483</a></li>
+<li>Rett opp memoryLimitController currentUsage og MaxQueueSize semaforlekkasje når batchMessageContainer legger til meldingsunntak <a href="https://github.com/apache/pulsar/pull/17276">#17276</a>
+– Fiks aritmetisk unntak for LeastResourceUsageWithWeight-strategien <a href="https://github.com/apache/pulsar/pull/17149">#17149</a>
+– Fiks oppdater emnefjerningsegenskaper <a href="https://github.com/apache/pulsar/pull/17231">#17231</a>
+– Rett opp ack med txn compute ackedCount-feil <a href="https://github.com/apache/pulsar/pull/17016">#17016</a></li>
+<li>Forbedre cursor.getNumberOfEntries hvis isUnackedRangesOpenCacheSetEnabled=true <a href="https://github.com/apache/pulsar/pull/17465">#17465</a></li>
+<li>Rett opp dupliserte meldinger med eksklusiv modus <a href="https://github.com/apache/pulsar/pull/17237">#17237</a>
+– Fjern internalUpdateOffloadPolicies for å beholde den samme retningslinjen for oppførsel for oppdatering av emner <a href="https://github.com/apache/pulsar/pull/17236">#17236</a>
+– Fiks oppdater emnefjerningsegenskaper <a href="https://github.com/apache/pulsar/pull/17231">#17231</a>
+– Fiks aritmetisk unntak for LeastResourceUsageWithWeight-strategien <a href="https://github.com/apache/pulsar/pull/17149">#17149</a></li>
+<li>Fix pulsarLedgerIdGenerator kan ikke slette indeksbane når zk metadata lagre konfigurasjon rootPath <a href="https://github.com/apache/pulsar/pull/17192">#17192</a></li>
+<li>Unngå at meldinger spilles av gjentatte ganger med DELT-abonnementer (strømmesending) <a href="https://github.com/apache/pulsar/pull/17163">#17163</a>
+– Legg til ServerCnx-statuskontroll før serverhåndteringsforespørsel <a href="https://github.com/apache/pulsar/pull/17084">#17084</a>
+– Send abonnementsnavn til autentiseringstjeneste <a href="https://github.com/apache/pulsar/pull/17123">#17123</a></li>
+<li>Støtte loadBalancerSheddingIntervalMinutes dynamisk konfigurasjon <a href="https://github.com/apache/pulsar/pull/16408">#16408</a>
+– Rett opp datareplikering som ikke fungerer <a href="https://github.com/apache/pulsar/pull/17154">#17154</a>
+– Fix-skjemaet replikeres ikke <a href="https://github.com/apache/pulsar/pull/17049">#17049</a>
+– Optimaliser avslutningssekvensen for meglertjenesten når den lukkes <a href="https://github.com/apache/pulsar/pull/16756">#16756</a>
+– Moderniseringsadministrert hovedbok <a href="https://github.com/apache/pulsar/pull/16363">#16363</a></li>
+<li>Gjør deleteTopicPolicies serialisert blir utført når lukk emnet <a href="https://github.com/apache/pulsar/pull/15811">#15811</a>
+– Strømmesending sitter fast etter å ha lest den første oppføringen med DELT-abonnementer <a href="https://github.com/apache/pulsar/pull/17143">#17143</a>
+– Fix beregne gjennomsnittlig melding per oppføring <a href="https://github.com/apache/pulsar/pull/17046">#17046</a>
+– Korriger metadatalekkasje for pakkedata fordi pakkestatistikken ikke ble ryddet opp i <a href="https://github.com/apache/pulsar/pull/17095">#17095</a>
+– Dupliser bytebuffer ved bufring av tilbakeloggede forbrukere <a href="https://github.com/apache/pulsar/pull/17105">#17105</a>
+– Fiks avlesningshåndtak NPE <a href="https://github.com/apache/pulsar/pull/17056">#17056</a>
+– Øk emnestatistikk for utgående meldingstelere og oppdateringshastighet etter at meldinger er skrevet til TCP/IP-tilkoblingen <a href="https://github.com/apache/pulsar/pull/17043">#17043</a>
+– Flytt tilstandssjekken fremover <a href="https://github.com/apache/pulsar/pull/17020">#17020</a>
+– Følg opp #16968 for å gjenopprette noe oppførsel i PersistentDispatcherMultipleConsumers <a href="https://github.com/apache/pulsar/pull/17018">#17018</a>
+– Fjern unntakslogg når tilgang status.html <a href="https://github.com/apache/pulsar/pull/17025">#17025</a>
+– Tillat ikke avsluttende systememne <a href="https://github.com/apache/pulsar/pull/17006">#17006</a></li>
+<li>Rett opp minnelekkasje hvis oppføring finnes i hurtigbufferen <a href="https://github.com/apache/pulsar/pull/16996">#16996</a></li>
+<li>Fjern unødvendig lås på statistikktråden <a href="https://github.com/apache/pulsar/pull/16983">#16983</a></li>
+<li>Forhindre StackOverFlowException i DELT-abonnement <a href="https://github.com/apache/pulsar/pull/16968">#16968</a>
+– Forbedre navngivning for sletting av emnefeil <a href="https://github.com/apache/pulsar/pull/16965">#16965</a>
+– Fiks ConcurrentModificationException når ModularLoadManagerImpl starter <a href="https://github.com/apache/pulsar/pull/16953">#16953</a>
+– Hopp over feilkonfigurert ressursbruk (&gt;100 %) i lastbalansering <a href="https://github.com/apache/pulsar/pull/16937">#16937</a>
+– Tilpass grunnleggende autentiseringskonfigurasjon med prefiks <a href="https://github.com/apache/pulsar/pull/16935">#16935</a></li>
+<li>Endre posisjonen for sletting venter fra foreach til firstKey <a href="https://github.com/apache/pulsar/pull/16927">#16927</a></li>
+<li>Fiks MaxQueueSize semafor-utgivelseslekkasje i createOpSendMsg <a href="https://github.com/apache/pulsar/pull/16915">#16915</a></li>
+<li>PulsarLedgerManager sender riktig feilkode til BK client <a href="https://github.com/apache/pulsar/pull/16857">#16857</a>
+– Støtte for å starte flere bookies for BKCluster <a href="https://github.com/apache/pulsar/pull/16847">#16847</a></li>
+<li>Støtte for delt TLS-transportkryptering fra autentisering <a href="https://github.com/apache/pulsar/pull/16819">#16819</a></li>
+<li>Rett opp misvisende -c-alternativ i pulsar frittstående <a href="https://github.com/apache/pulsar/pull/16838">#16838</a>
+– Rett opp rackbevissthet cache utløpsdataløp <a href="https://github.com/apache/pulsar/pull/16825">#16825</a></li>
+<li>Rett opp gjentatte meldinger fra delt koordinator <a href="https://github.com/apache/pulsar/pull/16812">#16812</a>
+– Unngå IllegalStateException mens client_version ikke er angitt <a href="https://github.com/apache/pulsar/pull/16788">#16788</a>
+– Optimaliser samtidig samlings krympelogikk <a href="https://github.com/apache/pulsar/pull/16754">#16754</a>
+– Fix-forbrukeren overholder ikke grensen for maksimal unacks for Key_Shared-abonnement <a href="https://github.com/apache/pulsar/pull/16718">#16718</a></li>
+<li>Støtt slett gamle bookie-data for BKCluster <a href="https://github.com/apache/pulsar/pull/16744">#16744</a></li>
+<li>Unngå ConcurrentModificationException for ModularLoadManagerImpl.cleanupDeadBrokersData() <a href="https://github.com/apache/pulsar/pull/16690">#16690</a>
+– Forbedre få den grunnleggende autentiseringskonfigurasjonen <a href="https://github.com/apache/pulsar/pull/16526">#16526</a></li>
+<li>Prøv å slette navneområdet på nytt hvis nye emner opprettes under slettingen av navneområdet <a href="https://github.com/apache/pulsar/pull/16676">#16676</a>
+– Fix-forbrukeren overholder ikke maks. unacks-begrensningen for delt abonnement <a href="https://github.com/apache/pulsar/pull/16670">#16670</a>
+– Legg til dekode InputStream for Schema <a href="https://github.com/apache/pulsar/pull/16659">#16659</a>
+– Støtte for get token fra HTTP-parametere <a href="https://github.com/apache/pulsar/pull/16650">#16650</a></li>
+<li>Gjør defaultOffloader opprette etter at offloaderStats overstyrer <a href="https://github.com/apache/pulsar/pull/16638">#16638</a></li>
+<li>BadVersionException når du deler pakker, forsink 100 ms og prøv igjen <a href="https://github.com/apache/pulsar/pull/16612">#16612</a>
+– Konfigurasjonen loadBalancerNamespaceMaximumBundles er ugyldig <a href="https://github.com/apache/pulsar/pull/16552">#16552</a></li>
+<li>PulsarLedgerManager: legg til erklæring om tapt retur <a href="https://github.com/apache/pulsar/pull/16607">#16607</a>
+– Prøv på nytt når DistributedIdGenerator har BadVersion-feil <a href="https://github.com/apache/pulsar/pull/16491">#16491</a>
+– Rettet feil når sporingsstatus for forsinkede meldinger vokser til &gt;1,5 GB <a href="https://github.com/apache/pulsar/pull/16490">#16490</a></li>
+<li>Fix RawReader hasMessageAvailable returnerer true når ingen meldinger <a href="https://github.com/apache/pulsar/pull/16443">#16443</a>
+– Korriger ikke noe slikt finansunntak <a href="https://github.com/apache/pulsar/pull/16420">#16420</a>
+– Forbedre pakkenedlastingsprosessen <a href="https://github.com/apache/pulsar/pull/16365">#16365</a></li>
+<li>Legg til config maxUnloadBundleNumPerShedding for UniformLoadShedder <a href="https://github.com/apache/pulsar/pull/16409">#16409</a>
+– Hopp over å lese flere oppføringer for en ventende lesing uten flere oppføringer <a href="https://github.com/apache/pulsar/pull/16400">#16400</a>
+– Resirkuler OpReadEntry i enkelte hjørnebokser <a href="https://github.com/apache/pulsar/pull/16399">#16399</a>
+– Legg til dynamisk konfigurasjon for UniformLoadShedder <a href="https://github.com/apache/pulsar/pull/16391">#16391</a>
+– Reparer RawReader ute av drift <a href="https://github.com/apache/pulsar/pull/16390">#16390</a></li>
+<li>Lag markørboken dovent for å forbedre abonnementsytelsen <a href="https://github.com/apache/pulsar/pull/16389">#16389</a></li>
+<li>Slipp oppføringen i getEarliestMessagePublishTimeOfPos <a href="https://github.com/apache/pulsar/pull/16386">#16386</a>
+– Oppdater CPU ResourceUsage før du oppdaterer SystemResourceUsage-bruk <a href="https://github.com/apache/pulsar/pull/16366">#16366</a></li>
+<li>Bruk delt megler client planlagt eksekveringsleverandør <a href="https://github.com/apache/pulsar/pull/16338">#16338</a></li>
+<li>Fiks etcd cluster error og legg til test for etcd cluster <a href="https://github.com/apache/pulsar/pull/16309">#16309</a></li>
+<li>Ikke bruk IO-tråd for consumerFlow i delt abonnement <a href="https://github.com/apache/pulsar/pull/16304">#16304</a>
+– Gi ny implementering av strategi for lastbalanseplassering basert på minst mulig ressursbruk med vekt <a href="https://github.com/apache/pulsar/pull/16281">#16281</a>
+– Fix TopicTransactionBuffer reskontro vedlagt markørkast ManagedLedgerAlreadyClosedException <a href="https://github.com/apache/pulsar/pull/16265">#16265</a>
+– Unngå å gå gjennom alle forbrukerne for å få meldingen til eieren <a href="https://github.com/apache/pulsar/pull/16245">#16245</a>
+– Reduser forbrukerlistens sortering etter prioritetsnivå <a href="https://github.com/apache/pulsar/pull/16243">#16243</a>
+– Reduser leseoperasjonen for omplanlegging av meldinger for PersistentDispatcherMultipleConsumers <a href="https://github.com/apache/pulsar/pull/16241">#16241</a></li>
+<li>Fiks NPE når du kaller replaceBookie. <a href="https://github.com/apache/pulsar/pull/16239">#16239</a>
+– Reparer getInternalStats sporadisk mangel på LeaderInfo igjen <a href="https://github.com/apache/pulsar/pull/16238">#16238</a>
+– Fiks NPE når etterslep for tidsbegrensning <a href="https://github.com/apache/pulsar/pull/16235">#16235</a>
+– Forbedre feilmeldingen når client er uautorisert <a href="https://github.com/apache/pulsar/pull/16224">#16224</a></li>
+<li>Fiks komprimeringsabonnement erkjenner Marker meldingsproblem <a href="https://github.com/apache/pulsar/pull/16205">#16205</a></li>
+<li>Rett opp abonnentekspeditørbegrenseren kan ikke initialiseres <a href="https://github.com/apache/pulsar/pull/16175">#16175</a></li>
+<li>Bruk håndtak i stedet for handleAsync for å unngå bruk av felles bassengtråd <a href="https://github.com/apache/pulsar/pull/17403">#17403</a></li>
+<li>Bruk LinkedHashSet for konfigurasjonselementer av typen Set for å bevare elementrekkefølgen <a href="https://github.com/apache/pulsar/pull/16138">#16138</a>
+– Korriger begrenser for emneutsendelseshastighet som ikke er startet på meglernivå <a href="https://github.com/apache/pulsar/pull/16084">#16084</a>
+– Fiks NPE når du får /admin/v2/namespaces/public/default/maxTopicsPerNamespace <a href="https://github.com/apache/pulsar/pull/16076">#16076</a>
+– Legg til konfigurasjon for å tillate at levering til tiden blir strengt respektert <a href="https://github.com/apache/pulsar/pull/16068">#16068</a></li>
+<li>Legg til bryter for å aktivere/deaktivere distribuere bunter jevnt i LoadManager <a href="https://github.com/apache/pulsar/pull/16059">#16059</a>
+– Løs trådsikkerhetsproblemer ved tilgang til ManagedCursorContainer.heap ArrayList <a href="https://github.com/apache/pulsar/pull/16049">#16049</a>
+– Gjør ugyldige navneområder og emnenavnelogger mer beskrivende <a href="https://github.com/apache/pulsar/pull/16047">#16047</a></li>
+<li>Avslutt JVM når initialize-cluster-metadata-kommandoen mislykkes <a href="https://github.com/apache/pulsar/pull/16039">#16039</a></li>
+<li>Unngå å lagre MessageMetadata-forekomster returnert av peekMessageMetadata <a href="https://github.com/apache/pulsar/pull/15983">#15983</a>
+– Løs oppdatering av emneretningslinjer, sjekk ikke meldingsutløp <a href="https://github.com/apache/pulsar/pull/15941">#15941</a>
+– Rett opp feilen for rekkevidde maks. leietakere hvis leietakeren allerede eksisterer <a href="https://github.com/apache/pulsar/pull/15932">#15932</a></li>
+<li>Lukk transaksjonen BufferClient før du lukker den interne Pulsar client <a href="https://github.com/apache/pulsar/pull/15922">#15922</a></li>
+<li>Fjern emne -&gt; navneområdebuffer for LedgerOffloaderStatsImpl <a href="https://github.com/apache/pulsar/pull/15869">#15869</a>
+– Fiks NPE når hovedbok-ID ikke ble funnet i OpReadEntry <a href="https://github.com/apache/pulsar/pull/15837">#15837</a>
+– Fiks replikatorhastighetsbegrenser på emnenivå som ikke er startet <a href="https://github.com/apache/pulsar/pull/15825">#15825</a>
+– Fiks NPE i MessageDeduplication <a href="https://github.com/apache/pulsar/pull/15820">#15820</a></li>
+<li>Konfigurer DLog Bookie, Pulsar og Admin clients via pass through config <a href="https://github.com/apache/pulsar/pull/15818">#15818</a>
+– Løs problemet med megleren som ble hengt av <a href="https://github.com/apache/pulsar/pull/15755">#15755</a></li>
+<li>Deaktiver minnegrensekontroller i intern Pulsar clients <a href="https://github.com/apache/pulsar/pull/15752">#15752</a>
+– Legg til tidsavbrudd for utlasting av navneområdepakke <a href="https://github.com/apache/pulsar/pull/15719">#15719</a>
+– StøtteskjemaValidationEnforced på emnenivå <a href="https://github.com/apache/pulsar/pull/15712">#15712</a>
+– Fiks NPE når du setter verdi til RangeCache <a href="https://github.com/apache/pulsar/pull/15707">#15707</a></li>
+<li>Rask retur hvis ack kumulativ ulovlig <a href="https://github.com/apache/pulsar/pull/15695">#15695</a>
+– Løs oppretting av produsentfeil når du angir etterslepkvote <a href="https://github.com/apache/pulsar/pull/15663">#15663</a></li>
+<li>Rett opp påloggingsavslutning når megler stenger <a href="https://github.com/apache/pulsar/pull/15626">#15626</a>
+– Fiks MetadataStoreException$NotFoundException mens du gjør emneoppslag <a href="https://github.com/apache/pulsar/pull/15633">#15633</a>
+– Bruk dispatchRateLimiterLock for å oppdatere dispatchRateLimiter <a href="https://github.com/apache/pulsar/pull/15601">#15601</a>
+– Legg til .yaml-suffiksstøtte for konfigurasjonsfil for meglerfilter <a href="https://github.com/apache/pulsar/pull/15600">#15600</a>
+– Legg til ny linje på slutten av standalone.conf <a href="https://github.com/apache/pulsar/pull/15591">#15591</a>
+– Opprett &quot;frittstående&quot;-klynge når du starter frittstående server <a href="https://github.com/apache/pulsar/pull/15583">#15583</a>
+– Lukk publishLimiter når den deaktiveres <a href="https://github.com/apache/pulsar/pull/15520">#15520</a></li>
+<li>Aktiver SO_REUSEADDR på lyttekontakter for megler, proxy <a href="https://github.com/apache/pulsar/pull/15517">#15517</a>
+– Rett opp for å unngå TopicStatsImpl NPE selv om producerName er null <a href="https://github.com/apache/pulsar/pull/15502">#15502</a></li>
+<li>Lukk tilkoblingen hvis en ping- eller pongmelding ikke kan sendes <a href="https://github.com/apache/pulsar/pull/15382">#15382</a>
+– Introduser BitRateUnit for å beregne bitrate <a href="https://github.com/apache/pulsar/pull/15435">#15435</a>
+– Legg til bekreftelse for konfigurert standard backlog-kvote og oppbevaring <a href="https://github.com/apache/pulsar/pull/15441">#15441</a></li>
+<li>Endre unødvendig atom til grunnleggende type <a href="https://github.com/apache/pulsar/pull/15369">#15369</a></li>
+<li>Støttekrympe for ConcurrentSortedLongPairSet <a href="https://github.com/apache/pulsar/pull/15354">#15354</a>
+– Bruk krympekart for omlevering av meldinger <a href="https://github.com/apache/pulsar/pull/15342">#15342</a>
+– Rett opp presisjonsfeil i UsageUnit <a href="https://github.com/apache/pulsar/pull/15322">#15322</a>
+– Optimalisert navneområde-nivå dispatcherRateLimiter-oppdatering <a href="https://github.com/apache/pulsar/pull/15315">#15315</a>
+– Rett opp feil enhet for NIC-hastighet på Linux <a href="https://github.com/apache/pulsar/pull/15304">#15304</a></li>
+<li>Løs beregningsproblem for totalEntries i AbstractBaseDispatcher#filterEntriesForConsumere <a href="https://github.com/apache/pulsar/pull/15298">#15298</a>
+– Fix ressursgruppen rapporterer ikke bruk <a href="https://github.com/apache/pulsar/pull/15292">#15292</a>
+– Rydd opp i systememnet <a href="https://github.com/apache/pulsar/pull/15252">#15252</a>
+– Fiks løpstilstanden mellom tidsavbrudd og fullføring i OpAddEntry <a href="https://github.com/apache/pulsar/pull/15233">#15233</a>
+– Forbedre hopping av DNS-oppløsning når du oppretter AuthenticationDataHttp-forekomst <a href="https://github.com/apache/pulsar/pull/15228">#15228</a>
+– Hopp over unødvendig DNS-oppløsning når du oppretter AuthenticationDataHttp-forekomst <a href="https://github.com/apache/pulsar/pull/15221">#15221</a>
+– Fix MessageDeduplication#inactiveProducers er kanskje ikke utholdende på riktig måte <a href="https://github.com/apache/pulsar/pull/15206">#15206</a></li>
+<li>Avbryt fencedTopicMonitoringTask når emnet stengte normalt <a href="https://github.com/apache/pulsar/pull/15202">#15202</a></li>
+<li>Fiks npe når doCacheEviction <a href="https://github.com/apache/pulsar/pull/15184">#15184</a>
+– Få helsesjekken til å mislykkes hvis døde låste tråder oppdages <a href="https://github.com/apache/pulsar/pull/15155">#15155</a></li>
+<li>Fiks parameter saslJaasBrokerSectionName i broker.conf <a href="https://github.com/apache/pulsar/pull/15110">#15110</a>
+– Løs potensialet for å legge til duplisert forbruker <a href="https://github.com/apache/pulsar/pull/15051">#15051</a>
+– Reparasjon av tilbakespoling mislyktes når redliverUnacknowledgedMessages <a href="https://github.com/apache/pulsar/pull/15046">#15046</a>
+– Rett opp løpstilstanden i oppdatering av lastMarkDeleteEntry-feltet <a href="https://github.com/apache/pulsar/pull/15031">#15031</a>
+– Unngå hjerteslag-emne for å laste ned <a href="https://github.com/apache/pulsar/pull/15008">#15008</a></li>
+<li>Kast ut bufferdata i henhold til den tregeste markeringen DeletedPosition <a href="https://github.com/apache/pulsar/pull/14985">#14985</a>
+– Returner hvis tilbakestillingen pågår <a href="https://github.com/apache/pulsar/pull/14978">#14978</a>
+– Dynamisk oppdatering av abonnementstakstbegrenser på meglernivå <a href="https://github.com/apache/pulsar/pull/14890">#14890</a>
+– Rett opp feil tilstand for ikke-holdbar markør <a href="https://github.com/apache/pulsar/pull/14869">#14869</a>
+– Støtt annonserte lyttere for HTTP- og HTTPS-tjenester <a href="https://github.com/apache/pulsar/pull/14839">#14839</a>
+– Støtt dynamisk oppdatering mellom verdier som ikke er null for topicPublisherThrottlingTickTimeMillis <a href="https://github.com/apache/pulsar/pull/14782">#14782</a></li>
+<li>Støtt dynamisk oppdatering mellom verdier som ikke er null for brokerPublisherThrottlingTickTimeMillis <a href="https://github.com/apache/pulsar/pull/14759">#14759</a></li>
+<li>Rett opp feil oppførings-ID i advarselsloggen når du leser oppføring fra lagdelt lagring <a href="https://github.com/apache/pulsar/pull/14685">#14685</a></li>
+<li>Optimaliser PositionImpl toString, compareTo og hashCode-metoder <a href="https://github.com/apache/pulsar/pull/14678">#14678</a>
+– Forbedre lesbarheten til ManagedCursorImpl-kildekoden <a href="https://github.com/apache/pulsar/pull/14617">#14617</a></li>
+<li>Avskjær ACK-kommando av BrokerInterceptor <a href="https://github.com/apache/pulsar/pull/14616">#14616</a>
+– Legg til filteredMsgCount for emner for pulsar-admin broker-stats <a href="https://github.com/apache/pulsar/pull/14531">#14531</a>
+– Fiks NPE når abonnementet allerede er fjernet <a href="https://github.com/apache/pulsar/pull/14363">#14363</a>
+– Fiks mottrykkshåndtering i Jetty-nettserverkonfigurasjonen <a href="https://github.com/apache/pulsar/pull/14353">#14353</a>
+– Optimaliser prosessen for finne nics <a href="https://github.com/apache/pulsar/pull/14340">#14340</a>
+– Støtte http auth-status for pass <a href="https://github.com/apache/pulsar/pull/14044">#14044</a>
+– Støtt bufring for å tømme etterslep-forbrukere <a href="https://github.com/apache/pulsar/pull/12258">#12258</a>
+– Streng strategi for bookie-tilhørighetsgruppe <a href="https://github.com/apache/pulsar/pull/12025">#12025</a></li>
+</ul>
+<h3>Clients</h3>
+<ul>
+<li>[PIP 74] Pulsar client minnegrenser
+– Støtte automatisk skalert forbrukermottakerkø <a href="https://github.com/apache/pulsar/pull/14494">#14494</a>
+– Støtte dynamisk grense for forbrukermottakerkø <a href="https://github.com/apache/pulsar/pull/14400">#14400</a>
+– Støtt forbruker client minnegrense <a href="https://github.com/apache/pulsar/pull/15216">#15216</a>
+– [Java] Løs forbruker med flere emner som sitter fast etter at meldinger er levert på nytt <a href="https://github.com/apache/pulsar/pull/18491">#18491</a></li>
+<li>[Java] Fiks NPE av MultiTopicsConsumerImpl på grunn av rasetilstand <a href="https://github.com/apache/pulsar/pull/18287">#18287</a></li>
+<li>[Java] Refactor SchemaHash for å redusere anrop av hashFunction i SchemaHash <a href="https://github.com/apache/pulsar/pull/17948">#17948</a></li>
+<li>[Java] Reparer ventende LookupRequestSemaphore-lekkasje når kanalen er inaktiv <a href="https://github.com/apache/pulsar/pull/17856">#17856</a>
+– [Java] Unntak for utpakning av fullføring for oppslagstjenester <a href="https://github.com/apache/pulsar/pull/17717">#17717</a></li>
+<li>[Java] Rettet ack-feil i ReaderImpl på grunn av null messageId <a href="https://github.com/apache/pulsar/pull/17728">#17728</a></li>
+<li>[Java] Fix planlagte executorprovider ikke avstengning <a href="https://github.com/apache/pulsar/pull/17527">#17527</a></li>
+<li>[Java] LastBatchSendNanoTime initialisering <a href="https://github.com/apache/pulsar/pull/17058">#17058</a></li>
+<li>[Java] Rett opp inaktiv cnx-kanal som fører til at forespørselen ikke får tidsavbrudd og ikke returneres <a href="https://github.com/apache/pulsar/pull/17051">#17051</a></li>
+<li>[Java] Slipp semafor før du forkaster meldinger i batchMessageContainer <a href="https://github.com/apache/pulsar/pull/17019">#17019</a></li>
+<li>[Java] Fiks client minnegrense gjeldende Brukslekkasje og semaforutgivelse duplisert i ProducerImpl <a href="https://github.com/apache/pulsar/pull/16837">#16837</a></li>
+<li>[Java] Fjern overflødig sjekk for delt melding TotalChunkMsgSize i ConsumerImpl <a href="https://github.com/apache/pulsar/pull/16797">#16797</a></li>
+<li>[Java] Reduser kodeduplisering i admin client <a href="https://github.com/apache/pulsar/pull/16377">#16377</a></li>
+<li>[Java] Frigjør minnebruk for ugyldige meldinger <a href="https://github.com/apache/pulsar/pull/16835">#16835</a></li>
+<li>[Java] Løs feil med navn på abonnementsemne <a href="https://github.com/apache/pulsar/pull/16719">#16719</a></li>
+<li>[Java] Send CloseConsumer på client tidsavbrudd <a href="https://github.com/apache/pulsar/pull/16616">#16616</a></li>
+<li>[Java] Legg til meldingsnøkkel hvis den finnes i deadLetter-meldinger <a href="https://github.com/apache/pulsar/pull/16615">#16615</a></li>
+<li>[Java] Gjør DeadLetterPolicy deserialisable <a href="https://github.com/apache/pulsar/pull/16513">#16513</a></li>
+<li>[Java] Forbedre ytelsen til forbrukere med flere emner med mer enn én IO-tråd <a href="https://github.com/apache/pulsar/pull/16336">#16336</a></li>
+<li>[Java] Legg til initialisering for OpSendMsg <a href="https://github.com/apache/pulsar/pull/16256">#16256</a></li>
+<li>[Java] Erstatt ScheduledExecutor for å forbedre ytelsen til meldingsforbruket <a href="https://github.com/apache/pulsar/pull/16236">#16236</a></li>
+<li>[Java] Fix store meldinger kan noen ganger ikke deles opp i biter <a href="https://github.com/apache/pulsar/pull/16196">#16196</a></li>
+<li>[Java] Utløs bare tidsavbrudd for batchmottak når du har ventende forespørsler om batchmottak <a href="https://github.com/apache/pulsar/pull/16160">#16160</a></li>
+<li>[Java] Fix startMessageId kan ikke respekteres som ChunkMessageID <a href="https://github.com/apache/pulsar/pull/16154">#16154</a></li>
+<li>[Java] Fix auto cluster failover kan ikke løse vertsfeil <a href="https://github.com/apache/pulsar/pull/16152">#16152</a></li>
+<li>[Java] Bytt for å stole på Netty for verifisering av vertsnavn <a href="https://github.com/apache/pulsar/pull/15824">#15824</a></li>
+<li>[Java] Hindre utløseren fra å kjøre samtidig i minnegrensekontrolleren <a href="https://github.com/apache/pulsar/pull/15737">#15737</a></li>
+<li>[Java] Fix-meldinger sendt av produsenter uten skjema kan ikke dekodes <a href="https://github.com/apache/pulsar/pull/15622">#15622</a></li>
+<li>[Java] Fjern sensitiv melding fra forbruker-/produsentstatistikklogg <a href="https://github.com/apache/pulsar/pull/15483">#15483</a></li>
+<li>[Java] Legg til ventende meldingsinformasjon mens du skriver ut produsentstatistikken <a href="https://github.com/apache/pulsar/pull/15440">#15440</a></li>
+<li>[Java] Fiks flaky BatchMessageTest ved å initialisere lastBatchSendNanoTime <a href="https://github.com/apache/pulsar/pull/15406">#15406</a></li>
+<li>[Java] Sjekk forbrukerskjema null på forhånd <a href="https://github.com/apache/pulsar/pull/15327">#15327</a></li>
+<li>[Java] Rett opp inkonsekvent parameter for TopicPolicies.getSubscriptionDispatchRate <a href="https://github.com/apache/pulsar/pull/15293">#15293</a></li>
+<li>[Java] Rett opp skrivefeil i ConsumerBuilder <a href="https://github.com/apache/pulsar/pull/15194">#15194</a>
+– [Java] Fiks ytelsesregresjon med meldingslytter <a href="https://github.com/apache/pulsar/pull/15162">#15162</a></li>
+<li>[Java] ConsumerBuilderImpl kan ikke sette null til deadLetterPolicy <a href="https://github.com/apache/pulsar/pull/14980">#14980</a>
+– [Java] Rett opp meldingspublisering fast ved aktivering av batch <a href="https://github.com/apache/pulsar/pull/14870">#14870</a></li>
+<li>[Java] Returner uforanderlig datasett når du bruker TableView <a href="https://github.com/apache/pulsar/pull/14833">#14833</a></li>
+<li>[Java] Unngå at timeroppgaven kjøres før forrige abonnement er fullført <a href="https://github.com/apache/pulsar/pull/14818">#14818</a>
+– [Java] Support Reader Interceptor <a href="https://github.com/apache/pulsar/pull/14729">#14729</a>
+– [Java] Støtte aggregerte beregninger for partisjonsemnestatistikk <a href="https://github.com/apache/pulsar/pull/18214">#18214</a></li>
+<li>[Java] Legg til api for å få produsent-/forbrukerstatistikk for partisjonsemnet <a href="https://github.com/apache/pulsar/pull/18212">#18212</a></li>
+<li>[Java] Optimaliser pause når du oppretter underforbrukere i multi-topic forbruker <a href="https://github.com/apache/pulsar/pull/14566">#14566</a></li>
+</ul>
+<h3>Pulsar IO og Pulsar funksjoner</h3>
+<ul>
+<li>[Functions] Fix-funksjonen kunne ikke starte hvis ingen typeClassName er angitt i FunctionDetails <a href="https://github.com/apache/pulsar/pull/18111">#18111</a></li>
+<li>[Funksjoner] Ikke slett administrert pakke når slettefunksjonen <a href="https://github.com/apache/pulsar/pull/18030">#18030</a></li>
+<li>[Functions] Fiks nedlastingen av innebygde funksjoner <a href="https://github.com/apache/pulsar/pull/17877">#17877</a></li>
+<li>[Funksjoner] Sørg for at InternalConfigurationData-datamodellen er kompatibel på tvers av forskjellige versjoner <a href="https://github.com/apache/pulsar/pull/17690">#17690</a></li>
+<li>[Functions] Bruk skjemaet satt av funksjonen når den returnerer en post <a href="https://github.com/apache/pulsar/pull/17142">#17142</a></li>
+<li>[Functions] Gjør obligatorisk å oppgi et skjema i Context::newOutputRecordBuilder <a href="https://github.com/apache/pulsar/pull/17118">#17118</a></li>
+<li>[Funksjoner] Legg til muligheten til å tilpasse loggingsnivået for Go- og Python-funksjoner <a href="https://github.com/apache/pulsar/pull/16939">#16939</a></li>
+<li>[Funksjoner] Rettet feil når brukeren starter med pulsarfunksjonens lokale løper <a href="https://github.com/apache/pulsar/pull/16565">#16565</a></li>
+<li>[Funksjoner] Fiks netty.DnsResolverUtil-kompatproblemet på JDK9+ for funksjonen Runtimes <a href="https://github.com/apache/pulsar/pull/16423">#16423</a></li>
+<li>[Funksjoner] Sørg for at byte er en velformet UTF-8-bytesekvens når du dekoder FunctionState-bytene til streng <a href="https://github.com/apache/pulsar/pull/16199">#16199</a></li>
+<li>[Functions] Support Record&lt;?&gt; som funksjonsutgangstype <a href="https://github.com/apache/pulsar/pull/16041">#16041</a></li>
+<li>[Funksjoner] Konfigurer DLog Bookie, Pulsar og Admin clients via pass through config <a href="https://github.com/apache/pulsar/pull/15818">#15818</a></li>
+<li>[Funksjoner] Deaktiver minnegrensekontroller i intern Pulsar clients <a href="https://github.com/apache/pulsar/pull/15752">#15752</a></li>
+<li>[Funksjoner] Gi standard feilbehandler for funksjonsloggtillegg <a href="https://github.com/apache/pulsar/pull/15728">#15728</a></li>
+<li>[Funksjoner] Støtte for deaktivering av ikke-TLS-tjenesteport <a href="https://github.com/apache/pulsar/pull/15328">#15328</a></li>
+<li>[Funksjoner] Sjekk executor null når du lukker FileSource <a href="https://github.com/apache/pulsar/pull/15247">#15247</a></li>
+<li>[Functions] Fix UserConfigFunction eksempel <a href="https://github.com/apache/pulsar/pull/15240">#15240</a></li>
+<li>[Funksjoner] Legg til en hurtigbuffer med versjonert KeyValueSchemaImpl <a href="https://github.com/apache/pulsar/pull/15122">#15122</a></li>
+<li>[Funksjoner] Legg til KeyStore-støtte i WebSocket, Function Worker HTTPS-servere <a href="https://github.com/apache/pulsar/pull/15084">#15084</a></li>
+<li>[Funksjoner] Håndter NPE når getLeader returnerer null <a href="https://github.com/apache/pulsar/pull/15058">#15058</a></li>
+<li>[Functions] Fjern intern avhengighet: pulsar-functions-instance <a href="https://github.com/apache/pulsar/pull/14925">#14925</a></li>
+<li>[Funksjoner] La en funksjon&lt;GenericObject,?&gt; få tilgang til det originale skjemaet til meldingen og bruke det <a href="https://github.com/apache/pulsar/pull/14847">#14847</a></li>
+<li>[Funksjoner] Fiks pulsar-administrerte kjøretider mislykket startfunksjon med pakke-URL fra pakkeadministrasjonstjenesten <a href="https://github.com/apache/pulsar/pull/14814">#14814</a></li>
+<li>[Functions] Sett funksjonskanalen til inaktiv for å forhindre DNS-oppløsning av slettet pod <a href="https://github.com/apache/pulsar/pull/14750">#14750</a></li>
+<li>[Funksjoner] Fjern ekstra kall til gi.stats.incrTotalProcessedSuccessfully() <a href="https://github.com/apache/pulsar/pull/12316">#12316</a></li>
+<li>[Funksjoner] Fix python-forekomsten behandler ikke zip-filen riktig <a href="https://github.com/apache/pulsar/pull/16697">#16697</a></li>
+<li>[Funksjoner] Manglende påstand i KubernetesRuntimeTest::verifyJavaInstance <a href="https://github.com/apache/pulsar/pull/16747">#16747</a></li>
+<li>[IO Connector] Bunt bare kafka-skjemaregisteret client <a href="https://github.com/apache/pulsar/pull/18931">#18931</a></li>
+<li>[IO Connector] Fix melding uten skjemaproblem <a href="https://github.com/apache/pulsar/pull/18745">#18745</a></li>
+<li>[IO Connector] Kinesis-vask: fiks NPE med KeyValue-skjema og ingen verdi <a href="https://github.com/apache/pulsar/pull/17959">#17959</a></li>
+<li>[IO Connector] Gi en HTTP-vask <a href="https://github.com/apache/pulsar/pull/17581">#17581</a></li>
+<li>[IO Connector] IOConfigUtils-støtte kreves og standardverdikommentarer <a href="https://github.com/apache/pulsar/pull/16785">#16785</a></li>
+<li>[IO Connector] Fikset Kafka-kildekonfigurasjon for pulsar-io-kafka når consumerConfigProperties er null <a href="https://github.com/apache/pulsar/pull/16731">#16731</a></li>
+<li>[IO Connector] Legg til leserkonfigurasjon til pulsar-io-debezium og pulsar-io-kafka-connect-adapter <a href="https://github.com/apache/pulsar/pull/16675">#16675</a></li>
+<li>[IO Connector] Støtte transaksjoner for JDBC-kontakt <a href="https://github.com/apache/pulsar/pull/16468">#16468</a></li>
+<li>[IO Connector] JDBC synker: støtter oppheving og radsletting <a href="https://github.com/apache/pulsar/pull/16448">#16448</a></li>
+<li>[IO Connector] Legg til getSourceConfig-metoden på SourceContext <a href="https://github.com/apache/pulsar/pull/16305">#16305</a></li>
+<li>[IO Connector] KCA synker: fiks offset-kartlegging når sanitizeTopicName=true <a href="https://github.com/apache/pulsar/pull/15950">#15950</a></li>
+<li>[IO-kontakt] Tillat at pulsar_tool_env.sh PULSAR_MEM overstyres <a href="https://github.com/apache/pulsar/pull/15868">#15868</a></li>
+<li>[IO Connector] JDBC synker: støtter Avro-spesifikke datatyper <a href="https://github.com/apache/pulsar/pull/15845">#15845</a>
+– [IO Connector] Sink støtter tilpasset bekreftelsestype <a href="https://github.com/apache/pulsar/pull/15491">#15491</a></li>
+<li>[IO Connector] Legg til getSinkConfig-metoden i SinkContext <a href="https://github.com/apache/pulsar/pull/15482">#15482</a></li>
+<li>[IO Connector] Håndter innfødte typer Avro-samlinger (GenericData.Array og Utf8 kartnøkler) <a href="https://github.com/apache/pulsar/pull/15432">#15432</a></li>
+<li>[IO Connector] Håndter innfødte typer av Avro-samlinger (GenericData.Array og Utf8 kartnøkler) <a href="https://github.com/apache/pulsar/pull/15430">#15430</a></li>
+<li>[IO Connector] Legg til hashed ID-støtte <a href="https://github.com/apache/pulsar/pull/15428">#15428</a></li>
+<li>[IO-kontakt] ElasticSearch Sink: mulighet for å sende ut kanoniske nøkkelfelt (JSON og Avro) <a href="https://github.com/apache/pulsar/pull/15426">#15426</a></li>
+<li>[IO Connector] Erstattet &quot;Device&quot; med &quot;measurement&quot; <a href="https://github.com/apache/pulsar/pull/15416">#15416</a></li>
+<li>[IO Connector] Aktiver planlegging for masseskylling som standard <a href="https://github.com/apache/pulsar/pull/15244">#15244</a></li>
+<li>[IO Connector] Angi sinkType i konfigurasjonsfilen <a href="https://github.com/apache/pulsar/pull/15174">#15174</a></li>
+<li>[IO Connector] Legg til en hurtigbuffer med versjonert KeyValueSchemaImpl <a href="https://github.com/apache/pulsar/pull/15122">#15122</a></li>
+<li>[IO Connector] Støtte 4paradigm/OpenMLDB jdbc sink-kontakt <a href="https://github.com/apache/pulsar/pull/15064">#15064</a></li>
+<li>[IO Connector] ElasticSearch Sink: alternativ for å deaktivere SSL-sertifikatvalidering <a href="https://github.com/apache/pulsar/pull/14997">#14997</a></li>
+<li>[IO-kobling] Legg til FULL_MESSAGE_IN_JSON_EXPAND_VALUE meldingsformat til Kinesis-vasken <a href="https://github.com/apache/pulsar/pull/14929">#14929</a></li>
+</ul>
+<h3>Observerbarhet</h3>
+<ul>
+<li>[Megler] Fix metrics string-koding <a href="https://github.com/apache/pulsar/pull/18138">#18138</a></li>
+<li>[Megler] Fix EntryFilter-statistikk <a href="https://github.com/apache/pulsar/pull/17605">#17605</a></li>
+<li>[Megler] Legg til EntryFilter-beregninger per abonnement <a href="https://github.com/apache/pulsar/pull/16932">#16932</a>
+– [Megler] Vis lagringsskrive- og lesehastighetsberegninger på emnenivå <a href="https://github.com/apache/pulsar/pull/16855">#16855</a></li>
+<li>[Megler] Gi nytt navn til Pulsar lb-beregninger for å spesifisere OpenMetrics <a href="https://github.com/apache/pulsar/pull/16611">#16611</a></li>
+<li>[Megler] Gi nytt navn til Pulsar-skjemaberegninger for å spesifisere OpenMetrics <a href="https://github.com/apache/pulsar/pull/16610">#16610</a></li>
+<li>[Megler] Gi nytt navn til Pulsar txn-beregninger for å spesifisere OpenMetrics <a href="https://github.com/apache/pulsar/pull/16581">#16581</a></li>
+<li>[Megler] Optimaliser msgOutCounter og bytesOutCounter <a href="https://github.com/apache/pulsar/pull/16214">#16214</a></li>
+<li>[Megler] Kan ikke eksponere administrert hovedbok client-statistikk for prometheus hvis bokholderClientExposeStatsToPrometheus er sann <a href="https://github.com/apache/pulsar/pull/16219">#16219</a></li>
+<li>[Megler] Legg til beregninger for pulsar-netttjenestetrådpool <a href="https://github.com/apache/pulsar/pull/14742">#14742</a></li>
+<li>[Megler] Legg til støtte for PrometheusRawMetricsProvider for Pulsar-proxyen <a href="https://github.com/apache/pulsar/pull/14681">#14681</a></li>
+<li>[Megler] Legg til filteredMsgCount for emner for pulsar-admin broker-stats <a href="https://github.com/apache/pulsar/pull/14531">#14531</a>
+– [Megler] Forbedre /metrics-endepunktytelsen <a href="https://github.com/apache/pulsar/pull/14453">#14453</a>
+– [Megler] Offloader-beregninger <a href="https://github.com/apache/pulsar/pull/13833">#13833</a>
+– [Megler] Forbedre /metrics-endepunktytelsen <a href="https://github.com/apache/pulsar/pull/14453">#14453</a></li>
+<li>[Megler] Legg til beregninger for InMemoryDelayedDeliveryTrackers minnebruk <a href="https://github.com/apache/pulsar/pull/15867">#15867</a></li>
+</ul>
+<h3>CLI</h3>
+<ul>
+<li>[Pulsar Admin] Fiks NPE når du får OffloadThreshold på navneområdet <a href="https://github.com/apache/pulsar/pull/18061">#18061</a></li>
+<li>[Pulsar Admin] Legg til SNI-overskrift når tlsHostnameVerification ikke er aktivert <a href="https://github.com/apache/pulsar/pull/17543">#17543</a></li>
+<li>[Pulsar Admin] Deaktiver navneområdepolicy for å forbedre sletting av navneområde <a href="https://github.com/apache/pulsar/pull/17033">#17033</a></li>
+<li>[Pulsar Admin] Reduser PartitionedStats lokal REST-anrop <a href="https://github.com/apache/pulsar/pull/16916">#16916</a></li>
+<li>[Pulsar Admin] Få noen politimetoder til å asynkronisere i navnerom <a href="https://github.com/apache/pulsar/pull/16881">#16881</a></li>
+<li>[Pulsar Admin] Vis det siste forbrukte flyttidsstempelet for forbrukerstatistikk <a href="https://github.com/apache/pulsar/pull/16817">#16817</a></li>
+<li>[Pulsar Admin] Gjør noen metoder asynkroniserte i navnerom <a href="https://github.com/apache/pulsar/pull/16814">#16814</a></li>
+<li>[Pulsar Admin] Dynamisk konfigurasjon for å sjekke ukjente forespørselsparametere <a href="https://github.com/apache/pulsar/pull/16781">#16781</a></li>
+<li>[Pulsar Admin] Gjør offload politimetoder asynkronisert i navnerom <a href="https://github.com/apache/pulsar/pull/16760">#16760</a></li>
+<li>[Pulsar Admin] Støtt admin API for å sjekke ukjent forespørsel <a href="https://github.com/apache/pulsar/pull/16577">#16577</a></li>
+<li>[Pulsar Admin] Gjør getBacklogQuotaMap-metoden asynkron i navnerom <a href="https://github.com/apache/pulsar/pull/16504">#16504</a></li>
+<li>[Pulsar Admin] Gjør GetMessageIdByTimestamp til ren asynkron <a href="https://github.com/apache/pulsar/pull/16446">#16446</a></li>
+<li>[Pulsar Admin] Gjør splitNamespaceBundle og getTopicHashPositions asynkronisert <a href="https://github.com/apache/pulsar/pull/16411">#16411</a></li>
+<li>[Pulsar Admin] Gjør AutoSubscriptionCreation asynkron <a href="https://github.com/apache/pulsar/pull/16329">#16329</a></li>
+<li>[Pulsar Admin] Gjør SubscriptionExpirationTime-metoden asynkron <a href="https://github.com/apache/pulsar/pull/16328">#16328</a></li>
+<li>[Pulsar Admin] Lag en metode på tillatelse asynkron <a href="https://github.com/apache/pulsar/pull/16324">#16324</a></li>
+<li>[Pulsar Admin] Gjør unloadNamespaceBundle asynkron <a href="https://github.com/apache/pulsar/pull/16313">#16313</a></li>
+<li>[Pulsar Admin] Gjør Namespaces.deleteNamespaceBundle asynkronisert <a href="https://github.com/apache/pulsar/pull/16287">#16287</a></li>
+<li>[Pulsar Admin] Gjør deleteTopic-metoden asynkron <a href="https://github.com/apache/pulsar/pull/16232">#16232</a></li>
+<li>[Pulsar Admin] Gjør compactionStatus-metoden asynkron <a href="https://github.com/apache/pulsar/pull/16231">#16231</a></li>
+<li>[Pulsar Admin] Gjør termineringsmetoden asynkron <a href="https://github.com/apache/pulsar/pull/16227">#16227</a></li>
+<li>[Pulsar Admin] Gjør getList asynkron <a href="https://github.com/apache/pulsar/pull/16221">#16221</a></li>
+<li>[Pulsar Admin] Gjør getPartitionedTopicList-metoden asynkronisert <a href="https://github.com/apache/pulsar/pull/16217">#16217</a></li>
+<li>[Pulsar Admin] Forbedre dokumentasjonen for unackedMessages stat <a href="https://github.com/apache/pulsar/pull/16213">#16213</a></li>
+<li>[Pulsar Admin] Gjør internalPeekNthMessage-metoden asynkronisert <a href="https://github.com/apache/pulsar/pull/16192">#16192</a></li>
+<li>[Pulsar Admin] Løs problemer med å få ikke-vedvarende emner i navneområder <a href="https://github.com/apache/pulsar/pull/16170">#16170</a></li>
+<li>[Pulsar Admin] Gjør getInternalStats-metoden asynkron <a href="https://github.com/apache/pulsar/pull/16141">#16141</a></li>
+<li>[Pulsar Admin] Fix get-publish-rete Admin API håndtere unntaksatferd <a href="https://github.com/apache/pulsar/pull/16001">#16001</a></li>
+<li>[Pulsar Admin] Slipp LookupRequestSemaphore før du returnerer data <a href="https://github.com/apache/pulsar/pull/13549">#15974</a>
+– [Pulsar Admin] Fix produsent/forbrukstillatelse kan ikke hente skjema <a href="https://github.com/apache/pulsar/pull/15956">#15956</a></li>
+<li>[Pulsar Admin] Gjør publiseringshastigheten og utsendelseshastigheten asynkron <a href="https://github.com/apache/pulsar/pull/15946">#15946</a>
+– [Pulsar Admin] Støtte for å få emneegenskaper <a href="https://github.com/apache/pulsar/pull/15944">#15944</a></li>
+<li>[Pulsar Admin] Ny API for å få abonnementsegenskaper <a href="https://github.com/apache/pulsar/pull/16095">#16095</a></li>
+<li>[Pulsar Admin] Lag noen operasjonsabonnement dispatchRate-metoder i Namespaces async <a href="https://github.com/apache/pulsar/pull/15880">#15880</a></li>
+<li>[Pulsar Admin] Lag noen metoder i SchemasResourceBase asynkron <a href="https://github.com/apache/pulsar/pull/15821">#15821</a></li>
+<li>[Pulsar Admin] Gjør noen operasjonsreplikeringsklynger asynkrone <a href="https://github.com/apache/pulsar/pull/15760">#15760</a></li>
+<li>[Pulsar Admin] Gjør noen metoder for ClusterBase ren async <a href="https://github.com/apache/pulsar/pull/15685">#15685</a></li>
+<li>[Pulsar Admin] Tillat å lage innebygde funksjoner i pulsar-admin CLI <a href="https://github.com/apache/pulsar/pull/15671">#15671</a></li>
+<li>[Pulsar Admin] Gjør det mulig for brukere å spesifisere TTL-alternativer i andre enheter enn sekunder <a href="https://github.com/apache/pulsar/pull/15657">#15657</a></li>
+<li>[Pulsar Admin] Gjør noen operasjoner SubscribeRate-metoder i Namespaces async <a href="https://github.com/apache/pulsar/pull/15656">#15656</a></li>
+<li>[Pulsar Admin] Legg til transaksjonsadministrator for å få gjenopprettingstid i statistikk <a href="https://github.com/apache/pulsar/pull/15654">#15654</a></li>
+<li>[Pulsar Admin] Gjør noen operasjoner automatisk emneopprettelse i navnerom asynkron <a href="https://github.com/apache/pulsar/pull/15621">#15621</a></li>
+<li>[Pulsar Admin] Legg til emnenavn og undernavn for NotFound-feilmelding <a href="https://github.com/apache/pulsar/pull/15606">#15606</a></li>
+<li>[Pulsar Admin] Lag noen metoder i ResourceQuotasBase asynkron <a href="https://github.com/apache/pulsar/pull/15605">#15605</a></li>
+<li>[Pulsar Admin] Lag noen metoder i TenantsBase asynkron <a href="https://github.com/apache/pulsar/pull/15603">#15603</a></li>
+<li>[Pulsar Admin] Lag noen operasjonsmeldingsTTL-metoder i Namespaces async <a href="https://github.com/apache/pulsar/pull/15577">#15577</a></li>
+<li>[Pulsar Admin] Gjør det mulig for brukere å spesifisere noen tidsalternativer i andre enheter enn sekunder <a href="https://github.com/apache/pulsar/pull/15563">#15563</a></li>
+<li>[Pulsar Admin] Gjør noen metoder for ClusterBase ren async <a href="https://github.com/apache/pulsar/pull/15527">#15527</a></li>
+<li>[Pulsar Admin] Støtte filtreringssystem-emne når du får liste <a href="https://github.com/apache/pulsar/pull/15410">#15410</a></li>
+<li>[Pulsar Admin] Gjør noen metoder for ClusterBase ren async <a href="https://github.com/apache/pulsar/pull/15358">#15358</a></li>
+<li>[Pulsar Admin] Gjør noen metoder for ClusterBase ren async <a href="https://github.com/apache/pulsar/pull/15318">#15318</a></li>
+<li>[Pulsar Admin] Legg til admin api updateTransactionCoordinatorNumber <a href="https://github.com/apache/pulsar/pull/15296">#15296</a></li>
+<li>[Pulsar Admin] Sett validateTopicOwnershipAsync før validateTopicOperationAsync <a href="https://github.com/apache/pulsar/pull/15265">#15265</a></li>
+<li>[Pulsar Admin] Fjern duplisering validateTopicOwnershipAsync <a href="https://github.com/apache/pulsar/pull/15410">#15120</a></li>
+<li>[Pulsar Admin] Fiks pulsar-admin som ikke ber om melding når det er en 500-feil <a href="https://github.com/apache/pulsar/pull/14856">#14856</a></li>
+<li>[Pulsar Admin] Legg til få aktive meglere api uten klyngenavn <a href="https://github.com/apache/pulsar/pull/14702">#14702</a></li>
+<li>[Pulsar Admin] Ta tak i kontekstuell stacktrace for synkroniseringsmetoder <a href="https://github.com/apache/pulsar/pull/14620">#14620</a></li>
+<li>[Pulsar Admin] Riktig statusmeldingsmelding <a href="https://github.com/apache/pulsar/pull/14603">#14603</a></li>
+<li>[Pulsar CLI] Fiks NPE i admin-CLI emnestatistikkkommando <a href="https://github.com/apache/pulsar/pull/18326">#18326</a></li>
+<li>[Pulsar CLI] Fix CLI client produserer kan ikke bruke flere -m send flere meldinger <a href="https://github.com/apache/pulsar/pull/18238">#18238</a></li>
+<li>[Pulsar CLI] Pulsar-skall: tillat å opprette en ny konfigurasjon (--fil) med en relativ bane <a href="https://github.com/apache/pulsar/pull/17675">#17675</a></li>
+<li>[Pulsar CLI] Pulsar-skall: ikke avslutt ved brukeravbrudd under kommandoer <a href="https://github.com/apache/pulsar/pull/18615">#18615</a></li>
+<li>[Pulsar CLI] Pulsar-skall: tillat kloning av en eksisterende konfigurasjon <a href="https://github.com/apache/pulsar/pull/18608">#18608</a></li>
+<li>[Pulsar CLI] Pulsar-skall: støtte relative baner <a href="https://github.com/apache/pulsar/pull/17648">#17648</a></li>
+<li>[Pulsar CLI] Pulsar shell, Pulsar admin, Pulsar client og Pulsar perf: støtte for Windows <a href="https://github.com/apache/pulsar/pull/17243">#17243</a></li>
+<li>[Pulsar CLI] Pulsar-skall: legg til kommando for å angi/hente egenskapen til en konfigurasjon <a href="https://github.com/apache/pulsar/pull/17651">#17651</a></li>
+<li>[Pulsar CLI] Fiks utførelse av tilpassede kommandoer fra Pulsar-skall <a href="https://github.com/apache/pulsar/pull/17479">#17479</a></li>
+<li>[Pulsar CLI] CLI-utvidelser: endre navn på standardplassering til 'cliextensions' <a href="https://github.com/apache/pulsar/pull/17435">#17435</a></li>
+<li>[Pulsar CLI] Ekskluder Windows-skript fra docker-bildet <a href="https://github.com/apache/pulsar/pull/17404">#17404</a></li>
+<li>[Pulsar CLI] Legg til en separat TLS-transportkrypteringskonfigurasjon <a href="https://github.com/apache/pulsar/pull/16930">#16930</a></li>
+<li>[Pulsar CLI] Rett opp feil beskrivelse for å produsere meldinger <a href="https://github.com/apache/pulsar/pull/16876">#16876</a></li>
+<li>[Pulsar CLI] Bruk NoSplitter for abonnementsegenskaper <a href="https://github.com/apache/pulsar/pull/16862">#16862</a></li>
+<li>[Pulsar CLI] Legg til TLS-leverandørstøtte <a href="https://github.com/apache/pulsar/pull/16700">#16700</a></li>
+<li>[Pulsar CLI] Støtte getEarliestTimeInBacklog ved getPartitionedStats-metoden <a href="https://github.com/apache/pulsar/pull/16388">#16388</a></li>
+<li>[Pulsar CLI] Legg til søkealternativer for å hente emner i navneområdet <a href="https://github.com/apache/pulsar/pull/16167">#16167</a></li>
+<li>[Pulsar CLI] Legg til cli cmd for utsendelseshastighetsbegrenser på abonnementsnivå <a href="https://github.com/apache/pulsar/pull/15862">#15862</a></li>
+<li>[Pulsar CLI] Deaktiver Pulsar client minnegrense som standard <a href="https://github.com/apache/pulsar/pull/15748">#15748</a></li>
+<li>[Pulsar CLI] Rett opp sjekk på opprette funksjonsklassenavn <a href="https://github.com/apache/pulsar/pull/15862">#15700</a></li>
+<li>[Pulsar CLI] Støtte filtreringssystem emne når hente liste <a href="https://github.com/apache/pulsar/pull/15410">#15410</a></li>
+<li>[Pulsar CLI] Endre standard for maks-tilkoblinger fra 100 til 1 <a href="https://github.com/apache/pulsar/pull/15387">#15387</a></li>
+<li>[Pulsar CLI] Legg til kort navn for fullt navn i admin cli <a href="https://github.com/apache/pulsar/pull/14301">#14301</a></li>
+<li>[Client Tool] Bruker int i stedet for long i python-skript <a href="https://github.com/apache/pulsar/pull/17215">#17215</a></li>
+<li>[Client Tool] Fiks ved hjelp av katalogen '?' i docker-bildet <a href="https://github.com/apache/pulsar/pull/17185">#17185</a></li>
+<li>[Client Tool] Håndter ctrl-d og gå ut av skallet <a href="https://github.com/apache/pulsar/pull/17204">#17204</a></li>
+<li>[Client Tool] Legg til tlsTrustCertFilePath som CLI-argument for pulsar-client-verktøy <a href="https://github.com/apache/pulsar/pull/16961">#16961</a></li>
+<li>[Perf Tool] Kan angi maxLookupRequest for pulsar-perf <a href="https://github.com/apache/pulsar/pull/16967">#16967</a></li>
+<li>[Perf Tool] Pulsar-perf mislykkes på jdk17 <a href="https://github.com/apache/pulsar/pull/18806">#18806</a></li>
+</ul>
+<h3>Andre</h3>
+<ul>
+<li>[Proxy] Fix oppdatering client auth <a href="https://github.com/apache/pulsar/pull/17831">#17831</a>
+– [Proxy] Oppdater unntakstype for proxy-oppslag <a href="https://github.com/apache/pulsar/pull/17600">#17600</a></li>
+<li>[Proxy] Legg til TLS-transportkryptering for megler client <a href="https://github.com/apache/pulsar/pull/16833">#16833</a></li>
+<li>[Proxy] Fiks client tjeneste URL <a href="https://github.com/apache/pulsar/pull/16834">#16834</a></li>
+<li>[Proxy] Konsolider Netty-kanalskyllinger for å redusere systemoverhead <a href="https://github.com/apache/pulsar/pull/16372">#16372</a></li>
+<li>[Proxy] Ikke bevar verten når du videresender administratorforespørsler <a href="https://github.com/apache/pulsar/pull/16342">#16342</a></li>
+<li>[Proxy] Bytt for å stole på Netty for verifisering av vertsnavn <a href="https://github.com/apache/pulsar/pull/15824">#15824</a></li>
+<li>[Proxy] Støtter null kopi av NIC til NIC på proxy <a href="https://github.com/apache/pulsar/pull/15678">#15678</a></li>
+<li>[Proxy] Forslag plasser brokerProxyAllowedTargetPorts i proxy.conf <a href="https://github.com/apache/pulsar/pull/15069">#15069</a></li>
+<li>[Proxy] Avslutt hvis proxy-tjenesten ikke starter <a href="https://github.com/apache/pulsar/pull/15076">#15076</a></li>
+<li>[Proxy] Legg til støtte for PrometheusRawMetricsProvider for Pulsar-Proxy <a href="https://github.com/apache/pulsar/pull/14681">#14681</a></li>
+<li>[Proxy] Mislykket proxy-oppstart hvis brokerServiceURL mangler skjema <a href="https://github.com/apache/pulsar/pull/14682">#14682</a>
+– [Proxy] Løs problemer med tjenestenekting på DNS-serveren når DNS-oppføring utløper <a href="https://github.com/apache/pulsar/pull/15403">#15403</a></li>
+<li>[Proxy] Fjern unødvendig blokkerende DNS-oppslag i LookupProxyHandler <a href="https://github.com/apache/pulsar/pull/15415">#15415</a></li>
+<li>[WebSocket] Støtte kryptering i websocket proxy <a href="https://github.com/apache/pulsar/pull/16234">#16234</a></li>
+<li>[WebSocket] Fiks MultiTopicReader#getConsumer ClassCastException <a href="https://github.com/apache/pulsar/pull/15534">#15534</a></li>
+<li>[WebSocket] Legg til KeyStore-støtte i WebSocket, Function Worker HTTPS-servere <a href="https://github.com/apache/pulsar/pull/15084">#15084</a></li>
+<li>[WebSocket] Fiks ClassCastException når brukeren oppretter MultiTopicReader <a href="https://github.com/apache/pulsar/pull/14316">#14316</a></li>
+<li>[Pakkeadministrasjon] Fiks den nye banen /dataintroduserte regresjonen <a href="https://github.com/apache/pulsar/pull/15367">#15367</a></li>
+<li>[Skjema] Legg til dekode InputStream for Schema <a href="https://github.com/apache/pulsar/pull/16659">#16659</a></li>
+<li>[Schema] Vis tidsstempelfelt for SchemaData&amp;SchemaInfo <a href="https://github.com/apache/pulsar/pull/16380">#16380</a></li>
+<li>[Schema] Legg til classLoader-felt for SchemaDefinition <a href="https://github.com/apache/pulsar/pull/15915">#15915</a></li>
+<li>[Skjema] Fix konvertering av TimestampMillisConversion har ingen effekt når Jsr310Conversion aktivert <a href="https://github.com/apache/pulsar/pull/15863">#15863</a></li>
+<li>[Skjema] Sørg for at emnet og skjemaet sletter konsistensen <a href="https://github.com/apache/pulsar/pull/14608">#14608</a></li>
+<li>[Tiered Storage] Delt abonnement: forbedring med avlastede regnskaper <a href="https://github.com/apache/pulsar/pull/16417">#16417</a></li>
+<li>[Tiered Storage] Fiks feil hemmelig nøkkelnavn get fra env <a href="https://github.com/apache/pulsar/pull/15814">#15814</a></li>
+<li>[Tiered Storage] Legg til ren S3-leverandør for avlasteren <a href="https://github.com/apache/pulsar/pull/15710">#15710</a></li>
+<li>[Tiered Storage] Autorecovery standard reppDnsResolverClass to ZkBookieRackAffinityMapping <a href="https://github.com/apache/pulsar/pull/15640">#15640</a></li>
+<li>[Tiered Storage] Reduser CPU-bruk når du laster av regnskap <a href="https://github.com/apache/pulsar/pull/15063">#15063</a></li>
+<li>[Tiered Storage] Fiks potensiell NPE i MockManagedLedger <a href="https://github.com/apache/pulsar/pull/15006">#15006</a></li>
+<li>[Tiered Storage] Legg til API for å skanne objekter på Tiered Storage <a href="https://github.com/apache/pulsar/pull/14930">#14930</a></li>
+<li>[Tiered Storage] Rett opp feil oppførings-ID i advarselsloggen når du leser oppføring fra lagdelt lagring <a href="https://github.com/apache/pulsar/pull/14685">#14685</a>
+– Inkluder Pulsar-skall i de utgitte artefaktene <a href="https://github.com/apache/pulsar/pull/18583">#18583</a></li>
+<li>Legg til lombok-plugin for å løse Javadoc-problemet <a href="https://github.com/apache/pulsar/pull/18520">#18520</a></li>
+<li>Fjern testforsøk på cmd-linjenivå <a href="https://github.com/apache/pulsar/pull/16524">#16524</a>
+– Korriger potensielt inkompatible Java-valg forårsaket av IS_JAVA_8 <a href="https://github.com/apache/pulsar/pull/15444">#15444</a></li>
+<li>Fjern utdaterte jdk11 og errorprone-jdk11 maven-profiler <a href="https://github.com/apache/pulsar/pull/15505">#15505</a></li>
+<li>Fjern intern avhengighet: pulsar-functions-instance <a href="https://github.com/apache/pulsar/pull/14925">#14925</a>
+– Aktiver gjenforsøk for apt-get når du bygger Pulsar docker-bilde <a href="https://github.com/apache/pulsar/pull/15505">#14513</a>
+– Migrer Docker-bilder og CI til Java 17 <a href="https://github.com/apache/pulsar/pull/14355">#14355</a></li>
+</ul>
+<h3>Bibliotekoppdateringer</h3>
+<ul>
+<li>Fjern versjoner som håndteres av netty-bom <a href="https://github.com/apache/pulsar/pull/18629">#18629</a></li>
+<li>Oppgrader Netty til 4.1.86.Final og Netty Tcnative til 2.0.54.Final <a href="https://github.com/apache/pulsar/pull/18599">#18599</a></li>
+<li>Oppgrader jackson-databind til 2.13.4.2 for å bli kvitt CVE-2022-42003 <a href="https://github.com/apache/pulsar/pull/18394">#18394</a></li>
+<li>Bump bookkeeper-versjon til 4.15.3 <a href="https://github.com/apache/pulsar/pull/18455">#18455</a></li>
+<li>Oppgrader jackson-databind til 2.13.4.2 for å bli kvitt CVE-2022-42003 <a href="https://github.com/apache/pulsar/pull/18394">#18394</a></li>
+<li>Oppgrader protobuf til 3.19.6 for å bli kvitt CVE-2022-3171 <a href="https://github.com/apache/pulsar/pull/18086">#18086</a></li>
+<li>Bump commons-tekst til 1.10.0-fiks CVE-2022-42889 <a href="https://github.com/apache/pulsar/pull/18053">#18053</a></li>
+<li>Lagring i lagdelte filer: oppgrader jettison for å bli kvitt CVE-2022-40149 <a href="https://github.com/apache/pulsar/pull/18022">#18022</a>
+– Oppgrader scala-biblioteket for å bli kvitt CVE-2022-36944 <a href="https://github.com/apache/pulsar/pull/18021">#18021</a>
+– Oppgrader JacksonXML til 2.13.4 <a href="https://github.com/apache/pulsar/pull/18020">#18020</a></li>
+<li>Oppgrader til brygge til 9.4.48.v20220622 <a href="https://github.com/apache/pulsar/pull/16520">#16520</a></li>
+<li>Bump maven-dependency-plugin til 3.3.0 <a href="https://github.com/apache/pulsar/pull/16318">#16318</a></li>
+<li>Bump os-maven-plugin-versjon fra 1.4.1.Final til 1.7.0 <a href="https://github.com/apache/pulsar/pull/16308">#16308</a></li>
+<li>Bump presto.version for å kjøre PrestoServer på JDK11+ <a href="https://github.com/apache/pulsar/pull/16163">#16163</a>
+– Oppdater fastjson-versjonen til 1.2.83 <a href="https://github.com/apache/pulsar/pull/16148">#16148</a></li>
+<li>Bump PyYAML fra 5.3.1 til 5.4.1 for å løse CVE-2020-14343 <a href="https://github.com/apache/pulsar/pull/15989">#15989</a></li>
+<li>Støtfjærversjon til 5.3.20 for å løse CVE-2022-22970 <a href="https://github.com/apache/pulsar/pull/15699">#15699</a></li>
+<li>Bump snappy zstd-versjon for å fikse CompressorCodecBackwardCompatTest på Apple M1 <a href="https://github.com/apache/pulsar/pull/15698">#15698</a></li>
+<li>Athenz: ikke bruk uber-jar og bump to 1.10.50 for å fjerne jackson-databind shaded avhengighet <a href="https://github.com/apache/pulsar/pull/14884">#14884</a></li>
+<li>Fjern --illegal-access-feil som følge av Google Guice - Pulsar IO, Offloaders og Pulsar SQL - Bump Guice til 5.1.0 <a href="https://github.com/apache/pulsar/pull/14300">#14300</a></li>
+<li>Bump prometheus client-versjon fra 0.5.0 til 0.15.0 <a href="https://github.com/apache/pulsar/pull/13785">#13785</a></li>
+<li>Oppgrader log4j2-versjonen til 2.18.0 [#16884](https://github.com/apache/pulsar/pull/16884</li>
+</ul>
+<hr />
+<blockquote>
+<p><strong>Kilde</strong> <a href="https://github.com/apache/pulsar">apache/pulsar</a> · <code>v2.11.0</code> · 2023-01-13 · <a href="https://github.com/apache/pulsar/releases/tag/v2.11.0">oppstrømsutgivelse</a>
+<em>Speilet ordrett for indeksering. Alle rettigheter tilhører oppstrømsprosjektet.</em></p>
+</blockquote></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release note-er kommer fra oppstrømsprosjektet og holdes i sin helhet nedenfor. Oppgraderingsdommen, diagrammet og analysen på denne siden er skrevet av STAGS. Opphavsretten forblir hos oppstrømsforfatterne. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/pulsar/2.10.4"> <span class="k">← Neste</span> <span class="t">v2.10.4</span> </a> <a href="/releases/pulsar/2.9.4"> <span class="k">Tidligere →</span> <span class="t">v2.9.4</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/apache/pulsar/releases/tag/v2.11.0" target="_blank" rel="noopener"> <span>Original på GitHub</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/apache/pulsar" target="_blank" rel="noopener"> <span>apache/pulsar</span> <span class="d">↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">På denne siden</summary> <nav> <a href="#" class="lv3">Viktig merknad</a><a href="#" class="lv3">PIP-er</a><a href="#" class="lv3">Megler</a><a href="#" class="lv3">Clients</a><a href="#" class="lv3">Pulsar IO og Pulsar funksjoner</a><a href="#" class="lv3">Observerbarhet</a><a href="#" class="lv3">CLI</a><a href="#" class="lv3">Andre</a><a href="#" class="lv3">Bibliotekoppdateringer</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">Versjonshistorikk</summary> <ul class="rail-list"> <li> <a href="/releases/pulsar/5.0.1"> <span class="v">v5.0.1</span> <span class="d">26-10-26</span> </a> </li><li> <a href="/releases/pulsar/5.0.0"> <span class="v">v5.0.0</span> <span class="d">26-10-05</span> </a> </li><li> <a href="/releases/pulsar/4.2.5"> <span class="v">v4.2.5</span> <span class="d">26-10-05</span> </a> </li><li> <a href="/releases/pulsar/4.0.14"> <span class="v">v4.0.14</span> <span class="d">26-10-05</span> </a> </li><li> <a href="/releases/pulsar/5.0.0-m2"> <span class="v">v5.0.0-M2</span> <span class="d">26-09-16</span> </a> </li><li> <a href="/releases/pulsar/4.2.4"> <span class="v">v4.2.4</span> <span class="d">26-08-03</span> </a> </li><li> <a href="/releases/pulsar/4.0.13"> <span class="v">v4.0.13</span> <span class="d">26-08-03</span> </a> </li><li> <a href="/releases/pulsar/4.2.3"> <span class="v">v4.2.3</span> <span class="d">26-07-06</span> </a> </li> </ul> <a href="/no/releases/pulsar" class="mono rail-all"> Vis alle 100 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/no/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Åpen kildekode utgivelsesinformasjon, publisert daglig.</p> </div> <div class="footer-col"> <h3>Spor</h3> <ul> <li><a href="/no/releases">Utgivelser</a></li> <li><a href="/no/projects">Prosjekter</a></li> <li><a href="/no/releases.xml">RSS-feed</a></li> </ul> </div> <div class="footer-col"> <h3>Arkiv</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">Kinesisk arkiv</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">Tekniske merknader</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>Meta</h3> <ul> <li><a href="/privacy">Personvernerklæring</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release notes tilhører deres oppstrømsprosjekter.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Søk etter utgivelser"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Søk etter utgivelser, prosjekter, versjoner..." autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

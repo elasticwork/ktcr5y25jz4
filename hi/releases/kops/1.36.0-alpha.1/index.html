@@ -1,0 +1,335 @@
+<!DOCTYPE html><html lang="hi" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>kops v1.36.0-alpha.1 — STAGS NextStack</title><meta name="description" content="Remove support for Amazon Linux 2 · Update distribution matrix for Amazon Linux 2 · metal: Unpin K8s version · Create iproute2 symlink for kuberouter on older distros"><meta name="keywords" content="ओपन सोर्स release notes, रिलीज ट्रैकर, changelog एग्रीगेटर, ब्रेकिंग चेंजेस, डेप्रिकेशन ट्रैकर, काफ्का रिलीज, Spring Boot रिलीज, Kubernetes रिलीज"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/hi/releases/kops/1.36.0-alpha.1/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/hi/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="kops v1.36.0-alpha.1 — STAGS NextStack"><meta property="og:description" content="Remove support for Amazon Linux 2 · Update distribution matrix for Amazon Linux 2 · metal: Unpin K8s version · Create iproute2 symlink for kuberouter on older distros"><meta property="og:url" content="https://www.stags.cn/hi/releases/kops/1.36.0-alpha.1/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="hi"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"hi","description":"STAGS बुनियादी ढांचे और AI परियोजनाओं से release note को अनुक्रमित करता है - परिवर्तन, बहिष्करण और माइग्रेशन को तोड़कर - एक अंग्रेजी-प्रथम फ़ीड में।","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/hi/releases/kops/1.36.0-alpha.1/#article","headline":"kops v1.36.0-alpha.1 release notes","datePublished":"2026-05-27","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/kubernetes/kops"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">सामग्री पर जाएं</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/hi/" class="brand" aria-label="STAGS NextStack — ओपन-सोर्स रिलीज़ इंटेलिजेंस"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/hi/releases">विज्ञप्ति</a><a href="/hi/projects">परियोजनाओं</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/hi/releases" class="navmenu-item">विज्ञप्ति</a><a href="/hi/projects" class="navmenu-item">परियोजनाओं</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="खोज विज्ञप्ति"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Search</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="भाषा"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">HI</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="भाषा"> <p class="langmenu-head">भाषा</p> <a class="langmenu-item" href="/releases/kops/1.36.0-alpha.1/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/kops/kops_1.36.0-alpha.1" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/kops/1.36.0-alpha.1/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/kops/1.36.0-alpha.1/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/kops/1.36.0-alpha.1/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/kops/1.36.0-alpha.1/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/kops/1.36.0-alpha.1/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/kops/1.36.0-alpha.1/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/kops/1.36.0-alpha.1/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/kops/1.36.0-alpha.1/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/kops/1.36.0-alpha.1/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/kops/1.36.0-alpha.1/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/kops/1.36.0-alpha.1/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/kops/1.36.0-alpha.1/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/kops/1.36.0-alpha.1/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/kops/1.36.0-alpha.1/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/kops/1.36.0-alpha.1/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/kops/1.36.0-alpha.1/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/kops/1.36.0-alpha.1/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/kops/1.36.0-alpha.1/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/kops/1.36.0-alpha.1/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/kops/1.36.0-alpha.1/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/kops/1.36.0-alpha.1/" hreflang="hi" lang="hi" aria-current="true" data-on="true"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/kops/1.36.0-alpha.1/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/kops/1.36.0-alpha.1/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/kops/1.36.0-alpha.1/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/kops/1.36.0-alpha.1/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/kops/1.36.0-alpha.1/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/kops/1.36.0-alpha.1/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/kops/1.36.0-alpha.1/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/kops/1.36.0-alpha.1/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/kops/1.36.0-alpha.1/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/kops/1.36.0-alpha.1/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/kops/1.36.0-alpha.1/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/kops/1.36.0-alpha.1/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/hi/">घर</a> <span class="sep">/</span> <a href="/hi/releases">विज्ञप्ति</a> <span class="sep">/</span> <a href="/hi/releases/kops">kops</a> </nav> <h1 class="detail-title"> <span class="p">kops</span> v1.36.0-alpha.1 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">संपादकीय</span>  <span class="sep" aria-hidden="true"></span> <span>4170 शब्द · 19 मिनट पढ़ा</span>  <span class="by-mode mode-mirror">शब्दशः दर्पण</span> </div> <div class="detail-meta"> <span class="chip chip--pre">पूर्व रिलीज</span> <span><span class="k">प्रकाशित</span>May 27, 2026</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/kubernetes/kops" target="_blank" rel="noopener"> <span class="k">स्रोत</span>kubernetes/kops </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/kops/1.36.0-alpha.1/"> अंग्रेजी मूल </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/hi/releases/kops/1.36.0-alpha.1/">लिंक की प्रतिलिपि करें</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">यह पृष्ठ मशीनी अनुवादित है। अंग्रेज़ी मूल पाठ ही प्रामाणिक है।</p>      <section data-strength="weak" class="prose analysis-body"><h1>kops v1.36.0-alpha.1</h1>
+<h2>हाइलाइट्स</h2>
+<ul>
+<li><strong>अमेज़ॅन लिनक्स 2 समर्थन हटा दिया गया (ब्रेकिंग)</strong> - पीआर #17898 अमेज़ॅन लिनक्स 2 को पूरी तरह से हटा देता है और #17943 मिलान के लिए वितरण मैट्रिक्स को फिर से लिखता है। कोई भी नोड इंस्टेंसग्रुप अभी भी AL2 छवि को पिन कर रहा है, उसे v1.36 को अपनाने से पहले एक समर्थित डिस्ट्रो में माइग्रेट किया जाना चाहिए; कोई अनुकूलता ध्वज या फ़ॉलबैक नहीं है। AL2 उपयोगकर्ताओं के लिए कठिन ब्रेक, बाकी सभी के लिए कोई घटना नहीं।</li>
+<li><strong>डिस्कवरी स्टोर और आर्टिफैक्ट मिरर बदल गए (कुछ के लिए माइग्रेशन)</strong> - <code>DISCOVERY_STORE</code> हैंडलिंग को हटा दिया गया (#17969), <code>cdn.dl.k8s.io</code> और <code>storage.googleapis.com/k8s-artifacts-cni</code> को मिरर के रूप में हटा दिया गया (#17976, #17987), जबकि डिस्कवरी/स्टेट स्टोर बकेट निर्माण तय किया गया था (#17961) और टियरडाउन पर S3 <code>DeleteBucket</code> 301 रीडायरेक्ट की मरम्मत की गई थी (#18109)। कस्टम डिस्कवरी-स्टोर कॉन्फ़िगरेशन या कड़ाई से प्रतिबंधित निकास वाले किसी भी व्यक्ति को अपग्रेड करने से पहले ऑडिट करना चाहिए; अधिकांश उपयोगकर्ताओं को केवल साफ़-सुथरा टियरडाउन मिलता है।</li>
+<li><strong>नया प्रदाता और API सतह</strong> - लिनोड (अकामाई) ऑब्जेक्ट स्टोरेज वीएफएस समर्थन (#18138), एज़्योर डिस्क सीएसआई ड्राइवर (#18141) और प्रयोगात्मक टेराफॉर्म समर्थन (#18149), जीसीई <code>role=apiserver</code> (#18147); नोडटर्मिनेशनहैंडलर (#18140) पर नए फ़ील्ड <code>EnableOutOfServiceTaint</code>, CiliumNetworkingSpec (#18152) पर <code>EnableHostFirewall</code>, <code>NodeLeaseDurationSeconds</code>/<code>EventRecordQPS</code> (#18153), साथ ही क्लस्टर बनाने पर <code>--node-volume-type</code> (#18145), <code>kops reconcile cluster</code> (#18126) पर <code>--use-kubeconfig</code>, और <code>instanceRequirements</code> (#18113) में <code>excludedInstanceTypes</code>। निर्भरता बाधाएँ: क्लस्टर ऑटोस्केलर 1.35.0 (#18110), क्यूब-राउटर 2.7.1 (#17966), आदि-प्रबंधक v3.0.20260227 (#18026), गो 1.25.8 (#18058)। अपग्रेड करने लायक केवल तभी है जब ये विशिष्ट सुविधाएं मायने रखती हैं।</li>
+<li><strong>कैनरी पर मान्य करने के लिए नेटवर्किंग और आदि व्यवहार</strong> - आदि को नए सिलियम आदि बंदरगाहों (#18035) के साथ प्रसिद्ध बंदरगाहों में ले जाया गया और ईएनआई-आधारित सीएनआई समर्थन को समेकित किया गया (#17940); <code>nf_conntrack</code> अब रॉकी 9 (#17968) पर सक्षम है और पुराने डिस्ट्रोस (#17945) पर क्यूब-राउटर के लिए एक <code>iproute2</code> सिम्लिंक बनाया गया है। ऑफसेटिंग जोखिम: मौजूदा आईपीवी6 वीपीसी/सबनेट (#18089), नोड बूटस्ट्रैप चुनौती-प्रतिक्रिया हैशिंग (#18043), और कई शून्य-पैनिक गार्ड (#18010, #18072) के लिए समाधान। पोर्ट/सीएनआई परिवर्तन अभी भी एक परीक्षण क्लस्टर के योग्य हैं।</li>
+<li><strong>अल्फा और अत्यधिक एक परीक्षण/सीआई रिलीज़</strong> - यह v1.36.0-alpha.1 है, एक प्री-रिलीज़: अधिकांश changelog एक बड़ा नया AI/GPU अनुरूपता सूट, स्केलेबिलिटी और e2e हार्नेस कार्य, और उपयोगकर्ता-सामना वाले व्यवहार के बजाय डिपेंडबॉट बम्प्स है। उत्पादन उपयोगकर्ताओं को इस अल्फ़ा को छोड़ देना चाहिए और स्थिर होने की प्रतीक्षा करनी चाहिए; नए प्रदाता/API सुविधाओं की आवश्यकता वाले या AI/GPU वर्कलोड को मान्य करने वाले शुरुआती अपनाने वालों को इसे गैर-महत्वपूर्ण क्लस्टर पर आज़माना चाहिए। यह नो-ऑप या री-टैग नहीं है - वास्तविक कार्यक्षमता मौजूद है।</li>
+</ul>
+<h2>क्या बदला है</h2>
+<ul>
+<li>https://github.com/kubernetes/kops/pull/17898 में @rifelpet द्वारा Amazon Linux 2 के लिए समर्थन हटाएं</li>
+<li>https://github.com/kubernetes/kops/pull/17943 में @rifelpet द्वारा Amazon Linux 2 के लिए वितरण मैट्रिक्स अपडेट करें</li>
+<li>धातु: https://github.com/kubernetes/kops/pull/17944 में @hakman द्वारा K8s संस्करण को अनपिन करें</li>
+<li>https://github.com/kubernetes/kops/pull/17945 में @rifelpet द्वारा पुराने डिस्ट्रोस पर कुबेरआउटर के लिए iproute2 सिमलिंक बनाएं</li>
+<li>कोर (चैनल): https://github.com/kubernetes/kops/pull/17948 में @moshevayner द्वारा फरवरी रिलीज के साथ अल्फा k8s संस्करणों को अपडेट करें</li>
+<li>वर्जनबम्प: https://github.com/kubernetes/kops/pull/17956 में @justinsb द्वारा 1.25.7 पर जाएं</li>
+<li>फ़ीचर: https://github.com/kubernetes/kops/pull/17861 में @dezmodue द्वारा वार्म पूल इंस्टेंस के लिए उपयोगकर्ता द्वारा परिभाषित छवियां खींचें</li>
+<li>https://github.com/kubernetes/kops/pull/17961 में @rifelpet द्वारा डिस्कवरी और स्टेट स्टोर बकेट के निर्माण को ठीक करें</li>
+<li>अधिक परिदृश्य स्क्रिप्ट को https://github.com/kubernetes/kops/pull/17962 में @rifelpet द्वारा --test=exec पर माइग्रेट करें</li>
+<li>https://github.com/kubernetes/kops/pull/17964 में @rifelpet द्वारा e2e टेम्पलेट AMI को SSM पैरामीटर में माइग्रेट करें</li>
+<li>एलबीसी परिदृश्य - https://github.com/kubernetes/kops/pull/17965 में @rifelpet द्वारा क्षेत्र को AWS CLI तक पास करें</li>
+<li>https://github.com/kubernetes/kops/pull/17967 में @rifelpet द्वारा LBC परीक्षण सूट के लिए kubeconfig सेट करें</li>
+<li>https://github.com/kubernetes/kops/pull/17968 में @rifelpet द्वारा रॉकी 9 पर nf_conntrack कर्नेल मॉड्यूल सक्षम करें</li>
+<li>https://github.com/kubernetes/kops/pull/17969 में @rifelpet द्वारा DISCOVERY_STORE हैंडलिंग हटाएं</li>
+<li>क्यूब-राउटर: बम्प संस्करण v2.5.0 -&gt; 2.7.1 @aauren द्वारा https://github.com/kubernetes/kops/pull/17966</li>
+<li>घर का काम: https://github.com/kubernetes/kops/pull/17980 में @hakman द्वारा फरवरी 2026 रिलीज के लिए एसेट हैश जोड़ें</li>
+<li>https://github.com/kubernetes/kops/pull/17985 में @rifelpet द्वारा अनबाउंड वेरिएबल का संदर्भ हटाएं</li>
+<li>https://github.com/kubernetes/kops/pull/17953 में @ameukam द्वारा AWS इंस्टेंस की उपलब्धता के लिए गोलांग-आधारित टूल का उपयोग करें</li>
+<li>https://github.com/kubernetes/kops/pull/17976 में @upodroid द्वारा cdn.dl.k8s.io को दर्पण के रूप में ड्रॉप करें</li>
+<li>https://github.com/kubernetes/kops/pull/17987 में @hakman द्वारा एक दर्पण के रूप में स्टोरेज.googleapis.com/k8s-artifacts-cni ड्रॉप करें</li>
+<li>परीक्षण/एआई-अनुरूपता: यदि https://github.com/kubernetes/kops/pull/17994 में @justinsb द्वारा AWS के लिए कोई क्षेत्र नहीं है तो घबराएं नहीं</li>
+<li>https://github.com/kubernetes/kops/pull/17997 में @rifelpet द्वारा परिदृश्य सुधार</li>
+<li>https://github.com/kubernetes/kops/pull/17998 में @rifelpet द्वारा प्रोव जॉब्स में एक नियतात्मक बकेट नाम का उपयोग करें</li>
+<li>https://github.com/kubernetes/kops/pull/18000 में @rifelpet द्वारा BUILD_ID से क्षेत्र चयन को निर्धारक बनाएं</li>
+<li>ऐडऑन परिदृश्य - https://github.com/kubernetes/kops/pull/17963 में @rifelpet द्वारा पुराने फीचर फ़्लैग को हटा दें</li>
+<li>aws: https://github.com/kubernetes/kops/pull/17999 में @hakman द्वारा सर्टिफिकेट-मैनेजर के लिए बायपास LBC वेबहुक</li>
+<li>https://github.com/kubernetes/kops/pull/18002 में @dependabot[bot] द्वारा कार्रवाई/निर्भरता-समीक्षा-क्रिया को 4.8.2 से 4.8.3 तक बढ़ाएं</li>
+<li>परीक्षण/एआई-अनुरूपता: https://github.com/kubernetes/kops/pull/17992 में @justinsb द्वारा सिलियम के साथ गेटवेAPI को सक्षम करने के लिए सिंटैक्स को ठीक करें</li>
+<li>परीक्षण/एआई-अनुरूपता: https://github.com/kubernetes/kops/pull/18001 में @justinsb द्वारा कंटेनर में एनवीडिया जीपीयू को सक्षम करने के लिए सिंटैक्स को ठीक करें</li>
+<li>https://github.com/kubernetes/kops/pull/17940 में @rifelpet द्वारा ENI-आधारित CNI के लिए समर्थन को समेकित करें</li>
+<li>परीक्षण/एआई-अनुरूपता: https://github.com/kubernetes/kops/pull/18005 में @justinsb द्वारा एनवीडिया जीपीयू ऑपरेटर का उपयोग करें</li>
+<li>परीक्षण/एआई-अनुरूपता: https://github.com/kubernetes/kops/pull/18006 में @justinsb द्वारा कुछ गैर-जीपीयू नोड्स के साथ क्लस्टर बनाएं</li>
+<li>परीक्षण/एआई-अनुरूपता: https://github.com/kubernetes/kops/pull/18008 में @justinsb द्वारा DRA v1 के लिए अद्यतन परीक्षण कार्य</li>
+<li>परीक्षण/एआई-अनुरूपता: https://github.com/kubernetes/kops/pull/18007 में @justinsb द्वारा KubeRay ऑपरेटर के लिए सर्वर-साइड-अप्लाई का उपयोग करें</li>
+<li>ठीक करें: यदि https://github.com/kubernetes/kops/pull/18010 में @justinsb द्वारा सबनेट आईडी शून्य है तो घबराने से बचें</li>
+<li>परीक्षण/एआई-अनुरूपता: https://github.com/kubernetes/kops/pull/18009 में @justinsb द्वारा एआई अनुरूपता के लिए पहला परीक्षण बनाएं</li>
+<li>जीसीई: उन उदाहरण प्रकारों पर माइग्रेशन का अनुरोध न करें जो https://github.com/kubernetes/kops/pull/18004 में @justinsb द्वारा इसका समर्थन नहीं करते हैं</li>
+<li>जीसीई: https://github.com/kubernetes/kops/pull/18013 में @Camila-B द्वारा इंस्टेंसमैनेजर्स और इंस्टेंसटेम्प्लेट्स को हटाने की प्रतीक्षा करें</li>
+<li>https://github.com/kubernetes/kops/pull/18017 में @ameukam द्वारा E2E परीक्षणों के लिए बम्प रिलीज़ टूल</li>
+<li>https://github.com/kubernetes/kops/pull/17952 में @ritazh द्वारा README में गैर-उत्पादन उपयोग के लिए चेतावनी जोड़ें</li>
+<li>https://github.com/kubernetes/kops/pull/18019 में @rifelpet द्वारा पुराने सिलियम संस्करणों पर कुछ परीक्षणों को छोड़ते रहें</li>
+<li>घर का काम: https://github.com/kubernetes/kops/pull/18021 में @hakman द्वारा अतिरिक्त फरवरी रिलीज़ के लिए हैश जोड़ें</li>
+<li>घर का काम: https://github.com/kubernetes/kops/pull/18020 में @hakman द्वारा अतिरिक्त फरवरी रिलीज़ के साथ अल्फा चैनलों को टक्कर दें</li>
+<li>घर का काम: https://github.com/kubernetes/kops/pull/18026 में @hakman द्वारा v3.0.20260227 को बम्प आदि-प्रबंधक</li>
+<li>बिल्ड(डिप्स): https://github.com/kubernetes/kops/pull/18029 में @dependabot[bot] द्वारा 6 से 7 तक बम्प एक्शन/अपलोड-आर्टिफैक्ट</li>
+<li>बिल्ड (डिप्स): https://github.com/kubernetes/kops/pull/18030 में @dependabot[bot] द्वारा 6.2.0 से 6.3.0 तक बंप एक्शन/सेटअप-गो</li>
+<li>घर का काम (चैनल): https://github.com/kubernetes/kops/pull/18033 में @moshevayner द्वारा अल्फा को स्थिर में बढ़ावा दें</li>
+<li>करतब: आदि के लिए प्रसिद्ध बंदरगाहों का उपयोग करें और https://github.com/kubernetes/kops/pull/18035 में @apeabody द्वारा सिलियम आदि बंदरगाह जोड़ें</li>
+<li>परीक्षण/एआई-अनुरूपता: https://github.com/kubernetes/kops/pull/18018 में @ameukam द्वारा मेट्रिक्स के लिए prometheus स्थापित करें</li>
+<li>बिल्ड(डिप्स): https://github.com/kubernetes/kops/pull/18042 में @dependabot[bot] द्वारा 4.8.3 से 4.9.0 तक बंप एक्शन/निर्भरता-समीक्षा-एक्शन</li>
+<li>https://github.com/kubernetes/kops/pull/18043 में @rifelpet द्वारा नोड बूटस्ट्रैप चुनौती प्रतिक्रिया हैशिंग को ठीक करें</li>
+<li>https://github.com/kubernetes/kops/pull/18036 में @सेराथियस द्वारा स्केलेबिलिटी परीक्षणों में ऐडऑन नोड जोड़ें</li>
+<li>परीक्षण: https://github.com/kubernetes/kops/pull/18049 में @hakman द्वारा GCE के लिए डंपिंग नॉट फाउंड नोड्स को छोड़ें</li>
+<li>https://github.com/kubernetes/kops/pull/18052 में @upodroid द्वारा gce उपनाम आईपी का उपयोग करते समय पॉड्स को कंट्रोल प्लेन नोड्स पर चलने वाले मीट्रिक पोर्ट तक पहुंचने की अनुमति दें</li>
+<li>[एकॉनफॉर्मेंस] https://github.com/kubernetes/kops/pull/18053 में @justinsb द्वारा क्यू के साथ गैंग शेड्यूलिंग के लिए परीक्षण जोड़ें</li>
+<li>घर का काम: https://github.com/kubernetes/kops/pull/18058 में @hakman द्वारा बम्प v1.25.8 पर जाएं</li>
+<li>[एकॉनफॉर्मेंस] https://github.com/kubernetes/kops/pull/18055 में @justinsb द्वारा सुरक्षा/अलगाव के लिए परीक्षण जोड़ें</li>
+<li>स्केलटेस्ट: Prometheus को https://github.com/kubernetes/kops/pull/18048 में @सेराथियस द्वारा ऐडऑन नोड्स में ले जाएं</li>
+<li>[एकॉनफॉर्मेंस]: https://github.com/kubernetes/kops/pull/18056 में @justinsb द्वारा KubeRay का उपयोग करके मजबूत_नियंत्रक परीक्षण जोड़ें</li>
+<li>स्केलटेस्ट: https://github.com/kubernetes/kops/pull/18065 में @सेराथियस द्वारा बड़े समूहों की प्रतीक्षा के बजाय नींद का उपयोग करें</li>
+<li>[एकॉनफॉर्मेंस]: https://github.com/kubernetes/kops/pull/18066 में @ameukam द्वारा GPU नोड्स के लिए क्लस्टर ऑटोस्केलर सक्षम करें</li>
+<li>स्केलटेस्ट: https://github.com/kubernetes/kops/pull/18069 में @सेराथियस द्वारा स्केलेबिलिटी परीक्षण लॉग वर्बोसिटी को 3 तक बढ़ाएं</li>
+<li>[एकॉनफॉर्मेंस]: https://github.com/kubernetes/kops/pull/18067 में @ameukam द्वारा मेट्रिक्स सर्वर सक्षम करें</li>
+<li>ठीक करें: यदि हमने https://github.com/kubernetes/kops/pull/18072 में @justinsb द्वारा क्लाउड संसाधनों पर कब्जा नहीं किया है, तो नोड्स डंप करते समय घबराएं नहीं।</li>
+<li>[aiconformance]: https://github.com/kubernetes/kops/pull/18063 में @justinsb द्वारा नेटवर्किंग/ai_inference आवश्यकताओं को मान्य करें</li>
+<li>[एकॉनफॉर्मेंस]: https://github.com/kubernetes/kops/pull/18064 में @justinsb द्वारा एक्सेलेरेटर मेट्रिक्स वैलिडेटर टेस्ट जोड़ें</li>
+<li>[एकॉनफॉर्मेंस]: https://github.com/kubernetes/kops/pull/18071 में @justinsb द्वारा अवलोकन क्षमता/ai_service_metrics</li>
+<li>[एकॉनफॉर्मेंस]: https://github.com/kubernetes/kops/pull/18073 में @ameukam द्वारा डेमनसेट ऑब्जेक्ट के लिए K8s रैपर जोड़ें</li>
+<li>[एकॉनफॉर्मेंस]: https://github.com/kubernetes/kops/pull/18074 में @ameukam द्वारा ड्राइवर_रनटाइम_मैनेजमेंट वैलिडेटर जोड़ें</li>
+<li>[एकॉनफॉर्मेंस]: https://github.com/kubernetes/kops/pull/18076 में @justinsb द्वारा परीक्षण/निर्देशिका के तहत आउटपुट को एकीकृत करें</li>
+<li>[एकॉनफॉर्मेंस]: https://github.com/kubernetes/kops/pull/18077 में @justinsb द्वारा HTML में मार्कडाउन प्रस्तुत करें</li>
+<li>स्केलटेस्ट: https://github.com/kubernetes/kops/pull/18081 में @ronaldngounou द्वारा kube-apiserver <code>deleteCollectionsWorkers</code> और <code>MaxRequestInflight</code> के लिए क्यूब-अप के साथ kops स्केलेबिलिटी कॉन्फ़िगरेशन को संरेखित करें</li>
+<li>[एकॉनफॉर्मेंस]: https://github.com/kubernetes/kops/pull/18084 में @justinsb द्वारा फाइल करने के लिए अनुरूपता रिपोर्ट लिखें</li>
+<li>[एकॉनफॉर्मेंस]: https://github.com/kubernetes/kops/pull/18087 में @justinsb द्वारा हम परीक्षण कलाकृतियों को कैसे लिखते हैं, इसे एकीकृत करें</li>
+<li>स्केलटेस्ट: https://github.com/kubernetes/kops/pull/18086 में @ronaldngounou द्वारा kubeapisever <code>CompactionInterval</code> के लिए क्यूब-अप के साथ kops स्केलेबिलिटी कॉन्फ़िगरेशन को संरेखित करें</li>
+<li>https://github.com/kubernetes/kops/pull/17951 में @rramkumar1 द्वारा अधिक मुहावरेदार वाक्यविन्यास के लिए रिफैक्टर इंटरफ़ेस प्रकार की जाँच करें</li>
+<li>स्केलटेस्ट: https://github.com/kubernetes/kops/pull/18085 में @ronaldngounou द्वारा क्यूबलेट kubeAPIQPS के लिए क्यूब-अप के साथ kops स्केलेबिलिटी कॉन्फ़िगरेशन को संरेखित करें</li>
+<li>https://github.com/kubernetes/kops/pull/17949 में @rramkumar1 द्वारा VFS एसीएल फ्रेमवर्क को VFS कार्यान्वयन कोड के करीब ले जाएं</li>
+<li>https://github.com/kubernetes/kops/pull/18089 में @rlees85 द्वारा IPv6 के साथ मौजूदा VPC/सबनेट को ठीक करें</li>
+<li>[एकॉनफॉर्मेंस]: https://github.com/kubernetes/kops/pull/18075 में @justinsb द्वारा शेड्यूलिंगऑर्केस्ट्रेशन पॉड ऑटोस्केलिंग के लिए परीक्षण</li>
+<li>https://github.com/kubernetes/kops/pull/18098 में @rifelpet द्वारा GCP पर E2E बाहरी CSI परीक्षण सक्षम करें</li>
+<li>[aiconformance] https://github.com/kubernetes/kops/pull/18100 में @justinsb द्वारा शेड्यूलिंग ऑर्केस्ट्रेशन क्लस्टरऑटोस्केलिंग के लिए परीक्षण जोड़ें</li>
+<li>https://github.com/kubernetes/kops/pull/18102 में @rifelpet द्वारा स्टोरेज.टेस्टड्राइवर मैनिफ़ेस्ट के लिए cwd को go:embed से बदलें</li>
+<li>कोर (चैनल): https://github.com/kubernetes/kops/pull/18103 में @moshevayner द्वारा बम्प अल्फा चैनल k8s और ubuntu AMI संस्करण</li>
+<li>[एकॉनफॉर्मेंस]: https://github.com/kubernetes/kops/pull/18101 में @ameukam द्वारा टेस्टडेटा के लिए स्पष्ट रूप से नेमस्पेस सेट करें</li>
+<li>घर का काम: https://github.com/kubernetes/kops/pull/18107 में @hakman द्वारा कुबेटेस्ट में Google क्लाउड डिप्स को टक्कर दें</li>
+<li>[एकॉनफॉर्मेंस] स्पष्टता ने https://github.com/kubernetes/kops/pull/18108 में @ameukam द्वारा kubectl कमांड के लिए नेमस्पेस सेट किया</li>
+<li>https://github.com/kubernetes/kops/pull/18109 में @ameukam द्वारा टियरडाउन के दौरान S3 DeleteBucket 301 रीडायरेक्ट को ठीक करें</li>
+<li>https://github.com/kubernetes/kops/pull/18110 में @ameukam द्वारा क्लस्टर ऑटोस्केलर को 1.35.0 पर अपडेट करें</li>
+<li>[एकॉनफॉर्मेंस] https://github.com/kubernetes/kops/pull/18112 में @hakman द्वारा शेड्यूलिंग ऑर्केस्ट्रेशन क्लस्टरऑटोस्केलिंग के लिए परीक्षण जोड़ें</li>
+<li>https://github.com/kubernetes/kops/pull/18114 में @rifelpet द्वारा शा करने के लिए अपलोड-कलाकृतियों GHA को पिन करें</li>
+<li>https://github.com/kubernetes/kops/pull/18116 में @rifelpet द्वारा E2E नौकरियों के लिए समस्या निवारण जानकारी जोड़ें</li>
+<li>https://github.com/kubernetes/kops/pull/17740 में @pkubicsek-sb द्वारा AllInstanceGroups का उपयोग करने के लिए hasHighlyAvailableControlPlane को ठीक करें</li>
+<li>https://github.com/kubernetes/kops/pull/18115 में @pierluigilenoci द्वारा logtostderr सक्षम होने पर stderrthreshold का सम्मान करें</li>
+<li>https://github.com/kubernetes/kops/pull/18113 में @jim-barber-he द्वारा इंस्टेंस रिक्वायरमेंट्स में बहिष्कृत इंस्टेंस टाइप्स जोड़ें</li>
+<li>घर का काम (चैनल): https://github.com/kubernetes/kops/pull/18122 में @moshevayner द्वारा अल्फा को स्थिर में बढ़ावा दें</li>
+<li>https://github.com/kubernetes/kops/pull/18123 में @jim-barber-he द्वारा इंस्टेंस रिक्वायरमेंट्स मेमोरी असाइनमेंट बग को ठीक करें</li>
+<li>https://github.com/kubernetes/kops/pull/18126 में @rifelpet द्वारा kops reconcile क्लस्टर में --use-kubeconfig जोड़ें</li>
+<li>वीएफएस: जब S3 प्रदाता के पास https://github.com/kubernetes/kops/pull/18128 में @hakman द्वारा कोई समर्थित चेकसम नहीं है तो मौन चेतावनियां</li>
+<li>vfs: https://github.com/kubernetes/kops/pull/18129 में @hakman द्वारा S3 client पर VFS स्कीम पास करें</li>
+<li>करें: CSI को अपग्रेड करें और https://github.com/kubernetes/kops/pull/18131 में @rifelpet द्वारा E2E सक्षम करें</li>
+<li>करतब (vfs): https://github.com/kubernetes/kops/pull/18138 में @moshevayner द्वारा लिनोड (अकामाई) ऑब्जेक्ट स्टोरेज स्कीमा समर्थन जोड़ें</li>
+<li>aws: https://github.com/kubernetes/kops/pull/18140 में @rifelpet द्वारा NodeTerminationHandler में EnableOutOfServiceTaint फ़ील्ड जोड़ें</li>
+<li>परीक्षण: https://github.com/kubernetes/kops/pull/18143 में @hakman द्वारा सत्यापन के दौरान विफल होने पर अपग्रेड-एबी परिदृश्य के लिए डंप लॉग</li>
+<li>नीला: https://github.com/kubernetes/kops/pull/18141 में @hakman द्वारा Azure डिस्क CSI ड्राइवर के लिए समर्थन जोड़ें</li>
+<li>जीसीई: https://github.com/kubernetes/kops/pull/18147 में @rifelpet द्वारा भूमिका = api सर्वर के लिए समर्थन</li>
+<li>https://github.com/kubernetes/kops/pull/18146 में @rifelpet द्वारा GCE पर सिलियम-आदि को ठीक करें</li>
+<li>जीसीई: https://github.com/kubernetes/kops/pull/18148 में @rifelpet द्वारा इंस्टेंस ग्रुप डिलीट को ठीक करें</li>
+<li>https://github.com/kubernetes/kops/pull/18144 में @johngmyers द्वारा जॉन्गमायर्स को एमेरिटस में ले जाएं</li>
+<li>परीक्षण: v1.14.8 का उपयोग करने के लिए सत्यापन-टेराफॉर्म को अपडेट करें और https://github.com/kubernetes/kops/pull/18150 में @hakman द्वारा वैकल्पिक फ़िल्टर का समर्थन करें</li>
+<li>https://github.com/kubernetes/kops/pull/18145 में @rifelpet द्वारा क्लस्टर कमांड बनाने के लिए नोड-वॉल्यूम-प्रकार ध्वज जोड़ें</li>
+<li>https://github.com/kubernetes/kops/pull/18153 में @rifelpet द्वारा NodeLeaseDurationSeconds और EventRecordQPS API फ़ील्ड जोड़ें</li>
+<li>https://github.com/kubernetes/kops/pull/18151 में @rifelpet द्वारा KubeSchedulerConfiguration में कुछ स्पष्टीकरण जोड़ें</li>
+<li>https://github.com/kubernetes/kops/pull/18152 में @rifelpet द्वारा CiliumNetworkingSpec में EnableHostFirewall फ़ील्ड जोड़ें</li>
+<li>नीला: परीक्षणों में डिफ़ॉल्ट रूप से बड़े VM SKU का उपयोग करें और https://github.com/kubernetes/kops/pull/18154 में @hakman द्वारा स्किप अपडेट करें</li>
+<li>करतब: https://github.com/kubernetes/kops/pull/18095 में @hakman द्वारा बायनेरिज़ को बढ़ावा देने के लिए शिपबॉट को gh-आधारित स्क्रिप्ट से बदलें</li>
+<li>नीला: https://github.com/kubernetes/kops/pull/18149 में @hakman द्वारा प्रयोगात्मक टेराफॉर्म समर्थन जोड़ें</li>
+<li>नीला: https://github.com/kubernetes/kops/pull/18155 में @hakman द्वारा क्यूबलेट प्रारंभ करते समय प्रदाता आईडी सेट करें</li>
+<li>नीला: https://github.com/kubernetes/kops/pull/18156 में @hakman द्वारा क्लस्टर अपडेट के दौरान कार्य निर्भरता को ठीक करें</li>
+<li>नीला: https://github.com/kubernetes/kops/pull/18157 में @hakman द्वारा PublicIP पर टेराफॉर्म लोडबैलेंसर कार्य निर्भरता को ठीक करें</li>
+<li>जीसीई: https://github.com/kubernetes/kops/pull/18158 में @rifelpet द्वारा apiserver e2e टेम्पलेट को ठीक करें</li>
+<li>जीसीई: https://github.com/kubernetes/kops/pull/18159 में @rifelpet द्वारा रोल=apiserver के साथ इंस्टेंस टैग ठीक करें</li>
+<li>बिल्ड (डिप्स): https://github.com/kubernetes/kops/pull/18161 में @dependabot[bot] द्वारा 6.3.0 से 6.4.0 तक बंप एक्शन/सेटअप-गो</li>
+<li>जीसीई: https://github.com/kubernetes/kops/pull/18162 में @rifelpet द्वारा dns=none के साथ भूमिका=apiसर्वर की अनुमति दें</li>
+<li>gce: https://github.com/kubernetes/kops/pull/18169 में @rifelpet द्वारा आंतरिक लोड बैलेंसर में kops-नियंत्रक जोड़ें</li>
+<li>नीला: https://github.com/kubernetes/kops/pull/18168 में @hakman द्वारा CSI e2e परीक्षणों की परतदारी कम करें</li>
+<li>जीसीई: https://github.com/kubernetes/kops/pull/18171 में @rifelpet द्वारा kops-नियंत्रक के लिए SSL स्वास्थ्य जांच का उपयोग करें</li>
+<li>करतब: https://github.com/kubernetes/kops/pull/18054 में @apeabody द्वारा वैकल्पिक <code>leases</code> आदि शार्ड जोड़ें</li>
+<li>https://github.com/kubernetes/kops/pull/17955 में @Camila-B द्वारा क्लस्टर बनाने के लिए --control-plane-volume-type फ़्लैग जोड़ें</li>
+<li>https://github.com/kubernetes/kops/pull/18172 में @hakman द्वारा &quot;gce: kops-नियंत्रक के लिए SSL स्वास्थ्य जांच का उपयोग करें&quot; को वापस लाएं</li>
+<li>https://github.com/kubernetes/kops/pull/18173 में @ameukam द्वारा गोलांग को 1.25.9 पर अपडेट करें</li>
+<li>https://github.com/kubernetes/kops/pull/18174 में @rifelpet द्वारा &quot;gce: kops-नियंत्रक के लिए SSL स्वास्थ्य जांच का उपयोग करें&quot; पुनः लागू करें</li>
+<li>परीक्षण: https://github.com/kubernetes/kops/pull/18175 में @rifelpet द्वारा E2E टेम्प्लेट के लिए सबसे पहले --yes के बिना अपडेट क्लस्टर चलाएँ</li>
+<li>लिनोड: https://github.com/kubernetes/kops/pull/18166 में @moshevayner द्वारा लिनोड (अकामाई) नोड कॉन्फ़िगरेशन और पहचान जोड़ें</li>
+<li>nf_tables मॉड्यूल लोड करें और https://github.com/kubernetes/kops/pull/18179 में @rifelpet द्वारा RHEL10+ पर iptables-nft इंस्टॉल करें</li>
+<li>एडब्ल्यूएस: https://github.com/kubernetes/kops/pull/18178 में @rifelpet द्वारा कोप्स-नियंत्रक टीजी स्वास्थ्य जांच के लिए HTTPS का उपयोग करें</li>
+<li>बिल्ड(डिप्स): https://github.com/kubernetes/kops/pull/18180 में @dependabot[bot] द्वारा 7.0.0 से 7.0.1 तक बंप एक्शन/अपलोड-आर्टिफैक्ट</li>
+<li>कार्य: https://github.com/kubernetes/kops/pull/18181 में @hakman द्वारा AssetBuilder समवर्ती-सुरक्षित बनाएं</li>
+<li>करतब (क्लाउड): https://github.com/kubernetes/kops/pull/18177 में @moshevayner द्वारा लिनोड (अकामाई) क्लाउड प्रदाता API पंजीकरण जोड़ें</li>
+<li>नीला: https://github.com/kubernetes/kops/pull/18182 में @hakman द्वारा kops-नियंत्रक के लिए HTTPS स्वास्थ्य जांच का उपयोग करें</li>
+<li>नीला: https://github.com/kubernetes/kops/pull/18184 में @hakman द्वारा संभावित शून्य पॉइंटर डेरेफ़रेंस को ठीक करें</li>
+<li>नीला: https://github.com/kubernetes/kops/pull/18185 में @hakman द्वारा विलोपन आदेश संबंधी समस्याओं को ठीक करें</li>
+<li>नीला: https://github.com/kubernetes/kops/pull/18186 में @hakman द्वारा क्लस्टर हटाने के दौरान VMScaleSet के बाद रोलअसाइनमेंट हटाएं</li>
+<li>नीला: https://github.com/kubernetes/kops/pull/18170 में @hakman द्वारा CSI ड्राइवर के लिए नोड लेबल से नोड जानकारी प्राप्त करें</li>
+<li>नीला: https://github.com/kubernetes/kops/pull/18183 में @hakman द्वारा लोड बैलेंसर जांच और नियम कॉन्फ़िगरेशन को मॉडल में ले जाएं</li>
+<li>परीक्षण: https://github.com/kubernetes/kops/pull/18192 में @rifelpet द्वारा Rocky10 के लिए E2E --node-os-arch=arm64 सेट करें</li>
+<li>https://github.com/kubernetes/kops/pull/18193 में @rifelpet द्वारा k8s 1.37 में नेटवर्किंग परीक्षण छोड़ना जारी रखें</li>
+<li>नीला: https://github.com/kubernetes/kops/pull/18191 में @hakman द्वारा क्लस्टर टियरडाउन के दौरान डिस्क डिलीट लूप को ठीक करें</li>
+<li>परीक्षण: https://github.com/kubernetes/kops/pull/18189 में @hakman द्वारा बिल्ड-kubernetes रन के लिए KOPS_BASE_URL को ठीक करें</li>
+<li>https://github.com/kubernetes/kops/pull/18195 में @rifelpet द्वारा GCE हटाने के दौरान शून्य घबराहट को ठीक करें</li>
+<li>नीला: https://github.com/kubernetes/kops/pull/18194 में @hakman द्वारा डिस्क लिस्टिंग में गुम संसाधन समूह को संभालें</li>
+<li>नीला: https://github.com/kubernetes/kops/pull/18190 में @hakman द्वारा SDK प्रकारों का उपयोग करके हार्डकोडेड कार्य कॉन्फ़िगरेशन को मॉडल में ले जाएं</li>
+<li>नीला: https://github.com/kubernetes/kops/pull/18196 में @hakman द्वारा VM इंस्टेंस के बजाय पैरेंट VMSS पर ब्लॉक करके डिस्क डिलीट को ठीक करें</li>
+<li>वीएफएस: https://github.com/kubernetes/kops/pull/18132 में @hakman द्वारा clients के लिए S3 प्रदाता-विशिष्ट विकल्प पास करें</li>
+<li>नीला: https://github.com/kubernetes/kops/pull/18197 में @hakman द्वारा नोड जीवनचक्र और LB समर्थन के लिए क्लाउड-नियंत्रक-प्रबंधक तैनात करें</li>
+<li>ठीक करें: https://github.com/kubernetes/kops/pull/18200 में @hakman द्वारा साइड-लोड करते समय KOPS_BASE_URL छवि संस्करण का उपयोग करें</li>
+<li>काम: https://github.com/kubernetes/kops/pull/18202 में @hakman द्वारा kOps 1.36 में Kubernetes 1.30 के लिए समर्थन हटाएं</li>
+<li>e2e: https://github.com/kubernetes/kops/pull/18201 में @hakman द्वारा CSI-माइग्रेटेड ड्राइवरों के लिए इन-ट्री वॉल्यूम परीक्षण चलाना बंद करें</li>
+<li>कोर (चैनल): https://github.com/kubernetes/kops/pull/18203 में @moshevayner द्वारा अल्फा चैनल में k8s और ubuntu जैमी एएमआई संस्करणों को अपडेट करें</li>
+<li>जीसीई: https://github.com/kubernetes/kops/pull/18214 में @rifelpet द्वारा dns=none के साथ भूमिका = api सर्वर को अस्वीकार करें</li>
+<li>हेट्ज़नर: https://github.com/kubernetes/kops/pull/18135 में @bjornharrtell द्वारा हेट्ज़नर क्लाउड प्रदाता के लिए क्लस्टर-ऑटोस्केलर ऐडऑन जोड़ें</li>
+<li>अपग्रेड-एबी: https://github.com/kubernetes/kops/pull/18219 में @hakman द्वारा CLUSTER_NAME प्राप्त करने के लिए स्रोत env फ़ाइल</li>
+<li>aws: https://github.com/kubernetes/kops/pull/18220 में @rifelpet द्वारा EBS CSI ड्राइवर को 1.58.0 पर अपडेट करें</li>
+<li>aws: https://github.com/kubernetes/kops/pull/18221 में @hakman द्वारा हेल्म+कस्टमाइज़ के माध्यम से LBC को v3.2.2 में अपडेट करें</li>
+<li>aws: https://github.com/kubernetes/kops/pull/18222 में @rifelpet द्वारा Prune LBC परिनियोजन</li>
+<li>aws: https://github.com/kubernetes/kops/pull/18223 में @rifelpet द्वारा समानांतर में LBC E2E परीक्षण चलाएँ</li>
+<li>नीला: https://github.com/kubernetes/kops/pull/18225 में @hakman द्वारा ऐडऑन के लिए regenerate.sh जोड़ें</li>
+<li>करें: NodeReconciler पर माइग्रेट करें और https://github.com/kubernetes/kops/pull/18227 में @hakman द्वारा लीगेसी कोड छोड़ें</li>
+<li>ठीक करें: https://github.com/kubernetes/kops/pull/18231 में @pierluigilenoci द्वारा -logtostderr सत्य होने पर भी klog -stderrthreshold का सम्मान करें</li>
+<li>https://github.com/kubernetes/kops/pull/18232 में @upodroid द्वारा Ubuntu 26.04 के लिए प्रारंभिक समर्थन</li>
+<li>aws: https://github.com/kubernetes/kops/pull/18233 में @rifelpet द्वारा LBC मेनिफ़ेस्ट से ALBTargetControlConfig CRD निकालें</li>
+<li>https://github.com/kubernetes/kops/pull/18234 में @rifelpet द्वारा kops 1.35 में डेबियन 10 और Ubuntu 20.04 को डिप्रीक्रिएट करें</li>
+<li>https://github.com/kubernetes/kops/pull/18235 में @rifelpet द्वारा Ubuntu 20.04 और डेबियन 10 के लिए समर्थन हटाएं</li>
+<li>एडब्ल्यूएस: https://github.com/kubernetes/kops/pull/18236 में @hakman द्वारा kops-नियंत्रक के लिए /healthz के साथ HTTPS स्वास्थ्य जांच का उपयोग करें</li>
+<li>https://github.com/kubernetes/kops/pull/18211 में @mfbonfigli द्वारा AWS क्लाउड कंट्रोलर मैनेजर के लिए NLBSecurityGroupMode का समर्थन करें</li>
+<li>सिलियम: https://github.com/kubernetes/kops/pull/18237 में @hakman द्वारा जीवंतता जांच में k8s-कनेक्टिविटी की आवश्यकता है</li>
+<li>उपलब्धि: https://github.com/kubernetes/kops/pull/18241 में @hakman द्वारा DNS नाम के साथ कॉन्फिग सर्वर आईपी को सत्यापित करें</li>
+<li>जीसीई: जब https://github.com/kubernetes/kops/pull/18247 में @rifelpet द्वारा उदाहरण नहीं मिलते हैं तो MIG स्केलिंग त्रुटियों को शामिल करें</li>
+<li>नीला: https://github.com/kubernetes/kops/pull/18252 में @hakman द्वारा API LB से अप्रयुक्त यूज प्राइवेट डीएनएस क्लॉज को हटा दें</li>
+<li>aws: जब kops-नियंत्रक https://github.com/kubernetes/kops/pull/18251 में @hakman द्वारा नोड कॉन्फ़िगरेशन प्रदान करता है तो नोड S3 अनुमतियाँ छोड़ें</li>
+<li>परीक्षण: https://github.com/kubernetes/kops/pull/18256 में @hakman द्वारा न्यूनतम गॉसिप क्रिएट/अपडेट एकीकरण परीक्षण जोड़ें</li>
+<li>सत्यापन: https://github.com/kubernetes/kops/pull/18255 में @hakman द्वारा प्रति क्लाउड प्रदाता समर्थित DNS टोपोलॉजी लागू करें</li>
+<li>https://github.com/kubernetes/kops/pull/18250 में @hakman द्वारा 1.35 के लिए Release notes</li>
+<li>ऐडऑन: https://github.com/kubernetes/kops/pull/18257 में @hakman द्वारा ड्रॉप लीगेसी 9.99.0 संस्करण शिम</li>
+<li>e2e: https://github.com/kubernetes/kops/pull/18258 में @rifelpet द्वारा कोप्स क्लाउड लेबल्स को प्रो जॉब नाम पास करें</li>
+<li>https://github.com/kubernetes/kops/pull/17556 में @ajoga द्वारा स्पष्ट sysctl fs.inotify.max_user_watches सेटिंग हटाएं</li>
+<li>कोर (चैनल): https://github.com/kubernetes/kops/pull/18259 में @moshevayner द्वारा अल्फा को स्थिर में बढ़ावा दें</li>
+<li>नीला: https://github.com/kubernetes/kops/pull/18262 में @hakman द्वारा क्यूबनेट और किंडनेट के लिए CCM क्लाउड रूट सक्षम करें</li>
+<li>बिल्ड: https://github.com/kubernetes/kops/pull/18263 में @hakman द्वारा डिफ़ॉल्ट रूप से स्ट्रिप रिलीज़ बायनेरिज़</li>
+<li>https://github.com/kubernetes/kops/pull/18261 में @rifelpet द्वारा VPC CNI + डेबियन 11 के लिए समर्थन ठीक करें</li>
+<li>k8s.io निर्भरता को अपडेट करें और https://github.com/kubernetes/kops/pull/18267 में @hakman द्वारा v1.26.2 पर जाएं</li>
+<li>https://github.com/kubernetes/kops/pull/18264 में @rifelpet द्वारा VPC CNI + RHEL9 के लिए समर्थन ठीक करें</li>
+<li>प्रोटोबफ: https://github.com/kubernetes/kops/pull/18230 में @hakman द्वारा google.golang.org/protobuf पर माइग्रेट करें</li>
+<li>घर का काम: https://github.com/kubernetes/kops/pull/18272 में @hakman द्वारा ड्रॉप हेल्म निर्भरता और फोर्क स्ट्रवल्स</li>
+<li>घर का काम: https://github.com/kubernetes/kops/pull/18273 में @hakman द्वारा संरचित-विलय-अंतर को v4 से v6 पर स्विच करें</li>
+<li>घर का काम: क्लाउड-प्रदाता-जीसीपी निर्भरता को छोड़ें और https://github.com/kubernetes/kops/pull/18274 में @hakman द्वारा NewAltTokenSource को फोर्क करें</li>
+<li>https://github.com/kubernetes/kops/pull/18276 में @rifelpet द्वारा AWS लोड बैलेंसर कंट्रोलर को 3.3.0 में अपग्रेड करें</li>
+<li>नीला: Azureblob में भंडारण खाते को एन्कोड करें: // https://github.com/kubernetes/kops/pull/18260 में @hakman द्वारा यूआरएल</li>
+<li>नोडअप: https://github.com/kubernetes/kops/pull/18278 में @hakman द्वारा सत्यापित छवि बाइट्स को सीटीआर आयात में स्ट्रीम करें</li>
+<li>नोडअप: https://github.com/kubernetes/kops/pull/18277 में @hakman द्वारा कंटेनरीकृत माउंटर और आर्काइव कार्य को ड्रॉप करें</li>
+<li>हेट्ज़नर: https://github.com/kubernetes/kops/pull/18281 में @bjornharrtell द्वारा hcloud-क्लाउड-नियंत्रक-प्रबंधक को v1.30.1 में अपग्रेड करें</li>
+<li>https://github.com/kubernetes/kops/pull/18280 में @rifelpet द्वारा अप्रचलित क्यूबलेट फ़्लैग को कॉन्फ़िग फ़ाइल में माइग्रेट करें</li>
+<li>सिलियम: https://github.com/kubernetes/kops/pull/18285 में @hakman द्वारा मनमानी सिलियम-कॉन्फिग प्रविष्टियाँ सेट करने की अनुमति दें</li>
+<li>आदि-प्रबंधक: आदि पैच को टक्कर दें और https://github.com/kubernetes/kops/pull/18290 में @hakman द्वारा 3.4 समर्थन छोड़ें</li>
+<li>जीसीई: https://github.com/kubernetes/kops/pull/18292 में @hakman द्वारा 63-चार सीमा को फिट करने के लिए आदि-क्लस्टर डिस्क लेबल को सिकोड़ें</li>
+<li>प्रोटोक्यूब: अप्रयुक्त झंडे, फ़ील्ड और विधियों को हटाएं और https://github.com/kubernetes/kops/pull/18293 में @hakman द्वारा सफाई करें</li>
+<li>डीएनएस-नियंत्रक: https://github.com/kubernetes/kops/pull/18298 में प्राथमिकता क्लासनाम को @hakman द्वारा कॉन्फ़िगर करने योग्य बनाएं</li>
+<li>डीएनएस-नियंत्रक: डिफ़ॉल्ट प्रदाता जब बाहरी डीएनएस आंशिक रूप से https://github.com/kubernetes/kops/pull/18302 में @hakman द्वारा सेट किया जाता है</li>
+<li>e2e: https://github.com/kubernetes/kops/pull/18296 में @hakman द्वारा गॉसिप के लिए अपग्रेड टेस्ट जोड़ें</li>
+<li>aws: केवल https://github.com/kubernetes/kops/pull/18305 में @rifelpet द्वारा K8s 1.35+ पर nodeAlocatableUpdatePeriodSeconds सेट करें</li>
+<li>बिल्ड (डिप्स): https://github.com/kubernetes/kops/pull/18297 में @dependabot[bot] द्वारा 4.9.0 से 5.0.0 तक बंप एक्शन/निर्भरता-समीक्षा-एक्शन</li>
+<li>जीसीई: https://github.com/kubernetes/kops/pull/18307 में @hakman द्वारा गपशप समूहों के लिए आंतरिक एलबी पर कोप्स-कंट्रोलर को उजागर करें</li>
+<li>e2e: https://github.com/kubernetes/kops/pull/18310 में @hakman द्वारा अपग्रेड परीक्षण के दौरान दिल की धड़कन बोस्कोस लीज</li>
+<li>e2e: https://github.com/kubernetes/kops/pull/18311 में @rifelpet द्वारा संसाधन डंप विश्वसनीयता में सुधार करें</li>
+<li>https://github.com/kubernetes/kops/pull/18314 में @rifelpet द्वारा विविध TODO टिप्पणियों को संबोधित करें</li>
+<li>नीला: https://github.com/kubernetes/kops/pull/18315 में @hakman द्वारा डम्पर में केस-असंवेदनशील तरीके से VMSS VM/NIC ARM आईडी का मिलान करें</li>
+<li>@rifelpet द्वारा कंटेनरड कॉन्फिग फाइलों को https://github.com/kubernetes/kops/pull/18313 में डंप करें</li>
+<li>नीला: https://github.com/kubernetes/kops/pull/18319 में @hakman द्वारा प्रोटोक्यूब गपशप बीज खोज में VMSS NIC की सूची बनाएं</li>
+<li>आदि-प्रबंधक: https://github.com/kubernetes/kops/pull/18323 में @hakman द्वारा v3.0.20260512 में अपग्रेड करें</li>
+<li>https://github.com/kubernetes/kops/pull/18330 में @rifelpet द्वारा GCE में N4A मशीन प्रकार का उपयोग करें</li>
+<li>हेट्ज़नर: https://github.com/kubernetes/kops/pull/18317 में @hakman द्वारा CCM को v1.31.0 में अपग्रेड करें</li>
+<li>हेट्ज़नर: https://github.com/kubernetes/kops/pull/18318 में @hakman द्वारा CSI ड्राइवर को v2.20.2 में अपग्रेड करें</li>
+<li>https://github.com/kubernetes/kops/pull/18326 में @rifelpet द्वारा kops टूलबॉक्स डंप को ठीक किया गया</li>
+<li>जब केलिको https://github.com/kubernetes/kops/pull/18334 में @rifelpet द्वारा eBPF मोड में चलता है तो क्यूब-प्रॉक्सी को अक्षम करें</li>
+<li>vfs: https://github.com/kubernetes/kops/pull/18335 में @hakman द्वारा S3 बकेट क्षेत्र को हल करने के लिए हेडबकेट का उपयोग करें</li>
+<li>aws: https://github.com/kubernetes/kops/pull/18336 में @hakman द्वारा क्लाउड-प्रदाता-aws निर्भरता को छोड़ें</li>
+<li>https://github.com/kubernetes/kops/pull/18338 में @hakman द्वारा लोड बैलेंसर डीरजिस्टर विफलता पर रोलिंग अपडेट को निरस्त करें</li>
+<li>aws: https://github.com/kubernetes/kops/pull/18339 में @hakman द्वारा क्यू प्रोसेसर मोड में NTH EnableScheduledEventDraining को अक्षम करने की अनुमति दें</li>
+<li>https://github.com/kubernetes/kops/pull/18340 में @hakman द्वारा संपत्तियों.फ़ाइल रिपोजिटरी के लिए गैर-http(s) यूआरएल को अस्वीकार करें</li>
+<li>https://github.com/kubernetes/kops/pull/18341 में @hakman द्वारा क्रिएट क्लस्टर/इंस्टेंसग्रुप में इंस्टेंसग्रुप नोड लेबल को संरेखित करें</li>
+<li>एडब्ल्यूएस: https://github.com/kubernetes/kops/pull/18342 में @hakman द्वारा ASG मिश्रित उदाहरण नीति पर onDemandAllocationStrategy लागू करें</li>
+<li>aws: https://github.com/kubernetes/kops/pull/18343 में @hakman द्वारा ASG टैग के मूल्य के बिना दागियों का प्रचार करना</li>
+<li>क्यूब-प्रॉक्सी: https://github.com/kubernetes/kops/pull/18344 में @hakman द्वारा फ़ाइल के बजाय बाइंड-माउंट kubeconfig निर्देशिका</li>
+<li>e2e: https://github.com/kubernetes/kops/pull/18346 में @hakman द्वारा कार्य का नाम ट्रिम करें</li>
+<li>https://github.com/kubernetes/kops/pull/18347 में @hakman द्वारा अप्रयुक्त इन-ट्री क्लाउड कॉन्फ़िगरेशन को हटा दें</li>
+<li>नीला: https://github.com/kubernetes/kops/pull/18345 में @hakman द्वारा azure.json के बजाय एक सीक्रेट से क्लाउड कॉन्फ़िगरेशन लोड करें</li>
+<li>डंप: https://github.com/kubernetes/kops/pull/18349 में @hakman द्वारा एक मिनट के बाद प्रति-नोड लॉग डंपिंग का समय समाप्त</li>
+<li>e2e: https://github.com/kubernetes/kops/pull/18350 में @hakman द्वारा नए kops बाइनरी के साथ अपग्रेड किए गए क्लस्टर हटाएं</li>
+<li>गपशप: https://github.com/kubernetes/kops/pull/18245 में @hakman द्वारा गपशप क्लस्टर के लिए हाइब्रिड वर्कर बूटस्ट्रैप पेश करें</li>
+<li>जीसीई: https://github.com/kubernetes/kops/pull/18351 में @hakman द्वारा केलिको के लिए विमान को नियंत्रित करने के लिए नोड्स से बीजीपी को अनुमति दें</li>
+<li>गपशप: https://github.com/kubernetes/kops/pull/18352 में @hakman द्वारा बीज खोज को कंट्रोल-प्लेन नोड्स तक सीमित रखें</li>
+<li>नीला: https://github.com/kubernetes/kops/pull/18353 में @hakman द्वारा कंट्रोल-प्लेन रोल टैग वर्तनी को ठीक करें</li>
+<li>गपशप: https://github.com/kubernetes/kops/pull/18354 में @hakman द्वारा अप्रयुक्त क्लाउड क्रेडेंशियल्स को वर्कर नोड्स में निर्यात करना बंद करें</li>
+<li>नीला: https://github.com/kubernetes/kops/pull/18357 में @hakman द्वारा VMSS भूमिका असाइनमेंट को नियंत्रण विमान तक सीमित करें</li>
+<li>gce: https://github.com/kubernetes/kops/pull/18356 में @hakman द्वारा वर्कर नोड्स को कंप्यूट.व्यूअर देना बंद करें</li>
+<li>aws: https://github.com/kubernetes/kops/pull/18355 में @hakman द्वारा अप्रयुक्त IAM सर्वर प्रमाणपत्र अनुमतियाँ हटाएँ</li>
+<li>नोडअप: https://github.com/kubernetes/kops/pull/18358 में @hakman द्वारा श्रमिकों पर प्रोटोक्यूब/चैनल संपत्तियों को छोड़ें</li>
+<li>aws: https://github.com/kubernetes/kops/pull/18359 में @hakman द्वारा नोडअप में KMS-आधारित RNG सीडिंग हटाएं</li>
+<li>https://github.com/kubernetes/kops/pull/18361 में @Jefftree द्वारा स्केलेबिलिटी परिदृश्य में बड़े समूहों पर CoreDNS मेमोरी को बम्प करें</li>
+<li>vfs: https://github.com/kubernetes/kops/pull/18360 में @immanuwell द्वारा बकेट के बिना GCS पथ को अस्वीकार करें</li>
+<li>aws: स्कोप ec2:DescribeInstances/DescribeRegions उन भूमिकाओं के लिए जिनका उपयोग @hakman द्वारा https://github.com/kubernetes/kops/pull/18362 में किया गया है</li>
+<li>https://github.com/kubernetes/kops/pull/18291 में @rifelpet द्वारा कंटेनरड v3 कॉन्फिग स्कीम का समर्थन करें</li>
+<li>एडब्ल्यूएस: https://github.com/kubernetes/kops/pull/18363 में @rifelpet द्वारा केएमएस डेटा क्रियाओं पर किलोमीटर:वायासेवा स्थिति का उपयोग करें</li>
+<li>कोर (चैनल): https://github.com/kubernetes/kops/pull/18367 में @moshevayner द्वारा अल्फा चैनल में बंप k8s संस्करण</li>
+<li>लिनोड: https://github.com/kubernetes/kops/pull/18316 में @moshevayner द्वारा VPC क्लाउडअप कार्य जोड़ें</li>
+<li>नोडअप: https://github.com/kubernetes/kops/pull/18365 में @hakman द्वारा Cilium-ENI क्लस्टर के लिए DefaultMachineType पॉप्युलेट करें</li>
+<li>https://github.com/kubernetes/kops/pull/18368 में @Jefftree द्वारा coredns को v1.14.3 में अपडेट करें</li>
+<li>https://github.com/kubernetes/kops/pull/18369 में @hakman द्वारा कोरेडन्स को v1.14.2 पर डाउनग्रेड करें</li>
+<li>https://github.com/kubernetes/kops/pull/18364 में @hakman द्वारा कंटेनर को v2.3.0 में अपग्रेड करें</li>
+<li>aws: https://github.com/kubernetes/kops/pull/18372 में @rifelpet द्वारा सभी विभाजनों में किलोमीटर के लिए amazonaws.com प्रत्यय का उपयोग करें: ViaService</li>
+<li>चैनल: https://github.com/kubernetes/kops/pull/18328 में @hakman द्वारा प्रोटोक्यूब से स्टैटिक पॉड में स्थानांतरित करें</li>
+<li>https://github.com/kubernetes/kops/pull/18370 में @Jefftree द्वारा kops स्केलेबिलिटी परीक्षणों में client HTTP ट्रैफ़िक को अलग करें</li>
+<li>सिलियम: https://github.com/kubernetes/kops/pull/18375 में केवल @hakman द्वारा bpf-lb-sock और bpf-lb-sock-hostns-के लिए झंडे जोड़ें</li>
+<li>https://github.com/kubernetes/kops/pull/18379 में @rifelpet द्वारा kops-कंट्रोलर और नोडअप बग फिक्स</li>
+<li>नोडअप: https://github.com/kubernetes/kops/pull/18378 में @hakman द्वारा हाइब्रिड-बूटस्ट्रैप वर्कर्स पर प्रोटोक्यूब स्किप को ठीक करें</li>
+<li>चैनल: https://github.com/kubernetes/kops/pull/18374 में @hakman द्वारा स्टैंडअलोन बाइनरी वितरित करना बंद करें</li>
+<li>kubetest2-kops: https://github.com/kubernetes/kops/pull/18382 में @Jefftree द्वारा GCE DNS ट्रंकेशन को ठीक करें</li>
+<li>चैनल: https://github.com/kubernetes/kops/pull/18373 में @hakman द्वारा क्लाउडअप में स्टैटिक पॉड मेनिफेस्ट बनाएं</li>
+<li>फिक्स कोप्स को संपत्ति मिलती है जब spec.dnsZone https://github.com/kubernetes/kops/pull/18384 में @hakman द्वारा एक DNS नाम है</li>
+<li>चैनल: https://github.com/kubernetes/kops/pull/18390 में @hakman द्वारा क्षेत्र का पता लगाने और खोज कैश अनुमति शोर को ठीक करें</li>
+<li>https://github.com/kubernetes/kops/pull/18391 में @rifelpet द्वारा kops-नियंत्रक में इंस्टेंस समूह नामों को मान्य करें</li>
+<li>अपग्रेड करें https://github.com/kubernetes/kops/pull/18395 में @hakman द्वारा 1.26.3 पर जाएं</li>
+<li>https://github.com/kubernetes/kops/pull/18398 में @hakman द्वारा निर्भरताएँ अद्यतन करें</li>
+<li>गोमॉड: https://github.com/kubernetes/kops/pull/18401 में @hakman द्वारा सभी मॉड्यूल को साफ और सत्यापित करें</li>
+<li>e2e: https://github.com/kubernetes/kops/pull/18402 में @hakman द्वारा apiserver टेम्पलेट्स में v3 रनटाइम क्लास पथ सेट करें</li>
+<li>निर्माण: https://github.com/kubernetes/kops/pull/18403 में @hakman द्वारा आधार छवि के रूप में gcr.io/distroless/static का उपयोग करें</li>
+<li>ऐडऑन: https://github.com/kubernetes/kops/pull/18215 में @hakman द्वारा ऐडऑन को कार्यों के रूप में प्रस्तुत करें</li>
+<li>घर का काम (चैनल): https://github.com/kubernetes/kops/pull/18409 में @moshevayner द्वारा अल्फा को स्थिर में बढ़ावा दें</li>
+<li>हेट्ज़नर: https://github.com/kubernetes/kops/pull/18226 में @hakman द्वारा क्लस्टर ऑटोस्केलर सक्षम करें</li>
+<li>कोर (नेटवर्किंग): https://github.com/kubernetes/kops/pull/18410 में @moshevayner द्वारा संस्करण 1.21.2 में टक्कर एडब्ल्यूएस सीएनआई</li>
+<li>https://github.com/kubernetes/kops/pull/18068 में @सेराथियस द्वारा प्रोटोबफ़ का उपयोग करें</li>
+<li>@hakman द्वारा https://github.com/kubernetes/kops/pull/18413 में रिलीज़ 1.36.0-alpha.1</li>
+</ul>
+<h2>नए योगदानकर्ता</h2>
+<ul>
+<li>@ritazh ने https://github.com/kubernetes/kops/pull/17952 में अपना पहला योगदान दिया</li>
+<li>@सेराथियस ने https://github.com/kubernetes/kops/pull/18036 में अपना पहला योगदान दिया</li>
+<li>@pkubicsek-sb ने https://github.com/kubernetes/kops/pull/17740 में अपना पहला योगदान दिया</li>
+<li>@pierluigilenoci ने https://github.com/kubernetes/kops/pull/18115 में अपना पहला योगदान दिया</li>
+<li>@mfbonfigli ने https://github.com/kubernetes/kops/pull/18211 में अपना पहला योगदान दिया</li>
+<li>@ajoga ने https://github.com/kubernetes/kops/pull/17556 में अपना पहला योगदान दिया</li>
+<li>@Jefftree ने https://github.com/kubernetes/kops/pull/18361 में अपना पहला योगदान दिया</li>
+<li>@immanuwell ने https://github.com/kubernetes/kops/pull/18360 में अपना पहला योगदान दिया
+<strong>पूर्ण Changelog</strong>: https://github.com/kubernetes/kops/compare/v1.35.0-beta.1...v1.36.0-alpha.1</li>
+</ul>
+<hr />
+<blockquote>
+<p><strong>स्रोत</strong> <a href="https://github.com/kubernetes/kops">kubernetes/kops</a> · <code>v1.36.0-alpha.1</code> · 2026-05-27 · <a href="https://github.com/kubernetes/kops/releases/tag/v1.36.0-alpha.1">अपस्ट्रीम रिलीज</a>
+<em>अनुक्रमण के लिए शब्दशः प्रतिबिंबित। सभी अधिकार अपस्ट्रीम प्रोजेक्ट के हैं।</em></p>
+</blockquote></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release note अपस्ट्रीम प्रोजेक्ट से आते हैं और नीचे पूरी तरह रखे जाते हैं। इस पृष्ठ पर अपग्रेड निर्णय, आरेख और विश्लेषण STAGS द्वारा लिखे गए हैं। कॉपीराइट अपस्ट्रीम लेखकों के पास रहता है। </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/kops/1.35.1"> <span class="k">← अगला</span> <span class="t">v1.35.1</span> </a> <a href="/releases/kops/1.34.3"> <span class="k">पहले का →</span> <span class="t">v1.34.3</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/kubernetes/kops/releases/tag/v1.36.0-alpha.1" target="_blank" rel="noopener"> <span>GitHub पर मूल</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/kubernetes/kops" target="_blank" rel="noopener"> <span>kubernetes/kops</span> <span class="d">↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">इस पेज पर</summary> <nav> <a href="#" class>हाइलाइट्स</a><a href="#" class>क्या बदला है</a><a href="#" class>नए योगदानकर्ता</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">संस्करण इतिहास</summary> <ul class="rail-list"> <li> <a href="/releases/kops/1.37.0"> <span class="v">v1.37.0</span> <span class="d">26-11-10</span> </a> </li><li> <a href="/releases/kops/1.36.3"> <span class="v">v1.36.3</span> <span class="d">26-11-10</span> </a> </li><li> <a href="/releases/kops/1.37.0-beta.1"> <span class="v">v1.37.0-beta.1</span> <span class="d">26-08-29</span> </a> </li><li> <a href="/releases/kops/1.36.2"> <span class="v">v1.36.2</span> <span class="d">26-08-08</span> </a> </li><li> <a href="/releases/kops/1.36.1"> <span class="v">v1.36.1</span> <span class="d">26-07-28</span> </a> </li><li> <a href="/releases/kops/1.37.0-alpha.1"> <span class="v">v1.37.0-alpha.1</span> <span class="d">26-07-15</span> </a> </li><li> <a href="/releases/kops/1.36.0"> <span class="v">v1.36.0</span> <span class="d">26-07-15</span> </a> </li><li> <a href="/releases/kops/1.35.2"> <span class="v">v1.35.2</span> <span class="d">26-07-15</span> </a> </li> </ul> <a href="/hi/releases/kops" class="mono rail-all"> सभी 18 देखें →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/hi/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>ओपन-सोर्स रिलीज़ इंटेलिजेंस, दैनिक प्रकाशित।</p> </div> <div class="footer-col"> <h3>रास्ता</h3> <ul> <li><a href="/hi/releases">विज्ञप्ति</a></li> <li><a href="/hi/projects">परियोजनाओं</a></li> <li><a href="/hi/releases.xml">आरएसएस फीड</a></li> </ul> </div> <div class="footer-col"> <h3>पुरालेख</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">चीनी पुरालेख</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">तकनीकी नोट्स</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>मेटा</h3> <ul> <li><a href="/privacy">गोपनीयता नीति</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release notes उनकी अपस्ट्रीम परियोजनाओं से संबंधित हैं।</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="खोज विज्ञप्ति"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="रिलीज़, प्रोजेक्ट, संस्करण खोजें..." autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

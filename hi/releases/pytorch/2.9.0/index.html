@@ -1,0 +1,1010 @@
+<!DOCTYPE html><html lang="hi" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>pytorch v2.9.0 — STAGS NextStack</title><meta name="description" content="Highlights · Backwards Incompatible Changes · Deprecations · New Features"><meta name="keywords" content="ओपन सोर्स release notes, रिलीज ट्रैकर, changelog एग्रीगेटर, ब्रेकिंग चेंजेस, डेप्रिकेशन ट्रैकर, काफ्का रिलीज, Spring Boot रिलीज, Kubernetes रिलीज"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/hi/releases/pytorch/2.9.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/hi/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="pytorch v2.9.0 — STAGS NextStack"><meta property="og:description" content="Highlights · Backwards Incompatible Changes · Deprecations · New Features"><meta property="og:url" content="https://www.stags.cn/hi/releases/pytorch/2.9.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="hi"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"hi","description":"STAGS बुनियादी ढांचे और AI परियोजनाओं से release note को अनुक्रमित करता है - परिवर्तन, बहिष्करण और माइग्रेशन को तोड़कर - एक अंग्रेजी-प्रथम फ़ीड में।","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/hi/releases/pytorch/2.9.0/#article","headline":"pytorch v2.9.0 release notes","datePublished":"2025-10-15","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/pytorch/pytorch"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">सामग्री पर जाएं</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/hi/" class="brand" aria-label="STAGS NextStack — ओपन-सोर्स रिलीज़ इंटेलिजेंस"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/hi/releases">विज्ञप्ति</a><a href="/hi/projects">परियोजनाओं</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/hi/releases" class="navmenu-item">विज्ञप्ति</a><a href="/hi/projects" class="navmenu-item">परियोजनाओं</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="खोज विज्ञप्ति"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Search</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="भाषा"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">HI</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="भाषा"> <p class="langmenu-head">भाषा</p> <a class="langmenu-item" href="/releases/pytorch/2.9.0/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/pytorch/pytorch_v2.9.0" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/pytorch/2.9.0/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/pytorch/2.9.0/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/pytorch/2.9.0/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/pytorch/2.9.0/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/pytorch/2.9.0/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/pytorch/2.9.0/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/pytorch/2.9.0/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/pytorch/2.9.0/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/pytorch/2.9.0/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/pytorch/2.9.0/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/pytorch/2.9.0/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/pytorch/2.9.0/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/pytorch/2.9.0/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/pytorch/2.9.0/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/pytorch/2.9.0/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/pytorch/2.9.0/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/pytorch/2.9.0/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/pytorch/2.9.0/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/pytorch/2.9.0/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/pytorch/2.9.0/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/pytorch/2.9.0/" hreflang="hi" lang="hi" aria-current="true" data-on="true"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/pytorch/2.9.0/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/pytorch/2.9.0/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/pytorch/2.9.0/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/pytorch/2.9.0/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/pytorch/2.9.0/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/pytorch/2.9.0/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/pytorch/2.9.0/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/pytorch/2.9.0/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/pytorch/2.9.0/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/pytorch/2.9.0/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/pytorch/2.9.0/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/pytorch/2.9.0/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/hi/">घर</a> <span class="sep">/</span> <a href="/hi/releases">विज्ञप्ति</a> <span class="sep">/</span> <a href="/hi/releases/pytorch">pytorch</a> </nav> <h1 class="detail-title"> <span class="p">pytorch</span> v2.9.0 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">संपादकीय</span>  <span class="sep" aria-hidden="true"></span> <span>6298 शब्द · 29 मिनट पढ़ा</span>  <span class="by-mode mode-mirror">शब्दशः दर्पण</span> </div> <div class="detail-meta"> <span class="chip chip--minor">नाबालिग</span> <span><span class="k">प्रकाशित</span>Oct 15, 2025</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/pytorch/pytorch" target="_blank" rel="noopener"> <span class="k">स्रोत</span>pytorch/pytorch </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/pytorch/2.9.0/"> अंग्रेजी मूल </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/hi/releases/pytorch/2.9.0/">लिंक की प्रतिलिपि करें</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">यह पृष्ठ मशीनी अनुवादित है। अंग्रेज़ी मूल पाठ ही प्रामाणिक है।</p>      <section data-strength="weak" class="prose analysis-body"><p>#पाइटोरच v2.9.0</p>
+<h1>PyTorch 2.9.0 Release Notes</h1>
+<ul>
+<li><a href="#%E0%A4%B9%E0%A4%BE%E0%A4%87%E0%A4%B2%E0%A4%BE%E0%A4%87%E0%A4%9F">हाइलाइट</a></li>
+<li><a href="#%E0%A4%AA%E0%A4%BF%E0%A4%9B%E0%A4%A1%E0%A4%BC%E0%A5%87-%E0%A4%85%E0%A4%B8%E0%A4%82%E0%A4%97%E0%A4%A4-%E0%A4%AA%E0%A4%B0%E0%A4%BF%E0%A4%B5%E0%A4%B0%E0%A5%8D%E0%A4%A4%E0%A4%A8">पिछड़े असंगत परिवर्तन</a></li>
+<li><a href="#%E0%A4%A8%E0%A4%BF%E0%A4%82%E0%A4%A6%E0%A4%BE">निंदा</a></li>
+<li><a href="#%E0%A4%A8%E0%A4%88-%E0%A4%B8%E0%A5%81%E0%A4%B5%E0%A4%BF%E0%A4%A7%E0%A4%BE%E0%A4%8F%E0%A4%81">नई सुविधाएँ</a></li>
+<li><a href="#%E0%A4%B8%E0%A5%81%E0%A4%A7%E0%A4%BE%E0%A4%B0">सुधार</a></li>
+<li><a href="#%E0%A4%AC%E0%A4%97-%E0%A4%AB%E0%A4%BF%E0%A4%95%E0%A5%8D%E0%A4%B8">बग समाधान</a></li>
+<li><a href="#%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%A6%E0%A4%B0%E0%A5%8D%E0%A4%B6%E0%A4%A8">प्रदर्शन</a></li>
+<li><a href="#%E0%A4%A6%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A4%BE%E0%A4%B5%E0%A5%87%E0%A4%9C%E0%A4%BC%E0%A5%80%E0%A4%95%E0%A4%B0%E0%A4%A3">दस्तावेज़ीकरण</a></li>
+<li><a href="#%E0%A4%A1%E0%A5%87%E0%A4%B5%E0%A4%B2%E0%A4%AA%E0%A4%B0%E0%A5%8D%E0%A4%B8">डेवलपर्स</a></li>
+<li><a href="#%E0%A4%B8%E0%A5%81%E0%A4%B0%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A4%BE">सुरक्षा</a></li>
+</ul>
+<h1>हाइलाइट्स</h1>
+<p>&lt;तालिका&gt;</p>
+  &lt;tr&gt;
+   &lt;td&gt;&lt;strong&gt;अस्थिर (API-अस्थिर)&lt;/strong&gt;&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td&gt;तृतीय-पक्ष C++/CUDA एक्सटेंशन के लिए स्थिर libtorch ABI में अपडेट&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td&gt;सममित मेमोरी जो मल्टी-जीपीयू कर्नेल की आसान प्रोग्रामिंग को सक्षम बनाती है&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td&gt;टार्च.कंपाइल में मनमाने ढंग से त्रुटि को टॉगल करने या ग्राफ़ ब्रेक पर फिर से शुरू करने की क्षमता&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td&gt;ROCm, XPU और CUDA 13 को शामिल करने के लिए विस्तारित व्हील वैरिएंट समर्थन&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td&gt;इंटेल जीपीयू पर फ्लेक्सअटेंशन सक्षमीकरण&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td&gt;X86 सीपीयू पर फ्लेक्सअटेंशन पर आधारित फ्लैश डिकोडिंग अनुकूलन&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td&gt;ARM प्लेटफ़ॉर्म में सुधार और अनुकूलन&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td&gt;सभी समर्थित CUDA संस्करणों में Linux aarch64 बाइनरी व्हील बिल्ड को सक्षम करना&lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/तालिका&gt;
+इन हाइलाइट की गई सुविधाओं के बारे में अधिक जानकारी के लिए, आप [रिलीज़ ब्लॉगपोस्ट](https://pytorch.org/blog/pytorch-2-9/) देख सकते हैं। इस रिलीज़ के लिए संपूर्ण release note नीचे दिए गए हैं।
+# पश्चगामी असंगत परिवर्तन
+## न्यूनतम समर्थित Python संस्करण अब 3.10 (#162310) है
+PyTorch 2.9.0 के लिए आवश्यक Python का न्यूनतम संस्करण 3.10 है। हमारे पास इस रिलीज़ के साथ पूर्वावलोकन के रूप में 3.14 और 3.14t भी उपलब्ध है।
+## अपरिभाषित व्यवहार जब कस्टम ऑपरेटर का आउटपुट किसी इनपुट के साथ स्टोरेज साझा करता है
+यह एक अनुस्मारक है कि PyTorch कस्टम ऑपरेटरों (जो `torch.library` या `TORCH_LIBRARY` APIs का उपयोग करके पंजीकृत हैं) के आउटपुट को इनपुट टेंसर के साथ स्टोरेज साझा करने वाले टेंसर को वापस करने की अनुमति नहीं है। इस शर्त का उल्लंघन अपरिभाषित व्यवहार की ओर ले जाता है: कभी-कभी परिणाम सही होगा, कभी-कभी यह कचरा होगा।
+[#163227](https://github.com/pytorch/pytorch/pull/163227) के बाद, इस शर्त का उल्लंघन करने वाले कस्टम ऑपरेटर जो पहले `torch.compile` के तहत सही परिणाम लौटाते थे, अब `torch.compile` के तहत चुपचाप गलत परिणाम दे सकते हैं। क्योंकि यह अपरिभाषित व्यवहार के व्यवहार को बदल रहा है, हम इसे एक बग नहीं मानते हैं, लेकिन हम अभी भी इसे इस खंड में &quot;संभावित अप्रत्याशित व्यवहार परिवर्तन&quot; के रूप में प्रलेखित कर रहे हैं।
+यह [`torch.library.opcheck`](https://docs.pytorch.org/docs/stable/library.html#testing-custom-ops) द्वारा जांची गई शर्तों में से एक है और इसका उल्लेख [कस्टम ऑपरेटर्स मैनुअल](https://docs.google.com/document/d/1_W62p8WJOQQUzPsJYa7s701JXt0qf2OfLub2sbkHOaU/edit?tab=t.0#bookmark=id.4c0um7xkba6e) में किया गया है।
+### अधिक विवरण
+PyTorch कस्टम ऑपरेटरों के आउटपुट को इनपुट टेंसर के साथ स्टोरेज साझा करने वाले टेंसर को वापस करने की अनुमति नहीं है
+उदाहरण के लिए, निम्नलिखित दो कस्टम ऑपरेटर मान्य कस्टम ऑपरेटर नहीं हैं:
+```py
+@torch.library.custom_op(&quot;mylib::foo&quot;, mutates_args=())
+def foo(x: torch.Tensor) -&gt; torch.Tensor:
+    # the result of `foo` must not directly be an input to foo.
+    return x
+<p>@torch.library.custom_op(&quot;mylib::bar&quot;, mutates_args=())
+def bar(x: torch.Tensor) -&gt; torch.Tensor:
+# the result of bar must not be a view of an input of bar
+return x.view(-1)</p>
+<pre><code>आउटपुट में एक अतिरिक्त `.clone()` जोड़ना सबसे आसान समाधान है:
+```py
+@torch.library.custom_op(&quot;mylib::foo&quot;, mutates_args=())
+def foo(x: torch.Tensor) -&gt; torch.Tensor:
+    return x.clone()
+
+@torch.library.custom_op(&quot;mylib::bar&quot;, mutates_args=())
+def bar(x: torch.Tensor) -&gt; torch.Tensor:
+    return x.view(-1).clone()
+</code></pre>
+<p>इस स्थिति में आने का एक सामान्य तरीका यह है कि उपयोगकर्ता एक कस्टम ऑपरेटर बनाना चाहता है जो कभी-कभी इनपुट को उसी स्थान पर बदल देता है और कभी-कभी एक नया टेंसर लौटाता है, जैसा कि निम्नलिखित उदाहरण में है।</p>
+<pre><code class="language-py">@torch.library.custom_op(&quot;mylib::baz&quot;, mutates_args=[&quot;x&quot;])
+def baz(x: torch.Tensor) -&gt; torch.Tensor:
+    if inplace:
+        x.sin_()
+        return x
+    else:
+        return x.sin()
+</code></pre>
+<p>यह गतिशीलता समर्थित नहीं है और अपरिभाषित व्यवहार की ओर ले जाती है। समाधान यह है कि कस्टम ऑपरेटर को दो कस्टम ऑपरेटरों में विभाजित किया जाए, एक जो हमेशा इनपुट को उसी स्थान पर बदलता है, और दूसरा जो हमेशा एक नया टेंसर लौटाता है।</p>
+<pre><code class="language-py">@torch.library.custom_op(&quot;mylib::baz_outplace&quot;, mutates_args=())
+def baz_outplace(x: torch.Tensor) -&gt; torch.Tensor:
+    return x.sin()
+
+@torch.library.custom_op(&quot;mylib::baz_inplace&quot;, mutates_args=[&quot;x&quot;])
+def baz_inplace(x: torch.Tensor) -&gt; torch.Tensor:
+    x.sin_()
+
+def baz(x):
+    if inplace:
+        baz_inplace(x)
+        return x
+    else:
+        return baz_outplace(x)
+</code></pre>
+<h2>MacOS-14+ के मेटल कर्नेल बनाएं और MacOS-14 से पहले के सभी विशिष्ट तर्क हटा दें, आगे बढ़ने के लिए MacOS-14+ की आवश्यकता है (#159733, #159912)</h2>
+<p>PyTorch MPS केवल MacOS-14 या उसके बाद के संस्करण पर समर्थित है। यदि आपको MacOS वेंचुरा पर MPS का उपयोग करने की आवश्यकता है, तो कृपया Python-3.9 या इससे ऊपर अपडेट करने से बचें।</p>
+<h2>DLPack 1.0 में अपग्रेड करें (#145000)</h2>
+<p>यह अपग्रेड डीएलपैक रिलीज के समान बीसी-ब्रेकिंग परिवर्तन कर रहा है। <code>torch.utils.dlpack</code> में ऑब्जेक्ट्स को इन परिवर्तनों को प्रतिबिंबित करने के लिए अद्यतन किया गया है, जैसे <code>DLDeviceType</code>।
+सटीक परिवर्तनों और अपने कोड को अपडेट करने के तरीके के विवरण के लिए पीआर देखें।</p>
+<h2><code>torch.cat</code> (#158249) में उचित त्रुटियां उठाएं</h2>
+<p><code>torch.cat</code> अब जेनेरिक <code>RuntimeError</code> के बजाय जहां उचित हो <code>ValueError</code>, <code>IndexError</code> या <code>TypeError</code> बढ़ाता है। यदि आपका कोड इन त्रुटियों को पकड़ रहा था, तो आप नए त्रुटि प्रकार को पकड़ने के लिए अपडेट कर सकते हैं।</p>
+<h2>ONNX निर्यातक के लिए डिफ़ॉल्ट <code>dynamo=True</code> (#159646, #162726)</h2>
+<p>यदि कोई तर्क प्रदान नहीं किया गया तो पहले <code>torch.onnx.export(...)</code> ने लीगेसी टॉर्चस्क्रिप्ट निर्यातक का उपयोग किया था। ONNX निर्यातक अब डिफ़ॉल्ट रूप से नई <code>torch.export.export</code> पाइपलाइन (<code>dynamo=True</code>) का उपयोग करता है। यह परिवर्तन ग्राफ़ निष्ठा और भविष्य-प्रूफ़ निर्यात में सुधार करता है, लेकिन ग्राफ़ कैप्चर त्रुटियां सामने आ सकती हैं जिन्हें पहले छुपाया गया था या अलग तरीके से संभाला गया था।
+पहले टॉर्च 2.8.0 में:</p>
+<pre><code class="language-python"># API calls the legacy exporter with dynamo=False
+torch.onnx.export(...)
+</code></pre>
+<p>अब टॉर्च 2.9.0 में:</p>
+<pre><code class="language-python"># To preserve the original behavior
+torch.onnx.export(..., dynamo=False)
+
+# Export onnx model through torch.export.export
+torch.onnx.export(...)
+</code></pre>
+<p>सिफ़ारिश: पहले नया डिफ़ॉल्ट आज़माएँ; यदि आप अवरोध संबंधी समस्याओं से जूझते हैं और उन्हें अपस्ट्रीम में रिपोर्ट करते हैं तो ही पीछे हटें।
+दीर्घकालिक समाधान: फ़ॉलबैक या टॉर्चस्क्रिप्ट निर्यातक पर निर्भर रहने के बजाय मूल कारण को ठीक करें।</p>
+<h2>शेप गार्ड फ़ंक्शन के पक्ष में निर्यात में डिफ़ॉल्ट रूप से रनटाइम एसेट को बंद करें (#160111, #161178, #161794)</h2>
+<p>रनटाइम दावे सक्षम करने के लिए, <code>export(..., prefer_deferred_runtime_asserts_over_guards=True)</code> का उपयोग करें। <code>allow_complex_guards_as_runtime_asserts</code> ध्वज को भी समाप्त कर देता है, इसे पूर्व विकल्प में विलय कर देता है।
+इसके अतिरिक्त, <code>exported_program.module()</code> एक <code>_guards_fn</code> सबमॉड्यूल के लिए एक कॉल उत्पन्न करेगा जो इनपुट पर अतिरिक्त जांच चलाएगा। जो उपयोगकर्ता यह व्यवहार नहीं चाहते हैं वे या तो ग्राफ़ में इस कॉल को हटा सकते हैं, या पीढ़ी से बचने के लिए <code>exported_program.module(check_guards=False)</code> कर सकते हैं।</p>
+<h2>ONNX में डिफ़ॉल्ट ऑप्सेट को 20 पर सेट करें (#158802)</h2>
+<p>ऑप्सेट 20 नई ऑपरेटर परिभाषाओं को सक्षम बनाता है। यदि आपका टूलींग या डाउनस्ट्रीम रनटाइम केवल ओपसेट 18 का समर्थन करता है, तो इसे स्पष्ट रूप से पिन करें। नवीनतम ONNX ऑपरेटरों के लिए, आप opset 23 के साथ प्रयोग कर सकते हैं।
+पहले टॉर्च 2.8.0 में:</p>
+<pre><code class="language-python"># opset_version=18
+torch.onnx.export(...)
+</code></pre>
+<p>अब टॉर्च 2.9.0 में:</p>
+<pre><code class="language-python"># To preserve the original behavior
+torch.onnx.export(..., opset_version=18)
+
+# New: opset_version=20
+torch.onnx.export(...)
+
+# Use the latest supported opset: opset_version=23
+torch.onnx.export(..., opset_version=23)
+</code></pre>
+<h2>निर्यातक API में <code>draft_export</code> ड्रॉप करें (#161454, #162225)</h2>
+<p>स्पष्ट व्यवहार और तेज़ विफलताओं को प्राप्त करते हुए, डिफ़ॉल्ट निर्यातक पथ से अंतर्निहित ड्राफ्ट ट्रेसिंग को हटा दें।
+महंगा <code>torch.export.draft_export</code> डायग्नोस्टिक पथ अब स्वचालित रूप से लागू नहीं होता है (जिसमें बड़े मॉडलों पर घंटों लग सकते हैं)। आप अभी भी गहन निदान का विकल्प चुन सकते हैं:
+पहले टॉर्च 2.8.0 में:</p>
+<pre><code class="language-bash"># If both torch.export.export(..., strict=False) and
+# torch.export.export(..., strict=True) fail to capture
+# the model graph, torch.export.draft_export(...) will be triggered,
+# and uses real tensor to trace/export the model.
+#
+# Inside export_to_onnx.py:
+#  ... torch.onnx.export(..., dynamo=True)
+python export_to_onnx.py
+</code></pre>
+<p>अब टॉर्च 2.9.0 में:</p>
+<pre><code class="language-bash"># To trigger torch.export.draft_export once
+# torch.export.export strict=False/True both
+# fail:
+
+TORCH_ONNX_ENABLE_DRAFT_EXPORT=True python export_to_onnx.py
+</code></pre>
+<h2><code>torch.onnx.dynamo_export</code> और <code>onnxrt</code> टॉर्च कंपाइल बैकएंड को हटाएं (#158130, #158258)</h2>
+<p><code>torch.onnx.dynamo_export</code> हटा दिया गया है. कृपया इसके बजाय <code>torch.onnx.export</code> का उपयोग करें।
+प्रयोगात्मक ONNX रनटाइम संकलन बैकएंड (<code>torch.compile(backend=&quot;onnxrt&quot;)</code>) अब समर्थित नहीं है।</p>
+<h2><code>torch.onnx.enable_fake_mode</code> हटाएं (#161222)</h2>
+<p><code>dynamo=True</code> मोड डिफ़ॉल्ट रूप से <code>FakeTensor</code>s का उपयोग करता है जो मेमोरी कुशल है।</p>
+<h2>टॉर्चस्क्रिप्ट आधारित निर्यातक के लिए कुछ सार्वजनिक ONNX उपयोगिता APIs अब निजी हैं (#161323)</h2>
+<p><code>torch.onnx.verification</code> में पदावनत सदस्यों को हटा दिया गया है। पहले के निजी <code>torch.onnx.symbolic_opsets*</code> फ़ंक्शन अब पहुंच योग्य नहीं होंगे। यदि आपको टॉर्चस्क्रिप्ट आधारित निर्यातक के साथ संगतता के लिए किसी निजी फ़ंक्शन तक पहुंचने की आवश्यकता है तो स्रोत कोड की एक प्रति बनाने पर विचार करें।</p>
+<h2><code>torch.onnx.symbolic_caffe2</code> हटाएं (#157102)</h2>
+<p>ONNX निर्यातक में <code>caffe2</code> के लिए समर्थन समाप्त हो गया है और हटा दिया गया है।</p>
+<h2><code>/d2implyavx512upperregs</code> ध्वज हटाएं जो निर्माण धीमा करता है (#159431)</h2>
+<p>Windows VS2022 बिल्ड के लिए AVX512 अनुकूलन पुनः प्रस्तुत, VS2022 के विशिष्ट संस्करणों के साथ समस्याएँ पैदा कर सकता है, #145702 देखें</p>
+<h2>शिम रूपांतरण और <code>stable::Tensor.scalar_type</code> (#160557) में <code>ScalarType</code> जोड़ें</h2>
+<p>इससे पहले, उपयोगकर्ता एक्सटेंशन केवल संक्षेप में <code>int32_ts</code> के रूप में दिखने वाले अस्पष्ट dtypes के आसपास से गुजर सकते थे। अब, उपयोगकर्ता प्रमुख स्केलर प्रकारों के लिए अपने एक्सटेंशन में आत्मविश्वास से <code>torch::headeronly::ScalarType</code> का उपयोग कर सकते हैं। यह पीआर शिम के माध्यम से एक अनुवाद परत जोड़कर एबीआई स्थिरता को सक्षम बनाता है, ताकि भले ही भविष्य में <code>ScalarType</code> एनम मान बदल जाए, उपयोगकर्ता एक्सटेंशन को डरने की ज़रूरत नहीं है।
+यह परिवर्तन उपयोगकर्ता एक्सटेंशन के लिए ScalarType समर्थन जोड़ता है और केवल अलोकप्रिय dtypes के लिए BC को तोड़ता है: <code>quint*</code>s, <code>qint*</code>s, <code>Bits*</code>, <code>dummy_uint*</code>s, <code>dummy_int*</code>s, <code>Float8_e8m0fnu</code>, और <code>Float4_e2m1fn_x2</code> उपयोग के मामले में जहां एक एक्सटेंशन उपरोक्त के Tensor dtype को पुनः प्राप्त करता है और इसे पास करता है <code>aoti_torch_call_dispatcher</code>.</p>
+<h1>निंदा</h1>
+<h2><code>torch.utils.data.DataLoader</code> (#158323) में <code>pin_memory_device</code> पैरामीटर को अस्वीकार करें</h2>
+<p>हम <code>pin_memory</code> को सक्षम करके <code>BaseDataLoaderIter</code> के अंदर वापस जाते हैं। यह <code>StatefulDataloader</code> के लिए आवश्यक है जो <code>Dataloader</code> वर्ग init के बजाय सीधे <code>BaseDataLoaderIter</code> का लाभ उठाता है</p>
+<h2>समकक्ष <code>torch.export.export</code> API (#158203) के पक्ष में <code>torch.export.export_for_training</code> API को अस्वीकार करें</h2>
+<p><code>torch.export.export_for_training</code> मौजूद है क्योंकि हम निर्यात के आंतरिक उपयोग को अंतिम आईआर में स्थानांतरित नहीं कर सके। अब जब हमने माइग्रेशन पूरा कर लिया है, तो हमने इस API को हटा दिया है।</p>
+<h1>नई सुविधाएँ</h1>
+<h2>Python फ्रंटएंड</h2>
+<ul>
+<li>वर्तमान में डिस्पैचर पर पंजीकृत कर्नेल प्राप्त करने के लिए उपयोगिता जोड़ें (#158393)</li>
+<li>सूची के भीतर तत्वों द्वारा ट्रिगर किए जाने वाले <code>__torch_function__</code> हैंडलर का विस्तार करें (#160256)</li>
+<li><code>torch.hash_tensor</code> कमी फ़ंक्शन जोड़ें (#154149)</li>
+</ul>
+<h2>एफएक्स</h2>
+<ul>
+<li>केवल स्केलर प्रकार के बजाय सभी तर्कों के लिए टॉर्च फ़ंक्शन समर्थन बढ़ाएँ (लेकिन सूची के अंदर नहीं, #145089)</li>
+<li><code>is_fx_symbolic_tracing</code> ध्वज जोड़ें (#161385)</li>
+</ul>
+<h2>डायनेमो</h2>
+<ul>
+<li>फुलग्राफ़ मोड में मॉडलों को समय से पहले संकलित करने के लिए प्रायोगिक API (#161383)</li>
+<li>पुनर्संकलन के लिए एक हुक जोड़ें (#157961)</li>
+<li>डायनामिकइन्ट्स प्रोटोटाइप (#162194)
+<code>DynamicInt()</code> के साथ सादे इन्ट्स को लपेटकर, <code>torch.compile</code> के लिए गतिशील पूर्णांक इनपुट और विशेषताओं को एनोटेट करने के लिए एक API का परिचय देता है।
+डायनामिकइंट ऑब्जेक्ट उत्सुक मोड में भी काम करते हैं, स्केलर इनपुट के रूप में पारित होने पर उनके अंतर्निहित मूल्यों के रूप में कार्य करते हैं।</li>
+</ul>
+<pre><code class="language-python">a = DynamicInt(4)
+y = a + 2  # DynamicInt(6)
+z = torch.ones(a)  # torch.ones(4)
+
+fn = torch.compile(torch.ones)
+fn(a)  # compiled fn takes a dynamic integer input
+fn(2)  # returns torch.ones(2) without recompiling
+</code></pre>
+<h2>अनुकूलक</h2>
+<ul>
+<li>PyTorch में म्यूऑन ऑप्टिमाइज़र का परिचय दें (#160213)</li>
+</ul>
+<h2>प्रोफाइलर</h2>
+<ul>
+<li>Python स्टैक ट्रेसर में GC इवेंट जोड़ें (#161209)</li>
+<li>एक कस्टम प्रोफाइलर कॉन्फ़िगरेशन विकल्प जोड़ें (#151656)</li>
+</ul>
+<h2>प्रेरक</h2>
+<ul>
+<li>उपयोगकर्ता को कस्टम पार्टीशनर फ़ंक्शन में पास होने की अनुमति दें (#157580)</li>
+</ul>
+<h2>निर्यात करें</h2>
+<ul>
+<li>अनुमान मोड के तहत परम म्यूटेशन के लिए समर्थन जोड़ें (#159661)</li>
+</ul>
+<h2>एओटीडिस्पैचर</h2>
+<ul>
+<li>बैकवर्ड ऑटोकास्ट व्यवहार सेट करने के लिए AOTDispatcher कॉन्फिगरेशन जोड़ें (#156356)</li>
+</ul>
+<h2>परिमाणीकरण</h2>
+<ul>
+<li>सीपीयू fp8 qlinear और cpu fp8 qconv सक्षम करें (#155678, #157076)</li>
+</ul>
+<h2>ओएनएनएक्स</h2>
+<ul>
+<li>ऑप्सेट 23 में आरएमएस नॉर्म समर्थन (#159377)</li>
+</ul>
+<h2>सी++ एक्सटेंशन</h2>
+<ul>
+<li><code>torch/csrc/stable/ops.h</code> में एटेन ऑप्स का एक स्थिर सेट बनाएं: <code>amax</code>, <code>narrow</code>, <code>new_empty</code> + <code>new_zeros</code> dtype वेरिएंट, <code>pad</code>, (#159328, #158974, #159508, #161597, #160214)</li>
+<li><code>torch::stable::Tensor()</code> डिफॉल्ट कंस्ट्रक्टर, <code>is_cpu</code>, और <code>get_device_index</code>(#159507, #160212, #160143) जोड़ें</li>
+<li>डिवाइसगार्ड और स्ट्रीम के समर्थन के साथ <code>torch::stable::accelerator</code> की शुरुआत जोड़ें (#159679, #160453)</li>
+<li><code>torch/headeronly</code> का निर्माण शुरू करें: c10 मैक्रोज़, STD_TORCH_CHECK, ScalarTypes (जैसे BFloat16 और हाफ़, #158035, #158365, #157912, #158377, #159302, #159414, #159412, #159415, #159411, #159911)</li>
+<li>सेमेक कैश हटाएं और यदि यह अमान्य है तो पुनः कॉन्फ़िगर करें (#156958)</li>
+<li>AOTI से <code>headeronly</code> में <code>TORCH_ERROR_CODE_CHECK</code> का एक संस्करण काटें (#159604)</li>
+<li>निर्माण आवश्यकताओं से <code>wheel</code> हटाएं (#158027)</li>
+<li>जब <code>TORCH_STABLE_ONLY</code> को <code>TensorBase.h</code> में परिभाषित किया गया है तो त्रुटि (#161658)</li>
+</ul>
+<h2>फ्रंटएंड बनाएं</h2>
+<ul>
+<li><code>torch/csrc/stable</code> में ट्रांसपोज़ जोड़ें (#158160)</li>
+<li><code>torch/csrc/stable/ops.h</code> में <code>zero_()</code> और <code>empty_like(t)</code> जोड़ें (#158866)</li>
+</ul>
+<h2>रिलीज़ इंजीनियरिंग</h2>
+<ul>
+<li>CI/CD बिल्ड में CUDA 13.0 के लिए समर्थन जोड़ें। CUDA 13.0 बिल्ड के लिए बाइनरी आकार में कमी के लिए CUDA संपीड़न मोड सक्षम करें (#160956, #161073, #161257, #161663, #161316, #160201, #160770, #161013, #161916, #162268, #162322, #162383, #161833)</li>
+<li>Linux ARM64 CD बिल्ड के लिए CUDA 12.6, 12.8 और 13.0 समर्थन सक्षम करें (#162364, #160720, #159481)</li>
+<li>CI/CD बिल्ड में Python 3.14 के लिए समर्थन जोड़ें (#156889, #157559, #159261, #159869, #160593, #160788, #161255, #159725)</li>
+<li>एनवीएसएचएमईएम एकीकरण सक्षम करें (#151261, #153010, #154538, #155506, #156685, #158938, #161321, #160778, #159907, #160465)</li>
+</ul>
+<h2>क्यूडा</h2>
+<ul>
+<li>कैप्चर किए गए कर्नेल पैरामीटर के उत्परिवर्तन की अनुमति देने के लिए CUDA ग्राफ निष्पादन के लिए गेटर जोड़ें (#161294)</li>
+<li>ऑटोजेन दृष्टिकोण को बदलने के लिए <code>cudnn_batch_norm_out</code> कर्नेल के लिए समर्थन लागू करें (#123020)</li>
+</ul>
+<h2>सीपीयू</h2>
+<ul>
+<li>फ़्लैश ध्यान के लिए GQA का समर्थन करें (#157893)</li>
+</ul>
+<h2>एमपीएस</h2>
+<ul>
+<li>एमपीएस बैकएंड के लिए आंशिक विरल समर्थन (#159729, #160254, #160223, #161846, #162007, #157238)</li>
+<li>MPS के लिए <code>avg_pool3d</code>, <code>max_unpool1d/2d/3d</code>, <code>max_pool3d</code>, <code>max_pool3d</code> bwd पास और <code>avg_pool3d</code> bwd पास जोड़ें (#158877,#159789, #156467, #157498, #159089)</li>
+</ul>
+<h2>आरओसीएम</h2>
+<ul>
+<li>ओसीपी माइक्रो-स्केलिंग प्रारूप (एमएक्स-एफपी8/एमएक्स-एफपी4) समर्थन (#151360)
+##एक्सपीयू</li>
+<li>Intel GPU पर <code>FlexAttention</code> सक्षम करें (#143553)
+#सुधार</li>
+</ul>
+<h2>Python फ्रंटएंड</h2>
+<ul>
+<li>रैंडम रीड्स को कम करके <code>FakeTensorMode</code> के तहत <code>torch.load</code> को गति दें (#157931)</li>
+<li><code>torch.utils.benchmark.utils.timer</code> त्वरक अज्ञेयवादी बनाएं (#157131)</li>
+<li>केवल वजन लोड त्रुटियों के लिए त्रुटि संदेश में सुधार करें (#159935)</li>
+</ul>
+<h2>मशाल.एनएन</h2>
+<ul>
+<li><code>register_buffer</code> को <code>Tensor</code> जैसी वस्तुओं के साथ अनुमति दें (#159455)</li>
+<li>असमर्थित पैडिंग कॉन्फ़िगरेशन के लिए त्रुटि संदेश में सुधार करें (#160866)</li>
+<li><code>NLLLoss</code> (#161412) में इनपुट 1D होने पर मान्य लक्ष्य 0D है</li>
+</ul>
+<h2>अनुकूलक</h2>
+<ul>
+<li><code>requires_grad=True</code> वाले टेंसर को स्केलर (#160389) में परिवर्तित करते समय एलबीएफजीएस में चेतावनी का समाधान करें</li>
+<li><code>step(epoch)</code> (#149392) को लागू करने के बारे में <code>SequentialLR</code> बहिष्करण चेतावनी का समाधान करें</li>
+</ul>
+<h2>ऑटोग्रैड</h2>
+<ul>
+<li>समर्थन नियतात्मक <code>torch.nn.Upsample</code> <code>mode=&quot;trilinear&quot;</code> पिछड़ा (#154239)</li>
+</ul>
+<h2>वितरित</h2>
+<h3>सी10डी</h3>
+<ul>
+<li><code>ProcessGroupNCCL</code> (#156748) के उत्सुक init में सुधार जोड़ें</li>
+<li><code>ProcessGroupNCCL</code> (#156790) के अद्वितीय हैश प्रबंधन को सरल बनाएं</li>
+<li><code>ProcessGroupGloo</code> में प्रति ऑपरेशन टाइमआउट के लिए समर्थन (#158128)</li>
+<li><code>TCPStore</code> (#159165) में पिंग को पुनः प्रयास करने की अनुमति दें</li>
+<li>कार्यात्मक <code>all_gather</code> (#149913) के लिए स्केलर टेंसर का समर्थन करें</li>
+<li>Dist.ProcessGroupNCCL.NCCLConfig के लिए एक्सपोज़ <code>unsafe_get_ptr</code> (#161136)</li>
+<li><code>send/recv_object_list</code> (#160342) के लिए बैच विकल्प जोड़ें</li>
+<li>फेकस्टोर को नकली बैकएंड में पास करने के लिए वैकल्पिक बनाएं (#162164)</li>
+<li><code>ProcessGroupGloo</code> में जटिल डेटाटाइप समर्थन सक्षम करें (#156633)</li>
+<li><code>work.isStarted</code> (#160398) को शामिल करने के लिए थ्रेड-लोकल कैप्चर मोड गार्ड को स्थानांतरित करें</li>
+</ul>
+<h3>वितरित डेटासमानांतर (डीडीपी)</h3>
+<ul>
+<li>समर्थन डीडीपी शून्य हुक XCCL पथ (#159240)</li>
+</ul>
+<h3>डीटेन्सर</h3>
+<ul>
+<li><code>local_map</code> में <code>device_mesh</code> तर्क बाधा को आराम दें (#157049)</li>
+<li>DTensor redistribute में जटिल संख्याओं का समर्थन करें (#157329)</li>
+<li>बिंदु-वार ऑप में आंशिक प्रसार को फिर से काम करें और mul का समर्थन करें (#157340)</li>
+<li><code>DTensor</code> स्लाइस के लिए गतिशील आकृतियों की अनुमति दें (#157953)</li>
+<li><code>histc</code> ऑप लागू करें (#158298)</li>
+<li>डिकम्प्स पर शार्डिंग प्रोप के लिए प्रेषण किया गया (#159324)</li>
+<li>यादृच्छिक ऑप्स के लिए उपयोगकर्ता द्वारा प्रदत्त जेनरेटर का समर्थन करें (#159933)</li>
+<li><code>propagate_tensor_meta</code> फ़ंक्शन जोड़ें जो <code>_are_we_tracing</code> (#161334) होने पर कैश को छोड़ देता है</li>
+<li>डेकोरेटर के रूप में <code>local_map</code> का समर्थन करें (#161353)</li>
+</ul>
+<h3>डिवाइस मेष</h3>
+<ul>
+<li>वैश्विक जाल के लिए भी उपयोगकर्ता सेट बैकएंड और पीजी विकल्प का उपयोग सक्षम करें (#157501)</li>
+<li>चेतावनियों के साथ सबमेश को स्लाइस करना सक्षम करें (#158899)
+<ul>
+<li><code>init_device_mesh</code> (#159371) के माध्यम से पीजी बैकएंड और विकल्पों को नियंत्रित करने की अनुमति दें</li>
+</ul>
+</li>
+</ul>
+<h3>FullyShardedDataParallel2 (FSDP2)</h3>
+<ul>
+<li>कस्टम <code>all_gather</code> और <code>reduce_scatter</code> कॉम्स का समर्थन करें (#155189)</li>
+<li>कस्टम कॉम हुक (#157487) के साथ उपयोग करने पर यह <code>set_allocate_memory_from_process_group</code> विफल हो गया</li>
+<li>जब दुनिया का आकार 1 (#157529) हो तो <code>reduceOpSum</code> का उपयोग करें</li>
+<li>जब दुनिया का आकार 1 हो तो <code>allgather</code> छोड़ें (#160135)</li>
+<li>hsdp+cpuoffload पर <code>post_reduce_stream.record_event()</code> का उपयोग करें (#160481)</li>
+</ul>
+<h3>टेंसर पैरेलल (टीपी)</h3>
+<ul>
+<li>अधिक मामलों का समर्थन करने के लिए <code>parallelize_module</code> API में सुधार करें (#157182)</li>
+</ul>
+<h3>टेंसरपाइप</h3>
+<ul>
+<li>TensorPipe पिन किए गए निर्भरता संस्करण को अपडेट करें (#159834)</li>
+</ul>
+<h3>टॉर्चइलास्टिक</h3>
+<ul>
+<li>इलास्टिक एजेंट और <code>torchrun</code> (#149334) के साथ NUMA बाइंडिंग एकीकरण सक्षम करें</li>
+<li>कॉल करने योग्य एंट्रीपॉइंट के लिए NUMA बाइंडिंग का समर्थन करें (#160163, #161183)</li>
+</ul>
+<h3>पाइपलाइन समानांतरवाद (पीपी)</h3>
+<ul>
+<li>शेड्यूल में <code>eval()</code> API जोड़ें (#157795)</li>
+<li>शून्य बबल में मध्यवर्ती नोड्स को एकाधिक ग्रेड रखने की अनुमति दें (#159084)</li>
+<li>समर्थन <code>OVERLAP_F_B</code> गणना प्रकार (#158978)</li>
+<li>पहले चरण पर पी2पी कम्युनिकेटर प्रारंभ करें (#160210)</li>
+<li><code>DualPipeV</code> शेड्यूल जोड़ें (#159591)</li>
+</ul>
+<h2>रैखिक बीजगणित अग्रभाग</h2>
+<ul>
+<li>एएमडी पर चॉलेस्की व्युत्क्रम के लिए rocSOLVER का उपयोग करें। (#157154)</li>
+<li>MKLDNN पर matmul/रैखिक/conv के लिए TF32 को fp32 आंतरिक परिशुद्धता के रूप में उपयोग करने का विकल्प जोड़ें (#157520)</li>
+<li>ईन्सम को अधिक मामलों में सन्निहित आउटपुट उत्पन्न करें (#161755)</li>
+</ul>
+<h2>प्रोफाइलर</h2>
+<ul>
+<li>कर्नेल लॉन्चर के लिए अधिक CUDA API जोड़ें (#156016)</li>
+<li>प्रोफाइलर टेबल प्रिंट करते समय कस्टम टाइम यूनिट की अनुमति दें (#157913)</li>
+<li>CUDA रनटाइम कर्नेल पहचान तर्क अद्यतन करें (#157890)</li>
+</ul>
+<h2>एफएक्स</h2>
+<ul>
+<li><code>is_impure()</code> (#151524, #157981) में सुधार करके यादृच्छिक संचालन को समाप्त करने वाले डीसीई को ठीक करें</li>
+<li>एफएक्स ट्रेस में फ्लोट32 टेंसर को स्केलर में परिवर्तित करने का समर्थन। (#158216)</li>
+<li>ModuleStackTracer (#159956) में <code>self.module_stack</code> को सही ढंग से कॉपी करें</li>
+<li>ग्राफ स्प्लिट में घटनाओं को ट्रैक करने के लिए टूल जोड़ें (#159795)</li>
+<li>सबग्राफ रीराइटर में <code>node_name_match</code> जोड़ें (#157574)</li>
+</ul>
+<h2>डायनेमो</h2>
+<ul>
+<li>विभिन्न Python अंतर्निहित डेटा संरचनाओं/मॉड्यूल के लिए ट्रेसिंग समर्थन में सुधार करें:
+<ul>
+<li><code>list</code>s (उदा. #153969)</li>
+<li><code>set</code>s (उदाहरण #153150)</li>
+<li><code>dict</code>s (उदा. #154794)</li>
+<li><code>iter</code> (उदा. #156371)</li>
+<li><code>itertools</code> (उदा. #159693)</li>
+<li><code>collections</code> (उदा. #159365)</li>
+<li><code>collections.NamedTuple</code> (#159367)</li>
+<li>जमे हुए <code>dataclasses.dataclass</code> (#159529)</li>
+</ul>
+</li>
+<li>ग्राफ़ ब्रेक त्रुटि संदेश अधिक जानकारी वाली वेबसाइट से लिंक करते हैं (#159011)</li>
+<li><code>torch.compile</code> आंतरिकों को अनदेखा करने के लिए <code>TorchDispatchMode</code> के लिए विकल्प जोड़ें (#161648)</li>
+</ul>
+<h2>प्रेरक</h2>
+<ul>
+<li>एमटीआईए बैकएंड के लिए इंडक्टर समर्थन जोड़ें (#159211)</li>
+<li>जब सभी ग्राफ़ विभाजन और क्यूडाग्राफ-असुरक्षित ऑप्स एक ही डिवाइस पर हों तो डिफ़ॉल्ट डिवाइस संदर्भ साझा करें (#162873)</li>
+</ul>
+<h2>समय से पहले प्रारंभ करनेवाला (एओटीआई)</h2>
+<ul>
+<li>विंडोज़ पर सीपीयू के लिए एओटीआई सक्षम करें (#158915)</li>
+<li>टीएमए टेम्पलेट्स को एओटीआई के साथ पुनः सक्षम करें (#157819)</li>
+<li>यदि <code>{non-inf, &gt; int32_max}</code> ऊपरी सीमा प्रदान की गई है तो int32 सूचकांकों की अनुमति न दें (#159433)</li>
+<li>सी शिम में रिकॉर्डफंक्शन जोड़ें ताकि प्रोफाइलिंग एओटीआई के साथ काम करे (#159842)</li>
+<li>सामूहिक ऑप्स के लिए एओटीआई सी शिम फ़ंक्शन जोड़ें (#154492)</li>
+<li>सी-शिम ऑप्स के सेट में लापता ऑप्स जोड़ें जिसमें nullptr रिटर्न हो सकता है (#158073)</li>
+</ul>
+<h2>निर्यात करें</h2>
+<ul>
+<li>हैंडल <code>None</code> और इलिप्सिस स्लाइसिंग/गैर-सख्त में चयन करें (#157821)</li>
+<li>क्रमांकन में FP8 प्रकार बढ़ाएँ (#158430)</li>
+<li>अक्रमांकन के लिए त्रुटि संदेशों में सुधार करें (#159881)</li>
+<li><code>triton_kernel_wrapper_functional</code> HOP (#161314) के लिए समर्थन क्रमांकन</li>
+<li>जटिल स्थिरांक के लिए समर्थन क्रमबद्धता (#161517)</li>
+<li><code>while_loop</code> HOP सबग्राफ में रनटाइम एसेर्ट जोड़ें (#158467)</li>
+<li>सख्त मोड में साइड-इफ़ेक्ट कोड पर चेतावनी दें (#160060)</li>
+<li>प्री-डिस्पैच निर्यात में वीमैप के लिए समर्थन (#154650)</li>
+<li>वीमैप और कस्टम ऑटोग्रैड फ़ंक्शन का समर्थन करें/डीटेन्सर कंस्ट्रक्टर की अक्षमता में सुधार करें (#162240)</li>
+</ul>
+<h2>एओटीडिस्पैचर</h2>
+<ul>
+<li>यदि मात्रा निर्धारित करने के लिए कोई नोड नहीं है तो fp8 सक्रियण परिमाणीकरण में लॉगिंग छोड़ें (#158129)</li>
+<li><code>aot_export_joint_with_descriptors</code> और <code>aot_compile_joint_with_descriptors</code> जोड़ें (#158715)</li>
+<li>अगले पीआर में उपयोग के लिए <code>prepare_aot_module_simplified</code> निकालें (#158319)</li>
+<li>AOTAutograd में मॉड्यूल का नाम बदलें (#158449)</li>
+<li>AOTAutograd ट्रेस किए गए ग्राफ़ के सभी इनपुट/आउटपुट के लिए ट्रैक डिस्क्रिप्टर (#158624)</li>
+<li>उपवर्ग त्रुटि संदेश के साथ ग्राफ़ आउटपुट उपनाम में सुधार करें (#159619)</li>
+<li>FW/bw कंपाइलर्स को <code>aot_export_joint_with_descriptors</code> (#159814) पर पास करें</li>
+</ul>
+<h2>रचनाशीलता</h2>
+<ul>
+<li><code>aten.add.Scalar</code> के लिए मेटा कार्यान्वयन (#161332)</li>
+<li><code>aten.expand_copy</code> डिकम्प (#161688)</li>
+<li><code>aten.linalg_vector_norm</code> (#155111) के लिए डीकॉम्प में डाले गए परिणाम dtype को ठीक करें</li>
+<li>कई ऑर्डरिंग ऑप्स के लिए मेटा कार्यान्वयन में dtype चेक जोड़ें (#159556)</li>
+<li><code>aten.complex</code> (#160894) के लिए मेटा फ़ंक्शन ठीक करें</li>
+<li>कई विघटनों के लिए अनबैक्ड सिमिंट (गतिशील आकार) समर्थन में सुधार करें (#148815, #156902, #157008, #158894, #159184, #160683, #160253, #162084, #162099, #162109, #160462)</li>
+</ul>
+<h2>परिमाणीकरण</h2>
+<ul>
+<li>pt2e परिमाणीकरण प्रवाह के लिए प्रति नोड एक बार मॉडल डिवाइस प्राप्त करने से बचें (#159901)</li>
+<li><code>HistogramObserver</code> (#156457) के कार्यान्वयन में बग को ठीक करता है</li>
+<li><code>fbgemm_linear_fp16_weight</code> CPU ऑप (#158535) के लिए समर्थन <code>bias=None</code></li>
+<li>सिग्मॉइड के लिए <code>wrapped_fbgemm_linear_fp16_weight</code> के लिए स्टेटिक डिस्पैच कर्नेल जोड़ें (#160451)</li>
+</ul>
+<h2>नेस्टेड टेंसर (एनजेटी)</h2>
+<ul>
+<li>प्रारंभिक <code>log_softmax()</code> समर्थन जोड़ा गया (#159662)</li>
+</ul>
+<h2>foreach</h2>
+<ul>
+<li>नॉन-इनप्लेस फ़ोरैच ऑपरेशंस के लिए लगातार <code>vector.reserve()</code> को इनवॉक करें (#161128)</li>
+<li><code>has_integral_tensor()</code> (#161042) में तेज़ और सुरक्षित लैम्ब्डा अभिव्यक्ति कैप्चर</li>
+</ul>
+<h2>ओएनएनएक्स</h2>
+<ul>
+<li>ONNX निर्यातक में प्रतीकात्मक तर्कों का समर्थन करें (#157734)</li>
+<li>ONNX <code>symbolic_opset10</code> निर्यात में <code>torch.tensor</code> चेतावनी ठीक करें (#158835)</li>
+</ul>
+<h2>सी++ फ्रंटएंड</h2>
+<ul>
+<li>नए <code>AcceleratorAllocatorConfig</code> (#149601, #150312) के माध्यम से डिवाइस-अज्ञेयवादी होने के लिए सामान्यीकृत <code>AllocatorConfig</code></li>
+<li><code>Scalar::isUnsigned()</code> विधि जोड़ी गई (#159877)</li>
+<li>नेटिवर्ट से <code>ModelRunner</code> को सार्वजनिक के रूप में उजागर किया (#159989)</li>
+<li>फ्लोट इनपुट लागू करने वाले <code>torch.binomial</code> के लिए त्रुटि संदेश में सुधार करें (#157658)</li>
+</ul>
+<h2>फ्रंटएंड बनाएं</h2>
+<ul>
+<li><code>Dependencies.cmake</code> (#159702) में देव चेतावनी ठीक करें</li>
+<li>CUDA/HIP (#146637) के साथ बिल्डिंग सिस्टम ग्लू को ठीक करें</li>
+<li>NVSHMEM के बिना <code>libtorch</code> बनाएं (#160910)</li>
+<li>BLAS सुविधा पहचान में सुधार करें (#143846)</li>
+</ul>
+<h2>रिलीज़ इंजीनियरिंग</h2>
+<ul>
+<li>वीएलएलएम परीक्षण वर्कफ़्लो सक्षम करें (#160583, #161565, #162292, #162000, #161797)</li>
+<li>Windows ARM64 CI परीक्षण सक्षम करें (#148753, #161504)</li>
+<li>MI355X परीक्षण के लिए PyTorch ROCm CI सक्षम करें। (#158889)</li>
+</ul>
+<h2>क्यूडा</h2>
+<ul>
+<li>क्यूबलास्ल्ट/हिपब्लैस्ल्ट कार्यस्थानों को स्थायी बनाएं (#156495)</li>
+<li>एटेन संकलन प्रक्रिया के दौरान अनावश्यक चेतावनियाँ हटाएँ (#157703)</li>
+<li><code>repeat_interleave</code> कर्नेल से त्रुटि संदेश में थोड़ा सुधार करें (#157996)</li>
+<li>सामान्य CUDA त्रुटियों के स्पष्टीकरण के लिए रूपरेखा जोड़ें (#158395)</li>
+<li>हेल्प स्ट्रिंग प्रिंट करने के लिए कर्नेल लॉन्चर <code>kernelLaunchCheck</code> को अपग्रेड करें (#158896)</li>
+<li><code>Wunused-but-set-variable</code> (#159276) को नजरअंदाज करके कटलैस अपग्रेड की तैयारी</li>
+<li><code>libc++</code> (#161101) के तहत समाधान एटेन SFINAE</li>
+<li>ATen में CCCL (CUB/Thrust/LibCUDACXX) उपयोग में परिवर्तन लागू करें (#153373)</li>
+<li>चेतावनी हटाने के लिए शायद अप्रयुक्त ध्वज जोड़ें (#157655)</li>
+<li>v2.8 (#160554) में नए CCCL API का उपयोग करें</li>
+<li>जब डिवाइस को स्पष्ट इंडेक्स प्रदान किया जाता है तो क्यूपी डिवाइस प्लेसमेंट में सुधार करें (#158529)</li>
+</ul>
+<h2>सीपीयू (AArch64)</h2>
+<ul>
+<li>PyTorch को ARM पर gcc-14 के साथ संकलित किया गया (#157867)</li>
+</ul>
+<h2>एमपीएस</h2>
+<ul>
+<li><code>shifted_chebyshev_polynomial_[tuvw]</code>, <code>igamma/igammac,grid_sampler_3d, native_dropout</code>/<code>native_dropout_backward</code> जोड़ें (#157488, #161927, #160541, #162108)</li>
+<li>परमाणु संचालन को सभी पूर्णांक प्रकारों तक विस्तारित करें (#158179)</li>
+<li><code>index_put</code> को जटिल प्रकारों तक विस्तारित करें (#160159)</li>
+<li><code>addmm</code> को अभिन्न प्रकारों तक विस्तारित करें (#160270)</li>
+<li>अहस्ताक्षरित प्रकारों के लिए समर्थन जोड़ें (#159094)</li>
+<li>GPU कोर गिनती को क्वेरी करने के लिए API जोड़ें (#160414)</li>
+<li><code>kthvalue</code> जोड़ें (#161817)</li>
+<li>टाइप-प्रमोट टेंसर-इटरेटर सामान्य डीटाइप (#160334)</li>
+<li><code>logcumsumexp</code> मेटल कर्नेल लागू करें (#156858)</li>
+<li><code>dlpack</code> एकीकरण सक्षम करें (#158888)</li>
+<li>गतिशील कटौती (#159355)</li>
+<li><code>ceil_mode=True</code> (#161011) होने पर मेटल कर्नेल का उपयोग करने के लिए <code>avg_pool2d</code> को अपडेट करें</li>
+</ul>
+<h2>आरओसीएम</h2>
+<ul>
+<li>अतिरिक्त हिपिफाई मैपिंग (#158056, #158352, #161992)</li>
+<li>उपयोगकर्ता अनुभव को बेहतर बनाने के लिए रिफैक्टर <code>composable_kernel</code> (CK) बैकएंड यूजर इंटरफेस (#152951)</li>
+<li>चॉलेस्की व्युत्क्रम के लिए <code>rocSOLVER</code> के उपयोग की अनुमति दें। (#157154)</li>
+<li>एओटी इंडक्टर सीके (#159195) का उपयोग करके अधिकतम ऑटोट्यून के लिए जीएफएक्स950 को सक्षम करता है</li>
+<li><code>deterministic=True</code> और <code>benchmark=False</code> (#158951) पर निर्भर रहने के बजाय MIOpen तत्काल मोड को चालू करने के लिए ध्वज <code>torch.backends.miopen.immediate</code> जोड़ें</li>
+<li>MIOpen कन्वोल्यूशन अब <code>reshape_</code> को कॉल नहीं करते हैं या अप्रत्याशित रूप से मेमोरी फॉर्मेट नहीं बदलते हैं (#161687)
+##एक्सपीयू</li>
+<li>AOTInductor में Intel GPU परिमाणीकरण ऑप्स का समर्थन करें (#156572)</li>
+<li>समान नामों वाले iGPU को अलग करने के लिए Intel GPU गुणों में <code>device_id</code> जोड़ें (#156481)</li>
+</ul>
+<h1>बग फिक्स</h1>
+<h2>Python फ्रंटएंड</h2>
+<ul>
+<li>जेनकोड को ओवरराइड करने के लिए <code>torch.utils.cpp_extension.load_inline</code> में विकल्प जोड़ें (#156850)</li>
+<li>टेंसर प्रिंटिंग में <code>max_width</code> गणना ठीक करें (#126859)</li>
+<li>केवल सीपीयू सिस्टम पर <code>pin_memory</code> त्रुटि संदेश सुधारें (#159994)</li>
+<li><code>F.embedding</code> DTensor-जागरूक के लिए बैचिंग नियम बनाना (#162117)</li>
+</ul>
+<h2>ऑटोग्रैड</h2>
+<ul>
+<li><code>torch.utils.checkpiont</code> को जल्दी रोकने के कारण <code>torch.autograd.Function</code> मेमोरी लीक को ठीक करें (#161171)</li>
+<li><code>torch.autograd.Function</code> के लिए <code>torch.autograd.graph.GradientEdge</code> ठीक करें (#160098)</li>
+<li>उपवर्ग-नेस की परवाह किए बिना 0-डिम ग्रेडिएंट डिवाइस प्रकार का मिलान करें (#160165)</li>
+</ul>
+<h2>वितरित</h2>
+<h3>सी10डी</h3>
+<ul>
+<li>सॉकेट में बार-बार डीएनएस रिज़ॉल्यूशन विफलता के कारण धीमे इनिट को ठीक करें (#159596)</li>
+<li><code>group_split</code> और <code>merge_remote_group</code> में <code>setGroupName</code> और <code>setGroupDesc</code> को ठीक करें (#159429)</li>
+<li>ग्लू बैकएंड पर गैर-सन्निहित टेंसर के साथ वितरित 'इकट्ठा' का बग ठीक करें (#158903)</li>
+<li>एनसीसीएल बैकएंड पर गैर-सन्निहित टेंसर के साथ वितरित 'इकट्ठा' की बग को ठीक करें (#159549)</li>
+<li>P2P टेंसर को सघन बनाकर 2D टेंसर दृश्यों के साथ <code>batch_isend_irecv</code> का उपयोग करते समय डेटा विसंगतियों को ठीक करें (#163719)</li>
+<li>असंगत <code>allgather</code>/<code>reducescatter</code> इनपुट संभालें (#163712)</li>
+</ul>
+<h3>डिवाइस मेष</h3>
+<ul>
+<li>प्रत्येक स्ट्रिंग को पुनरावर्तनीय के रूप में ग़लत ढंग से जंजीर में न बांधे जाने को ठीक करें (#160709)</li>
+</ul>
+<h3>वितरित डेटासमानांतर (डीडीपी)</h3>
+<ul>
+<li><code>DDPOptimizer</code> और दान किए गए बफ़र्स के बीच गलत इंटरैक्शन को ठीक करें (#160745)</li>
+</ul>
+<h3>डीटेन्सर</h3>
+<ul>
+<li>संयुग्म बिट की डीटेन्सर हैंडलिंग को ठीक करें (#158030)</li>
+<li><code>OpSchema</code> समानता जांच ठीक करें (#161231)</li>
+<li>अमान्य स्ट्राइड मामलों के लिए <code>grouped_mm</code> रणनीति ठीक करें (#158245)</li>
+<li>DTensor में <code>F.one_hot</code> को ठीक करें (#162307)</li>
+<li>संकलन करते समय हमेशा <code>ShardingPropagation</code> कैश अक्षम करें (#156868)</li>
+</ul>
+<h3>फुल्लीशार्डडेटापैरेलल (एफएसडीपी)</h3>
+<ul>
+<li>एफएसडीपी ऑफलोड <code>pin_memory</code> (#157147) में बग को ठीक करें</li>
+<li>कॉपी करने से पहले टेंसर को समतल करके राइटबैक हैंडल <code>NO_SHARD</code> को सही ढंग से सुनिश्चित करने के लिए इसे ठीक करें (#154369)</li>
+</ul>
+<h3>FullyShardedDataParallel2 (FSDP2)</h3>
+<ul>
+<li><code>fsdp_pre_all_gather</code> (#160817) के लिए त्रुटि संदेश ठीक करें</li>
+<li><code>set_reduce_scatter_divide_factor</code> त्रुटियों और <code>MixedPrecisionPolicy</code> (#155964) के साथ समस्या को ठीक करें</li>
+</ul>
+<h3>पाइपलाइन समानांतरवाद (पीपी)</h3>
+<ul>
+<li><code>no_grad()</code> (#159293) के अंतर्गत eval चरण को ठीक करें</li>
+<li><code>eval()</code> (#159475) के लिए शून्य बबल शेड्यूल ठीक करें</li>
+</ul>
+<h3>टेंसरपाइप</h3>
+<ul>
+<li>यदि <code>TensorPipe</code> के बिना संकलित किया गया है तो <code>import torch</code> को ठीक करें (#159461)</li>
+</ul>
+<h3>टॉर्चइलास्टिक</h3>
+<ul>
+<li><code>torch.distributed.elastic.multiprocessing.start_processes()</code> (#160396) के डॉक्स में गलत लॉग फ़ाइल नाम ठीक करें</li>
+</ul>
+<h2>रैखिक बीजगणित अग्रभाग</h2>
+<ul>
+<li>BLAS बैकएंड पर fp16 matmul के लिए डाउनकास्ट से बचें (#161999)</li>
+</ul>
+<h2>प्रोफाइलर</h2>
+<ul>
+<li>स्नैपशॉट में ग्लोबल एनोटेशन फ़्लैग के लिए लिंटर ठीक करें (#157858)</li>
+</ul>
+<h2>एफएक्स</h2>
+<ul>
+<li><code>split_module</code> को सिमिंट के साथ ठीक करें (#160093)</li>
+<li>मॉड्यूल सूची के साथ <code>getattr_recursive</code> को ठीक करें (#161204)</li>
+<li>प्रतीकात्मक अभिव्यक्ति के साथ कॉन्स्ट फोल्डिंग छोड़ें (#161437)</li>
+<li><code>torch.Tensor</code> (#162224) के तरीकों के लिए योग्य नाम ठीक करें</li>
+</ul>
+<h2>डायनेमो</h2>
+<ul>
+<li>डायनेमो बैकएंड और <code>torch.compiler.reset()</code> (#156527) के बीच इंटरेक्शन के कारण सेगफॉल्ट को ठीक करें</li>
+<li>Python 3.11+ (#162318) में पुनर्संकलन और ब्लॉक के साथ खराब इंटरैक्शन के कारण क्रैश को ठीक करें</li>
+</ul>
+<h2>मशाल.एनएन</h2>
+<ul>
+<li><code>FlexAttention</code> (#163677) के लिए बैकप्रॉपिंग ग्रेड के साथ मौन शुद्धता को ठीक करें</li>
+<li><code>FlexAttention</code> में <code>return_lse</code> चेतावनी संदेश ठीक करें (#163578)</li>
+<li><code>FlexAttention</code> हेड ब्रॉडकास्ट ठीक करें (#163426)</li>
+</ul>
+<h2>प्रेरक</h2>
+<ul>
+<li><code>constant_pad_nd</code> (#159878) के लिए गलत मेटा फ़ंक्शन को ठीक करें</li>
+<li>इंडक्टर में सीखने योग्य पूर्वाग्रह अभिकथन त्रुटि को ठीक करें (#161170)</li>
+<li><code>MutationOutput</code> बफ़र से int64 को ठीक करें (#162020)</li>
+<li>इंडक्टर CUDA सॉर्ट <code>NaN</code> व्यवहार को ठीक करें (#159308)</li>
+<li>बाहरी लूप फ़्यूज़न में स्थानीय बफ़ के लिए लेआउट ठीक करें (#160857)</li>
+<li>स्लाइस स्कैटर <code>dtype</code> स्थिरता को ठीक करें (#160851)</li>
+<li>3डी टाइल ऑनलाइन सॉफ्टमैक्स ठीक करें (#162341)</li>
+<li>इंडक्टर में प्रतीक्षा के बाद असुरक्षित सामूहिक पुनर्क्रम को ठीक करें (#157489)</li>
+<li>कस्टम ऑप्स के लिए गलत उपनाम से बचने के लिए <code>FallbackKernel</code> उपनाम फ़ंक्शन को ठीक करें (#163227)</li>
+</ul>
+<h2>समय से पहले प्रारंभ करनेवाला (एओटीआई)</h2>
+<ul>
+<li><code>load_constants</code> (#161887) से एक बग ठीक करें</li>
+<li><code>gen_aoti_c_shim</code> (#159904) में फ़ॉलबैक_ऑप्स_डिक्ट के ग़लत प्रसार को ठीक करें</li>
+<li>इंडक्टर मेमोरी प्लानिंग में अनबैक्ड सिमिंट और मेमोरी लीक को ठीक करें (#159839)</li>
+<li><code>aoti_torch_as_strided</code> (#162118) पर कॉल करते समय AOTI में मेमोरी लीक को ठीक करें</li>
+<li>स्पष्ट रूप से <code>wait_tensor</code> लौटाए गए टेंसर को हटाएं (#159502)</li>
+<li><code>all_reduce</code> (#159818) से मेमोरी लीक को ठीक करें</li>
+</ul>
+<h2>रचनाशीलता</h2>
+<ul>
+<li>अचार के साथ क्रियाशीलता ViewMeta को क्रमबद्ध बनाएं (#163769)</li>
+</ul>
+<h2>निर्यात करें</h2>
+<ul>
+<li>स्थिरांक लिफ्टिंग पास में बग ठीक करें (#157719)</li>
+<li>अनलिफ्ट पास में <code>from_node</code> उद्गम को ठीक करें (#157943)</li>
+<li><code>NaN</code> क्रमांकन ठीक करें (#155359)</li>
+<li>असंबद्ध प्रतीक श्रेणियों के लिए अक्रमांकन ठीक करें (#158681)</li>
+<li>डिसेरिएलाइज़ेशन में रनटाइम एसर्ट हैंडलिंग को ठीक करें (#159060)</li>
+<li>अनफ्लैटनर में एफक्यूएन हैंडलिंग के लिए फिक्स (#159418)</li>
+<li><code>assert_tensor_metadata</code> नोड्स के लिए <code>nn_module_stack</code> को ठीक करें (#159625)</li>
+<li><code>move_to_device_pass</code> के लिए उपयोग ठीक करें (#159992, #160528, #162301)</li>
+<li>उपनामित निर्यातित मॉड्यूल पैरामीटर के लिए नाम ओवरराइट करने से बचें (#160600)</li>
+<li><code>dynamo.disables</code> को समतल करने से बचें (#161306)</li>
+<li>स्टोरेज ऑफसेट के लिए डिसेरिएलाइज़ेशन समस्या को ठीक करें (#162172)</li>
+<li>टेंसर के मूल भंडारण आकार को संरक्षित करने के लिए कच्चे बाइट्स में वजन सहेजते समय <code>.contiguous()</code> हटाएं (#163587)</li>
+</ul>
+<h2>परिमाणीकरण</h2>
+<ul>
+<li>CPU <code>qlinear</code> और <code>qconv</code> ऑप्स के fp8 आउटपुट में <code>NaN</code> से बचें (#160957)</li>
+<li><code>choose_qparams_optimized</code> (#161966) होने पर विभाजन दोष ठीक करें</li>
+</ul>
+<h2>foreach</h2>
+<ul>
+<li>Foreach फ़ैक्टर्स के लिए <code>chunk_size</code> हमेशा <code>int64_t</code> होना चाहिए (#156872)</li>
+</ul>
+<h2>ओएनएनएक्स</h2>
+<ul>
+<li>ओएनएक्स निर्यात एसडीपीए को एटेन व्यवहार से मेल कराएं (#159973)</li>
+<li><code>rotary_embedding_23</code> कार्यान्वयन ठीक करें (#162865)</li>
+<li>जब मॉडल में आउटपुट के रूप में <code>None</code> हो तो निर्यात व्यवहार को ठीक करें (#160200)</li>
+<li><code>dynamo=True</code> (#161056) में निचले ऑप्सेट संस्करण समर्थन को ठीक करें</li>
+<li><code>index_put_</code> उपयोग ठीक करें (#161263)</li>
+</ul>
+<h2>सी++ एक्सटेंशन</h2>
+<ul>
+<li><code>TORCH_CUDA_ARCH_LIST</code> के लिए CPP एक्सटेंशन वितरित चेतावनी को ठीक करें, केवल गैर-वितरित या रैंक 0 पर चलने पर लॉग इन करने के लिए (#162764)</li>
+</ul>
+<h2>सी++ फ्रंटएंड</h2>
+<ul>
+<li>क्लैंग संस्करण 20.1.7+libcxx (#157666) के लिए <code>torch.utils.cpp_extension</code> पार्सर को ठीक करें</li>
+<li><code>MakeTensor::computeStorageSize()</code> गणना ठीक करें (#158690)</li>
+<li><code>AllocatorConfig</code> (#159629) के साथ स्थैतिक आरंभीकरण आदेश समस्या को ठीक करें</li>
+</ul>
+<h2>फ्रंटएंड बनाएं</h2>
+<ul>
+<li>नए GPU पर संकलन की अनुमति देने के लिए <code>BUILD_BUNDLEPTXAS=1</code> चालू करें(#163988)</li>
+</ul>
+<h2>क्यूडा</h2>
+<ul>
+<li>हैंडल अप्रारंभीकृत <code>torch.backends.cuda.matmul.fp32_precision</code> (#161102)</li>
+<li>नॉन-जेआईटी बिल्ड में नैनसम को ठीक करें (#158633)</li>
+<li>दुर्घटना से बचने के लिए ब्लैकवेल के लिए CTCLoss की लॉन्च सीमा को पीछे की ओर कम करें (#159522)</li>
+<li><code>cudaErrorNotSupported</code> (#162412) के लिए समाधान लागू करें</li>
+<li>मल्टीमार्जिनलॉस बैकवर्ड में गुम <code>__syncthreads</code> को ठीक करें (#158994)</li>
+<li>संकलन समस्याओं के कारण रोल-बैक cuDNN फ्रंटएंड अपग्रेड और मेटा पंजीकरण अपडेट करें (#163104)</li>
+<li>cuDNN 9.8+ के लिए <code>kernel size != 1</code> के साथ 3D कनवल्शन के लिए cuDNN अक्षम करें (#163581)</li>
+</ul>
+<h2>सीपीयू</h2>
+<ul>
+<li>चेक जोड़ें ताकि गैर-aarch64 प्लेटफॉर्म <code>MKLDNN</code> पथ पर पहुंच सकें (#162168)</li>
+</ul>
+<h2>एमपीएस</h2>
+<ul>
+<li>बैच मानक गलत ग्रेडिएंट ठीक करें (#156867)</li>
+<li>यदि <code>tensor dim &gt; INT_MAX</code> (#158824) दुर्घटनाग्रस्त न हो</li>
+<li>MPS के लिए <code>exponential_</code> से शून्य आउटपुट करने से बचें (#159386)</li>
+<li><code>ConvTranspose3d</code> (#160345) के लिए एमपीएस ऑटोकास्ट ठीक करें</li>
+<li>MPS <code>conv3d</code> ऑटोकास्ट बायस डीटाइप बेमेल को ठीक करें (#160423)</li>
+<li>स्केलर पर <code>torch.var</code> के लिए त्रुटि जांच ठीक करें (#160889)</li>
+<li>कॉम्प्लेक्स + int64, int64 इनपुट + जीरोडिम इंडेक्स (#160926, #161511) के लिए <code>index_add</code> को ठीक करें</li>
+<li>पैड खाली होने पर <code>constant_pad_nd_mps</code> बग को ठीक करें (#161149)</li>
+<li><code>scalar_types</code> (#161206) के लिए <code>index_select</code> ठीक करें</li>
+<li>स्केलर के लिए <code>index_copy</code> और स्ट्राइड इंडेक्स के लिए <code>index_copy</code> को ठीक करें (#161267, #161333)</li>
+<li>एमपीएस लीनियर कर्नेल (#161641) का उपयोग करने से पहले सुनिश्चित करें कि टेंसर सन्निहित हैं</li>
+<li>पता <code>NaN</code> यदि SDPA को क्वेरी से छिपाए गए सभी मानों के साथ कॉल किया जाता है (#157727)</li>
+<li>अमान्य फ़ॉर्मेटिंग ठीक करें (#158436)</li>
+<li>पॉस्नेग फ़ंक्शंस में खाली इनपुट को ठीक करें (#161824)</li>
+<li>राउंड यूनरी ऑप को मेटल में माइग्रेट करें (#161712)</li>
+<li>टाइप-प्रमोट टेंसर-इटरेटर सामान्य डीटाइप (#160334)</li>
+<li>MPS (#163598) का उपयोग करके <code>scaled_dot_product_attention</code> के लिए 2.8.0 में प्रतिगमन को ठीक करें</li>
+<li>MacOS 26 पर प्रतिगमन से बचने के लिए <code>fillBuffer</code> को 4Gb स्लाइस में विभाजित करें (#164108)</li>
+<li>गुप्त बग को ठीक करें जिसके परिणामस्वरूप सीपीपी एक्सटेंशन में सेगफॉल्ट हो सकता है (#164093)</li>
+</ul>
+<h2>आरओसीएम</h2>
+<ul>
+<li>क्यूडाग्राफ पेड़ों के साथ इंडक्टर को ठीक करें <code>hip:0</code> डिवाइस त्रुटि (#161221)</li>
+<li>कुछ बिल्ड विफलताओं को ठीक करें और विंडोज़ पर कुछ BLAS कॉल का समर्थन करें (#161981)</li>
+<li>विंडोज़ पर MIOpen प्रतीकों को उजागर करने के बाद अपरिभाषित प्रतीक लिंकर त्रुटि को ठीक करें (#156479)</li>
+<li>विंडोज़ पर आरओसीएम/एचआईपी संस्करण ढूँढना ठीक करें (#156486)</li>
+<li>विंडोज़ पर पर्यावरण चर पथों की लोडएचआईपी हैंडलिंग को ठीक करें (#159080)</li>
+<li>विंडोज़ पर <code>cpp_extension.py</code> में हिपसीसी अनुकूलता फ़्लैग जोड़ें (#159790)</li>
+<li>AOTriton के माध्यम से SDPA में, <code>logsumexp</code> को प्राकृतिक आधार पर वापस स्केलिंग की आवश्यकता है (#156903)</li>
+<li><code>memcpy_and_sync</code> इनलाइन फ़ंक्शन (#158165) में स्ट्रीम ग्राफ़ कैप्चर स्थिति जांचें
+##एक्सपीयू</li>
+<li><code>intel-deep-learning-essentials-2025.2</code> (#161012) के साथ <code>cpp_extension</code> संगतता ठीक करें</li>
+</ul>
+<h2>जेआईटी</h2>
+<ul>
+<li><code>ErrorReport::CallStack</code> को थ्रेड-सुरक्षित बनाएं (#160386)</li>
+<li><code>Tensor?</code> के लिए <code>RemoveProfileNodesAndSpecializeTypes</code> हैंडलिंग को ठीक करें जो <code>None</code> (#161538) पर हल हो गया है
+#प्रदर्शन</li>
+</ul>
+<h2>अनुकूलक</h2>
+<ul>
+<li>म्यूऑन में न्यूटन-शुल्ज़ ऑर्थोगोनलाइज़ेशन को बेहतर बनाने के लिए <code>addmm</code> का उपयोग करें (#161379)</li>
+<li>SWA <code>AveragedModel.update_parameters()</code> (#157705) में स्ट्रीम सिंक से बचें</li>
+</ul>
+<h2>ऑटोग्रैड</h2>
+<ul>
+<li>एसवीडी फॉरवर्ड-मोड एडी गुणन प्राथमिकता ठीक करें (#161027)</li>
+</ul>
+<h2>डायनेमो</h2>
+<ul>
+<li>तेज़ गार्ड मूल्यांकन के लिए पुनरावर्ती <code>dict</code> टैग अनुकूलन (#159183)</li>
+</ul>
+<h2>प्रेरक</h2>
+<ul>
+<li>A16W4 और A16W8 <code>GEMM</code> टेम्पलेट का प्रदर्शन सुधारें (#159127, #161148)</li>
+<li>अधिक आक्रामक लगातार कमी (#161055)</li>
+<li>LOAF के लिए कुछ बाहरी आयाम कटौती के मामले जोड़ें (#162028)</li>
+<li>दो RoPE कर्नेल को एक ही कर्नेल में फ़्यूज़ करें और रनटाइम दक्षता में सुधार करें (#161420)</li>
+</ul>
+<h2>निर्यात करें</h2>
+<ul>
+<li>प्लेसहोल्डर नामकरण पास के लिए कैशिंग अनुकूलन (#158594)</li>
+<li><code>fmod.Scalar</code> और <code>scale_gradient</code> के लिए स्टेटिक डिस्पैच कर्नेल जोड़ें (#160654, #160454)</li>
+</ul>
+<h2>क्यूडा</h2>
+<ul>
+<li>सीपीयू मास्क के साथ जीपीयू टेंसर इंडेक्सिंग के लिए स्ट्रीम सिंक्रोनाइज़ेशन से बचने के लिए नॉनब्लॉकिंग कॉपी का उपयोग करें (#156384)</li>
+<li>कैप्चर प्रदर्शन को बेहतर बनाने के लिए क्यूडाग्राफ जीसी को डिफ़ॉल्ट रूप से अक्षम करें (#158649)</li>
+</ul>
+<h2>रिलीज़ इंजीनियरिंग</h2>
+<ul>
+<li>ROCm 6.4.1 और 6.4.2 पैच रिलीज़ में अपग्रेड करें (#156636, #158887, #158886, #158651, #159001)</li>
+<li>RPyTorch ROCm CI को MI325 क्षमता पर माइग्रेट करें (#159059, #159649, #161184)</li>
+<li>B200 PyTorch बेंचमार्क परीक्षण सक्षम करें (#158011, #157341)</li>
+</ul>
+<h2>एमपीएस</h2>
+<ul>
+<li>क्यूमिन/कममैक्स धातु कर्नेल को अनुकूलित करें (#156794)</li>
+<li>1-बाइट प्रकारों के लिए स्पीडअप <code>torch.full</code> (#158874)</li>
+<li>स्पीडअप <code>argmax</code>/<code>argmin</code> (#159524)</li>
+<li><code>max_pool3d</code> (#157875) के प्रदर्शन में सुधार</li>
+<li><code>max_pool3d</code> impl (#157874) में टेंसर ऑप्स को कॉल करने से बचें</li>
+<li><code>stride != 1</code> (#157876) के लिए <code>max_pool2d</code> को धातु में ले जाएं</li>
+</ul>
+<h2>आरओसीएम</h2>
+<ul>
+<li>SDPA अब 0.11b (#161754) के लिए AOTriton का उपयोग करता है</li>
+<li>ROCm &gt;= 6.3 (#159092) के लिए gfx908 पर डिफ़ॉल्ट रूप से <code>hipblaslt</code> का उपयोग किया जाता है</li>
+<li>कनव और बैचनॉर्म के लिए अंतिम 3D miopen चैनल सक्षम करें (#160529)</li>
+<li>MIOpen पर NHWC कनवल्शन में अतिरिक्त ट्रांसपोज़ हटाएं (#160435)</li>
+<li><code>tensor.item()</code> में अतिरिक्त सिंक हटाएं (#158486)</li>
+<li>तत्ववार और कमी कर्नेल पूर्ण सुधार (#159430, #159652, #160444, #160466, #161054, #161180, #161181)</li>
+<li>समूहीकृत GEMM समर्थन के लिए <code>fbgemm_gpu genai</code> स्रोतों का निर्माण सक्षम करें (#160676)
+##एक्सपीयू</li>
+<li>इंटेल जीपीयू के लिए टेंसर मेमोरी डिस्क्रिप्टर ट्राइटन टेम्पलेट सक्षम करें (#161600)</li>
+</ul>
+<h1>दस्तावेज़ीकरण</h1>
+<h2>Python फ्रंटएंड</h2>
+<ul>
+<li><code>torch.lobpcg</code>, <code>torch.clone</code>, <code>torch.matmul</code>, <code>torch.max</code>, <code>torch.gather</code>, <code>torch.Tensor.scatter_</code>, <code>torch.empty_like</code>, <code>torch.randint</code>, <code>torch.mul</code>, <code>torch.min</code>, <code>torch.max</code> के लिए दस्तावेज़ीकरण में सुधार करें। <code>torch.sort</code>, <code>torch.full_like</code>, <code>torch.histogramdd</code>, <code>torch.hamming_window</code> (#156139, #157007, #161424, #156153, #157929, #157920, #158050, #158731, #160312, #161539, #162051, #158275, #152682)</li>
+<li>क्रमांकन दस्तावेज़ों में टॉर्चस्क्रिप्ट संबंधित अनुभाग हटाएं (#156648)</li>
+<li><code>torch.set_float32_matmul_precision</code> डॉक्स में टाइपो त्रुटि ठीक करें (#158191)</li>
+<li>क्लैम्पिंग व्यवहार को प्रतिबिंबित करने के लिए <code>torch.nn.utils.clip_grads_with_norm_</code> के लिए डॉकस्ट्रिंग को ठीक करें (#158200)</li>
+<li><code>torch.gradient</code> (#159130) में Edge_order के विवरण पर दस्तावेज़ समस्या को ठीक करें</li>
+<li><code>torch.segment_reduce</code> दस्तावेज़ जोड़ें (#154352)</li>
+<li><code>torch.is_floating_point</code> और <code>torch.is_complex</code> दस्तावेज़ों में उदाहरण जोड़ें (#161951)</li>
+</ul>
+<h2>मशाल.एनएन</h2>
+<ul>
+<li><code>avg_poolnd</code> (#159142) के लिए <code>padding</code> का विवरण सुधारें</li>
+<li>गलत लक्ष्य विनिर्देश के उदाहरण के साथ <code>CrossEntropyLoss</code> दस्तावेज़ों में सुधार करें (#155649)</li>
+<li><code>scaled_dot_product_attention</code> उदाहरण में अनावश्यक dtype रूपांतरण हटाएं (#161613)</li>
+</ul>
+<h2>अनुकूलक</h2>
+<ul>
+<li>दस्तावेज़ विशिष्ट ऑप्टिमाइज़र मॉड्यूल APIs जैसे, <code>torch.optim.adam.Adam</code>, ठीक से (#158483, #158669, #160194)</li>
+<li>Adafactor दस्तावेज़ #154862 (#155248) में स्पष्टता के लिए नोट जोड़ें</li>
+<li><code>zero_grad</code> विवरण में मामूली सुधार (#161239)</li>
+</ul>
+<h2>ऑटोग्रैड</h2>
+<ul>
+<li><code>torch.inference_mode</code> दस्तावेज़ और त्रुटि संदेश में सुधार करें (#161164)</li>
+</ul>
+<h2>वितरित</h2>
+<h3>सी10डी</h3>
+<ul>
+<li><code>device_id</code> (#159389) के साथ बाधा सामूहिक बातचीत का दस्तावेजीकरण</li>
+<li><code>distributed_c10d.py</code> में तर्क से मिलान करने के लिए टिप्पणी ठीक करें (#162158)</li>
+</ul>
+<h3>डीटेन्सर</h3>
+<ul>
+<li><code>TupleStrategy</code> (#158132) का दस्तावेज़ पुनः लिखा</li>
+<li>प्रलेखित <code>redistribute_costs</code> (#158495)</li>
+</ul>
+<h3>फुल्लीशार्डडेटापैरेलल (एफएसडीपी)</h3>
+<ul>
+<li>FSDP1 डेवलपर नोट हटाया गया (#158991)</li>
+</ul>
+<h2>प्रोफाइलर</h2>
+<ul>
+<li>अद्यतन पीटी2 प्रोफाइलर टॉर्च-संकलित क्षेत्र छवि (#158066)</li>
+<li>प्रायोगिक कॉन्फ़िगरेशन दस्तावेज़ीकरण ठीक करें(#156586)</li>
+<li>रीडमी अपडेट करें (#159816)</li>
+</ul>
+<h2>एफएक्स</h2>
+<ul>
+<li><code>torch/</code> (<code>torch/fx/</code>, #156604) में टाइपो त्रुटियां ठीक करें</li>
+<li>टाइपिंग जोड़ें (#158450)</li>
+<li>एफएक्स दुभाषिया वर्ग दस्तावेज़ों में टाइपो को ठीक करें (#162055)</li>
+<li><code>torch/fx/experimental/migrate_gradual_types/util.py</code> (#157236) से अनुमति-रहित-डिफ़्स हटाएं</li>
+</ul>
+<h2>प्रेरक</h2>
+<ul>
+<li>CUDAGraph विभाजन के लिए दस्तावेज़ जोड़ें (#159450)</li>
+</ul>
+<h2>निर्यात करें</h2>
+<ul>
+<li>ड्राफ्ट निर्यात, गतिशीलता और PT2 पुरालेख के आसपास दस्तावेज़ अपडेट करें (#157750)</li>
+</ul>
+<h2>ओएनएनएक्स</h2>
+<ul>
+<li>निर्यात डॉकस्ट्रिंग अपडेट करें (#162622)</li>
+<li>अप्रचलित ट्यूटोरियल पेज लिंक हटाएं (#157310)</li>
+<li>टॉर्चस्क्रिप्ट वाक्यों को फ़िल्टर करें (#158850)</li>
+<li><code>symbolic_multi_out</code> (#160702) के लिए दस्तावेज़ टाइपो को ठीक करें</li>
+<li><code>onnx.md</code> अप्रचलित इकाइयों को सरल बनाने के लिए (#159312)</li>
+<li>निर्यात डॉकस्ट्रिंग को अपडेट करें और डिफ़ॉल्ट रूप से <code>fallback=False</code> सेट करें (#162622, #162726)</li>
+<li>त्रुटि संदेश में टाइपो को ठीक करें: शिखर सम्मेलन -&gt; सबमिट करें (#162587)</li>
+</ul>
+<h2>रिलीज़ इंजीनियरिंग</h2>
+<ul>
+<li>बहिष्करण चेतावनियाँ बनाने के लिए डेकोरेटर जोड़ें (#155127)</li>
+<li>निर्यात दस्तावेज़ में चलाने योग्य कोड उदाहरण जोड़ें (#158506)</li>
+<li>PyTorch में नए बैकएंड को एकीकृत करने के लिए डेवलपर नोट्स जोड़ें (#158644)
+##एक्सपीयू</li>
+<li>Intel client GPU के लिए Windows 11 और Ubuntu 24.04/25.04 पर समर्थित OS को अपडेट करें (#161699)
+#सुरक्षा</li>
+</ul>
+<h2>Python फ्रंटएंड</h2>
+<ul>
+<li>फ़्लेमग्राफ़ को tmp फ़ोल्डर में संग्रहीत न करें (#157374)</li>
+</ul>
+<h1>डेवलपर्स</h1>
+<h2>Python फ्रंटएंड</h2>
+<ul>
+<li>addmm OpInfo के लिए बेहतर नमूना इनपुट (#160234)</li>
+</ul>
+<h2>वितरित</h2>
+<h3>सी10डी</h3>
+<ul>
+<li>वॉचडॉग और दिल की धड़कन की निगरानी के लिए <code>waitcounter</code> जोड़ें (#157480)</li>
+<li><code>torch.distributed.breakpoint</code> को एक लंबा टाइमआउट सेट किया गया (#158481)</li>
+<li><code>check_rng_sync</code> उपयोगिता जोड़ें (#160283)</li>
+<li><code>ProcessGroupXCCL</code> के लिए <code>FlightRecorder</code> समर्थन जोड़ें (#158568)</li>
+<li><code>early_stop</code> kwarg को <code>torch.utils.checkpoint</code> में जोड़ें (#160781)</li>
+</ul>
+<h3>डीटेन्सर</h3>
+<ul>
+<li>प्रासंगिक अपवाद के साथ रैप शार्डिंग प्रोप त्रुटि (#161574)</li>
+<li>DTensor में अन-हैशेबल कुंजियों को संभालने के लिए शार्डिंग प्रसार के लिए ट्रेसिंग की जाँच करें (#160798)</li>
+</ul>
+<h3>डिवाइस मेष</h3>
+<ul>
+<li>जब उपयोगकर्ता गैर सन्निहित चपटे मंद सबमेश को काटने का प्रयास करते हैं तो त्रुटि जोड़ें (#157523)</li>
+<li>जब डिबग ENV सेट न हो तो रिप्र को छोटा करें (#158822)</li>
+</ul>
+<h3>शेयर्डटेन्सर</h3>
+<ul>
+<li>SharededTensor निर्माण में त्रुटि संदेश को वर्णनात्मक बनाएं (#150627, #159423)</li>
+</ul>
+<h3>पाइपलाइन समानांतरवाद (पीपी)</h3>
+<ul>
+<li>शेड्यूल निष्पादन में प्रोफ़ाइलिंग जोड़ें (#160753)</li>
+</ul>
+<h2>एफएक्स</h2>
+<ul>
+<li>ट्रेसर में स्टैक ट्रेस को समेकित करें (#156257, #157302, #158266)</li>
+<li>विभिन्न स्तरों पर अलग उद्गम ट्रैकिंग (#160383, #158399, #158796, #159484)</li>
+<li><code>register_foward_pre_hook not supported on ScriptModule</code> त्रुटि ठीक करें (#156904)</li>
+<li>NodeSource में <code>__eq__</code> फ़ंक्शन जोड़ें (#158170)</li>
+<li>NodeSource में <code>__hash__</code> फ़ंक्शन जोड़ें (#158322)</li>
+<li>नोडसोर्स में बेहतर प्रदर्शन के लिए कैश डिक्ट और स्ट्रिंग प्रतिनिधि (#158372)</li>
+<li>निर्देश से नोड स्रोत पुनर्प्राप्त करें (#158373, #158473)</li>
+<li><code>tlparse</code> त्रुटि में त्रुटि स्टैकट्रेस और ग्राफ़ मॉड्यूल शामिल करें (#158469)</li>
+<li>एफएक्स प्रिंटिंग, रेंडर डिस्क्रिप्टर, अपडेट टेस्ट के लिए <code>expanded_def</code> विकल्प जोड़ें (#158708)</li>
+<li><code>co_linetable</code> के पक्ष में <code>co_lnotab</code> हटाएं (#159227)</li>
+<li>डुप्लिकेट आयात हटाएं (#161685)</li>
+<li><code>CompiledFxGraph</code> (#159311) के लिए आउटपुट टेंसर मेटाडेटा शामिल करें</li>
+</ul>
+<h2>प्रेरक</h2>
+<ul>
+<li><code>tl.dot(..., allow_tf32=...)</code> में <code>allow_tf32</code> को हटाएं, <code>tl.dot(..., input_precision=...)</code> (#160711) का उपयोग करें</li>
+<li>स्कूबा/क्रोम ट्रेस में ऑटोट्यून विकल्प और बेंचमार्क परिणाम लॉग करें (#159496)</li>
+<li>सामूहिक और कंप्यूट ऑप्स के लॉगिंग रनटाइम के लिए TLParse आर्टिफैक्ट जोड़ें (#159730)</li>
+<li>इंडक्टर ट्राइटन कर्नेल संकलन पथ के भीतर <code>jit_post_compile_hook</code> पर कॉल करें (#161443)</li>
+<li>उन कॉन्फ़िगरेशन को प्रून करें जिनके लिए हार्डवेयर सीमा से अधिक साझा मेमोरी की आवश्यकता होती है (#161996)</li>
+<li>केवल मिमी बेंचमार्क मोड पर एनसीसीएल अनुमानक का उपयोग करके रनटाइम अनुमान (#161405)</li>
+<li>इंडक्टर कैश कुंजी (#159480) में <code>torch.backends.cuda.matmul.allow_tf32</code> का उपयोग न करें</li>
+</ul>
+<h2>समय से पहले प्रारंभ करनेवाला (एओटीआई)</h2>
+<ul>
+<li>कोई .so/cpp फ़ाइलें न मिलने पर बेहतर त्रुटि संदेश (#156863)</li>
+<li>एओटीआई सी शिम में पुराने API को साफ करें (#158400)</li>
+<li>सीपीपी बाहरी कर्नेल के लिए इंडक्टर उद्गम मानचित्रण जोड़ें (#161656, #162069)</li>
+<li>एनवीसीसी कंपाइलर विफल होने पर त्रुटि संदेश प्रिंट करें (#157203)</li>
+<li>एओटीआई पैकेज के लिए कर्नेल जानकारी JSON पीढ़ी जोड़ें (#160540)</li>
+</ul>
+<h2>रचनाशीलता</h2>
+<ul>
+<li>डेटा पर निर्भर त्रुटियों पर <code>guard_size_oblivious</code> का उपयोग करने का सुझाव देना बंद करें (#160510)</li>
+<li>डेटा-निर्भर त्रुटियों के परिणामस्वरूप अनावश्यक स्लाइस से बचें (#157528)</li>
+</ul>
+<h2>परिमाणीकरण</h2>
+<ul>
+<li>डीटाइप दस्तावेज़ीकरण में सुधार (#156087)</li>
+<li>सार्वजनिक API प्रकारों को ठीक करने के लिए नए प्रकार के कथन का उपयोग करें (#158487)</li>
+</ul>
+<h2>डेटालोडर फ्रंटएंड</h2>
+<ul>
+<li><code>torch.utils.data</code> सैम्पलर्स बेंचमार्क स्क्रिप्ट जोड़ें (#156974)</li>
+<li><code>torch.utils.data.Dataloader</code> बेंचमार्क स्क्रिप्ट जोड़ें (#159432)</li>
+</ul>
+<h2>रिलीज़ इंजीनियरिंग</h2>
+<ul>
+<li>विकास बिल्ड के लिए <code>setup.py develop</code> को <code>pip install -e</code> से बदलें (#155998, #156027, #156710) (#156709)
+##एक्सपीयू</li>
+<li>इंटेल जीपीयू सॉफ्टवेयर स्टैक पैकेज को इंटेल-डीप-लर्निंग-एसेंशियल्स-जेडजेडपीएच420जेडजेड (#158733) में अपग्रेड करें</li>
+</ul>
+<hr />
+<blockquote>
+<p><strong>स्रोत</strong> <a href="https://github.com/pytorch/pytorch">पाइटोरच/पाइटोरच</a> · <code>v2.9.0</code> · 2025-10-15 · <a href="https://github.com/pytorch/pytorch/releases/tag/v2.9.0">अपस्ट्रीम रिलीज</a>
+<em>अनुक्रमण के लिए शब्दशः प्रतिबिंबित। सभी अधिकार अपस्ट्रीम प्रोजेक्ट के हैं।</em></p>
+</blockquote></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release note अपस्ट्रीम प्रोजेक्ट से आते हैं और नीचे पूरी तरह रखे जाते हैं। इस पृष्ठ पर अपग्रेड निर्णय, आरेख और विश्लेषण STAGS द्वारा लिखे गए हैं। कॉपीराइट अपस्ट्रीम लेखकों के पास रहता है। </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/pytorch/2.9.1"> <span class="k">← अगला</span> <span class="t">v2.9.1</span> </a> <a href="/releases/pytorch/2.8.0"> <span class="k">पहले का →</span> <span class="t">v2.8.0</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/pytorch/pytorch/releases/tag/v2.9.0" target="_blank" rel="noopener"> <span>GitHub पर मूल</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/pytorch/pytorch" target="_blank" rel="noopener"> <span>pytorch/pytorch</span> <span class="d">↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">इस पेज पर</summary> <nav> <a href="#" class>न्यूनतम समर्थित Python संस्करण अब 3.10 (#162310) है</a><a href="#" class>अपरिभाषित व्यवहार जब कस्टम ऑपरेटर का आउटपुट किसी इनपुट के साथ स्टोरेज साझा करता है</a><a href="#" class="lv3">अधिक विवरण</a><a href="#" class>MacOS-14+ के मेटल कर्नेल बनाएं और MacOS-14 से पहले के सभी विशिष्ट तर्क हटा दें, आगे बढ़ने के लिए MacOS-14+ की आवश्यकता है (#159733, #159912)</a><a href="#" class>DLPack 1.0 में अपग्रेड करें (#145000)</a><a href="#" class>torch.cat (#158249) में उचित त्रुटियां उठाएं</a><a href="#" class>ONNX निर्यातक के लिए डिफ़ॉल्ट dynamo=True (#159646, #162726)</a><a href="#" class>शेप गार्ड फ़ंक्शन के पक्ष में निर्यात में डिफ़ॉल्ट रूप से रनटाइम एसेट को बंद करें (#160111, #161178, #161794)</a><a href="#" class>ONNX में डिफ़ॉल्ट ऑप्सेट को 20 पर सेट करें (#158802)</a><a href="#" class>निर्यातक API में draftexport ड्रॉप करें (#161454, #162225)</a><a href="#" class>torch.onnx.dynamoexport और onnxrt टॉर्च कंपाइल बैकएंड को हटाएं (#158130, #158258)</a><a href="#" class>torch.onnx.enablefakemode हटाएं (#161222)</a><a href="#" class>टॉर्चस्क्रिप्ट आधारित निर्यातक के लिए कुछ सार्वजनिक ONNX उपयोगिता APIs अब निजी हैं (#161323)</a><a href="#" class>torch.onnx.symboliccaffe2 हटाएं (#157102)</a><a href="#" class>/d2implyavx512upperregs ध्वज हटाएं जो निर्माण धीमा करता है (#159431)</a><a href="#" class>शिम रूपांतरण और stable::Tensor.scalartype (#160557) में ScalarType जोड़ें</a><a href="#" class>torch.utils.data.DataLoader (#158323) में pinmemorydevice पैरामीटर को अस्वीकार करें</a><a href="#" class>समकक्ष torch.export.export API (#158203) के पक्ष में torch.export.exportfortraining API को अस्वीकार करें</a><a href="#" class>Python फ्रंटएंड</a><a href="#" class>एफएक्स</a><a href="#" class>डायनेमो</a><a href="#" class>अनुकूलक</a><a href="#" class>प्रोफाइलर</a><a href="#" class>प्रेरक</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">संस्करण इतिहास</summary> <ul class="rail-list"> <li> <a href="/releases/pytorch/2.15.0"> <span class="v">v2.15.0</span> <span class="d">26-10-28</span> </a> </li><li> <a href="/releases/pytorch/2.14.1"> <span class="v">v2.14.1</span> <span class="d">26-09-30</span> </a> </li><li> <a href="/releases/pytorch/2.14.0"> <span class="v">v2.14.0</span> <span class="d">26-09-02</span> </a> </li><li> <a href="/releases/pytorch/2.13.0"> <span class="v">v2.13.0</span> <span class="d">26-07-08</span> </a> </li><li> <a href="/releases/pytorch/2.12.1"> <span class="v">v2.12.1</span> <span class="d">26-06-18</span> </a> </li><li> <a href="/releases/pytorch/2.12.0"> <span class="v">v2.12.0</span> <span class="d">26-05-13</span> </a> </li><li> <a href="/releases/pytorch/2.11.0"> <span class="v">v2.11.0</span> <span class="d">26-03-23</span> </a> </li><li> <a href="/releases/pytorch/2.10.0"> <span class="v">v2.10.0</span> <span class="d">26-01-21</span> </a> </li> </ul> <a href="/hi/releases/pytorch" class="mono rail-all"> सभी 20 देखें →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/hi/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>ओपन-सोर्स रिलीज़ इंटेलिजेंस, दैनिक प्रकाशित।</p> </div> <div class="footer-col"> <h3>रास्ता</h3> <ul> <li><a href="/hi/releases">विज्ञप्ति</a></li> <li><a href="/hi/projects">परियोजनाओं</a></li> <li><a href="/hi/releases.xml">आरएसएस फीड</a></li> </ul> </div> <div class="footer-col"> <h3>पुरालेख</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">चीनी पुरालेख</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">तकनीकी नोट्स</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>मेटा</h3> <ul> <li><a href="/privacy">गोपनीयता नीति</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release notes उनकी अपस्ट्रीम परियोजनाओं से संबंधित हैं।</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="खोज विज्ञप्ति"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="रिलीज़, प्रोजेक्ट, संस्करण खोजें..." autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

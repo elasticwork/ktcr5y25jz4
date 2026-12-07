@@ -1,0 +1,835 @@
+<!DOCTYPE html><html lang="no" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>oh-my-openagent v5.1.73 — STAGS NextStack</title><meta name="description" content="Remote session views stop receiving each streamed delta twice. open_session for a remote create, open, or fork now goes on the endpoint dialer (a fresh connection per call, closed once it settles), instead of sharing…"><meta name="keywords" content="åpen kildekode release notes, release tracker, changelog aggregator, breaking change, deprecation tracker, Kafka releases, Spring Boot releases, Kubernetes releases"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/no/releases/oh-my-openagent/5.1.73/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/no/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="oh-my-openagent v5.1.73 — STAGS NextStack"><meta property="og:description" content="Remote session views stop receiving each streamed delta twice. open_session for a remote create, open, or fork now goes on the endpoint dialer (a fresh connection per call, closed once it settles), instead of sharing…"><meta property="og:url" content="https://www.stags.cn/no/releases/oh-my-openagent/5.1.73/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="no"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"no","description":"STAGS indekserer release note-er fra infrastruktur- og AI-prosjekter – brytende endringer, avskrivninger og migreringer – i én engelsk-første feed.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/no/releases/oh-my-openagent/5.1.73/#article","headline":"oh-my-openagent v5.1.73 release notes","datePublished":"2026-11-16","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/code-yeongyu/oh-my-openagent"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">Gå til innhold</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/no/" class="brand" aria-label="STAGS NextStack — Åpen kildekode utgivelsesinformasjon"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/no/releases">Utgivelser</a><a href="/no/projects">Prosjekter</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/no/releases" class="navmenu-item">Utgivelser</a><a href="/no/projects" class="navmenu-item">Prosjekter</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Søk etter utgivelser"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Search</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Språk"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">NO</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Språk"> <p class="langmenu-head">Språk</p> <a class="langmenu-item" href="/releases/oh-my-openagent/5.1.73/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/releases" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/oh-my-openagent/5.1.73/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/oh-my-openagent/5.1.73/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/oh-my-openagent/5.1.73/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/oh-my-openagent/5.1.73/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/oh-my-openagent/5.1.73/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/oh-my-openagent/5.1.73/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/oh-my-openagent/5.1.73/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/oh-my-openagent/5.1.73/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/oh-my-openagent/5.1.73/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/oh-my-openagent/5.1.73/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/oh-my-openagent/5.1.73/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/oh-my-openagent/5.1.73/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/oh-my-openagent/5.1.73/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/oh-my-openagent/5.1.73/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/oh-my-openagent/5.1.73/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/oh-my-openagent/5.1.73/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/oh-my-openagent/5.1.73/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/oh-my-openagent/5.1.73/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/oh-my-openagent/5.1.73/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/oh-my-openagent/5.1.73/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/oh-my-openagent/5.1.73/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/oh-my-openagent/5.1.73/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/oh-my-openagent/5.1.73/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/oh-my-openagent/5.1.73/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/oh-my-openagent/5.1.73/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/oh-my-openagent/5.1.73/" hreflang="no" lang="no" aria-current="true" data-on="true"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/oh-my-openagent/5.1.73/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/oh-my-openagent/5.1.73/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/oh-my-openagent/5.1.73/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/oh-my-openagent/5.1.73/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/oh-my-openagent/5.1.73/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/oh-my-openagent/5.1.73/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/oh-my-openagent/5.1.73/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/no/">He</a> <span class="sep">/</span> <a href="/no/releases">Utgivelser</a> <span class="sep">/</span> <a href="/no/releases/oh-my-openagent">oh-my-openagent</a> </nav> <h1 class="detail-title"> <span class="p">oh-my-openagent</span> v5.1.73 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">Redaksjonell</span>  <span class="sep" aria-hidden="true"></span> <span>11339 ord · 52 min lest</span>  <span class="by-mode mode-mirror">Ordrett speil</span> </div> <div class="detail-meta"> <span class="chip chip--patch">le</span> <span><span class="k">Publisert</span>Nov 16, 2026</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/code-yeongyu/oh-my-openagent" target="_blank" rel="noopener"> <span class="k">Kilde</span>code-yeongyu/oh-my-openagent </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/oh-my-openagent/5.1.73/"> Engelsk original </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/no/releases/oh-my-openagent/5.1.73/">Kopier lenken</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">Denne siden er maskinoversatt. Den engelske originalteksten er referansen.</p>      <section data-strength="weak" class="prose analysis-body"><h1>oh-my-openagent v5.1.73</h1>
+<p><strong>Eksternt sesjonsvisninger slutter å motta hver streamet delta to ganger.</strong> <code>open_session</code> for en ekstern opprettelse, åpning eller forgrening går nå på endepunktoppringeren (en ny tilkobling per samtale, lukket når den ordner seg), i stedet for å dele den langvarige tilkoblingen den senere <code>session.attach</code> kjører på; åpning på den delte tilkoblingen hadde også knyttet vertens delegerte motortilkobling til økten, så motoren skrev hver delta to ganger. En tilkobling en innringer låner ut, heter nå lånt, så CLIs ene delte tilkobling overlever åpent. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13761">#13761</a>, vedtar <a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13075">#13075</a> av @surlymochan)
+<strong>Den første økten på en nylig aktivert enhet starter nå minnesynkronisering.</strong> Synkronisering pleide å starte før minnelageret eksisterte, mislykkes i å skrive plassbindingen, logg &quot;minnesynkronisering kunne ikke starte&quot; og prøv aldri på nytt; den venter nå på depotet og starter av seg selv når den første minneskrivingen oppretter det. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13493">#13493</a>, rettelser #13486) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)
+<strong>Minnesynkronisering sletter en erstattet skrivebordskonto.</strong> Da skrivebordet flyttet til en annen konto uten å kunngjøre en pensjonering, åpnet motoren den nye kontoen, men lot den gamle halvdelen være i live: den fortsatte å lytte på skrivebordskanalen og dens åpne synkroniseringsøkter tok ikke slutt. Den gamle kontoen avsluttes nå så snart motoren ser at den ikke lenger er aktuell, som også avslutter øktene. I en session Worker, en operasjon som startet rett før skrivebordet trakk tilbake kontoen sin, kan ikke lenger gi tilbake et håndtak fra den gamle kontoen. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13334">#13334</a>, oppfølging til #13327 og #13329) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)
+OmO er klar til å laste på verktøysiden av en delt økt: dens første maling-oppstartsgate er deklarert for agent-løkke-siden, slik at verktøysiden aldri registrerer disse behandlerne, og på verktøysiden kjører det utsatte oppstartsarbeidet umiddelbart i stedet for å vente på en maling som aldri kommer; lokale økter registreres nøyaktig som før. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12329">#12329</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)
+Datamaskinbruk er klar for verktøysiden av en delt økt: forgrunnskontrollen oppheves, og motorøkten avsluttes, når kjøringen av økten som holder den avsluttes eller den økten lukkes, gjennom den øktens egen livssyklus i stedet for løkkehendelser; lokale økter oppfører seg akkurat som før. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12328">#12328</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)
+Legger til det kjørbare beviset på at datamaskinbruk returnerer ett skjermbilde per verktøykall, under dagens fangsttak og uendret over verktøysiden av en delt økt; ingen atferdsendring. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12337">#12337</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)
+Datamaskinbruk er klar for verktøysiden av en delt sesjon: der følger forgrunnskontrollen enhetens egen exec-innstilling (avslått til exec er aktivert på den enheten, deretter gitt til en hvilken som helst sesjon uten en per-sesjonsbekreftelse); lokale økter holde dagens bekrefte nøyaktig. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12332">#12332</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)
+Datamaskinbruk er klar for verktøysiden av en delt økt: økter som deler én enhet tar forgrunnen én om gangen, og bare innehaveren kan slippe den; lokale økter oppfører seg akkurat som før. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12339">#12339</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)
+Datamaskinbruk er klar for verktøysiden av en delt økt: en manglende OS-tillatelse (Skjermopptak, Tilgjengelighet) som oppstår der, rapporteres til økten som eier samtalen, én gang per tillatelse, uten en øktmarkør på den siden; lokale økter oppfører seg akkurat som før. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12450">#12450</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)
+<strong>Datamaskinbruk v3: resultatkontrakten nekter en kvittering under en ubekreftet levering og angir avslagsårsaker.</strong> En <code>ActionReport</code> som har en forbrukskvittering under <code>not_delivered</code>, <code>delivered_unverified</code> eller <code>unknown/unknown</code> (<a href="https://github.com/code-yeongyu/oh-my-openagent/issues/13147">#13147</a>) er både når den er avslått, og når den nå er avslått. Årsaken til et backend-avslag er den lukkede <code>Reason</code>-typen, så en feilskrivet årsak er en kompileringsfeil. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13137">#13137</a>)</p>
+<ul>
+<li>CI: en datamaskinbruksbenkregresjonsjobb sammenligner skrivebordsbenken med en base og mislykkes på en p50-regresjon over 30 %; den kjører nattlig mot den nyeste utgivelseskoden og ved manuell sending, ikke på pull-forespørsler. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12876">#12876</a>)
+<strong>Et spørsmål eller godkjenning en ekstern sesjon spør nå når hver <code>omo remote attach</code> på den, ikke bare den som sendte forespørselen.</strong> Terminal-UI viser forespørselen og sender svaret ditt tilbake med forespørsels-ID, slik det allerede gjorde for meldinger du sendte selv, og avviser det når en annen enhet svarer på det først. En hemmelig inndata eller en bevilgningsgodkjenning vises fortsatt bare på terminalen hvis forespørsel førte til. En forespørsel som allerede venter når du kobler til, eller hevet mens relékoblingen var nede, vises også, og en som ble avgjort under et relégap avvises etter gjentilkoblingen (#13474). (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12750">#12750</a>)</li>
+</ul>
+<h3>Endret</h3>
+<ul>
+<li>ulw-plan-planmalen og -referansen, ulw-executes dekomponeringstrinn, og Codex-utgavens ulw-loop-referanse og planagent sier ikke lenger &quot;mål 5-8 per bølge; færre enn 3 betyr undersplitting&quot;. En bølge er dimensjonert til oppgavene som er uavhengige av hverandre. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13851">#13851</a>)</li>
+<li>Mass-ulw-ferdighetens listebeskrivelse sier nå at en graf er tilpasset forespørselen med én kjøring per fase, som samsvarer med den omskrevne ferdighetsteksten; det står ikke lenger at hver fases stadier er definert på forhånd i ett løp. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13848">#13848</a>)</li>
+<li>ulw-loop forteller ikke lenger HEAVY mål å målrette 5-8 oppgaver per bølge eller behandler færre enn 3 som undersplitting; en bølge er dimensjonert til oppgavene som er uavhengige av hverandre. Masseforskning gir ledende noder den samme overleveringsfilen og kildemerkingen som harvest noder, og begge ulw-research-utgavene gjør slicreducers betinget slik masse-ulw-planleggingsreferansen gjør. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13847">#13847</a>)</li>
+<li>mass-ulw størrelser nå arbeidsflytgrafen til forespørselen: en liten graf som standard, en verifikasjonsnode bare når den endelige kontrollen er for lang til å kjøre inline, kjeder per vare i stedet for en gjennomgangsnode mellom bølgene, og masseforskning som starter fra vinklene emnet har i stedet for et gulv med 60 vinkler. Ferdigheten og dens planleggingsreferanse ble skrevet om og er omtrent en fjerdedel kortere. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13834">#13834</a>)</li>
+<li>Internt: Desktop-tjenestens falske motor og testsele er nå <code>./testing</code>-pakkeeksporten av <code>senpi-desktop-service</code>, og datamaskinbrukstestene i <code>omo-senpi</code> og <code>senpi-desktop-tool</code> importerer dem derfra i stedet for en relativ bane inn i testtreet. Ingenting endres for brukerne. (fikser <a href="https://github.com/code-yeongyu/oh-my-openagent/issues/13614">#13614</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13712">#13712</a>)</li>
+<li>Minnesynkronisering: en test dekker nå et eksternt hode som kommer til strømmen mens en synkroniseringssyklus kjører og ikke brukes av den, så motoren må kjøre nøyaktig én syklus til for å hente den; en tapt oppvåkning der nå stryker testen. Ingen atferdsendring. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13656">#13656</a>, rettelser <a href="https://github.com/code-yeongyu/oh-my-openagent/issues/11778">#11778</a>)</li>
+<li>Eksterne økter er nå på som standard. I det øyeblikket <code>omo login</code> fullfører, slår den dem på for denne enheten og sier det på én linje (&quot;Fjernkontrollen er på for denne enheten: andre påloggede enheter kan nå den. Slå av: omo fjernkontroll deaktiver&quot;), og hver omo-start holder enheten konfigurert. <code>omo remote disable</code> slår dem av og husker det, så verken en senere <code>omo login</code> eller en omo-start slår dem på igjen; <code>omo remote enable</code> slår dem på igjen (#13594). (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13602">#13602</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)</li>
+<li>device-service-cores local-API-tester mislykkes når omo begynner å sende en forespørselstype som ikke har noen svarrad i LA21-dekodingstesten, eller som eieren av samsvarstesten fortsatt oppgir som ubetjent (#13491). (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13491">#13491</a>)</li>
+<li><code>omo remote</code>, trådverktøyene og minnesynkroniseringen bruker enhetstjenestens egen lokale API client, leverandørbyte for byte fra omo-relay-daemon (main etter #1115, pluss lesesidetoleransen til omo-relay-daemon i stedet for kopi#1130), en vakttest holder den client og tilkoblingsfabrikkene bak enhetstjenestelaget (#13475). (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13475">#13475</a>)</li>
+</ul>
+<h3>Rettet</h3>
+<ul>
+<li>En fanout som mislykkes som helhet (et ukjent eller tvetydig mål, ugyldige alternativer, et duplikatmål under <code>dedup: &quot;reject&quot;</code>) og et mål som kjører forbi <code>timeoutMs</code> får samme typefeil, og en mislykket <code>resultOf</code> navngir forespørselen i stedet for å behandle dens op-id som en enhet. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13813">#13813</a>)</li>
+<li>Den sendte enhetskontoen, enhetstjenesten, minnesynkronisering, wake-, tråd- og client- og bunshin-bunter, og omo-ai-starterens påloggingsmodul (<code>omo login</code> / <code>logout</code> / <code>whoami</code>), gjenoppbygges fra sine nåværende kilder, slik at den utgitte plugin-en og kodestarteren ikke lenger lagv sammen. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13810">#13810</a>)</li>
+<li>De sendte trådene client og tråden SDK har nå modellendringen for kun økter fra #13494, så å bytte en ekstern sesjons modell omskriver ikke lenger målenhetens standardmodell i den utgitte versjonen. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13786">#13786</a>)</li>
+<li>Minne: en konkurrent som gjenoppretter en lås fra en død eier, mislykkes ikke lenger når den låsefilen allerede er borte når den fjerner den (sett på Windows, hvor minnerefleksjonsveiledere da mislyktes). Enhver annen fjerningsfeil dukker fortsatt opp. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13745">#13745</a>, rettelser <a href="https://github.com/code-yeongyu/oh-my-openagent/issues/11644">#11644</a>)</li>
+<li>Enhetsoperasjoner går gjennom den medfølgende flåten SDK (<code>bunshin</code> i evalceller) mislykkes nå med en tastefeil, <code>{ code, message, next_action }</code> som trådverktøyene, i stedet for en intern transportsetning. Meldingen navngir operasjonen og enheten, og koden forteller et feil argument (<code>invalid_arguments</code>) bortsett fra en frakoblet enhet (<code>device_offline</code>), et policyavslag (<code>scope_denied</code>) og en tapt forbindelse (<code>transport_closed</code>). Reléets egne op-resultatkoder passerer uendret og har <code>uncertain</code> når enheten kan ha kjørt op. &quot;Ingen transport&quot;-feilen og en mislykket tilkobling sier nå hva du skal gjøre videre. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13744">#13744</a>)</li>
+<li>Datamaskinbruk på X11 rapporterer ikke lenger en bakgrunns click, rulling, dra, skriving eller nøkkelakkord som levert når målappen slipper syntetisk input (GTK 3/4, Qt, LibreOffice, Chromium, Electron og Firefox-apper hvis vindusklassenavn ikke har verktøysett, og xterm, hvis ZZZsetting ingen annen app kan leses ZZPH31). Bakgrunnsinndata går nå bare til apper hvis verktøysett er kjent for å godta det (Xt- og Motif-apper andre enn xterm, Tk); enhver annen app blir avvist før noe sendes, med elementhandlingen og forgrunnsleveringen tilbys som neste trinn. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13736">#13736</a>, adresser <a href="https://github.com/code-yeongyu/oh-my-openagent/issues/9109">#9109</a>)</li>
+<li>På Windows blir bakgrunnstastaturinndata som holder Ctrl, Alt, Shift eller Win mens en annen tast går ned nå nektet med <code>BackgroundUnavailable</code> og ingenting sendt, i stedet for å bli rapportert levert mens applikasjonen bare mottok bare tasten. Dette dekker nøkkelakkorder som <code>ctrl+k</code>, avgrensede tangenter og musehold med slike taster, og et enkelt tegn tastaturoppsettet skriver med Shift eller AltGr (for eksempel <code>K</code>, eller <code>@</code> på en tysk layout). Send den med <code>delivery: &quot;foreground&quot;</code> eller bruk tilgjengelighetshandlinger. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13734">#13734</a>, rettelser <a href="https://github.com/code-yeongyu/oh-my-openagent/issues/13297">#13297</a>)</li>
+<li>På Linux returnerer dataverktøyets <code>desktop.elementAt(x, y)</code> nå elementet under punktet, for eksempel et GTK-vindus trykkknapp, i stedet for vinduets navnløse rot <code>filler</code> på hvert punkt. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13732">#13732</a>, rettelser <a href="https://github.com/code-yeongyu/oh-my-openagent/issues/13296">#13296</a>)</li>
+<li>Med reelle treff-test-svar fungerer nå sjekk av at et element ikke er dekket før en tilgjengelighetshandling også på Linux: et annet element i det samme vinduet over målets sentrum nekter handlingen med <code>occluded</code>, som på macOS. Målets egne etterkommere, for eksempel en listerad bredere enn listens visningsport, teller aldri som å dekke den, på noen plattform der backend kan sammenligne elementer. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13732">#13732</a>)</li>
+<li>Minne som to enheter allerede har holdt som samme tekst, for eksempel standardfilene hvert minne starter med, vises ikke lenger to ganger etter at enhetene begynner å synkronisere ett mellomrom. En enhet som blir med i et space slår nå sammen sin egen kopi av en fil til den delte en linje for linje, og beholder hver linje av begge og linjene de deler én gang. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13730">#13730</a>, rettelser <a href="https://github.com/code-yeongyu/oh-my-openagent/issues/13725">#13725</a>)</li>
+<li>En lanseringsspesifikasjon som ikke viser noen utvidelser, gir nå verten den samme runtime build-IDen som <code>omo host ensure</code> forutsier. Den kompilerte binære filen la fortsatt til sin egen plugin-mappe til den vertens kommandolinje, så de to IDene var uenige for en slik spesifikasjon. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13729">#13729</a>)</li>
+<li>Minne i en mappe uten git-fjernkontroll, og minne fra en økt utenfor ethvert prosjekt, synkroniseres nå mellom de påloggede enhetene dine gjennom ett standardrom for kontoen i stedet for å bli på enheten som skrev det. Et depot som hadde sin egen plass per enhet flytter til kontoplassen én gang og sender minnet sitt dit. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13726">#13726</a>, rettelser <a href="https://github.com/code-yeongyu/oh-my-openagent/issues/13720">#13720</a>)</li>
+<li>En vert som den kompilerte <code>omo</code>-binæren starter, rapporterer nå samme runtime build-ID som <code>omo host ensure</code> som startet den. Binæren la til sin egen plugin-mappe til vertens kommandolinje på toppen av lanseringsspesifikasjonen, så uten spesifikasjoner, eller med en kopi av spesifikasjonen, var verten og CLI uenige: skrivebordsappen bedømte sin egen motor som en byggefeil og hver overleverings erstatningsvert gikk ut. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13700">#13700</a>)</li>
+<li>De omo-native trust-testpakkene mislykkes ikke lenger når testløperens <code>TMPDIR</code> er gruppeskrivbar: hver suite kjører nå med en privat midlertidig katalog som trust-stadiet godtar (#13697). (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13698">#13698</a>)</li>
+<li><code>omo remote open --model</code> setter nå modellen på økten den nettopp opprettet, selv når dens holdbare ID er forskjellig fra reléoppføringsnøkkelen. Send, modeller, avbryt, lukk og fest godta både den varige ID-en returnert av <code>open --json</code> og <code>&lt;device&gt;/&lt;session&gt;</code>; den varige ID-en er den dokumenterte kanoniske identiteten. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13666">#13666</a>)</li>
+<li><code>omo remote</code> skriver nå ut legitimasjonslagerets egen melding når den ikke kan lese påloggingen din, for eksempel <code>omo account forget</code>-hintet for en ugyldig lagret pålogging eller merknaden om at OS-legitimasjonslageret er låst eller utilgjengelig, i stedet for bare den generiske meldingen. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13644">#13644</a>, rettelser <a href="https://github.com/code-yeongyu/oh-my-openagent/issues/13638">#13638</a>)</li>
+<li><code>omo remote wake --help</code> gir nå bryterens virkelige standard: vekking er på med mindre du slår den av. Den sa &quot;av med mindre den er slått på&quot;, som aldri samsvarte med enhetstjenesten. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13637">#13637</a>)</li>
+<li>En sesjonsvertstart blir ikke lenger tidsavbrutt når veilederen eller vertsbarnet må kjøre motorens trust-trinn på nytt: omkjøringen beholder oppstartsrøret som starteren leser, i stedet for å miste det og rapportere <code>supervisor_bootstrap</code> / <code>host_bootstrap</code>-tidsavbrudd for en frisk vert (#13622). (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13632">#13632</a>)</li>
+<li>Trådgateway: omo-daemonen registrerer denne enhetens agentdir ved oppstart selv når senpi rapporterer endepunktregisteret som en relativ eller unormalisert bane. Det faller tilbake til oppskytningsprogrammets agent med én advarsel i stedet for å registrere ingenting (#13604). (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13609">#13609</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)</li>
+<li>Minnet fortsetter å fungere etter en utvidelses hot reload, for eksempel når en overvåket <code>SKILL.md</code> endres (#13098). Den omlastede utvidelsen unnlater ikke lenger å registrere minne med <code>session worker data &quot;omo.memory-sync.v1&quot; is already provided</code>. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13101">#13101</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)</li>
+<li>omob dev bygger bunt én senpi-motor igjen: bygget koblet den kildebygde motoren bare ved roten, mens omo-native, omo-senpi, senpi-task og omo-opencode beholdt registerkopien, så trust-overleveringen gikk tapt og hver koordinert sesjonsvertstart ble tidsavbrutt i ZZPH134Z2Z (). (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13621">#13621</a>)</li>
+<li><code>thread_set_model</code>, <code>omo remote model</code> og <code>omo remote open --model</code> endret målenhetens standardmodell sammen med øktens. Motorposten har nå <code>scope: &quot;session&quot;</code>, så bare den adresserte økten bytter modell. <code>thread_set_reasoning</code> omskriver heller ikke lenger nivået enheten husker for modellen; det endrer bare den øktens nivå. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13494">#13494</a>)</li>
+<li>En ventende <code>omo remote send</code> rapporterer ikke lenger sin tur som avbrutt fordi en tidligere kjøring i samme økt ble avbrutt. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13481">#13481</a>)</li>
+<li>En ventende <code>omo remote send</code> skriver ikke lenger ut svingens svar to ganger når svaret både streames og allerede er lagret i transkripsjonen: den leste transkripsjonen skrives ikke ut når strømmen har skrevet ut denne svingens tekst. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13481">#13481</a>)</li>
+<li>En ventende <code>omo remote send</code> skriver ikke lenger ut en tidligere identisk meldings svar som sitt eget når den tidligere kjøringen ble avsluttet like før sendingen ble besvart: bare en finish som følger denne sendingens egen melding avslutter ventetiden. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13481">#13481</a>)</li>
+<li>En ventende <code>omo remote send</code> skriver ikke lenger ut et tidligere identisk meldingssvar når den tidligere meldingen ikke hadde noen client-meldings-ID (en sending uten <code>--wait</code>, tekst skrevet inn i TUI-en), og en sending hvis avbrutt sving ble fulgt av en senere melding, skriver fortsatt ut sitt delvise svar etter den senere svingens tekst. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13481">#13481</a>)</li>
+<li>En ventende <code>omo remote send</code> til en motor som ikke lagrer noen client-meldings-ID, skriver ut en sving som ble avsluttet før sendingen ble besvart og avsluttes, i stedet for å vente til økten lukkes; en avbrutt sving hvis delvise svar bare delvis strømmet skriver ut resten av den. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13481">#13481</a>)</li>
+<li>En første ventende <code>omo remote send</code> inn i en sesjon hvis tidligere identiske melding ble skrevet inn i TUI eller sendt uten <code>--wait</code>, skriver ikke lenger ut den tidligere meldingens svar når motoren ikke lagrer noen client meldings-ID: en melding som allerede var i økten før sendingen blir aldri tatt som sendingens egen (en identisk melding er lagret mellom sendingsstart og landing, oh-my-openagent#13580). (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13481">#13481</a>)</li>
+<li>Mens OmO-kontoer er stengt, skriver <code>omo logout --help</code> og <code>omo whoami --help</code> ut sin egen hjelp og avslutter 0, slik <code>omo login --help</code> gjør, i stedet for påloggingsnekten; ethvert annet argument er fortsatt avvist. (#13466, rettelser #13461) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13466">#13466</a>)</li>
+<li>I den frittstående omo-binæren når kill-vaktens sjekk (<code>omo __kill-guard check ...</code>, drevet av vakten før en <code>kill</code>, <code>pkill</code> eller <code>killall</code>) nå motorens dommer i stedet for å bli lest som en chat-melding, så vakten tillater eller nekter signalet slik det gjør i npm-installasjonen. (#13460, rettelser #13449) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13460">#13460</a>)</li>
+<li><code>thread_list</code> og <code>omo thread list</code> viser nå tråder på alle kontoens enheter i hver samtale, ikke bare med <code>all_scope</code>. En avsluttet tråd på en annen enhet vises som gjenopptas i stedet for live. Resultatet inkluderer kontoens enheter: navn, plattform, type, nettstatus, sist sett, antall tråder, og om denne oppføringen nådde dem, så en enhet som ikke svarte blir navngitt i stedet for at den mangler stille. <code>omo thread list --json</code> skriver nå ut hele resultatet som ett objekt (<code>threads</code>, <code>devices</code>, <code>remote_unavailable</code>) i stedet for en bare rekke tråder, og den vanlige oppføringen navngir hverandres enhets tråds enhet og skriver ut én linje per enhet. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13394">#13394</a>, rettelser <a href="https://github.com/code-yeongyu/oh-my-openagent/issues/13392">#13392</a>)</li>
+<li>Datamaskinbruk v3 (falsk backend): <code>inject()</code> avviser nå en skriptfeil hvis kode og årsak ikke har noen rad i feiltabellen, samme sjekk som scenariolasteren gjelder, i stedet for å mislykkes senere. Et opptak hvis omfang er under én hel piksel (en tom størrelse eller område, eller en hvilken som helst lengde som skaleres til mindre enn 1 px), eller hvis skala er null eller negativ, eller hvis størrelse eller område er negativ, nekter nå <code>CaptureFailed</code> før tildeling i stedet for å returnere en 0x0-ramme eller, for en negativ størrelse ganger en negativ skala, en positiv. Den falske kildevakten forbyr nå også miljølesing, inkludert en gruppert <code>use std::{...}</code>-import av modulen (på én linje eller delt på tvers av linjer) og enhver sti inn i den. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13133">#13133</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13120">#13120</a>)</li>
+<li>cu-eval live-kjøringer gjenoppretter og river nå ned hver oppgave på hver utgangsbane, lukk appene før du sletter ripefilene deres, og lister opp gjenopprettingstrinn som mislyktes i radens <code>restoreErrors</code>. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12849">#12849</a>)</li>
+</ul>
+<h3>Lagt til</h3>
+<ul>
+<li>Relétransporten som ble solgt på nytt i #13744, brakte også inn ny offentlig overflate: <code>createRelayTransport</code> tar <code>retryUnreachableMs</code> (hvor lang tid en enhet hvis beskrivelse mislyktes er oppført ustøttet før den blir spurt igjen, standard 30 s), og transporten den returnerer har <code>uploadArtifact(bytes)</code> og <code>fetchArtifact</code>Z, som bærer ZZPHZ archives over ZZPHZ archives relé. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13813">#13813</a>)</li>
+<li>En ny tråd kan startes med modell, tankenivå, godkjenningsmodus og første melding i ett trinn, på denne enheten eller på en annen av enhetene dine: <code>thread_create</code> tar <code>model</code>, <code>reasoning</code>, <code>permission_preset</code>, <code>prompt</code> og <code>delivery</code>, og <code>omo remote open</code> tar ZZPHZ, ZZPHZ, ZZPHZ, ZZPHZ <code>--worktree</code> (med <code>--branch</code> og <code>--base</code>) og <code>--prompt</code>. En modell enheten ikke kan kjøre nå nekter opprettelsen og etterlater ingen økt, i stedet for å åpne en på standardmodellen; en agent kan beholde eller begrense sin egen godkjenningsmodus for tråden den oppretter, aldri utvide den. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13748">#13748</a>)</li>
+<li>Sesjons-ID-en <code>omo remote open</code> skrives ut fungerer nå med alle andre <code>omo remote</code>-verb med en gang. <code>send</code>, <code>model</code>, <code>interrupt</code>, <code>close</code> og <code>attach</code> aksepterer den holdbare <code>thread_id</code> på egen hånd (enheten finnes i kontooppføringen) eller som <code>&lt;device&gt;/&lt;session&gt;</code>, og en økt som ble åpnet for et øyeblikk siden besvares ikke lenger &quot;ingen økt&quot;. En tråd opprettet med en første melding får den meldingen selv før enheten viser den nye økten. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13748">#13748</a>)</li>
+<li>En agent kan vekkes av en økt på en annen enhet på kontoen din: <code>monitor({ type: &quot;rpc&quot;, target: &quot;&lt;device&gt;/&lt;session&gt;&quot; })</code> rapporterer statusendringene og svingen slutter når de skjer, og etter et reléfall, en enhetsservice omstart eller en omstart av motoren, rapporterer den hva som endret seg i mellomtiden, én gang. <code>&lt;session&gt;</code> kan være tråd-ID-en <code>thread_list</code> viser, et alias eller øktens nøkkel; <code>&lt;device&gt;/*</code> følger hver økt på den enheten. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13743">#13743</a>, <a href="https://github.com/code-yeongyu/oh-my-openagent/issues/12719">#12719</a>)</li>
+<li><code>thread_read</code> tar <code>wait_ms</code>: for en tråd på en annen enhet venter den først, opp til den grensen, til den ser trådens svingende (ikke en momentan tomgang), og returnerer deretter utskriften med hvordan ventetiden endte (<code>settled</code> med <code>turn_id</code> den så slutten, ZZPH12ZPHZ1Z eller <code>timeout</code>1Z1). (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13743">#13743</a>, <a href="https://github.com/code-yeongyu/oh-my-openagent/issues/13417">#13417</a>)</li>
+<li><code>/remote</code> inne i TUI: liste opp denne kontoens enheter og økter, åpne en økt på en annen enhet, send den en melding og se svaret, avbryt eller lukk den, bytt modell og slå fjernkontrollen på eller av, uten å forlate OmO. En bar <code>/remote</code> leder deg fra en enhet til en økt til hva du skal gjøre med den. <code>/remote attach</code> navngir kommandoen som skal kjøres i en ny terminal. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13741">#13741</a>)</li>
+<li>Minnesynkronisering kan nå analysere, utlede og redigere gjenopprettingsfrasenøkler: en 24-ords BIP39 engelsk koding på 32 tilfeldige byte, nøkler avledet med HKDF-SHA-256 bundet til kontoen, og faste testvektorer. Ingenting skaper en setningsnøkkel ennå; å slå på synkronisering med en gjenopprettingsfrase lander i en senere endring. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13330">#13330</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)</li>
+<li>Minnesynkronisering kan lage en gjenopprettingsfrase første enhet: å slå på synkronisering krever en metode (passnøkkel eller gjenopprettingsfrase), viser et ugyldig varsel som overlever krasjer når en vist setning ikke ble lagret, og sender en synkroniseringsevneoverskrift. Å lage en frase forblir utenfor et client-flagg og en servicegulvsjekk til servicesiden er klar. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13335">#13335</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)</li>
+<li>Minnesynkronisering kan gjenopprette med en gjenopprettingsfrase og registrere, rotere eller fjerne frasenøkler fra en medlemsenhet; opprettelse av en frase forblir bak client-flagget og servicegulvsjekken. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13336">#13336</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)</li>
+<li>macOS live QA: et Chrome to-vindus skrivescenario sjekker at bakgrunnsskriving lander i det andre vinduet og lar det første være urørt og nøkkelen. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12823">#12823</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)</li>
+<li>macOS live QA: et observasjonsscenario med tett vindu sjekker at en side med 5000+ tilgjengelighetsnoder returnerer et delvis øyeblikksbilde ved fristen, borer seg inn i et kutt og holder standardskjelettet innenfor tokenbudsjettet. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12823">#12823</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)</li>
+<li>Live macOS QA-driverens <code>--list</code>-flagg skriver ut hvert scenarionavn på hvilken som helst vert. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12823">#12823</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)</li>
+<li>Live macOS QA-driverens <code>--dense-rows &lt;n&gt;</code>-flagg angir hvor mange rader siden med tett vindu gjengir (standard 2000). (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12823">#12823</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)</li>
+<li>Desktop-motor: en forespørselsstørrelseshette, en rammehette og en tomgangsspyling holder lange økter begrenset (P12b). (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12807">#12807</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)</li>
+<li>Datamaskinbruk v3: spike SP-B sender en probebok som klassifiserer de ti bunshin hosting-gapene som lukket, åpne med en planrad, eller trenger en installatørendring, og registrerer hvilken vert som skylder hver tilstand den ikke kan måle. Ingen endringer i motorkode og ingen endringer som er synlige for brukeren. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13156">#13156</a>)</li>
+<li>Datamaskinbruk v3: SP-T-spikeproben for macOS lander under <code>crates/omo-computer-backend-macos/probes/</code>. Det er en Bun-sonde med skallhjelpere og en hovedbok, og den spør hvilken prosess TCC tar betalt for datamaskinbruksstarteren, hvilken <code>client_type</code> bevilgningen registrerer, om et tilskudd overlever en generasjonsbytte og en ombygging, og hvilken lansert sesjon launcheren lander i. Hver hovedbokrad er fortsatt umålt, venter på en mac-konto hos QA26 og vert for en mac-sesjon. Ingen motorkode og ingen endringer som er synlige for brukeren. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13143">#13143</a>)</li>
+<li>Datamaskinbruk v3: den skriptbare falske bakenden lander i <code>omo-computer-backend-fake</code>. Det gir ett scenarioformat med maskinskrevne JSON-pekeravvisninger for en ukjent nøkkel, en rot uten objekter, et hengende vindu og et feilkodepar tabellen ikke har; en opptaksvask som skriver hver bieffekt på OS-nivå som én linje; en falsk klokke drevet kun av <code>OMO_COMPUTER_FAKE_CLOCK</code>; tidslinjer for lasteindikatorer, observatørhendelser og brukerinndata; en feil-FIFO hvis avslag løses gjennom <code>COMPUTER_*</code>-tabellen; og <code>macos</code>, <code>x11</code>, <code>wayland</code> og <code>win32</code> personas. Hvert scenariofelt har en fixtur og en nullkontroll. Ingenting som er synlig for brukeren endres ennå; den eksisterende stasjonære motoren er urørt. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13120">#13120</a>)</li>
+<li>En ventebenk og 7-oppgave cu-eval for datamaskinbruk v2 (P13b). (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12849">#12849</a>)</li>
+<li>7fcf9db82c ci(publish): gate-reuse aksepterer en vedlikeholder CI-basert kvittering for det forberedte utløserhodet (#13886)</li>
+<li>402ffaaa31 Merge pull request #13800 fra code-yeongyu/fix/12643-secret-service-none-bus</li>
+<li>aca6ed8280 Merge pull request #13848 fra code-yeongyu/docs/13842-mass-ulw-listing-description</li>
+<li>10a7e3692e Merge pull request #13832 fra code-yeongyu/rt-u4/s3-on-dev</li>
+<li>8b7fc88cd8 Merge pull request #13813 fra code-yeongyu/fix/13406-review-lows</li>
+<li>7b81414589 Merge pull request #13826 from code-yeongyu/fix/13484-parity-pair-test-code-only</li>
+<li>7bc6f43333 Merge pull request #13730 fra code-yeongyu/fix/memory-sync-adopt-history-less-13725</li>
+<li>96ecdd62ae Merge pull request #13791 fra code-yeongyu/rt-u4/13771-lows</li>
+<li>9ed7fbc7a8 test(fjernkontroll): S3 viser devs to nye trådoverflater (attach-pool.ts, remote-watch.ts) for U5</li>
+<li>ab6d027725 Slå sammen fjernsporingsgrenen 'origin/dev' til rt-u4/s3-on-dev</li>
+<li>7e0c6da7a0 Merge pull request #13743 fra code-yeongyu/feat/remote-session-wait</li>
+<li>b24d16770b test(fjernkontroll): S3 holder TUI-ens /fjernkontroll (komponenter/fjernkontroll/tui) som en overflate; importer mellom overflatefiler er ikke laget; regelen angir omfanget (#13832 anmeldelse M1, L1, L2)</li>
+<li>7e14985d44 Slå sammen gren 'dev' inn i fix/13484-parity-pair-test-code-only</li>
+<li>085b855736 Merge pull request #13852 fra code-yeongyu/ci/pr-bots-review-lows</li>
+<li>db18c69ac3 Merge pull request #13843 fra code-yeongyu/fix/13801-review-lows</li>
+<li>b0825e9929 test(eq): bær masse-ulw-oppføringssetningen inn i darwin-arm64 EQ.omo goldens</li>
+<li>fa6c467e67 test(eq): ta opp darwin-arm64 EQ.omo goldens på dev 9af8d30ba8 på nytt med en fysisk temp dir.</li>
+<li>871a80863d Merge pull request #13120 fra code-yeongyu/feat/cu-v3-row14-fake-backend</li>
+<li>5a7c887ab3 Merge pull request #13833 fra code-yeongyu/ci/platform-red-writer-no-drop</li>
+<li>97c5194a96 test(eq): bær darwin-arm64 EQ.omo goldens til den sammenslåtte computer.md ferdighetsoversikten</li>
+<li>d6a7e0deb7 test(eq): ta opp linux-x64 EQ.omo goldens for masse-ulw-oppføringsbeskrivelsen</li>
+<li>b69f5a2bd3 Slå sammen fjernsporingsgrenen 'origin/dev' til docs/13842-mass-ulw-listing-description</li>
+<li>18e650b3f8 Slå sammen fjernsporingsgrenen 'origin/dev' til ci/platform-red-writer-no-drop</li>
+<li>90a79b7694 chore(fmt): hold fire gener-assets.ts-utganger utenfor bun fmt (fmt:sjekk rødt på dev b9be6e581e)</li>
+<li>9af8d30ba8 Merge pull request #13851 fra code-yeongyu/docs/13846-wave-size-floors</li>
+<li>d1f028ea87 ci(pr-bots): brett inn anmeldelsen LOWs fra #13841 og #13845 (#13840)</li>
+<li>1cf026a09a test(device-service-core): behold denne PRs sendemønstre gjennom dev merge (sammenslåingen tok devs eldre sent-request-types.ts)</li>
+<li>0160ca651a test(eq): registrer darwin-arm64 EQ.omo goldens for masse-ulw-oppføringsbeskrivelsen</li>
+<li>b747ebbc32 Slå sammen fjernsporingsgrenen 'origin/dev' til local/13791-dev</li>
+<li>e96f0c2465 Merge pull request #13845 fra code-yeongyu/ci/fold-pr-bots</li>
+<li>577f3a478c Merge pull request #13841 fra code-yeongyu/ci/bot-runs-per-pr-concurrency</li>
+<li>0533b3786a Merge pull request #13771 fra code-yeongyu/rt-u4/13491-lows</li>
+<li>b775c1e985 test(eq): ta opp darwin-arm64 EQ.omo goldens på nytt ved dev 0543add10f</li>
+<li>8b7d29c926 docs(mass-ulw): nummer innsamlingsfiler etter nodens indeks i kjøringen</li>
+<li>214e0d3764 Slå sammen fjernsporingsgrenen 'origin/dev' til docs/13846-wave-size-floors</li>
+<li>5622d72c30 Merge pull request #13847 fra code-yeongyu/docs/13834-review-lows</li>
+<li>46bcd4eeba docs(endringer): navngi changelog-fragmentet etter #13851</li>
+<li>b8208c1e26 docs(endringer): legg til changelog-fragmentet for #13850</li>
+<li>5901f88a71 Slå sammen origin/dev til fix/13801-review-lows</li>
+<li>88f0eac9f0 Slå sammen origin/dev (b9be6e581e, 5.1.73 #13627) til feat/remote-session-wait</li>
+<li>b82f67d480 docs(skills): størrelsesplan bølger til arbeidet i ulw-plan, ulw-execute og Codex ulw-loop</li>
+<li>a9b332f3ba oppgave (minne-synkronisering): regenerer omo-minne-synkronisering-bunten for denne PRs eget delta</li>
+<li>6430114195 test(device-service-core): skanningen av sendt forespørsel sorterer den uskannede listen, slik at resultatet ikke avhenger av readdir-rekkefølgen</li>
+<li>22fa153e18 Slå sammen origin/dev til fix/memory-sync-adopt-history-less-13725</li>
+<li>885c2769a2 Slå sammen fjernsporingsgrenen 'origin/dev' til fix/13406-review-lows</li>
+<li>b9be6e581e Merge pull request #13627 fra code-yeongyu/chore/omo-5173-train</li>
+<li>24cb52cd2d docs(endringer): legg til changelog-fragmentet for #13848</li>
+<li>9decf4ffaa docs(mass-ulw): få ferdighetsoppføringsbeskrivelsen til å samsvare med grafer i forespørselsstørrelse</li>
+<li>30283b84ec docs(endringer): legg til changelog-fragmentet for #13847</li>
+<li>160f150826 docs(skills): fold #13834 gjennomgangsfunnene inn i masse-ulw, ulw-loop, ulw-research og frontend</li>
+<li>bf84999324 Slå sammen dev 0543add10f (inkluderer 5775869b93, #13801 G1 remote-import-guard fix) til rad 14 (bare sammenslåing)</li>
+<li>0543add10f Merge pull request #13834 fra code-yeongyu/docs/mass-ulw-request-sized-graphs</li>
+<li>afb4c34121 revert(remote): slipp remote-session-verbs.ts-kommentarredigeringen fra denne oppfølgingen (#13843 anmeldelse M1)</li>
+<li>ea718d2acc Tilbakestill runtime-dependency-resolution.test.ts formatfiks; #13843 eier den</li>
+<li>def196b1ed oppgave (minne-synkronisering): gjennomgå LOWs på 7b073ca6</li>
+<li>23b700c65f Slå sammen fjernsporingsgrenen 'origin/dev' inn i w135/omo-5173-train</li>
+<li>d579ab1835-arbeid (utgivelse): regenerer bunter på dev d9ccd6420d for 5.1.73</li>
+<li>bddac67a2f Slå sammen fjernsporingsgrenen 'origin/dev' til local/13771-dev</li>
+<li>fd4b11be6a Slå sammen dev d9ccd6420d (bølge 2: #13810 gjør dev generert-clean) til rad 14 (bare sammenslåing)</li>
+<li>e6249a4990 Slå sammen grenen &quot;dev&quot; til fix/13484-parity-pair-test-code-only</li>
+<li>ad6d439ef7 Slå sammen fjernsporingsgrenen 'origin/dev' til local/13832-dev</li>
+<li>8d31716821 Slå sammen fjernsporingsgrenen 'origin/dev' til feat/remote-session-wait</li>
+<li>b321aa9e5c Slå sammen origin/dev (d9ccd6420d, wave 2 #13810) til feat/remote-session-wait</li>
+<li>2bd6f4bddc-arbeid (fjernkontroll): gjennomgå LOW-verdier for #13801 og #13761 (duplisert vedleggstest, kommentar, dødkonst)</li>
+<li>b8a3e630b3 Merge pull request #13801 fra code-yeongyu/fix/13761-remote-cli-dial</li>
+<li>63c6babbf8 Slå sammen fjernsporingsgrenen 'origin/dev' til fix/13406-review-lows</li>
+<li>1a7c81ecaf Slå sammen origin/dev into chore/omo-5173-train</li>
+<li>d9ccd6420d Merge pull request #13810 fra code-yeongyu/chore/regen-bundles-wave2</li>
+<li>2ecce78060 docs(mass-ulw): beskriv startadvarsler uten å navngi hvilke som finnes</li>
+<li>cf0deedbf1 docs(endringer): pek #13834-fragmentet på sin egen pull-forespørsel</li>
+<li>92d48de825 Slå sammen fjernsporingsgren 'origin/dev' til docs/mass-ulw-request-sized-graphs</li>
+<li>e0fe89ec61 docs(endringer): navngi changelog-fragmentet etter #13834</li>
+<li>7d4d078c43 chore(bundle): angi omo.js-budsjettet fra den remerged train-top regen (1 497 747 B + 4 KiB)</li>
+<li>ea791d561f ci(platform-red-tracker): ingen samtidighetsgruppe kan slippe en rød kjørings detaljer (#13802)</li>
+<li>70bb6cbbe4 oppgave (utgivelse): regenerer bunter på dev 050c1879cb for 5.1.73</li>
+<li>d84da7a654 docs(endringer): legg til changelog-fragmentet for #13833</li>
+<li>7b073ca6ce fix (minne-synkronisering): slipp en aldri sendt første batch når nøkkelen kobles sammen</li>
+<li>2a3b6ca797 docs(skills): juster ulw-execute, ulw-loop og ulw-research med masse-ulw-grafer i forespørselsstørrelse</li>
+<li>6cbf0c6066 docs(mass-ulw): dimensjoner arbeidsflytgrafen til forespørselen og gjør verifiseringen til en kontroll, ikke en node</li>
+<li>d5cb453479 Merge pull request #13811 fra code-yeongyu/ci/pr-linux-only-13802</li>
+<li>038c469558 Slå sammen origin/dev into chore/omo-5173-train</li>
+<li>c731edd619 test (fjernkontroll): S3 rader og S2 som på dev: trådoppsettet har ikke flyttet seg ennå, så S2 beholder radene sine og S3 viser utviklerens 15 overflater (U5/U6 fjern dem)</li>
+<li>7862411a3a Merge pull request #13809 fra code-yeongyu/fix/localpath-test-isolation</li>
+<li>89df41d1bf fix(rpc): match paritetspar tester på den analyserte TypeScript AST, ikke på skannet tekst (#13826 anmeldelse L1-L3)</li>
+<li>36667ee2d3 test(fjernkontroll): G1-regel S3, importgrensen til #13414: overflater når det eksterne laget bare gjennom komponenter/fjernkontroll/index.ts</li>
+<li>f8a6b6cef8 Merge commit '4ebb1a250a44dd3a5b05617ea7f7d3d3177f3447^2' til rt-u4/13771-reworded</li>
+<li>050c1879cb Merge pull request #13491 fra code-yeongyu/test/device-service-core-13475-lows</li>
+<li>5775869b93 test (fjernkontroll): festepinne-testen venter på at endepunktet er fjernet og navngir det den beviser (#13801 anmeldelse M1, L1)</li>
+<li>c747b846e2 Merge pull request #12876 fra code-yeongyu/cu-v2/task-38-on-e</li>
+<li>e202a3fcd5 Merge pull request #13732 fra code-yeongyu/fix/is6-x11-hit-test</li>
+<li>c208512c15-fiks (release): slipp dead raiser-filteret og duplikat #13482 release notes (gjennomgang L1, L2)</li>
+<li>e47b5d59c2 Slå sammen origin/dev (2bc17a2830) til feat/remote-session-wait</li>
+<li>0978963546 Slå sammen fjernsporingsgrenen 'origin/dev' til chore/regen-bundles-wave2</li>
+<li>94f3dcf04e fix(rpc): en partest teller bare der posttypen vises i kode, aldri i en kommentar, en streng eller på $type (#13484 anmeldelse L1)</li>
+<li>216a9bf331 test(remote-import-guard): frys hånd-nettleser-plasseringsarmaturens import() som søskenfestet</li>
+<li>e60b3a798d test(device-service-core): knip export-checks sent-request-types.ts som en eksplisitt oppføring i stedet for å oppgi den umerket (#13491 anmeldelse M1)</li>
+<li>2a028f70e8 Slå sammen origin/dev til fix/13761-remote-cli-dial</li>
+<li>6e1a29f13a Slå sammen fjernsporingsgrenen 'origin/dev' til fix/13406-review-lows</li>
+<li>70e4e490c1 Merge pull request #13484 fra code-yeongyu/docs/13478-rpc-relay-parity</li>
+<li>1c122fcf99 Merge pull request #13734 fra code-yeongyu/fix/is6-win-bg-chord-truth</li>
+<li>2bc17a2830 Merge pull request #13807 fra code-yeongyu/fix/omob-provision-race</li>
+<li>c3b41dff60 Merge pull request #13748 fra code-yeongyu/rt/create-options-model-prompt</li>
+<li>ec3f9beec8 docs(endringer): navngi lanseringspåloggingsmodulen og bunshin-pakken i #13810s fragment (gjennomgang LOW)</li>
+<li>6577e6e84b Merge pull request #13745 fra code-yeongyu/fix/11644-stale-owner-enoent</li>
+<li>b1a9f01449 oppgave(bunter): regenerer bunshin-ts sdk etter sammenslåing av dev 17c48ba996</li>
+<li>8d4fba2892 Slå sammen fjernsporingsgrenen 'origin/dev' til chore/regen-bundles-wave2</li>
+<li>17c48ba996 Merge pull request #13736 fra code-yeongyu/fix/is6-x11-bg-input-truth</li>
+<li>bbbc6edb9c Merge pull request #13806 fra code-yeongyu/fix/thread-list-qa-message-on-dev</li>
+<li>7972966fed fix(memory-sync): adopteringen av en sammenføyningsfil går ut i samme syklus</li>
+<li>7c87052797 oppgave (utgivelse): regenerer bunter på dev e478744796 for 5.1.73</li>
+<li>535173a7ae Slå sammen fjernsporingsgrenen 'origin/dev' til fix/13406-review-lows</li>
+<li>08419497ee fix(guard): G1 viser remote-cli.ts sine createDeviceServiceSessions; cu-eval importerer skrivebordet SDK med en bokstavelig bane</li>
+<li>46706254d7 Merge pull request #13744 fra code-yeongyu/fix/13406-typed-device-errors</li>
+<li>c4d13054bf test(device-service-core): inngangs-eksportsjekken importerer gjennom en ikke-bokstavelig bane, så knip fortsetter å eksportsjekke pakkeoppføringen</li>
+<li>6f6e94f847 chore(knip): REMOTE_COMMAND_USAGE er fillokalt (dev #13412 lot det eksporteres og ubrukt; knip: check red på dev 2e5a0215 også)</li>
+<li>11d84d87d5 docs(endringer): fragment for dev regen wave 2 (#13810)</li>
+<li>8888fcf3c6 chore(bunter): regenerer hver genererte fil på dev 2e5a0215a7 (regen wave 2)</li>
+<li>9a637cba7f Slå sammen origin/dev til rt/create-options-model-prompt (andre)</li>
+<li>1b7b429c0f-arbeid (utgivelse): hold devs changelog-fragmenter på 5.1.73-toget</li>
+<li>2e02d2c4dc Slå sammen origin/dev (e478744796) til chore/omo-5173-train</li>
+<li>291e0c3e26 Slå sammen origin/dev til feat/remote-session-wait</li>
+<li>2e5a0215a7 Merge pull request #13741 fra code-yeongyu/feat/13412-remote-tui</li>
+<li>bd2f7250bb Slå sammen gren 'dev' til docs/13478-rpc-relay-parity</li>
+<li>ea7631e0ce test(device-service-core): spec-proto eksportpinnen leser også en eksport etter en ; på samme linje</li>
+<li>504d4fbb9c test(device-service-core): sendeskanningen rapporterer hvert ikke-bokstavelig første argument (M1) og nestede type argumenter (L2); spec-proto-pinnen ser deklarerings- og eksportlisteskjemaer (L1)</li>
+<li>f9b1a7f324 fix(qa): holdt-da-avslutts feilmelding teller oppføringens tråder (#13789 / #13394 anmeldelse LAV)</li>
+<li>e478744796 Merge pull request #13786 from code-yeongyu/chore/regen-bundles-after-13494</li>
+<li>75f073a162 Merge pull request #13789 fra code-yeongyu/fix/thread-list-merged-devices-on-dev</li>
+<li>b8739edd73 Merge pull request #13143 fra code-yeongyu/spike/cu-v3-row9-tcc</li>
+<li>150cf33979 fix (omo-native): isoler samtidig kjørbar klargjøring (#13795)</li>
+<li>193837882e Merge pull request #12750 fra code-yeongyu/feat/remote-approvals</li>
+<li>c09a616319-fiks: hold utviklerens probe-test-oppføringer og skriv inn tenkenivået som bokstavelig etter utviklersammenslåingen</li>
+<li>a2f2868890 fix (omo-native): ekstern CLI attach bruker den nye DeviceServiceDial-formen (dev typecheck rød etter #13761)</li>
+<li>0bf8752ef8 test (fjernkontroll): fest med holdbar ID låner CLIs tilkobling og lar den være åpen (#13761)</li>
+<li>4cb21d9036 fix (datamaskin): gjenkjenne xterm med /proc exe-koblingen også, så en omdøpt xterm blir avvist i bakgrunnen (gjennomgang LOW på c57bfd61a4)</li>
+<li>16b6d03d6b test (datamaskin): et xterm som bare er kjent av exe-lenken må avvises i bakgrunnen (gjennomgang LOW på c57bfd61a4)</li>
+<li>138d77a76b Merge pull request #13475 fra code-yeongyu/feat/device-service-core-vendor-local-api</li>
+<li>034c5890be Merge commit '43233d01a3d22ff92f83c3f66f98026a5ffaa8e6' inn i rt-u4/13491</li>
+<li>9e7b4e15ab Merge pull request #13726 fra code-yeongyu/fix/memory-sync-account-default-space-13720</li>
+<li>80d5decdba-test (enhetstjeneste-kjerne): spec-proto eksportpinne dekker alle eksportskjemaer; sendeskanningen leser skrevet forespørsel&lt;...&gt;()-anrop (#13771 LOWs)</li>
+<li>8505581a17 Slå sammen fjernsporingsgrenen 'origin/dev' til chore/regen-bundles-after-13494</li>
+<li>5b1e88fed8 Slå sammen origin/dev til fix/thread-list-merged-devices</li>
+<li>e58ce21728 Merge pull request #13761 from code-yeongyu/adopt/12777-remote-view-double-delta</li>
+<li>0b1843ad3b Slå sammen origin/dev til rt/create-options-model-prompt</li>
+<li>c799c37b0f Slå sammen fjernsporingsgren 'origin/dev' til chore/regen-bundles-after-13494</li>
+<li>43233d01a3 chore(device-service-core): re-pin den solgte local-API client til omo-relay-daemon main edd2ee49 (relay-daemon#1354 slått sammen som en squash; byte) identisk med 8088</li>
+<li>a7de4fcc8e Merge pull request #13135 fra code-yeongyu/fix/13099-guards-lstat-parent</li>
+<li>7471c3da76 Bruk &quot;chore(bundles): carry service-auth.generated.js her (avgjort med #13766)&quot;</li>
+<li>90a9f781a3 Merge pull request #13156 fra code-yeongyu/spike/cu-v3-row11-bunshin</li>
+<li>c8b075451f Tilbakestill &quot;chore(bundles): carry service-auth.generated.js her (avgjort med #13766)&quot;</li>
+<li>2c9de05152 chore(bunter): bær service-auth.generated.js her (avgjort med #13766)</li>
+<li>3cc0c3a9eb fix (minne-synkronisering): spole tilbake kun en ekte første opptak, og gjenopprett en krasjet tilbakespoling</li>
+<li>996064c945 oppgave(pakker): forlat service-auth.generated.js til #13766</li>
+<li>c50ceb268a docs(endringer): fragment for post-#13494 bundle regen (#13786)</li>
+<li>41cdefb5d3 Merge commit '8327954099b6c4969f5afe2b4420eeb8cfd342d8' til rt-u4/13491-lows</li>
+<li>43f443be65 Merge commit '8327954099b6c4969f5afe2b4420eeb8cfd342d8' til rt-u4/13491-lows</li>
+<li>6bf353f78b Slå sammen fjernsporingsgrenen 'origin/fix/13406-typed-device-errors' til fix/13406-review-lows</li>
+<li>8327954099 fix(device-service-core): re-vendor local-api på omo-relay-daemon 04288f85 (relay-daemon#1354): ingen Bun global, så client kjører under Node</li>
+<li>be1ef0beb8 Merge pull request #13494 fra code-yeongyu/fix/thread-set-model-session-scope</li>
+<li>f261b92c2d Merge pull request #13729 fra code-yeongyu/fix/13700-lows</li>
+<li>67c3f2ee1c Merge pull request #13385 fra code-yeongyu/t1x/test-audit-omo-2</li>
+<li>c57bfd61a4 test(datamaskin): xterm capture-click scenario clicks i forgrunnen (bakgrunnen er avvist for xterm)</li>
+<li>c6de204c6e fix (fjernkontroll): bare kjøre-innholdsposter viser en kjøring; håndtere uravvisninger på begge veier (#13743 anmeldelse M1, L1)</li>
+<li>945ec25fd4 test (fjernkontroll): RØD - poster for ledige økter er ikke en kjøring; en sen klokkeavvisning blir håndtert (#13743 anmeldelse på 89c5463)</li>
+<li>0602e9ce93 Slå sammen fjernsporingsgrenen 'origin/dev' til cf-13135</li>
+<li>a32254ef2b chore(bundle): angi omo.js-budsjettet fra sammenslåingsresultatmålingen (+7 946 B for /remote)</li>
+<li>3dc66046e7 Merge pull request #13466 fra code-yeongyu/fix/closed-auth-logout-whoami-help</li>
+<li>cbe1afb5c9 Merge pull request #13460 fra code-yeongyu/fix/13449-compiled-kill-guard-dispatch</li>
+<li>4c03fcc568 Merge pull request #13637 fra code-yeongyu/fix/remote-wake-default-wording</li>
+<li>3af4577c78 Merge pull request #13632 fra code-yeongyu/fix/trust-exec-keeps-startup-pipe</li>
+<li>8d6a1ac2b0 Merge pull request #13666 fra code-yeongyu/fix/remote-open-model-session-id</li>
+<li>2c4c023090 fix(datamaskin): den falske bakenden bygger sine avslag fra den innskrevne Reason som dev #13137 introduserte (Refusal::new takes a Reason; ingen .wire() på anropsstedet; tester sammenlignes med Some(Reason::...)); ingen atferdsendring</li>
+<li>568ef3cc5e Merge pull request #13656 from code-yeongyu/test/11778-mid-cycle-rerun</li>
+<li>b8c0ad6eb0 Merge pull request #13698 fra code-yeongyu/fix/trust-tests-private-tmpdir</li>
+<li>ce7e624ee7 Merge pull request #13481 fra code-yeongyu/fix/13272-stale-stop-reason</li>
+<li>c1a446a9ba Merge pull request #13712 fra code-yeongyu/fix/13614-desktop-service-testing-export</li>
+<li>ef9ec6cdb7 fix (datamaskin): nekte X11 bakgrunnsinndata til xterm, hvis allowSendEvents ingen client kan lese (review LOW på 1878d94bbd)</li>
+<li>df093732d8 Slå sammen dev (a6901c2ebc, med #13137 skrevet Reason og #13259) inn i rad 14 (W2 D1: ett nytt opptak av dev på rad 14, bare sammenslåing)</li>
+<li>fc17de8cc4 test(datamaskin): xterm bakgrunnsinndata nektes uansett hva de synlige ressursene sier (gjennomgang LOW, 1878d94bbd)</li>
+<li>4a226a80f1 fix(device-service-core): re-pin den leverte local-API client til relédemonens hoved 42078b7c; pin spec-proto.ts sin eksport (#13475 LAV)</li>
+<li>228cb11305-fiks (enhetstjenestekjerne): fest den leverte lokale API client på nytt til omo-relay-daemon main 42078b7c; pin spec-proto.ts sin eksport (#13475 LAV)</li>
+<li>a6901c2ebc Merge pull request #13259 fra code-yeongyu/ci/computer-live-macos-tier</li>
+<li>f1a6ccc888 fix (skrivebord): en uleselig forelder får aldri et etterkommertreff til å telle som dekker (#13296)</li>
+<li>6446bbe8ee fix(remote): en post adressert av en varig id navngir nøkkelen dens økt er festet på</li>
+<li>62235fe033 test(device-service-core): skanningen for send-request rapporterer også bare request()-anrop; inngangskontrollen sier hva den sjekker (#13491 LOWs)</li>
+<li>3a91f3cbef fix (fjernkontroll): en hvilken som helst post i midtkjøringen viser et løp; bare statushendelser overstyrer grunnlinjen (#13743 anmeldelse M1, L1)</li>
+<li>24403f4933 test (fjernkontroll): RØD - en kjøring som startet før ventetiden vedlagt blir ikke avgjort av det stille vinduet (#13743 anmeldelse M1)</li>
+<li>55d1b6eda0 docs(endringer): navneoppbevaring og layoutskiftede tegn i #13734-fragmentet</li>
+<li>b4398314b0 fix (datamaskin): nekt en bakgrunnsmuseholds modifikasjonsakkord før du kartlegger punktet</li>
+<li>7ec816b4d3 test(datamaskin): et musehold i bakgrunnen med ctrl+k nektes som en modifikasjonsakkord, og akkorder som kun er modifikatorer passerer</li>
+<li>e7457dde98 fix (fjernkontroll): en holdbar id hvis lokalisering mislykkes, beholder denne feilen, aldri unknown_session (gjennomgang M1/L1 av 6ce7397)</li>
+<li>3b8aa0497c fix (fjernkontroll): start ventetidsfristen og avbryt før vedlegget; stoppe en klokke som åpner sent (#13743 anmeldelse M1, L1)</li>
+<li>71fe91a37b test (fjernkontroll): RØD - en ventetid og avbryt dekker klokken (#13743 anmeldelse M1, L1)</li>
+<li>3fbbc17e1a Merge pull request #13137 fra code-yeongyu/fix/cu-v3-13118-contract-hardening</li>
+<li>b9ecc90511 fix(service-auth): privatbuss-probetestene bruker en buss som ikke kan aktivere tjenester (#12643)</li>
+<li>6e56cb78ad test(service-auth): kjør de private bussprobene ved siden av en aktiverbar hemmelig tjeneste som aldri svarer (#12643)</li>
+<li>ff68e56aea chore(bundle): øk omo.js-budsjettet for /remote i TUI (+6.8 KB, #13412)</li>
+<li>11ba0c9519 fix (fjernkontroll): trim wait_ms-strengene slik at omo.js holder seg innenfor bytebudsjettet (#13743)</li>
+<li>6ce7397be3 chore(bundle): øk omo.js-budsjettet for thread_creates lanseringsalternativer (+4.0 KB)</li>
+<li>b383ba6f11 fix (fjernkontroll): send aldri en varig id til session.attach; finn den først (relay-daemon#1350)</li>
+<li>25e22cb6e3 docs(changelog): #12777 fragmentnavnene #13761, som bruker #13075</li>
+<li>920c16f177 chore(omo-native): regenerer tjenestegodkjenningspakken for venteløsningen (#13743)</li>
+<li>0b14d45bb7 Merge commit '83d42fed42d148abc46550ce8ed71c547860fffa' til rt-u4/13491</li>
+<li>83d42fed42 test(script): knip-dekningsgulvet slutter å telle leverandørens lokale API client (anmeldt senking)</li>
+<li>786bbd9f1b build(remote): regenerer service-auth.generated.js for den lånte CLI-tilkoblingen og open_session-oppringeren (#12777)</li>
+<li>d4fae1b810 stil(tråd): formater de sammenslåtte oppslagssvar-testforfalskningene</li>
+<li>ddd7614f6a fix(tråd): bare open_session kjører sin egen kortvarige tilkobling; annenhver endepunktpost gjenbruker den delte (#12777)</li>
+<li>6bd4dc05ac test(script): den delte kjernebeskyttelsen tillater omo sin flyttede Windows eksakt-DACL-skriver etter nøyaktig bane</li>
+<li>8ed7ba3306 Tilbakestill service-auth.generated.js regen; grunnreparasjonen lander i sin egen dev PR (#13484)</li>
+<li>1a7cb5a7e7 fix (fjernkontroll): thread_read wait_ms setter seg på en observert svingende; et øyeblikksbilde som er inaktivt, er ikke ett (#13417)</li>
+<li>69cd9c77b3 test (fjernkontroll): RØD - en ventetid legger seg på en observert svingende, aldri på et øyeblikksbildes tomgang (#13417)</li>
+<li>dbc45b415e chore(service-auth): regenerer service-auth.generated.js; dev 3975913beb begått det foreldet mot script/build-service-auth.ts</li>
+<li>80a5e9b888 Slå sammen dev til cu-v2/task-38-on-e</li>
+<li>587f207165 Merge pull request #12849 from code-yeongyu/cu-v2/task-35-p13b-latency-bench-and-cu-eval-7-tasks-3</li>
+<li>0571de8b25 fix (eksternt): hvert eksternt verb godtar økt-ID-en åpen utskrevet (holdbar eller listet, bare eller enhetskvalifisert)</li>
+<li>f4c3a5313f fix (fjernkontroll): stempel videresendte poster med monitormåletiketten (#13743 live proof)</li>
+<li>73336b4587 test (fjernkontroll): RØD - en overvåket fjernpost har måletiketten, ikke motorens rute-ID (#13743 live proof)</li>
+<li>ec675da6ed fix (tråd): en opprettes første ledetekst adresserer den nye fjernsesjonen ved at relénøkkelen dens åpne navn</li>
+<li>aa9d674a40 Slå sammen #13475 head 3c38fd70 (dev + re-leverandør på relay-daemon eda08c78) til #13491</li>
+<li>3c38fd709c Slå sammen origin/dev til feat/device-service-core-vendor-local-api: re-vendor local-api at omo-relay-daemon eda08c78 (relay-daemon#1345)</li>
+<li>68d6294781 oppgave(endringer): navngi fragmentet etter PR (#13748)</li>
+<li>a6da1d8079 fix(omo-native): omo trådliste --json skriver ut tråder, enheter og remote_unavailable; den vanlige oppføringen navngir hver enhet (#13392)</li>
+<li>8ab4ed76c8 test(omo-native): omo trådliste skriver ut hele oppføringen med kontoens enheter (#13392; RØD)</li>
+<li>30ff3e818e chore(omo-native): regenerer tjenestegodkjenningspakken (#13743)</li>
+<li>b152d6e2df fix (datamaskin): bakgrunnstasten holder samme modifikatoren som akkorden</li>
+<li>36b2e4d880 test (fjernkontroll): åpen -- modell eiertester følger den ene åpne kontrakten (#13409)</li>
+<li>e9c9d28735 docs(endringer): navngi fragmentet etter PRs reelle nummer (#13745)</li>
+<li>926b4eecc0 docs(endringer): fragment for #13744</li>
+<li>7c52f52267 feat(thread): lag en tråd med modell, resonnement, godkjenningsmodus, arbeidstre og første ledetekst i en samtale</li>
+<li>57cc5c8ad1-dokumenter(endringer): ekstern vekking og vent (#13743)</li>
+<li>d168af91cd test(tråd): en ikke-åpen endepunktkommando kjører den delte tilkoblingen; bare open_session ringer sitt eget (#12777)</li>
+<li>3659b4eee4 Slå sammen origin/dev til fix/12777-remote-view-double-delta</li>
+<li>4dca6c02e9 docs(endringer): /fjernkontroll i TUI (#13741)</li>
+<li>1878d94bbd fix (datamaskin): trust en X-Resource pid bare når serveren ser denne motoren under sin egen pid (gjennomgang L2)</li>
+<li>16429edf7e feat(fjernkontroll): våkne på og vent på en økt på en annen enhet - se v2, overvåk rpc &lt;device&gt;/&lt;session&gt;, thread_read wait_ms (#12719, #13417)</li>
+<li>34985e9931 test (fjernkontroll): RØD - se v2, overvåk rpc eksterne mål, thread_read wait_ms (#12719, #13417)</li>
+<li>e317d298ba test(datamaskin): en X-Resource pid fra et annet pid-navneområde må ikke være trusted (gjennomgang L2)</li>
+<li>7e1ed14e3c fix (datamaskin): sjekk client i vinduet en bakgrunnspekerhendelse lander i, ikke bare toppnivået (gjennomgang L3)</li>
+<li>678d313e10 fix (fjernkontroll): en dialog som venter før vedlegget eller over et relégap kan svares fra vedlegget (fiks #13474)</li>
+<li>8700cf0892 fix (fjernkontroll): den late overflaten passerer sesjonsenhetsfilteret gjennom</li>
+<li>0de89fdddb-test (fjernkontroll): en liste med én enhet gjennom den late overflaten forblir én enhet (RØD)</li>
+<li>8754256eeb fix(thread): thread_list degraderer til lokale tråder når denne enhetens egen id-lesing mislykkes eller er tom (#13610)</li>
+<li>d4b7e785de fix(minne-synkronisering): spole tilbake en usendt første opptak som møter plassens kopi</li>
+<li>61ef113018 fix (datamaskin): løs xterm allowSendEvents per Xrm for målet client, aksepter bare når hver samsvarende oppføring er sann (gjennomgang L1)</li>
+<li>f571da390c docs(rpc): --sjekk mislykkes på en ødelagt partestrad; en partest må bruke metoden som en posttype (#13484 anmeldelse L1, L2)</li>
+<li>1c9fa67c72 Slå sammen fjernsporingsgren &quot;opprinnelse/utvikler&quot; til bragd/fjerngodkjenninger</li>
+<li>32ef1612ea test(thread): thread_list når denne enhetens egen id-lesing mislykkes eller er tom (#13394 anmeldelse L1, L2; RØD)</li>
+<li>b572386986 Slå sammen origin/dev til fix/thread-list-merged-devices</li>
+<li>cd8c1caef4 test(datamaskin): xterm allowSendEvents må følge Xrm for målet client (gjennomgang L1)</li>
+<li>2ea5aa7e6f fix(desktop): et måls egen etterkommer dekker det aldri i okklusjonskontrollen (#13296)</li>
+<li>cd01ad202b Slå sammen gren 'dev' til docs/13478-rpc-relay-parity</li>
+<li>69361aa445 Slå sammen fjernsporingsgrenen 'origin/dev' inn i fix/thread-set-model-session-scope</li>
+<li>307bafaa0a test(service-auth): innvilget pålogging for lukkede enheter hopper over fjernoppsettet etter pålogging (en ekte enhetstjeneste ble installert i testen HOME og gjenskapte den etter fjerning på macOS CI)</li>
+<li>fc47a5f681 test(desktop): sammenlign live-treffet med målets egen rapporterte rolle</li>
+<li>edbc6406f5 fix (minnekjerne): behandle ENOENT på den inngjerdede koblingen til en død eiers lås som gjenvunnet (#11644)</li>
+<li>448a66cbeb test(minnekjerne): en død eiers lås som forsvinner før den inngjerdede koblingen er fortsatt gjenvunnet (#11644)</li>
+<li>32fe58b8c1 Slå sammen dev 3975913beb til feat/cu-v3-row14-fake-backend (ta dev én gang)</li>
+<li>18d623db45 test(datamaskin): navngi hver verktøysettfamilie etter biblioteket; changelog-fragment for #13736</li>
+<li>83acd27aec fix (datamaskin): les den siste allowSendEvents-innstillingen fra baksiden (clippy)</li>
+<li>c2aa14a7bd docs(endringer): fragment for #13734</li>
+<li>e4d6fbf046 fix (datamaskin): X11 bakgrunnsinndata sendes kun til clients kjent for å akseptere syntetiske hendelser (#9109)</li>
+<li>cf6b72e455 refactor(datamaskin): returner modifikasjonsakkord-avslaget før fokusvinduet løses</li>
+<li>5c7ec7b830 docs(endringer): fragment for #13732</li>
+<li>ca7df9c9b3 fix (datamaskin): avslå en Windows-bakgrunnsakkord som inneholder en modifikator</li>
+<li>fe9f1f982a fix (skrivebord): X11 elementAt går ned til det dypeste elementet under punktet (#13296)</li>
+<li>2d2871c553 test(desktop): X11 elementAt må navngi det dypeste elementet under punktet (#13296)</li>
+<li>d7d15c1aed test(datamaskin): en bakgrunnsmodifiseringsakkord på Windows må avvises før noe legges ut</li>
+<li>8f709e2cd0 test(datamaskin): X11 bakgrunnsinngang med en ukjent kvittering må ikke rapportere levert (#9109)</li>
+<li>ae9a9a7e8b Slå sammen dev 3975913beb til ci/computer-live-macos-tier</li>
+<li>c047f62138 Slå sammen fjernsporingsgrenen 'origin/dev' til cf-13137</li>
+<li>46bda809d6 Slå sammen fjernsporingsgrenen 'origin/dev' til cf-13135</li>
+<li>0846fd8bbd docs(endringer): fragment for #13730</li>
+<li>a7472f496c fix (minne-synkronisering): en enhet som blir med i et space, tar i bruk sine historieløse filer som kun kan settes inn</li>
+<li>31d47d5650 oppgave(endringer): fragment oppkalt etter PR #13729</li>
+<li>421b8f440e stil(omo-native): formater de nye vertskjøretids-ID-testene</li>
+<li>5336d94402 oppgave(endringer): fragment for #13728</li>
+<li>08fdc0f56e Slå sammen fjernsporingsgrenen 'origin/dev' til fix/13700-lows</li>
+<li>3975913beb Merge pull request #13700 fra code-yeongyu/fix/7604-compiled-host-launch-profile</li>
+<li>13bd127575 fix(omo-native): en spesifikasjon som ikke viser noen utvidelser beholder vertens id; dekk hver vertskommando innpakningen gir en spesifikasjon (#13700 gjennomgang LOWs)</li>
+<li>ccb92f9b4e docs(endringer): fragment for #13726</li>
+<li>6f909940f2 fix (minne-synkronisering): hvert navngitte fjerntliggende minne synkroniseres gjennom én kontostandardplass</li>
+<li>07cca166cc fix(service-auth): en test omo-pålogging installerer eller kobler aldri en enhetstjeneste på suitens vert (cli-tur-retur lekket en ekte lansert tjeneste på macOS CI); regenerer service-auth.generated.js</li>
+<li>52fdce2a9e Slå sammen dev til cu-v2/task-35-p13b-latency-bench-and-cu-eval-7-tasks-3</li>
+<li>6047c76d36 fix (fjernkontroll): hopp over enhetsoppsettet etter pålogging på Windows for 5.1.73</li>
+<li>5a921fed57 chore(knip): eksport-sjekk trust-suitenes private-TMPDIR-hjelper (#13698 CI)</li>
+<li>bf2c5c0e57 oppgave(endringer): navngi fragmentet etter PR #13712</li>
+<li>5ce3752b91 test(desktop-service): avslør den falske motoren og selen gjennom en ./testing-eksport (fikser #13614)</li>
+<li>818f408d55 test(omo-native): vokt lanseringsspesifikasjonsargumentet i stedet for å hevde det</li>
+<li>5359da06c8 test(omo-native): den private TMPDIR-hjelperen dømmer forfedre med produktets navneområdevisning (#13698 anmeldelse L1)</li>
+<li>095bf459e3 test (fjernkontroll): opt-out-postens 0600-modussjekk gjelder kun på POSIX (Windows har ingen modusbiter; #13602 på Windows)</li>
+<li>951c683622 chore(changes): navngi fragmentet etter pull-forespørselen (#13700)</li>
+<li>f2cde592c1 fix(omo-native): en vert som den kompilerte binæren starter, rapporterer CLIs kjøretids-ID</li>
+<li>a44c5bd506 docs(endringer): trust-suiter kjøres med en privat TMPDIR (#13698)</li>
+<li>6eb4bfadb1-test (omo-native): trust-suiter kjøres med en privat TMPDIR (#13697)</li>
+<li>e61752b04e Merge pull request #13644 fra code-yeongyu/fix/13638-remote-account-error-lines</li>
+<li>22a629e45d-arbeid (utgivelse): regenerer bunter på omo-5173-togtoppen (dev d84b9c2411 + budsjett + stille undertrykt installasjon)</li>
+<li>9d2a7c8043 fix (fjernkontroll): en undertrykt enhetstjenesteinstallasjon gjør omo-påloggingen stille (#13602 oppfølging)</li>
+<li>f79a7c382b Slå sammen fjernsporingsgrenen 'origin/dev' til chore/omo-5173-train</li>
+<li>0af4ef3c9c test (minne-synkronisering): ta omkjøringen før noen andre venter i #11778-saken (gjennomgang LOW)</li>
+<li>d84b9c2411 Merge pull request #13630 fra code-yeongyu/release/v5.1.72-source-state</li>
+<li>c342c71842 tog(omo-5173): omo.js budsjett -&gt; 1 489 433 (togtopp regen måler 1 485 337 B; målt + 4 KiB, hovedregel)</li>
+<li>9a492adb77 docs(changelog): registrer ekstern sesjons-ID kontraktfiks (#13666)</li>
+<li>33783d3fab fix (fjernkontroll): godta holdbare økt-ID-er på tvers av CLI verb (#13010)</li>
+<li>45a05f5dff-tog(omo-5173): sorter A3-knip-radene, slipp den nå brukte FIXTURES-raden, fiks den foreldede ignoreFiles-oppføringen og radkommentarene (gjennomgang L1-L3), fra t3fn</li>
+<li>574112135b docs(endringer): fragment for #13656</li>
+<li>d898650308 tog(omo-5173): knip-rader for A3-frasestakken (feste som oppføring; nytt fat/eksport oppført), fra t3fn (#13336 eier)</li>
+<li>c9798e9495 docs(endringer): fragment for #13644</li>
+<li>5e77f8c81b-arbeid (utgivelse): regenerer bunter på omo-5173-togtoppen (22 medlemmer)</li>
+<li>c65eb8ea85 test(minnesynkronisering): fest rekjøringen for et hode som er annonsert mens en syklus kjører (#11778)</li>
+<li>3b81111f60 fix (omo-native): omo remote rapporterer kontobutikkens feillinjer på stderr (#13638)</li>
+<li>a630ef21c4 test (omo-native): den eksterne kontoen lese rapporterer butikkens feillinjer (#13638)</li>
+<li>e6c13ffddd fix(omo-native): den ventende lanseringen reléer SIGUSR1; test private fds med oppstartsrøret (#13632 anmeldelse L1, L2)</li>
+<li>8e29220e4a docs(endringer): fragmentet for #13637</li>
+<li>849e2fdd0d fix (omo-native): bruken av omo ekstern vekking gir enhetstjenestens reelle standard (på)</li>
+<li>d722ec2f33 ci(desktop): skriv ut den manglende basefeilen når ingen utgivelseskode løser seg</li>
+<li>8a7f8027be train(omo-5173): flytt #13334s endringsloggblokk etter CHANGELOG-teksten og slipp den foreldede regenereringssetningen (gjennomgang H1, L1)</li>
+<li>a1e1fda54f-tog(omo-5173): slipp #12779s linjer fra folden (trukket tilbake per Q, ingen QuickJS-datakjørt)</li>
+<li>5b3d2898e9 docs(endringer): trust re-exec beholder oppstartsrøret (#13632)</li>
+<li>d5da11a25c fix (omo-native): en trust re-exec av en koordinert motorstart beholder oppstartsrøret (#13622)</li>
+<li>def19acebb Tilbakestill &quot;Merge remote-tracking branch 'origin/m-12779' into chore/omo-5173-train&quot;</li>
+<li>edfb0851ba ci(desktop): kjør benken nattlig og ved utsendelse, ikke på hver pull-forespørsel</li>
+<li>9b4c309100 train(omo-5173): brett medlemsfragmentene til 13627.md; slipp den foreldede regenereringssetningen fra #13609s linje (anmeldelse L2, #13618)</li>
+<li>b2cc84d1a2 Slå sammen fjernsporingsgrenen 'origin/dev' til chore/omo-5173-train</li>
+<li>84464fc8c4 Slå sammen fjernsporingsgren 'origin/m-12807' til chore/omo-5173-train</li>
+<li>6abb0835b1 Slå sammen fjernsporingsgren 'origin/m-12823' til chore/omo-5173-train</li>
+<li>4cbe4fe63b Slå sammen fjernsporingsgren 'origin/m-12849' til chore/omo-5173-train</li>
+<li>8490d35c0f Slå sammen fjernsporingsgren 'origin/m-12779' til chore/omo-5173-train</li>
+<li>42022b1664 Slå sammen fjernsporingsgrenen 'origin/m-10519' til chore/omo-5173-train</li>
+<li>ad1f2816b6 Slå sammen fjernsporingsgren 'origin/m-12450' til chore/omo-5173-train</li>
+<li>5a07569fbd Slå sammen fjernsporingsgren 'origin/m-12339' til chore/omo-5173-train</li>
+<li>90e3194a66 Slå sammen fjernsporingsgrenen 'origin/m-12332' til chore/omo-5173-train</li>
+<li>60a6fc3e2e Slå sammen fjernsporingsgren 'origin/m-12337' til chore/omo-5173-train</li>
+<li>641a1dbcf3 Slå sammen fjernsporingsgren 'origin/m-12328' til chore/omo-5173-train</li>
+<li>e10e54fbb2 Slå sammen fjernsporingsgren 'origin/m-12329' til chore/omo-5173-train</li>
+<li>e336118404 Slå sammen fjernsporingsgrenen 'origin/m-13101' til chore/omo-5173-train</li>
+<li>8e2ab5f7f9 Slå sammen fjernsporingsgren 'origin/m-13334' til chore/omo-5173-train</li>
+<li>3e987f4ac7 Slå sammen fjernsporingsgrenen 'origin/m-13493' til chore/omo-5173-train</li>
+<li>e23d79e696 Slå sammen fjernsporingsgrenen 'origin/m-13336' til chore/omo-5173-train</li>
+<li>3e49d16bcb Slå sammen fjernsporingsgren 'origin/m-13335' til chore/omo-5173-train</li>
+<li>a517f21b04 Slå sammen fjernsporingsgren 'origin/m-13330' til chore/omo-5173-train</li>
+<li>ea9647659e Slå sammen fjernsporingsgren 'origin/m-13481' til chore/omo-5173-train</li>
+<li>3be8e7d1cc Slå sammen fjernsporingsgren 'origin/m-13482' til chore/omo-5173-train</li>
+<li>3382e5a226 Slå sammen fjernsporingsgrenen 'origin/m-12750' til chore/omo-5173-train</li>
+<li>945abeac4e Slå sammen fjernsporingsgren 'origin/m-13609' til chore/omo-5173-train</li>
+<li>38f318cf6f Slå sammen fjernsporingsgren 'origin/m-13602' til chore/omo-5173-train</li>
+<li>1ecf6125f3 Slå sammen fjernsporingsgren 'origin/m-13621' til chore/omo-5173-train</li>
+<li>c52e5ee3ec fix (minnesynkronisering): vent på minnerepoens første commit og slutt å lese kontoen på nytt mens du venter (#13486)</li>
+<li>cac5ce192b Slå sammen dev facd9fa7ea til cu-v2/task-33-p12b-resource-caps-and-idle-flush</li>
+<li>c57d2495a0 Slå sammen dev facd9fa7ea til cu-v2/task-34-macos-live-qa-scenarios-chrome-two-windo</li>
+<li>468351fc71 Slå sammen dev facd9fa7ea til fix/docs-chromium-background-input</li>
+<li>e1c1a29b31 Slå sammen dev facd9fa7ea til cu-v2/task-32-p5b-ii-computer-assert-host-bridge-insid</li>
+<li>12989c371f Slå sammen dev facd9fa7ea til cu-v2/task-35-p13b-latency-bench-and-cu-eval-7-tasks-3</li>
+<li>d41e5bc054-stil: bun fmt O14-filene</li>
+<li>c7b9685f5d Slå sammen dev facd9fa7ea til feat/o1d-computer-use-per-call-screenshot</li>
+<li>169919eaa2 fix(device-service): #13609 anmeldelse LOWs</li>
+<li>3fb668f0c8 Slå sammen fjernsporingsgrenen 'origin/dev' til fix/13098-memory-sync-provider-reload</li>
+<li>4cf8cbafa3 test(minne): last konto-runtime-loader-generasjoner gjennom en maskinskrevet hjelper</li>
+<li>f19272fdef Slå sammen dev facd9fa7ea til feat/o14-loopless-composition</li>
+<li>742ee97e03 Slå sammen feat/a3-phrase-enable (restakket på dev facd9fa7ea) til feat/a3-phrase-recovery</li>
+<li>28d748fc0c Slå sammen feat/a3-phrase-parse-derive (7e801b9de0, dev facd9fa7ea) til feat/a3-phrase-enable</li>
+<li>eb79fd0b8a-stil: bun fmt O1a-filene etter sammenslåing av dev</li>
+<li>3560a10202 Slå sammen dev facd9fa7ea til feat/o1a-computer-use-scope-revoke</li>
+<li>d921f312d7-stil: bun fmt O12-filene etter sammenslåing av dev</li>
+<li>a53fae5519-stil: bun fmt O1c-filene etter sammenslåing av dev</li>
+<li>7af60652c9-stil: bun fmt O1b-filene etter sammenslåing av dev</li>
+<li>033e19eb60 Slå sammen fjernsporingsgrenen 'origin/dev' til fix/13325-rollover-lows</li>
+<li>ed7c5a624c stil (minne-synkronisering): formater enhetsøkt-oppløsningen (#13486)</li>
+<li>7e801b9de0 Slå sammen origin/dev (facd9fa7ea) til feat/a3-phrase-parse-derive</li>
+<li>1ab85efcff Slå sammen origin/dev til fix/memory-sync-first-session-repo</li>
+<li>7f36912aa4 Slå sammen dev facd9fa7ea til feat/o12-computer-use-hand-permission-report</li>
+<li>8802e8dc65 Slå sammen dev facd9fa7ea til feat/o1c-computer-use-foreground-lease</li>
+<li>a3705528fe Slå sammen dev facd9fa7ea til feat/o1b-computer-use-device-exec-policy</li>
+<li>e1751c30df Slå sammen fjernsporingsgren &quot;opprinnelse/utvikler&quot; til bragd/fjerngodkjenninger</li>
+<li>2fa57f61b8 docs(endringer): fragmentet for #13609</li>
+<li>2509616fbd Slå sammen fjernsporingsgrenen 'origin/dev' til fix/13604-review-lows</li>
+<li>6d337d46a2 fix (fjernkontroll): deaktiver varselet om ulagrede valg sier at fjernkontrollen er av bare når den er det (#13594)</li>
+<li>ea342c7ad6 fix (fjernkontroll): deaktivering overlever en opt-out den ikke kan lagre; en brukerkoblet ~/.omo er hedret (#13594)</li>
+<li>8cefe72f32 fix (fjernkontroll): skriv oppt-out-posten uten å følge symbolkoblinger (#13594)</li>
+<li>9698c0cf02 fix (fjernkontroll): omo-pålogging fremtvinger en registrert avmelding i stedet for bare å skrive den ut (#13594)</li>
+<li>7fb3e20637 fix (fjernkontroll): deaktiver registrerer fravalg selv når enhetstjenesten ikke kan nås (#13594)</li>
+<li>005949332a feat(remote): eksterne økter på som standard; omo login slår dem på og sier det (#13594)</li>
+<li>c1eb98c3d4 fix(device-service,changes): #13599 anmeldelse LOWs (#13604)</li>
+<li>336d2ba60c docs (fjernkontroll): angi det sanne omfanget av no-id-garantien (#13481 anmeldelse LOW)</li>
+<li>9ce5c6100a fix (fjernkontroll): en ventende sending tar aldri en forespørsel lagret før den ble sendt som sin egen (#13481 delta)</li>
+<li>81e33dc9ad fix (fjernkontroll): en id-bærende send skriver fortsatt ut en tur en motor uten ids ferdig før målet (#13481 anmeldelse)</li>
+<li>b0b9a912e2 fix (fjernkontroll): en sending med en id eier bare sin egen forespørsel, og en avbrutt erstattet sending beholder svaret (#13481 anmeldelse)</li>
+<li>26bf15f94e Slå sammen dev til bragd/fjerngodkjenninger, og si hva dialognotatet egentlig gjør</li>
+<li>3105102079 test(legg ved): cover grantSelect and pendingSpørsmål gjennom get_state (#13482 anmeldelse LOW)</li>
+<li>93ac3e6832 fix (feste ved): hold rammer med kun raiser ute av tilstanden TUI leser (#13482 anmeldelse)</li>
+<li>e948afe2bf fix (fjernkontroll): en tidligere kjørings oppgjør slutter aldri denne sendingens ventetid (#13481 anmeldelse)</li>
+<li>eb3ae5a9ae fix(vedlegg): presenter øyeblikksbildets ventende dialoger og spørsmål som speilposter (#13482 anmeldelse)</li>
+<li>98cfbc9f58 fix(vedlegg): vis en dialogboks som allerede venter når et vedlegg starter (#13482)</li>
+<li>af079a7413 fix (fjernkontroll): en ventende sending skriver ikke lenger ut svingens svar to ganger (#13481)</li>
+<li>ec841f3f4b docs(endringer): fragment for enhet-tjeneste-kjerne sendt-forespørsel-type sjekker (#13491)</li>
+<li>01bbe97ee4 test(omo-native): bevis at agenten fortsatt er i live; omfang sendingskommentaren til denne ruten (#13449)</li>
+<li>3cdfb839df docs(endringer): navngi fragmentet etter PR #13494</li>
+<li>dad35e24fe test(device-service-core): sammenlign den sendte typen skanning mot listen med den bredere typen mottatt (#13487)</li>
+<li>b52aaca9e2 fix (minne-synkronisering): utsett den første øktens synkronisering til minnelageret eksisterer (#13486)</li>
+<li>709748e6d4 docs(endringer): fragment for scoped thread set_model (#9999999)</li>
+<li>c86ee46963 fix(tråd): scope set_model til økten og resonnement til sesjon-bare</li>
+<li>ce1c21848a test(device-service-core): LA21 svarkart uttømmende over forespørselstypene omo sender; ikke-servert liste drop-out sjekk</li>
+<li>76671b24ac docs(rpc): sjekk kurerte partester og radfilformen; merk lokal som ikke målt (#13484 anmeldelse)</li>
+<li>2fd3986fc5 fix(tråd): én device.info lest per trådliste; testtitler navngi et fraværende felt (#13394 anmeldelse LOWs)</li>
+<li>6c9bb0fe14 docs(rpc): generer en lokal-versus-relé-paritetstabell fra motormetodetabellen (#13478)</li>
+<li>142bee6dd9 test (fjernkontroll): en dialogboks som er hevet før vedlegget eller under et relégap vises (RØD, #13474)</li>
+<li>d8f211d8da fix (fjernkontroll): en tidligere kjørings stoppårsak markerer ikke denne sendingens kjøring (#13272 anmeldelse)</li>
+<li>8f9a36241a device-service-core: re-pin local-api til omo-relay-daemon main 4ed58920</li>
+<li>7d3686adce fix(service-auth): ett lukket hjelpekart; brukervendt fragmenttekst (#13466)</li>
+<li>952e4b66b1 Slå sammen origin/dev til feat/a3-phrase-parse-derive</li>
+<li>234b584dfe test(device-service-core): LA21 samsvarer med leverandørens clients definerte svarfelt</li>
+<li>52e5525ce4 docs(endringer): fragment for den leverte lokale api client og guard G1 (#13475)</li>
+<li>0e9c09f476 device-service-core: re-pin local-api til relay-daemon main + #1130; legg til ekstern importvakt G1</li>
+<li>0d065ee012 test (omo-native): kjør avfallssaken på Linux og macOS (#13449)</li>
+<li>c67256c82f docs(endringer): fragment for den lukkede logout/whoami --help fix (#13466)</li>
+<li>aeca522926 fix(service-auth): logg ut og whoami svar --hjelp mens kontoer er stengt (#13461)</li>
+<li>2ffe162d93 Slå sammen dev 83373dcbb5 til feat/cu-v3-row14-fake-backend</li>
+<li>58d2f5c2f0 docs(endringer): fragment for den kompilerte kill-guard dispatch fix (#13460)</li>
+<li>3179eaba3c fix(omo-native): svar på kill-guardens __kill-guard-sjekk før den kompilerte oppstarten (#13449)</li>
+<li>3ba81e706b refactor(device-service-core): leverandør av relé-demonen lokal-api client byte for byte</li>
+<li>e38406bbe6 fix(tråd): fold #13394 gjennomgang LOWs; liste denne enheten i enheter[]</li>
+<li>f60e254acc endringer: fragment for #13394</li>
+<li>0cabdf12ab fix (tråd): slå sammen andre enheter i hver trådliste, rapporter avsluttede rader som kan gjenopptas, navngi enheter og ubesvarte</li>
+<li>726cab58d1 chore(knip): slipp den gamle, eksisterende, ubrukte raden for derive.ts#x25519PublicKey</li>
+<li>901fc947d1 fix(script): --residue navngir hver fjerningsbane den ikke kan sjekke, ved siden av de andre funnene, og mislykkes lukket (gjennomgang L1 av #13135)</li>
+<li>453941aa2a test(script): RED - --residue rapporterer hver ulesbare fjerningsbane ved siden av de andre funnene, etter sin egen klassifisering (gjennomgang L1 og L2 av #13135)</li>
+<li>5691c83b24 test(omo-opencode): drop hooks/delte prompt-async-gate-replays av utils-testene</li>
+<li>711960b17c Merge commit '83373dcbb545ae2336e58abb46af028e9ad29a9e' til feat/remote-godkjenninger</li>
+<li>13b1bd01ad Slå sammen gren 'a3-pr2a' til a3-pr2b</li>
+<li>638868aeba fix (minnekjerne): brett #13330-brikken (formater saltinnganger, asynkron ikke-avslag, null taster på en mislykket utledning)</li>
+<li>eef7bbde28 Slå sammen gren 'a3-pr2a' til a3-pr2b</li>
+<li>30a426adb7 Slå sammen gren 'a3-pr1' til a3-pr2a</li>
+<li>7f3471cd7f Slå sammen gren 'a3-pr2a' til a3-pr2b</li>
+<li>a0a21f1dd6 chore (minnekjerne): fest de leverte frasevektorene på nytt til omo-service main etter at #1068 ble slått sammen</li>
+<li>a3cb9cda78 Slå sammen gren 'a3-pr2a' til a3-pr2b</li>
+<li>e52d8e7a96-test (minnekjerne): pin at en ikke levert ugyldig varsel stopper påmeldingen før client-flagget leses</li>
+<li>a5e0abab0f fix (minnekjerne): foldkontrollfunn på #13336 (uverifiserbar bekreftelse, fmt, lo)</li>
+<li>96d8660c4a style(script): bun fmt datamaskin-v3 guards test (fmt:sjekk på #13135)</li>
+<li>080df28a6d Merge dev into fix/cu-v3-13118-contract-hardening (ta dev, bare merge)</li>
+<li>8ed322ccfd Merge dev into fix/13099-guards-lstat-parent (ta dev, merge only)</li>
+<li>4fccde4fdd Slå sammen dev 4a26ea1181 til ci/computer-live-macos-tier</li>
+<li>dbf96deb44 fix(datamaskin): den falske kildevakten leser gruppert standardimport på tvers av linjer; fangstkommentaren navngir hvilke avslagshalvdeler som er bærende</li>
+<li>856b7329aa test(datamaskin): den falske kildevakten må fange en gruppert env-import delt over linjer</li>
+<li>781dd7df0a Slå sammen fjernsporingsgrenen 'origin/dev' til omo-13120-take-dev</li>
+<li>4b4b6eb4a7 fix (minnekjerne): fold LOWs på byttebanen for tjenesteavslag (#13335 @ 9b1f3c9f, #13337 @ 6e726034)</li>
+<li>cb93057a80 Slå sammen grenen 'a3-pr2a' til a3-pr2b</li>
+<li>b9c13ac2d7 Slå sammen gren 'a3-pr2a' til a3-pr2b</li>
+<li>9b1f3c9fba-test (minnekjerne): kjør raden for opptaksavslag gjennom setningsbroen</li>
+<li>4c886355f0 fix (minnekjerne): fold #13335 gjennomgang LOWs (kontobytte bare på en tom kjede, adgangsavslag, test venter)</li>
+<li>91cabffeff Slå sammen gren 'a3-pr2a' til a3-pr2b</li>
+<li>9f9734a872 fix (minnekjerne): fold #13336 anmeldelse (godkjennelig registrering/rotering ugyldig, rotasjons-ID-sjekk, avbrytbar bro)</li>
+<li>0125449afd Slå sammen gren 'a3-pr2a' til a3-pr2b</li>
+<li>75f47e1145 Merge commit 'b4f98dadf7863e6ac62cbff028c7365ec3845baa' inn i a3-13336</li>
+<li>b4f98dadf7 fix (minnekjerne): les servicegulvet fra accepts_phrase_keys (omo-service #1070 endre navn)</li>
+<li>7aff56268e Merge commit '364bbf7cced5d1b6494647b138158acf761a7a9d' til a3-pr2a</li>
+<li>364bbf7cce refactor (minnekjerne): fold #13330 anmeldelse LOWs (enkelt rp_id, delt reservert prefiks)</li>
+<li>9950492e93 docs(endringer): fragment for #13336</li>
+<li>8027ad8f3b Slå sammen fjernsporingsgrenen 'origin/fix/13325-refusal-reads-signed-out' til fix/13325-rollover-lows</li>
+<li>663531d97f Slå sammen fjernsporingsgrenen 'origin/fix/13325-account-rollover-live-channel' til fix/13325-rollover-lows</li>
+<li>9e9325b2b9 feat (minnekjerne): gjenoppretting av setninger, registrering, rotasjon og fjerning (A3 del 2b)</li>
+<li>3441e5de99 docs(endringer): flytt #13334 pakkeloggoppføringen inn i fragmentets endringsloggblokk</li>
+<li>c4f043e42c docs(endringer): fragment for #13335</li>
+<li>e76fee4e13 docs(endringer): fragment for #13334</li>
+<li>1ae227f121-stil (minne-synkronisering): bun fmt veltetesten (#13327 anmeldelse LOWs)</li>
+<li>71c0338cb5 Slå sammen fjernsporingsgrenen 'origin/feat/a3-phrase-parse-derive' til feat/memsync-phrase-genesis-core</li>
+<li>6702c4c673 test(minnekjerne): lekkasjekanarifugler samsvarer med hele ord; gammelt medlem avslag lest på synkroniseringskjeden (A3 del 2a)</li>
+<li>b3b06aac5c fix(minne-synkronisering): en erstattet skrivebordskonto avsluttes; en arbeider begynner som krysser en pensjonisttilværelse eier ingenting (#13327 anmeldelse LOWs)</li>
+<li>75fa8dc994 test (minne-synkronisering): RØD - refused describe er null på begge tråder, en erstattet konto avsluttes, en start crossing pensjon eier ingenting (#13327 anmeldelse LOWs)</li>
+<li>ad2ee67d08 Slå sammen fjernsporingsgrenen 'origin/fix/13325-refusal-reads-signed-out' til fix/13325-rollover-lows</li>
+<li>08ec33aa91 test (minnekjerne): bruk den kanoniske PHRASE_RECOVERY_RP_ID i fraseteststøtte (knip)</li>
+<li>e4149fca23 feat (minnekjerne): gjenopprettingsfrase genesis i aktivering, med en holdbar tomromsmarkør (A3 del 2a)</li>
+<li>2cd0221b9f docs(endringer): fragment for #13330</li>
+<li>5e648627d2 feat (minnekjerne): analysere, utlede og redigere gjenopprettingsfrasenøkler (A3 del 1)</li>
+<li>2cf7e2d465 test(fjern): et svar på en aldri vist eller avgjort dialog har ingen uiRequestId (sikkerhetsgjennomgang av #12750)</li>
+<li>bbafd8274e Slå sammen fjernsporingsgrenen 'origin/dev' til t5-13101</li>
+<li>51a4e1b268 Slå sammen fjernsporingsgren &quot;opprinnelse/utvikler&quot; til bragd/fjerngodkjenninger</li>
+<li>7edae09f57 Slå sammen dev til ci/computer-live-macos-tier (take-dev, 97 bak; knip.jsonc beholder begge søskeninngangslinjene)</li>
+<li>20c8781945 docs (datamaskin): registrer gjesteetikettjobbene til macOS live-nivået som en liten dråpe for nå</li>
+<li>88db1cbdb3 ci(datamaskin): eid macOS gjestepool for live-laget (del 1)</li>
+<li>58a7df355c Slå sammen fjernsporingsgren 'opprinnelse/utvikler' til bragd/fjerngodkjenninger</li>
+<li>4f85a441e3 test(eq): ta opp linux-x64 E21-E24 baseline på nytt etter sammenslåing av dev 8b2916e152 (rad 33, #12807)</li>
+<li>ad767f4485 Tilbakestill &quot;test(eq): ta opp igjen linux-x64 E21-E24 etter sammenslåing av dev 8b2916e152 (ferdighetssammendrag)&quot;</li>
+<li>de4952a356 stil: bruk bun fmt på filer som dev merge ikke er formatert</li>
+<li>71590d02e2 stil: bruk bun fmt på filer som dev merge ikke er formatert</li>
+<li>3f88fc35f5 rad 38: slå sammen base #12849 (fmt fold) slik at stabelen bærer hodet</li>
+<li>31eb4a8607 stil: bruk bun fmt på filer som dev merge ikke er formatert</li>
+<li>99fd1963c2 stil: bruk bun fmt på filer som dev merge ikke er formatert</li>
+<li>6843059b5b fix(datamaskin): SP-T hver utgangsverdi kommer fra EXIT, kontrollert strukturelt; README dokumenter --measure/--rad utgangskoder</li>
+<li>8c790ee0f3 test (datamaskin): SP-T utgangskodemutanter for hver form og README --measure/--rad utgangskoder (RED)</li>
+<li>e44cf6dd44 fix(datamaskin): SP-T-tapplinjer må være JSON-objekter; README dokumenterer --cleanup utgangskoder, sjekket mot koden</li>
+<li>4378bf09b5-test (datamaskin): SP-T-klassenivå-selvtest for trykklinjer som ikke er gjenstander og README-utgangskoder (RED)</li>
+<li>a3647cf375 test(datamaskin): SP-B full --write regenererer; bunshinSrc og hjelper timeout herdet</li>
+<li>bdb3103cab fix (datamaskin): SP-T leser en tap-fil bare når den er fullført, og --cleanup avslutter 1 på en mislykket kvittering</li>
+<li>1759ea2ae8-test (datamaskin): SP-T-selvtest på klassenivå for ufullstendige trykkfiler og --cleanup-utgangskoden (RED)</li>
+<li>b19c743af0 test(datamaskin): SP-B-sonde beviser funn bare fra returnerte verdier</li>
+<li>6cc55f9eba fix (datamaskin): SP-T uleste tap-filer, rapporteringsløse grantsjekker og mislykkede oppryddingslesninger er aldri negative</li>
+<li>b5735ecd9a-test(datamaskin): SP-T-selvtesttilfeller for uleste trykkfiler, rapporteringsløse tilskuddssjekker og opprydding som stopper tidlig (RED)</li>
+<li>bee80230f9 fix (datamaskin): SP-T-lesere gjør aldri en mislykket kommando til en negativ (tccLog, tccDb, pgrep, hjelpere)</li>
+<li>f9152d792e test(datamaskin): SP-T selvtesttilfeller for svelget tccLog, tccDb og pgrep feil (RED)</li>
+<li>c7ef5296da test(datamaskin): SP-B-sonde gjør aldri en feil til en dom</li>
+<li>4b38bd5d52 rettelse (datamaskin): SP-T delta-gjennomgang rettelser - prompt-probe betingelser, separate verifisere bevis, sjekket tccutil tilbakestillinger, rute før person, QA-eide resultater dir, ingen eval i GUI-etappen, begrenset spørreundersøkelse og --selvtest</li>
+<li>340ce84b8a-test(datamaskin): SP-B-sonde måler hver vertsdødsklokke alene og holder dommer i repo</li>
+<li>a7cbf72c3d test(datamaskin): sveip ukjente/ukjente kvitteringer; fragment angir hele regelen (#13147)</li>
+<li>dbef14e26e docs(endringer): fragment for #13156</li>
+<li>a16f1f8982 rad 38: slå sammen base #12849 (bil 35) - behold gjenopprettings-/nedrettelsesrettingen og run.mjs delt med rad 38s tillegg</li>
+<li>18fdac8295-arbeid (changelog): juster #12849-fragmentet med dets basisgren (stabelport)</li>
+<li>4b6ddb98b0 rad 33: slå sammen dev cabdb895e6</li>
+<li>0a22fbd539 rad 32: slå sammen dev cabdb895e6</li>
+<li>9a3c81a54f rad 38: slå sammen dev cabdb895e6</li>
+<li>be5ade71cf test(datamaskin): kjør SP-B-proben som en knip-inngang</li>
+<li>7726943a00 rad 35: slå sammen dev cabdb895e6</li>
+<li>2d1295a494 rettelse (datamaskin): avslå en kvittering under ukjent/ukjent (LEAD-avgjørelse R13, #13147)</li>
+<li>6187dd9d7b test(datamaskin): en kvittering under ukjent/ukjent blir avvist (RED, LEAD-avgjørelse R13, #13147)</li>
+<li>93d305a6f9 test(datamaskin): brett #13137 delta-review nits; pin ukjente/ukjente kvitteringer venter #13147</li>
+<li>ff923f8205 reparasjon (datamaskin): SP-T gjennomgang fikser - person-gate og by-path lansering av kranen, hold T3 nøkkelring utenfor søkelisten, tilbakestill ledetekstradene til slutt</li>
+<li>7ddad082f8 docs(threat-model): årsaken til arbeiderkrasj-kjøringsfeilen krasjet, og samsvarer med koden (CI-funn før flygning)</li>
+<li>2fb19d192e fix(datamaskin): capture nekter en ikke-positiv skala eller negativ størrelse før multiplisering; kildevakten fanger opp gruppert env-import</li>
+<li>21ab5ba9f1 test(datamaskin): RØD - sub-piksel og negativ skala fangst omfang, gruppert env import i kildevakten</li>
+<li>78398b67fc docs(endringer): brett #13133 inn i #13120-fragmentet</li>
+<li>a049b460ee oppgave(endringer): fragment for #13143</li>
+<li>cc95f96eeb test(datamaskin): SP-T hovedbokrader venter på en macOS 26-vert med en QA-konto</li>
+<li>a3df36a9e0 Merge pull request #13133 fra code-yeongyu/fix/cu-v3-13121-fake-followups</li>
+<li>ce12ee0026 reparasjon (minne): navngi oppdateringen på stedet og restart-løsningen når en eldre omo-bygg har leverandøren (#13101 anmeldelse LAV)</li>
+<li>301b33f503 rad 34: slå sammen dev 29847d45c6</li>
+<li>bf434f1435 Slå sammen origin/dev til fix/12777-remote-view-double-delta</li>
+<li>a48ab6873d test(datamaskin): SP-T rader som trenger en person lest WAITING-PERSON</li>
+<li>bb846f3550 test(datamaskin): sondebok for SP-T</li>
+<li>474a2feb00 test(script): en ulesbar fjerningsbane (ELOOP) rapporteres som et funn som navngir den (#13135 anmeldelse LAV)</li>
+<li>07fe926e4d Slå sammen fjernsporingsgren 'origin/dev' til feat/cu-v3-row14-fake-backend</li>
+<li>c2b8990e8f test(datamaskin): sondebok for SP-B</li>
+<li>4d99fae9dc rad 33: slå sammen dev 29847d45c6</li>
+<li>9ff759e398 test(datamaskin): kvitteringer for landenhet forblir under en usikker delrapport (LEAD-avgjørelse 2026-11-11, #13118)</li>
+<li>49ce61b7a3 docs(endringer): fragment for #13137</li>
+<li>cfa102703c docs(endringer): #13133-fragment dekker det tomme avslaget</li>
+<li>e09b1c0612 test(datamaskin): flytt de to nye falske testene ut av den porterte testmodulen</li>
+<li>5bbc9b3628 fix (datamaskin): falsk fangst avviser null eller negativ grad, som en ikke-endelig</li>
+<li>894fccc8fb test(datamaskin): falsk fangst må nekte null eller negativ grad</li>
+<li>17532e73ad fix(script): --residue behandler en fjerningsbane under en filoverordnet som fraværende (#13099 oppfølging)</li>
+<li>4923a763ec docs(endringer): fragment for #13133</li>
+<li>a9d7bceeda fix(datamaskin): skriv inn Refusal.reason med det lukkede Reason-vokabularet (#13118)</li>
+<li>a141eb5b37 Slå sammen fjernsporingsgrenen 'origin/feat/cu-v3-row14-fake-backend' til fix/cu-v3-13121-fake-followups</li>
+<li>ceea65b550 test(datamaskin): en årsak til avslag utenfor det lukkede vokabularet kompileres ikke (RED, #13118)</li>
+<li>f6cfcd0b94 fix (datamaskin): avslå en kvittering under ikke_levert eller levert_uverifisert (#13118)</li>
+<li>0848acd960 fix (datamaskin): den falske kildevakten forbyr miljølesing</li>
+<li>f0e0c4a757 test (datamaskin): den falske kildevakten må fange miljølesninger</li>
+<li>8cef02f516 fix(datamaskin): fake inject() nekter et feilpar uten feiltabellrad, slik lasteren gjør</li>
+<li>13a3b37e0e test(datamaskin): en kvittering under not_delivered or delivered_unverified blir avvist (RED, #13118)</li>
+<li>f0fb135141 test(datamaskin): inject må nekte et feilpar uten feiltabellrad</li>
+<li>eda4c5fb73 rad 38: slå sammen dev 04e22c0b6b (post bun-fmt)</li>
+<li>be48ad7d1c rad 35: slå sammen dev 04e22c0b6b (post bun-fmt)</li>
+<li>832f58d7b7 rad 34: slå sammen dev 04e22c0b6b (post bun-fmt; bilkilder formatert på nytt)</li>
+<li>10e2c94dea rad 33: slå sammen dev 04e22c0b6b (post bun-fmt; bilkilder formatert på nytt)</li>
+<li>a8bc42ef03 test(desktop-tjeneste): den brokoblede call-cap-saken avsluttes med hetten, ikke 5 s kjøreklokken</li>
+<li>55b9054e37 rad 32: slå sammen dev 04e22c0b6b (post bun-fmt; bilkilder formatert på nytt)</li>
+<li>f6a7f12069 Slå sammen fjernsporingsgrenen &quot;opprinnelse/utvikler&quot; til bragd/fjerngodkjenninger</li>
+<li>fb4689a3db fix (datamaskin): nekt en ikke-endelig falsk fangst og hold fokus-registrerings-IDer</li>
+<li>e183279e43 fix(ci): hold den vedlagte testriggens privateDir ueksportert</li>
+<li>86460083c5 Slå sammen fjernsporingsgrenen &quot;opprinnelse/utvikler&quot; til bragd/fjerngodkjenninger</li>
+<li>81daf8160e fix(ci): eksport-sjekk vedlegg-dialogen testriggen og skriv den opprinnelige kontraktens jobbsammendrag</li>
+<li>614b640865 test(datamaskin): v2-verdier dekker identitet 101 og den fullstendige effektlisten; fokuslest opptak erstattet av AC-70</li>
+<li>a577202f84-test (datamaskin): overdimensjonert fangsttest rapporterer bare rammestørrelsen</li>
+<li>3bc219ca91 fix (datamaskin): falsk fangst nekter en over-cap-kompositt før tildeling</li>
+<li>6a2dfbbf9e test(datamaskin): porterte paritetslinjer siterer tester som mislykkes for den gamle oppførselen</li>
+<li>6f66e5dbd3 docs(endringer): legg til rad 14-fragmentet</li>
+<li>868372c47f Slå sammen fjernsporingsgrenen 'origin/dev' til feat/cu-v3-row14-fake-backend</li>
+<li>5c21dcf160 rad 38: slå sammen dev 8b2916e152</li>
+<li>51dc257efb test(eq): ta opp linux-x64 E21-E24 på nytt etter sammenslåing av dev 8b2916e152 (ferdighetssammendrag)</li>
+<li>7407de76b7 rad 33: slå sammen dev 8b2916e152</li>
+<li>ef0eb90784 rad 34: slå sammen dev 8b2916e152</li>
+<li>b4e72190b4 rad 34: slå sammen dev ade9aa69f3</li>
+<li>9e073b79fd rad 33: slå sammen dev ade9aa69f3</li>
+<li>308944e388 Slå sammen fjernsporingsgren 'origin/dev' til feat/cu-v3-row14-fake-backend</li>
+<li>d12cb4ed2f rad 35: slå sammen dev ade9aa69f3</li>
+<li>626e994a73 rad 35: slå sammen dev c70f66f84a</li>
+<li>fb767bb14f refactor(datamaskin): falsk bruker kjernen Refusal::bare and row(); dropp løsningen uten grunn</li>
+<li>b7ae338a17 Slå sammen grenen 'feat/cu-v3-row13-core-contract' til feat/cu-v3-row14-fake-backend</li>
+<li>832b596c97 feat(datamaskin): falske avslag gjennom den lukkede EngineCode-tabellen; ubesvarte AX-skrivinger er AxUnconfirmed</li>
+<li>0aa2360599 Slå sammen fjernsporingsgrenen 'origin/dev' til fix/10519-assets</li>
+<li>607b336676 Slå sammen grenen 'feat/cu-v3-row13-core-contract' til feat/cu-v3-row14-fake-backend</li>
+<li>65ef2b374f Slå sammen grenen 'feat/cu-v3-row12-core-protocol' til feat/cu-v3-row14-fake-backend</li>
+<li>6fdbd8cd92 chore(omo-native): regenerer tjenestegodkjenningspakken for vedleggsdialogspeilet</li>
+<li>3ee57c1e38 test(datamaskin): porter de gamle falske backend-testene i paritetsmanifestet; avslag på pinreferanse</li>
+<li>628d018a9b Slå sammen grenen 'feat/cu-v3-row12-core-protocol' til feat/cu-v3-row14-fake-backend</li>
+<li>c02049357c test(eq): ta opp linux-x64 E21-E24 på nytt etter sammenslåing av dev 89deb5358e (ferdighetssammendrag)</li>
+<li>39f016942b dokumenter(endringer): legg merke til eksterne dialoger for hvert vedlegg (#12750)</li>
+<li>c4f1cb9d0c feat(remote): omo remote attach viser en dialogboks som en annen client hevet og svarer på den med uiRequestId (#12749)</li>
+<li>c58907b5fd test(fjernkontroll): en seer som ikke åpnet en dialogboks, ser og svarer på den i omo remote attach (RED)</li>
+<li>f05f27c358 rad 32: slå sammen dev 89deb5358e</li>
+<li>af80df8e68 docs(changelog): beskriv bare duplikatdelta-fiksen i #13075-fragmentet</li>
+<li>6d59090611 rad 32: slå sammen dev ff3097f21d</li>
+<li>a1658f2d9c fix(datamaskin): falsk scenariorot må være et objekt; skylder conformance_replay til rad 28</li>
+<li>71366a0dac oppgave(changelog): slipp #12737-fragmentet som allerede er sendt i v5.1.69 (tog F)</li>
+<li>ebb6bc95dd docs(endringer): legg merke til minnet om registreringsfiks for hot-reload (#13101)</li>
+<li>c41cad1b96 rad 34: slå sammen dev 6dca74badd</li>
+<li>a393fd921d fix (minne): hold minnesynkroniseringsleverandøren beskyttet i hele prosessen over varme omlastinger (#13098)</li>
+<li>464782021f oppgave (datamaskin): slipp den gjenutsatte C1-benlinjen (rad 12 eier den)</li>
+<li>8456d3bcce rad 33: slå sammen dev 6dca74badd</li>
+<li>558ee0479f feat (datamaskin): v3 skriptbar falsk backend</li>
+<li>e0d44dd56f rad 35: slå sammen dev 6dca74badd</li>
+<li>a49f693894 test (datamaskin): RØD - v3 falske backend-tester (kun signaturstubber)</li>
+<li>aca0e27b63 fix (cu-eval): gjenopprett og riv ned aktive oppgaver på hver utgangsbane (#12849 anmeldelse)</li>
+<li>1f25d28042 rad 32: slå sammen dev 6dca74badd</li>
+<li>90703680b0 fix (desktop-service): slipp etterfølgende udefinerte argumenter ved sandkassegrensen så quickjs matcher vm (#12779 anmeldelse)</li>
+<li>60262c8e07 fix (fjernkontroll): hold CLIs delte enhet-tjenesteforbindelse åpen over open_session</li>
+<li>23085ff0cc rad 35: slå sammen dev c40c98690d</li>
+<li>dae30bf94c rad 32: slå sammen dev 17f633cb43</li>
+<li>fede5bea23 rad 32: slå sammen dev a68fc1b0dd</li>
+<li>b65429ca71 rad 33: slå sammen dev a68fc1b0dd</li>
+<li>b530e2b446 docs(changelog): fragment for #13075</li>
+<li>c5503548ea fix (tråd): send ekstern open_session på en kortvarig tilkobling (#12777)</li>
+<li>992c5e739d rad 35: slå sammen dev f177a773b1</li>
+<li>28629ed003 rad 33: slå sammen dev e0fc0ff4f3</li>
+<li>c3490e68a8 rad 38: slå sammen dev e0fc0ff4f3</li>
+<li>6edcd23bae rad 38: slå sammen dev def0749b63</li>
+<li>b28779965e rad 34: slå sammen dev def0749b63</li>
+<li>f318539887 rad 32: slå sammen dev def0749b63</li>
+<li>7c37d1476c rad 33: slå sammen dev def0749b63</li>
+<li>0b4887cbcc rad 35: slå sammen dev def0749b63</li>
+<li>10afe96d1e oppgave(endringer): slipp 4 fragmenter v5.1.66-utgivelsen allerede er konsumert på dev</li>
+<li>51ca5a1574 rad 35: juster 4 baner med det gjennomgåtte hodet 1e4cf94e56 (generert + goldens + fragment)</li>
+<li>686a4e2684 rad 35: regenerer bunter på den ekte utviklerbasen</li>
+<li>e8efe1005f test(eq): ta opp linux-x64 E21-E24 på nytt etter sammenslåing av dev a96a51d8fc (ferdighetssammendrag)</li>
+<li>97a4fafa65 fix(cu-eval): bevis realStateUntouched med en sha256-sammendrag, ikke en lengde (rad 35)</li>
+<li>f9b30a000b fix(cu-eval): observer orakeltilstanden før rivningen gjenoppretter overflaten (rad 35)</li>
+<li>8d7db3c534 docs(endringer): navngi fragmentet for #12849</li>
+<li>b8eb5160d0 fix(qa): rute cu-eval launcher og motor spawn gjennom med TelemetryOptOut</li>
+<li>3ff545d3d7 docs(endringer): fragment for planrad 35 (plassholdernummer; omdøpt til PR-nummeret når det eksisterer)</li>
+<li>00e5057d8e rad 38: slå sammen dev 5a582a49e1</li>
+<li>01f4c8facc rad 34: slå sammen dev 5a582a49e1</li>
+<li>9833415b9e test(eq): ta opp linux-x64 E21-E24 på nytt etter sammenslåing av dev a96a51d8fc (ferdighetssammendrag)</li>
+<li>0e5a6e85ee rad 32: slå sammen dev a96a51d8fc</li>
+<li>cd7b7715ac rad 33: slå sammen dev a96a51d8fc</li>
+<li>1dbaf6c56e Slå sammen fjernsporingsgren 'origin/dev' til HEAD</li>
+<li>e131e1fb96 docs(endringer): navngi fragmentet for #12876</li>
+<li>72c60057f4 rad 38: slå sammen rad 35 80668d320c (fold + tog E)</li>
+<li>4da93248f8 rad 38: sammenslåing av tog E 7461ea5f23 (flytting av GNOME-utvidelse, plasseringsfiks, festeplassholdere)</li>
+<li>d8226b55af rad 33: regengenererte bunter etter sammenslåing av tog E</li>
+<li>95cb26521c rad 33: slå sammen tog E 7461ea5f23 (GNOME-forlengelsesflytting, plasseringsfiks, festeplassholdere)</li>
+<li>4716a95884 rad 32: slå sammen tog E 7461ea5f23 (GNOME-forlengelsesflytting, plasseringsfiks, festeplassholdere)</li>
+<li>62a570efd9 rad 34: slå sammen tog E 7461ea5f23 (GNOME-forlengelsesflytting, plasseringsfiks, festeplassholdere)</li>
+<li>6de9a53a15 rad 35: slå sammen tog E 7461ea5f23 (GNOME-forlengelsesflytting, plasseringsfiks, festeplassholdere)</li>
+<li>0b406607d9 chore(regen): gjenoppbygg genererte bunter for row-32 review fold</li>
+<li>e337d08388 test (desktop-service): dekk de resterende brokassene i rad-32 (rad 32)</li>
+<li>87e2400bc2 fix (desktop-service): brokoblede feil fører kode, motorstartet på nytt og metode inn i quickjs-kroppen (rad 32)</li>
+<li>c48e801abc docs(sandbox): trusselmodellnavn resultSize og håndtakstabellen per kjøring (rad 32)</li>
+<li>bcfdf3eafa fix(desktop-service): et brokoblet anrop som returnerer udefinert når quickjs-kroppen som udefinert (rad 32)</li>
+<li>a7b3c2669d fix (desktop-session): fritak v1-økter fra rammedekselet, slik inaktiv flush gjør (rad 33)</li>
+<li>66e50ebe43 fix (desktop-motor): svar request_too_large med forespørselens ID slik at clients ser det (rad 33)</li>
+<li>818e86dd15 fix(cu-eval): bevis realStateUntouched med en sha256-sammendrag, ikke en lengde (rad 35)</li>
+<li>f27a4e67be fix(cu-eval): observer orakeltilstanden før rivingen gjenoppretter overflaten (rad 35)</li>
+<li>224a8f217e docs(endringer): navngi fragmentet for #12807</li>
+<li>c1f39a495d docs(endringer): navngi fragmentet for #12779</li>
+<li>f353203501 docs(endringer): legg til rad 38-fragmentet (ny-PR plassholder)</li>
+<li>efc076c054 ci(desktop): arbeidsflyt for benkregresjon for datamaskinbruk (banegated, base kontra hode)</li>
+<li>4886b06250 docs(endringer): navngi fragmentet for #12849</li>
+<li>30e38b3738 docs(endringer): fragment for P12b ressursbegrensninger og inaktiv flush</li>
+<li>64ea701c7d feat (desktop-motor): forespørsel, ramme og ref-hetter med tomgangsspyling</li>
+<li>7d180ea9fc chore(regen): gjenoppbygg genererte bunter på tog E for P5b-ii</li>
+<li>3749333b92 docs(endringer): fragment for P5b-ii datamaskin/assert vertsbro</li>
+<li>aae2e9c5f2 fix (desktop-tjeneste): SANDBOX_MAX_HANDLES forblir modulprivat</li>
+<li>02b378c5bd feat(desktop-service): koble datamaskin og hevde inn i QuickJS-kjørecellen</li>
+<li>7e43522b3e docs(endringer): navngi rad 35-fragmentet med plassholderen for ny PR</li>
+<li>477675a756 rad 35: ta tog E endre navn på cbd44b9736</li>
+<li>40fb3e8be9 fix(qa): erklær skrivebordet sdk ved siden av søskenskrivebordspakkene (rad 34)</li>
+<li>1d5bc73694 Slå sammen fjernsporingsgrenen 'origin/dev' 8af3fae188 inn i rad 35-stabelen</li>
+<li>8c8c28293b rad 35: stabel på tog E 7314d7fc6f</li>
+<li>a50a256a67 Slå sammen fjernsporingsgrenen 'origin/dev' 8af3fae188 inn i rad 34-stabelen</li>
+<li>b99fe53692 Slå sammen fjernsporingsgrenen 'origin/dev' 1954eabe87 inn i rad 34-stabelen</li>
+<li>a0b97833c0 fix(qa): brett gjennomgangsnettene på macOS live-scenarier (rad 34)</li>
+<li>a63241e782 rad 34: stabel på #12737 c453e40928</li>
+<li>c54219ee05 rad 34: stabel på tog E 7314d7fc6f</li>
+<li>29157a555f Slå sammen fjernsporingsgrenen 'origin/dev' til cu-v2/task-35-p13b-latency-bench-and-cu-eval-7-tasks-3</li>
+<li>f865f21be1 docs(endringer): navngi fragmentet for #12823</li>
+<li>9801654657 chore(knip): slipp radene med datamaskinkontroll-live-macos-scenarioer som nå brukes av denne bilen</li>
+<li>712d113540 Slå sammen fjernsporingsgrenen 'origin/dev' til cu-v2/task-34-macos-live-qa-scenarios-chrome-two-windo</li>
+<li>bea1bb798c Slå sammen fjernsporingsgrenen 'origin/dev' til cu-v2/task-34-macos-live-qa-scenarios-chrome-two-windo</li>
+<li>bd69caea43 docs (databruk): korrekt X11-avslagssignatur og macOS høyre-click tvang</li>
+<li>49f6b88709 test(eq): ta opp darwin-arm64 E21-E24 goldens på nytt for den flyttede ferdighetssammendraget</li>
+<li>95371e8682 fix(desktop-macos): bundet og klassifiser primingens fokusavlesninger, logglag 1</li>
+<li>974ba0e51b test(eq): ta opp EQ.omo linux goldens på nytt for ferdighetshashen for datamaskinbruk</li>
+<li>005d9018d9 docs(endringer): navngi fragmentet for #12737</li>
+<li>318f73ebd6 Slå sammen fjernsporingsgren 'origin/dev' til cu-v2/task-16-p7b-exact-window-key-priming-steps-1-6-8</li>
+<li>797769c533 fix(qa): rute cu-eval launcher og motoren gyter gjennom med TelemetryOptOut</li>
+<li>0abc2cf237 fix(qa): rute fangst-samtykke-proben og off-Space-scenarieomgivelsen gjennom med TelemetryOptOut</li>
+<li>40af05deae fix(qa): rute fangst-samtykke-proben og off-Space-scenarioet gjennom med TelemetryOptOut</li>
+<li>83cc52e2a4 fix(qa): rute fangst-samtykkesonden og omgivelsene for off-Space-scenarioet med TelemetryOptOut</li>
+<li>0485d70601 docs(endringer): fragment for planrad 35 (plassholdernummer; omdøpt til PR-nummeret når det eksisterer)</li>
+<li>fb142084d8 docs(endringer): fragment for planrad 34 (plassholdernummer; omdøpt til PR-nummeret når det eksisterer)</li>
+<li>7d0dcfa434 docs(endringer): fragment for planrad 16 (plassholdernummer; omdøpt til PR-nummeret når det eksisterer)</li>
+<li>5945057d9a docs (datamaskinbruk): legg til Windows/X11-plattformomfang, merk macOS høyre-click avslag, og regenerer eiendeler</li>
+<li>0aee1df3a7 test (databruk): oppdater COMPUTER_DOCUMENTATION sha256-armaturen for #10410</li>
+<li>be3d2a91be build (databruk): synkroniser trinnvise plugin-ressurser og fjern dupliserte delte ferdigheter</li>
+<li>c846a314ab docs (databruk): dokument avslag på Chromium-bakgrunn (#10410)</li>
+<li>c732f00319 chore(bunt): regenerer O12-utvidelsen etter utviklersynkroniseringen</li>
+<li>eff2db93d6 dev sync: slå sammen dev f2a520fff5 til feat/o12-computer-use-hand-permission-report</li>
+<li>0d0a023ebf chore(bunt): regenerer O12-utvidelsen etter #12598 dev sync</li>
+<li>5e2fcd4bfa dev sync: slå sammen dev efd4734e48 inn i feat/o12-computer-use-hand-permission-report</li>
+<li>65ee58164d oppgave (pakke): regenerer O12-utvidelse etter dev-synkronisering</li>
+<li>061ea8dac6 dev sync: slå sammen dev b4e373cd0a til feat/o12-computer-use-hand-permission-report</li>
+<li>29576a3980 Slå sammen origin/dev til feat/o14-loopless-composition</li>
+<li>8e85cfe874 Slå sammen origin/dev til feat/o14-loopless-composition</li>
+<li>9f9294692d test(revisjon): godkjenningsliste hånd-nettleser-plassering underordnet prosess-fixtur (#12329)</li>
+<li>16c00f3d44 Slå sammen origin/dev til feat/o14-loopless-composition</li>
+<li>366b1e9256 oppgave (pakke): regenerer O12-forlengelse etter dev-synkronisering</li>
+<li>e8cbee7ad2 Slå sammen fjernsporingsgrenen 'origin/dev' inn i feat/o12-computer-use-hand-permission-report</li>
+<li>1b169b9402 oppgave(endringer): fragment for #12450</li>
+<li>1fd4562fd0 feat (databruk): rapporter om OS-tillatelsesnektelser fra en hånds utførelsesomfang (O12)</li>
+<li>2dd0429c8c-test (databruk): Nektelser av OS-tillatelser rapportert fra en hånds utførelsesomfang (O12, RØD)</li>
+<li>83d12fdfd5 oppgave(endringer): fragment for #12339</li>
+<li>4b2b8ce568 oppgave(endringer): fragment for #12337</li>
+<li>91c3e2f9d9-test (desktop-service): falsk motorskjermmarkør som skifter mellom opptak (O1d, W3)</li>
+<li>0253d5adfa-test (databruk): ett skjermbilde per samtale overlever håndledningen, under dagens caps (O1d, RED)</li>
+<li>85e620ba97 oppgave(endringer): fragment for #12332</li>
+<li>944d66c047 oppgave(endringer): fragment for #12329</li>
+<li>8007c7968a oppgave(endringer): fragment for #12328</li>
+<li>7bf1f3ab2b feat(databruk): forgrunnsleie innstilt av (utsteder, omfang) for håndplasserte økter (O1c)</li>
+<li>93b6d5f58a test (databruk): én forgrunnsleie mellom økter på en enhet (O1c, RØD)</li>
+<li>816b21eeab feat(databruk): enhetsutøvingspolicy bestemmer forgrunnskontroll på en hånd (O1b, C3(b))</li>
+<li>9267973a37 test (databruk): en hånds forgrunnskontroll følger enhetens exec-innstilling (O1b, RØD)</li>
+<li>5601b71001 feat (databruk): tilbakekall og lukk gjennom holdeøktens livssykluskilde (O1a)</li>
+<li>323ffbde1b-test (databruk): tilbakekalling av tilskudd følger avholdelsesøktens livssyklus, håndskoper inkludert (O1a, RØD)</li>
+</ul>
+<pre><code class="language-bash">bun add -g omo-ai
+</code></pre>
+<hr />
+<blockquote>
+<p><strong>Kilde</strong> <a href="https://github.com/code-yeongyu/oh-my-openagent">code-yeongyu/oh-my-openagent</a> · <code>v5.1.73</code> · 2026-11-16 · <a href="https://github.com/code-yeongyu/oh-my-openagent/releases/tag/v5.1.73">oppstrømsutgivelse</a>
+<em>Speilet ordrett for indeksering. Alle rettigheter tilhører oppstrømsprosjektet.</em></p>
+</blockquote></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release note-er kommer fra oppstrømsprosjektet og holdes i sin helhet nedenfor. Oppgraderingsdommen, diagrammet og analysen på denne siden er skrevet av STAGS. Opphavsretten forblir hos oppstrømsforfatterne. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/oh-my-openagent/5.1.74"> <span class="k">← Neste</span> <span class="t">v5.1.74</span> </a> <a href="/releases/oh-my-openagent/5.1.72"> <span class="k">Tidligere →</span> <span class="t">v5.1.72</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/code-yeongyu/oh-my-openagent/releases/tag/v5.1.73" target="_blank" rel="noopener"> <span>Original på GitHub</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/code-yeongyu/oh-my-openagent" target="_blank" rel="noopener"> <span>code-yeongyu/oh-my-openagent</span> <span class="d">↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">På denne siden</summary> <nav> <a href="#" class="lv3">Endret</a><a href="#" class="lv3">Rettet</a><a href="#" class="lv3">Lagt til</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">Versjonshistorikk</summary> <ul class="rail-list"> <li> <a href="/releases/oh-my-openagent/5.1.83"> <span class="v">v5.1.83</span> <span class="d">26-11-24</span> </a> </li><li> <a href="/releases/oh-my-openagent/5.1.82"> <span class="v">v5.1.82</span> <span class="d">26-11-23</span> </a> </li><li> <a href="/releases/oh-my-openagent/5.1.81"> <span class="v">v5.1.81</span> <span class="d">26-11-21</span> </a> </li><li> <a href="/releases/oh-my-openagent/5.1.79"> <span class="v">v5.1.79</span> <span class="d">26-11-19</span> </a> </li><li> <a href="/releases/oh-my-openagent/5.1.78"> <span class="v">v5.1.78</span> <span class="d">26-11-18</span> </a> </li><li> <a href="/releases/oh-my-openagent/5.1.77"> <span class="v">v5.1.77</span> <span class="d">26-11-18</span> </a> </li><li> <a href="/releases/oh-my-openagent/5.1.75"> <span class="v">v5.1.75</span> <span class="d">26-11-16</span> </a> </li><li> <a href="/releases/oh-my-openagent/5.1.74"> <span class="v">v5.1.74</span> <span class="d">26-11-16</span> </a> </li> </ul> <a href="/no/releases/oh-my-openagent" class="mono rail-all"> Vis alle 23 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/no/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Åpen kildekode utgivelsesinformasjon, publisert daglig.</p> </div> <div class="footer-col"> <h3>Spor</h3> <ul> <li><a href="/no/releases">Utgivelser</a></li> <li><a href="/no/projects">Prosjekter</a></li> <li><a href="/no/releases.xml">RSS-feed</a></li> </ul> </div> <div class="footer-col"> <h3>Arkiv</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">Kinesisk arkiv</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">Tekniske merknader</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>Meta</h3> <ul> <li><a href="/privacy">Personvernerklæring</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release notes tilhører deres oppstrømsprosjekter.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Søk etter utgivelser"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Søk etter utgivelser, prosjekter, versjoner..." autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

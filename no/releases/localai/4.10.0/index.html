@@ -1,0 +1,570 @@
+<!DOCTYPE html><html lang="no" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>LocalAI v4.10.0 — STAGS NextStack</title><meta name="description" content="Twenty-eight days and 280 pull requests. The work landed on three fronts: operating a fleet, feeding it models from private sources, and fixing the backends you depend on."><meta name="keywords" content="åpen kildekode release notes, release tracker, changelog aggregator, breaking change, deprecation tracker, Kafka releases, Spring Boot releases, Kubernetes releases"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/no/releases/localai/4.10.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/no/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="LocalAI v4.10.0 — STAGS NextStack"><meta property="og:description" content="Twenty-eight days and 280 pull requests. The work landed on three fronts: operating a fleet, feeding it models from private sources, and fixing the backends you depend on."><meta property="og:url" content="https://www.stags.cn/no/releases/localai/4.10.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="no"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"no","description":"STAGS indekserer release note-er fra infrastruktur- og AI-prosjekter – brytende endringer, avskrivninger og migreringer – i én engelsk-første feed.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/no/releases/localai/4.10.0/#article","headline":"LocalAI v4.10.0 release notes","datePublished":"2026-09-17","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/mudler/LocalAI"},"opinion":"集群或私有源部署该升，修了四个 CVE；单节点可等"}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">Gå til innhold</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/no/" class="brand" aria-label="STAGS NextStack — Åpen kildekode utgivelsesinformasjon"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/no/releases">Utgivelser</a><a href="/no/projects">Prosjekter</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/no/releases" class="navmenu-item">Utgivelser</a><a href="/no/projects" class="navmenu-item">Prosjekter</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Søk etter utgivelser"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Search</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Språk"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">NO</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Språk"> <p class="langmenu-head">Språk</p> <a class="langmenu-item" href="/releases/localai/4.10.0/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/LocalAI/LocalAI_v4.10.0" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/localai/4.10.0/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/localai/4.10.0/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/localai/4.10.0/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/localai/4.10.0/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/localai/4.10.0/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/localai/4.10.0/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/localai/4.10.0/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/localai/4.10.0/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/localai/4.10.0/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/localai/4.10.0/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/localai/4.10.0/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/localai/4.10.0/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/localai/4.10.0/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/localai/4.10.0/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/localai/4.10.0/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/localai/4.10.0/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/localai/4.10.0/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/localai/4.10.0/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/localai/4.10.0/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/localai/4.10.0/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/localai/4.10.0/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/localai/4.10.0/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/localai/4.10.0/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/localai/4.10.0/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/localai/4.10.0/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/localai/4.10.0/" hreflang="no" lang="no" aria-current="true" data-on="true"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/localai/4.10.0/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/localai/4.10.0/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/localai/4.10.0/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/localai/4.10.0/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/localai/4.10.0/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/localai/4.10.0/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/localai/4.10.0/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/no/">He</a> <span class="sep">/</span> <a href="/no/releases">Utgivelser</a> <span class="sep">/</span> <a href="/no/releases/localai">LocalAI</a> </nav> <h1 class="detail-title"> <span class="p">LocalAI</span> v4.10.0 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">Redaksjonell</span>  <span class="sep" aria-hidden="true"></span> <span>7240 ord · 33 min lest</span>  <span class="by-mode mode-analysis">STAGS analyse</span> </div> <div class="detail-meta"> <span class="chip chip--minor">me</span> <span><span class="k">Publisert</span>Sep 17, 2026</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/mudler/LocalAI" target="_blank" rel="noopener"> <span class="k">Kilde</span>mudler/LocalAI </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/localai/4.10.0/"> Engelsk original </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/no/releases/localai/4.10.0/">Kopier lenken</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">Denne siden er maskinoversatt. Den engelske originalteksten er referansen.</p>  <section aria-labelledby="verdict-h" data-strength="strong" class="verdict surface-raised"> <p class="verdict-eyebrow">STAGS ANALYSE</p> <div class="verdict-hd"> <h2 id="verdict-h">Oppgrader dom</h2> <span class="verdict-level level-upgrade">Anbefalt oppgradering</span> </div> <p class="verdict-text">集群或私有源部署该升，修了四个 CVE；单节点可等</p> <div class="verdict-row"> <span class="verdict-k">Hvem skal bry seg</span> <span class="verdict-tags"> <span class="tag">集群运维</span><span class="tag">私有源</span><span class="tag">benchmark</span> </span> </div> <div class="verdict-row verdict-risk"> <span class="verdict-k">Risk note</span> <span>修了四个 CVE 与 M5 崩溃，无破坏性变更</span> </div> <div class="verdict-row verdict-evidence"> <span class="verdict-k">Bevis</span> <span class="verdict-links"> <a href="https://github.com/mudler/LocalAI/pull/11632" target="_blank" rel="noopener">Bevis 1 ↗</a> </span> </div> </section>    <section data-strength="strong" class="prose analysis-body"><h1>LocalAI v4.10.0</h1>
+<h2>Høydepunkter</h2>
+<ul>
+<li><strong>Flåteoperasjoner erstatter flat nodeovervåking</strong> — Nodes-siden gir nå klyngehelse, kapasitet, replikaplassering og bulk-tømming/gjenoppta/fjern-handlinger med begrenset samtidighet (#12046). Livssyklusoverganger er atomære, mens endepunkter nå gir meningsfulle 404/409-svar; automatisering bør håndtere disse i stedet for å forvente generiske 500-tallet.</li>
+<li><strong>Autentisering med privat kilde er sentralisert og roterbar</strong> — Konfigurer <code>credentials.yaml</code> gjennom <code>--credentials-file</code> eller <code>LOCALAI_CREDENTIALS_FILE</code> for OCI-registre, gallerier, HTTP-nedlastinger og <code>github:</code>-kilder. <code>_env</code>- og <code>_file</code>-hemmeligheter leses ved bruk, noe som tillater roterte Kubernetes-fester uten omstart; omdirigeringer på tvers av vert mottar ikke legitimasjon. Valider regler før oppgradering fordi ukjente nøkler og innebygd URL-legitimasjon avvises.</li>
+<li><strong>CLI benchmarking støtter repeterbare ytelsessjekker</strong> — <code>local-ai benchmark MODEL ...</code> måler ende-til-ende min/gjennomsnitt/maks latens og fullføringstokener/sek, med konfigurerbare oppvarmings-, kjøringer og tokengrenser. Tabell og JSON-utgang støtter CI-integrasjon; omdirigeringer blokkeres, API-nøkler redigeres, og rapporter sendes ut først etter at hver forespurt modell lykkes.</li>
+<li><strong>Modelintegrasjon og rask håndtering blir mer eksplisitt</strong> — <code>/v1/models/capabilities</code> avslører nå <code>context_size</code> for client-side-tokenbudsjettering. Sett <code>template.system_messages_after_first</code> til <code>merge</code> eller <code>user</code> når agentrammeverk legger til systemvendinger som bryter Qwen3.x-maler. Vllm-cpp videobackend smelter også sammen konfigurerte LoRA-adaptere til LTX2.5- og MiniMax-H3-vekter ved lastetid; adaptere lastes alltid inn i stedet for å aktiveres per forespørsel.</li>
+<li><strong>Sikkerhets- og plattformrettinger reduserer distribusjonsrisikoen</strong> — Patch for avhengighetsoppdateringer CVE-2026-69192, CVE-2026-46680, CVE-2026-53488 og GHSA-qwww-vcr4-c8h2. <code>go-m1cpu</code> v0.2.2 bump løser også Apple M5 oppstart SIGSEGV.</li>
+<li><strong>Kompatibilitet</strong> — Ingen endringer.</li>
+</ul>
+<h1>🎉 LocalAI 4.10.0 utgivelse! 🚀</h1>
+&lt;h1 align=&quot;center&quot;&gt;
+  &lt;br&gt;
+  &lt;img height=&quot;300&quot; src=&quot;https://raw.githubusercontent.com/mudler/LocalAI/refs/heads/master/core/http/static/logo.png&quot;&gt;
+  &lt;br&gt;
+  &lt;br&gt;
+&lt;/h1&gt;
+LocalAI 4.10.0 er ute!
+Tjueåtte dager og 280 pull-forespørsler. Arbeidet landet på tre fronter: drifte en flåte, mate den med modeller fra private kilder og fikse backends du er avhengig av. Et dashbord for flåteoperasjoner erstatter den flate nodelisten med klyngeomfattende helse, kapasitet, kjørende modeller og bulk-livssyklushandlinger. En legitimasjonsfil lar én `credentials.yaml` autentisere OCI-registre, gallerier og direkte nedlastinger uten å spre tokens på tvers av miljøvariabler. Og `local-ai benchmark` måler ende-til-ende-latens og gjennomstrømning fra CLI.
+Ds4-backend-en hadde fire rettelser som til sammen gjør den pålitelig på CUDA: kjernene er nå bygget for målarkitekturen, forlatte slutninger kanselleres, generasjonsgrenser håndheves, og forhåndsutfylt resonnement skilles fra innhold. Distribuert modus fikk syv stabiliseringsfikser på tvers av iscenesettelse, liveness, virtuelle modeller og kontrollplandatabasen. Fire CVE-er ble lappet, `enable_thinking=false` er nå hedret på tvers av hver tekst-backend, og Apple M5 ikke lenger SIGSEGV-er ved oppstart.
+**Høydepunkter:**
+- 📊 **Dashboard for flåteoperasjoner** - en klyngeoversikt i sanntid som erstatter den flate nodelisten. Samlede helsebånd, kapasitetsmålere for VRAM/RAM/CPU/disk, en løpende modeller-fane som viser replikaplassering på tvers av arbeidere, bulk drenering/fortsett/fjern med begrenset samtidighet, og en uttrekkbar node-inspektør. Arbeidere rapporterer nå CPU-telemetri ved registrering og hjerteslag.
+- 🔑 **Påloggingsfil for private kilder** - en `credentials.yaml` autentiserer OCI-registre, gallerier, HTTP-nedlastinger og `github:` URIer. Støtter grunnleggende autentisering, bærersymboler og egendefinerte overskrifter, med hemmeligheter som leses ved bruk, slik at roterte K8s hemmelige monteringer trer i kraft uten omstart, og full maskering i logger og feilmeldinger.
+- 📏 **`local-ai benchmark` CLI kommando** - måler ende-til-ende latens og gjennomstrømning mot konfigurerte tekstmodeller. Rapporterer min/middel/maks latens og fullføringssymboler/sek på tvers av oppvarming og målte kjøringer, med tabell- og JSON-utgang, omdirigeringsblokkering og API-tastredaksjon.
+- 🔧 **vllm-cpp LoRA-fusjon ved lastetid** - `lora_adapters` og `lora_scales` forbrukes nå av vllm-cpp-videomotoren, og smelter sammen LoRA-deltaer til DiT-vekter ved motorbelastning. Fungerer for både LTX2.5 og MiniMax-H3 gjennom én generisk bane.
+- 🌍 **Miljøvariabler per modell** - et `env:`-kart i modellkonfigurasjon injiserer variabler i backend-prosessmiljøet, slik at `CUDA_VISIBLE_DEVICES` eller `VLLM_CACHE_DIR` kan festes per modell uten å pakke backend inn i et skript.
+- 💬 **`template.system_messages_after_first`** - agentrammeverk som legger til systeminstruksjoner midt i samtalen krasjer ikke lenger Qwen3.x-modeller. Sene systemsvinger kan slås sammen til den ledende systemmeldingen eller videresendes som brukersvinger.
+- 🧠 **`context_size` i `/v1/models/capabilities`** - clients kan nå lese hver modells effektive kontekstvindu for å budsjettere tokens og avkorte meldinger uten å undersøke modellkonfigurasjonen utenfor båndet.
+- 🛡️ **Fire CVE-er lappet** - ip-adresse 10.3.1 (CVE-2026-69192), containerd 1.7.32 og 1.7.33 (CVE-2026-46680, CVE-2026-53488), og reager (GHSA-qwww-vcr4-c8h2).
+- 🍎 **Apple M5 SIGSEGV fikset** - `go-m1cpu` støtet mot v0.2.2, og fikset en segmenteringsfeil på Apple M5-maskinvaren ved oppstart.
+Pluss en fokusmodusveksling i chat-innstillingene, gjenopptagelse av ansiktsregistrering for 1:N-registeret, en ROCm-bygging av `stablediffusion-ggml`, redigering på stedet av distribuerte planleggingsregler, gjenopptagelse av nedlasting av OCI-lag og 140 nye gallerioppføringer.
+---
+## 📊 Denne utgivelsen i tall
+| | |
+|---|---|
+| Trekk forespørsler slått sammen | **280** |
+| Forplikter seg | 382 |
+| Filer endret | 633 (**+46.550** / -3.316) |
+| Utviklingsvindu | 28 dager (2026-08-20 til 2026-09-17) |
+| Menneskelige bidragsytere | 29, hvorav **16 første gang** |
+| Gallerioppføringer | 1707 til **1847** (+140) |
+Hvor arbeidet landet:
+| Område | Endre |
+|---|---|
+| `core/` | +25 773 / -1 993 over 314 filer |
+| `gallery/` | +6,734 / -417 |
+| `backend/` | +4 932 / -433 over 154 filer |
+| `pkg/` | +4,392 / -91 over 55 filer |
+| `docs/` | +2,526 / -101 over 48 filer |
+| `swagger/` | +322 |
+---
+## 📌 TL;DR
+| Område | Sammendrag |
+|------|--------|
+| 📊 **Flåte-dashbord** | Noder-siden skrives om som et kontrollpanel for flåteoperasjoner. En ClusterOverview viser helsebånd (sunne/drenerende/oppmerksomhet) og kapasitetsmålere for VRAM, RAM, CPU og disk hentet fra den enkle `GET /api/nodes`-responsen. En NodeFleetTable tilbyr sorterbare, grupperbare, paginerte rader med valg av avkrysningsboks på tvers av filtre og sider, og bulk Drain/Resume/Remove med begrenset samtidighet (grense 8). En Running Models-fane viser alle innlastede replikaer på friske arbeidere gruppert etter modell, med replikateller, nodeantall, forespørsler under flyging og backend-typer. Uttrekkbare inspektører for noder og modeller gir detaljer og drill-down. Arbeidere rapporterer nå `cpu_logical_cores`, `cpu_usage_percent` og `cpu_load_1` ved registrering og hjerteslag. Livssyklusoverganger er atomære: `MarkDraining` snur status og sletter modellposter i én transaksjon, `ResumeNode` er betinget (drenger kun til sunn), og HTTP-endepunkter returnerer riktig 404/409 i stedet for generisk 500. |
+| 🔑 **Påloggingsfil** | `--credentials-file` / `LOCALAI_CREDENTIALS_FILE` laster inn en YAML-liste med regler, som hver samsvarer med et URL-prefiks og har én godkjenningstype: grunnleggende (`username` + `password`/`password_env`/`password_file`), bærer (ZZPH48Z0Z/ZZPH45 hode), eller tilpasset (`header.name` + `header.value`/`_env`/`_file`). OCI-registre konsulterer butikken først, deretter docker-konfig. HTTP-nedlastinger, gallerier og `github:`-URI-er autentiseres gjennom en `RoundTripper` som kloner forespørselen per omdirigeringshopp, slik at en omdirigering på tvers av vertene aldri bærer legitimasjonen. Hemmeligheter leses ved brukstid, ikke lastetid, så et rotert K8s hemmelige feste trer i kraft uten omstart. `Credential` og `Store` implementerer `String`, `GoString` og `LogValue`, så ingen `fmt`-verb eller `slog`-anrop kan skrive ut hemmelig materiale. Ukjente YAML-nøkler er feil; matchstrenger med `user:token@`, `?` eller `#` avvises ved lasting. |
+| 📏 **CLI benchmark** | `local-ai benchmark MODEL [MODEL ...]` sender ikke-streamende `POST /v1/chat/completions`-forespørsler på `temperature:0` med konfigurerbare `--runs` (standard 3), `--warmup` (standard 1), `--max-tokens` (standard 128) og `--timeout` (standard 5m). Rapporterer min/gjennomsnitt/maks ventetid og ende-til-ende fullføringstokener/sek per modell. Utdata er en tabell som standard eller `--json` for strukturerte data med ventetid per prøve og nullbare tokentellinger. HTTP client nekter omdirigeringer, API-nøkkelen fjernes fra feilmeldinger, og hele rapporten bufres og skrives først etter at alle modellene lykkes, så en feil gir ingen delvis utdata. |
+| 🔧 **vllm-cpp LoRA fusion** | Konfigurasjonsfeltene `lora_adapters`, `lora_scales`, `lora_adapter` og `lora_scale` forbrukes nå av vllm-cpp videobackend. `buildLoraExtras` konverterer dem til indekserte `lora_path`/`lora_strength`-nøkkelverdipar (første adapter uten suffiks, de påfølgende `_2`, `_3`, ...), pakker dem via ABI v18-tilleggssømmen og leverer dem til `vllmVideoEngineLoad`. vllm.cpp smelter LoRA-deltaene inn i DiT-vektene ved belastning. Én generisk bane betjener både LTX2.5 og MiniMax-H3. Adaptere er alltid lastet; per-forespørsel prompt-aktivert LoRA er utenfor omfanget. |
+| 🌍 **Per-modell env vars** | Et `env:`-kart på modellkonfigurasjonen legges til det underordnede prosessmiljøet etter base-env, så modellvarianter overstyrer arvede systemvarianter. Leveres gjennom det vanlige prosess-spawning-laget i `pkg/model/process.go`, så hver gRPC-backend arver det uten per-backend-kabling. Brukergrensesnittet gjengir et redigerbart nøkkel-/verdikart. Modellvarianter trer i kraft bare når en modell skaper sin egen backend-prosess, ikke når den gjenbruker en arbeiderovervåket. |
+| 💬 **Sene systemmeldinger** | `template.system_messages_after_first` kontrollerer hva som skjer med systemrollemeldinger etter den ledende systemblokken. `&quot;merge&quot;` bretter dem inn i den første systemmeldingen med en `\n\n`-separator; `&quot;user&quot;` omskriver dem på plass til rollen `user`; uaktivert går gjennom. Retter et Jinja-unntak (`System message must be at the beginning`) som er reist av Qwen3.x tokenizer-maler når agentrammeverk legger til systeminstruksjoner midt i samtalen. Kjører etter `stripEmptySystemMessages` og før tokenizer-mal `system_prompt` injeksjon. |
+| 🧠 **context_size exposed** | `/v1/models/capabilities` fyller nå `entry.ContextSize` med `backend.EffectiveContextSize(cfg)` når resultatet er positivt, og lar clients budsjettere tokens og avkorte meldinger uten å sondere modellkonfigurasjonen utenfor båndet. |
+| 🛡️ **CVE-rettelser** | ip-adresse til 10.3.1 (CVE-2026-69192), containerd til 1.7.32 (CVE-2026-46680) deretter 1.7.33 (CVE-2026-53488), reager-ruter til ZZPH676Z88/ZZZPH (GHSA-qwww-vcr4-c8h2). |
+| 🍎 **Apple M5** | `go-m1cpu` kom til v0.2.2, og fikset en SIGSEGV på Apple M5 ved oppstart. |
+| 🧠 **Modeller** | 140 nye gallerioppføringer: Qwopus 3.6, OpenResearcher, LFM2.5 DSpark, Qwen3.8 small destillers og Flash Next, UI-Mate 27B, Homura 30B, Ornith 1.5 35B og 9B, Granite ZZPH58, Tiel-Zom, Tiel-Zom 1.0 Small, PhoneLLM, WeMM embedding, EXL3 vllm.cpp, Gemma 4 E4B, Orukeet for NeMo-tale og mer. |
+---
+## 🚀 Nye funksjoner og store forbedringer
+### 📊 Instrumentbord for flåteoperasjoner
+Node-siden var en flat liste over per-node-kort. Den viste deg hva som ble registrert, men ikke hva klyngen gjorde, og hver livssyklushandling var én node om gangen.
+Omskrivingen er et kontrollpanel for flåteoperasjoner med to faner og en delt oppsummering.
+**ClusterOverview** er øverst. Et helsebånd deler noder inn i sunne, drenerende og oppmerksomhetsverdier. Kapasitetsmålere viser VRAM, RAM, CPU og disk, og hver rapporterer hvor mange arbeidere som ikke rapporterer den metrikken, så tallet er ærlig i stedet for gjennomsnitt over rapporteringsnoder. En oppmerksomhetskø filtrerer for avventende godkjenning, frakoblet/usunn, lav VRAM, lav RAM og lav disk, og dukker opp noder som trenger handling uten å dobbelttelle totaloverskriften.
+**NodeFleetTable** kan sorteres, grupperes (etter etikett eller type) og pagineres med 50 rader per side, med avkrysningsboksvalg som vedvarer på tvers av filtre og sider. Bulk Drain, Resume og Remove kjøres med begrenset samtidighet (grense 8) slik at en flåte med tusenvis av registreringer er brukbar. Kolonner: statuspille, adresse, kapasitet (VRAM + RAM), CPU, arbeidsmengde og hjerterytme. En Godkjenn-knapp vises på ventende noder.
+**Kjøremodeller-fanen.** En flåteomfattende visning av innlastede replikaer på friske arbeidere, gruppert etter modell: modellnavn, replikaantall, nodeantall, forespørsler under fly, backend-typer og sist brukte. Per-modell Stopp stenger alle plasseringer gjennom `POST /backend/shutdown {model}`, som nå utløser fjernavlasteren selv når en lokal prosess eksisterer, og dedupliserer noder før stoppmeldinger sendes.
+**Inspektører.** En uttrekkbar NodeInspector viser helse, etiketter, ressurslinjer, CPU, antall innlastede modeller, backends (lat lastet) og under flyging, med godkjenn/tøm/fortsett-handlinger. En ModelInspector viser replikaplassering gruppert etter node, med clickable nodenavn som borer inn i en NodeInspector.
+Arbeidere rapporterer nå `cpu_logical_cores`, `cpu_usage_percent` og `cpu_load_1` ved registrering og hjerteslag. Dashbordet viser CPU-kapasitet og utnyttelse, med inaktive kjerner avledet som `cpu_logical_cores * (1 - cpu_usage_percent / 100)`.
+Livssyklusoverganger er nå atomære. `MarkDraining` snur status og sletter modellposter i én transaksjon i stedet for som separate operasjoner som kan interleve med `SetNodeModel`. `ResumeNode` er betinget: drenerer kun til frisk, forhindrer overskriving av ventende godkjenning eller samtidige tilstandsendringer. HTTP-endepunkter returnerer riktig 404 (ikke funnet) og 409 (statuskonflikt) i stedet for en generisk 500.
+&lt;img width=&quot;2880&quot; height=&quot;1800&quot; alt=&quot;ui-fleet-dashboard&quot; src=&quot;https://github.com/user-attachments/assets/14311767-9b0e-4c32-82a4-421c76d0f406&quot; /&gt;
+&gt; 🔗 PR-er: #12046
+### 🔑 Legitimasjonsfil for private kilder
+Backends, modeller og galleriindekser kan leve bak private OCI-registre, interne HTTP-servere eller private GitHub-reposer. Før dette hadde hver nedlastingsbane sin egen ad-hoc-autentiseringsmekanisme, og tokens ble spredt over miljøvariabler.
+Én `credentials.yaml`-fil, lastet av `--credentials-file` / `LOCALAI_CREDENTIALS_FILE`, autentiserer dem alle. Det er en YAML liste over regler på toppnivå. Hver regel har et `match` URL-prefiks og nøyaktig én autentiseringstype: grunnleggende (`username` + `password` / `password_env` / `password_file`), bærer (`bearer` / `bearer_env` / `bearer_file`) eller tilpasset overskrift ( /ZPH181ZZZ) `header.value_env` / `header.value_file`). Nøyaktig en av vanlig, `_env` eller `_file` form per hemmelighet; ukjente nøkler er feil, så en feilstavet `pasword_env` feiler høyt.
+OCI-registre (backend-bilder, `oci://`- og `ollama://`-modeller, sammendragsoppslag, Range-resume, cosign-verifisering) konsulter butikken først, deretter `authn.DefaultKeychain` (docker-konfig). HTTP-nedlastinger, gallerier og `github:` URIer autentiseres gjennom en `http.RoundTripper` som setter legitimasjonen på en klone av forespørselen. net/http gjenoppbygger hvert omdirigeringshopp fra de originale overskriftene, slik at en omdirigering til en annen vert aldri bærer legitimasjonen. En oppringer levert påloggingsinformasjon (f.eks. `HF_TOKEN`) har forrang: transporten lar en eksisterende `Authorization`-overskrift være i fred.
+Hemmeligheter leses ved brukstid, ikke lastetid, så et rotert K8s hemmelige feste trer i kraft uten omstart. `Credential` og `Store` implementerer `String`, `GoString` og `LogValue`, så ingen `fmt`-verb eller `slog`-kall, inkludert når de er nestet i ueksporterte felt, kan skrive ut hemmelig materiale. Legitimasjonen går bare til `https`, eller til `http` når regelen angir `allow_insecure`. Samsvarsstrenger som inneholder `user:token@`, `?` (der signerte nettadresser har tokens) eller `#` avvises ved innlasting. YAML-dekodingsfeil blir redigert: siterte skalarverdier (ofte hemmeligheter) fjernes, og beholder bare linjenumre og parser-tekst.
+&gt; 🔗 PR-er: #12028
+### 📏 `local-ai benchmark` CLI kommando
+En benchmark-kommando for konfigurerte tekstmodeller, som svarer &quot;hvor rask er denne modellen på denne maskinvaren&quot; uten å forlate terminalen.
+`local-ai benchmark MODEL [MODEL ...]` sender ikke-streamende `POST /v1/chat/completions`-forespørsler på `temperature:0` med konfigurerbar `--runs` (standard 3), `--warmup` (standard 1), `--max-tokens` (standard 128) og `--timeout` (standard). Den rapporterer min, gjennomsnittlige og maksimale ventetid og ende-til-ende-fullføringstokener/sek per modell.
+Gjennomstrømningsberegningen er `sum(completion_tokens) / sum(latencies)` over målte kjøringer. Det er `nil`/`N/A` hvis noen prøve utelater `completion_tokens` fra responsbruken, eller hvis total latens er null. Kommandoen måler ikke kun dekodingshastighet eller tid til første token; det er en ende-til-ende client-benchmark som dekker HTTP-transport, kødannelse, rask behandling, generering og analysering.
+HTTP client nekter omdirigeringer som standard, så et feilkonfigurert endepunkt bak en omdirigering lykkes ikke stille. API-nøkkelen fjernes fra feilmeldinger, og råtransportfeil er maskert som `HTTP request failed` for å unngå ekko av legitimasjon. Hele rapporten er bufret i en `bytes.Buffer` og kun skrevet via `io.Copy` etter at alle modellene lykkes, så en feil gir ingen delvis utgang. Signalhåndtering kansellerer den aktive forespørselen på SIGINT/SIGTERM.
+Utdata er en tabell som standard eller `--json` for strukturerte data med ventetid per prøve og nullbare tokentellinger. API-nøkkelen er ikke inkludert i JSON. For å sammenligne backends, konfigurer separate modellaliaser per backend og send disse aliasnavnene.
+&gt; 🔗 PR: #12020
+### 🔧 vllm-cpp LoRA-fusjon ved lastetid
+Konfigurasjonsfeltene `lora_adapters` og `lora_scales` er standard LocalAI-felt som viser LoRA-adaptervektfiler og styrkemultiplikatorer per adapter. Vllm-cpp video-backend bruker dem nå for første gang, og smelter sammen LoRA-deltaer til DiT-vekter (diffusjonstransformator) ved motorbelastning.
+`buildLoraExtras` konverterer konfigurasjonsfeltene til indekserte `lora_path` / `lora_strength` nøkkelverdi-par. Den første adapteren er ikke suffikset; påfølgende får `_2`, `_3`, etc. Hvis entall `lora_adapter` er satt, settes den foran som den første adapteren foran flertallslisten. Relative adapterbaner er koblet til modellbanen; absolutte stier går gjennom. Strength er standard til 1.0 når ingen skala er oppgitt.
+Parene pakkes via ABI v18 ekstra søm og leveres til `vllmVideoEngineLoad`. vllm.cpps `ResolveDitLoraSpecs` smelter LoRA-deltaene inn i DiT-vektene ved belastning. Én generisk bane betjener både LTX2.5 og MiniMax-H3, siden motoren automatisk oppdager DiT-familien fra sjekkpunktet.
+Adaptere er alltid lastet; det er ingen aktivering per forespørsel i denne banen. Runtime prompt-aktivert LoRA (punica-stil `&lt;lora:name:strength&gt;`) er utenfor omfanget og spores separat.
+&gt; 🔗 PR-er: #12082
+### 🌍 Miljøvariabler per modell
+Et `env:`-kart på modellkonfigurasjonen injiserer variabler i backend-prosessmiljøet. Den primære brukssaken er å feste `CUDA_VISIBLE_DEVICES` per modell for å kontrollere GPU-plassering, men det gjelder alle backend som leser miljøvariabler.
+```yaml
+name: vllm-model
+backend: vllm
+env:
+  CUDA_VISIBLE_DEVICES: &quot;0,1&quot;
+  VLLM_CACHE_DIR: &quot;/tmp/vllm_cache&quot;
+```
+Kartet leveres gjennom det vanlige prosess-spawning-laget i `pkg/model/process.go`, så hver gRPC-backend arver det uten per-backend-kabling. Modellvarianter legges til sist, etter baseenv, så de overstyrer samme navngitte arvede systemvarianter. Brukergrensesnittet gjengir et redigerbart nøkkel-/verdikart.
+Modellvarianter trer i kraft bare når en modell skaper sin egen backend-prosess, ikke når den gjenbruker en arbeiderovervåket. Det er ingen godkjenningsliste eller blokkeringsliste: modellkonfigurasjoner er en operatør-trust-grense, i samsvar med LocalAIs generelle holdning.
+&gt; 🔗 PR-er: #10721
+### 💬 `template.system_messages_after_first`
+Agentrammeverk legger legitimt til systeminstruksjoner midt i samtalen: en verktøy-parameter-forespørsel før en samtale, en justering-forespørsel etter et resultat. Qwen3.x-familien av tokenizer-maler øker `Jinja Exception: System message must be at the beginning` for alle systemrollemeldinger etter den første svingen, og returnerer HTTP 500. Vanlig chat ser sunn ut; hver agentoppgave mislykkes.
+`template.system_messages_after_first` kontrollerer hva som skjer med systemrollemeldinger som vises etter den sammenhengende ledende systemblokken:
+- `&quot;merge&quot;` bretter sene systemmeldinger inn i den første systemmeldingen med en `\n\n`-separator, og slipper dem fra sin opprinnelige posisjon.
+- `&quot;user&quot;` omskriver hver sene systemmelding på plass til rollen `user`, og beholder sin posisjon og innhold.
+- deaktivert (standard) går gjennom uendret; tokenizer-malen bestemmer.
+Normaliseringen kjører i `ChatEndpoint` etter `stripEmptySystemMessages` og før tokenizer-mal `system_prompt`-injeksjon, så Jinja-malen ser aldri en malplassert systemmelding. Den berører bare forespørsler hvis modellkonfigurasjon er valgt inn, så standardoppførselen er uendret.
+`&quot;user&quot;` er den anbefalte modusen for agentarbeidsbelastninger: instruksjonen forblir der rammeverket plasserte den, og modellen følger den.
+&gt; 🔗 PR: #11906
+### 🧠 `context_size` i `/v1/models/capabilities`
+Evnenes endepunkt fyller nå `entry.ContextSize` med `backend.EffectiveContextSize(cfg)` når resultatet er positivt. Clients kan lese hver modells effektive kontekstvindu for budsjetttokens, avkorte meldinger og historikk, og unngå å sende mer kontekst enn modellen godtar, uten å måtte undersøke modellkonfigurasjonen utenfor båndet.
+&gt; 🔗 PR-er: #12083
+### 🕵️ Replay av ansiktsregistrering
+Ansiktsgjenkjenning 1:N-registeret får en replay-bane. `FaceRegisterRequest` aksepterer nå en `Embedding` (forhåndsberegnet vektor) og `RegisteredAt` (opprinnelig tidsstempel), slik at en client som tidligere har hentet ut en innebygging via `/v1/face/embed` kan spille av den lagrede vektoren, navn, etiketter og tidsstempel direkte, og hoppe over hele ZPHZ-bildet i referanse9, og hoppe over ZPHZ-bildet i referanse.
+Butikken utleder en deterministisk ID fra de innebygde bytene og butikknavneområdet via `uuid.NewSHA1`, så å spille av den samme vektoren etter en omstart eller på en annen replika returnerer samme ID uten å lage duplikater. Serveren vedvarer ikke selve registret; clients må beholde og spille av postene for å gjenopprette registret etter en omstart.
+&gt; 🔗 PR-er: #11908
+### 🎯 Bytt fokusmodus
+Fokusmodus (som kollapser den globale app-sidelinjen og slanker overskriften når en samtale har minst én melding, med Esc midlertidig gjenoppretter dem) eksisterte allerede som sesjonsadferd. Dette legger til en vedvarende bortvelging i skuffen for chatinnstillinger, støttet av `localStorage` under `localai_chat_focus_mode`. Den er som standard aktivert; med bryteren av, forblir hele oppsettet selv i en aktiv samtale.
+&gt; 🔗 PR: #11750
+### 🧰 Mindre funksjoner som er verdt å vite om
+- **`stablediffusion-ggml` bygger en ROCm-variant.** En ROCm-konstruksjon av den stabile diffusjons-ggml-backend, som utvider akseleratordekningen utover CUDA og Metal.
+- **Planleggingsregler kan redigeres på plass.** Distribuerte planleggingsregler kan nå redigeres på plass i brukergrensesnittet i stedet for gjennom en rundtur til konfigurasjonsfilen.
+- **Planleggingsregler tastet av modellalias.** Distribuerte planleggingsregler kan tastes inn av et modellalias, ikke bare et modellnavn, slik at aliasede modeller deltar i planleggingen på riktig måte.
+- **XIO kopibufferstørrelse kan konfigureres.** Kopibufferstørrelsen for XIO-overføringer kan nå konfigureres i stedet for fast.
+- **Nedlasting av OCI-lag gjenopptas.** Nedlastinger av avbrutt OCI-lag gjenopptas i stedet for å starte på nytt fra bunnen av.
+- **Fremdriftsoppdateringer begrenser ikke lenger nedlastinger.** Statusoppdateringer begrenset nedlastinger; fremdriftsbanen er nå avgrenset slik at den ikke konkurrerer med overføringen.
+- **Nodeoperasjonskontroller gjenopprettet.** Nodedetaljsidens operasjonskontroller (tømme, gjenoppta, fjerne) gjenopprettes etter en regresjon som skjulte dem, og backend-handlinger testes gjennom menyen deres.
+&gt; 🔗 PR-er: #11774, #11667, #11771, #11660, #11688, #11661, #12068, #12069
+---
+## 🐛 Feilrettinger (recap)
+**Sikkerhet / CVE:**
+- `fix`: oppgrader ip-adresse til 10.3.1 (CVE-2026-69192) - #11632
+- `fix`: oppgrader containerd til 1.7.32 (CVE-2026-46680) - #11634
+- `fix`: oppgrader react-router til 7.18.2, 8.3.0 (GHSA-qwww-vcr4-c8h2) - #11644
+- `fix`: oppgrader containerd til 1.7.33 (CVE-2026-53488) - #11655
+- `fix(auth)`: omgå API-nøkkelautentisering for CORS forhåndskontroll (OPTIONS)-forespørsler - #11113
+**ds4:**
+- `fix(ds4)`: separat forhåndsutfylt resonnement fra innhold - #11802
+- `fix(ds4)`: håndheve generasjonsgrenser - #11821
+- `fix(ds4)`: kanseller forlatt slutning - #11822
+- `fix(ds4)`: bygg CUDA-kjerner for målarkitekturen - #11840
+- `fix(ds4)`: løs import av Hugging Face-lager - #11340
+**Distribuert modus:**
+- `fix(distributed)`: gjenoppretting av nodenes livlighetstester - #11694
+- `fix(distributed)`: overlev en treg kontrollflydatabase - #11837
+- `fix(distributed)`: lydgjenkjenning av scenelyd - #11907
+- `fix(distributed)`: fullfør blokkerte modellopplastinger - #11910
+- `fix(distributed)`: løs stier for virtuelle modeller - #11911
+- `fix(distributed)`: bundet flyktig iscenesettelse - #11924
+- `fix(distributed)`: pass rå JPEG base64 gjennom iscenesettelse - #11956
+- `fix(distributed)`: hold iscenesettelsen stabil - #11663
+- `fix(distributed)`: hold modellreplikaer konfig-konsistente - #11664
+**Sanntid:**
+- `fix(realtime)`: godta GA WebRTC-signalering - #11778
+- `fix(realtime)`: hopp over svar for tomme transkripsjoner - #11940
+- `fix(realtime)`: løs pipeline-taleprofiler - #11942
+- `fix(realtime)`: støtte bytte av taleprofil - #11948
+**Baksider:**
+- `fix(backends)`: honor enable_thinking=false i sglang og vllm - #11715
+- `fix(backends)`: honor enable_thinking=false i mlx og vllm-omni - #11962
+- `fix(diffusers)`: auto-oppdag CUDA i stedet for å standardisere til CPU - #11891
+- `fix`: foretrekker Intel diffusorene venv SYCL runtime ved oppstart - #11971
+- `fix(qwen-tts)`: gjenopprett CUDA 13 SDPA fallback - #12067
+- `fix(faster-whisper)`: installer ctranslate2 manuelt med rocm-støtte - #9839
+- `fix(whisper)`: respekter posisjonelt lytteadresseargument - #11652
+- `fix(backends)`: bundne midlertidige skrapefiler - #11941
+- `fix(openresponses)`: støtte Codex WebSocket-oppvarming - #11608
+**Galleri og modeller:**
+- `fix(gallery)`: tag MTP-aktiverte modeller - #11653
+- `fix(gallery)`: fjern dupliserte Qwopus-oppføringer - #11670
+- `fix(gallery)`: bruk publisert F16 mmproj for qwythos-9b - #11792
+- `fix(gallery)`: vedvarende inferensstandarder der lasteren leser dem - #11232
+- `fix(gallery)`: standard audio-cpp-modeller til backend:best - #11892
+- `fix(gallery)`: gjenopprettingsoppføringer slått av batch-PR gjelder - #12016
+- `fix(gallery)`: bruk native Ministral-verktøyparsing - #12022
+- `fix(vram)`: vedvarende metadata for ekstern sonde - #11487
+- `fix(ollama)`: godta: siste tag på modelloppslag - #11732
+**UI:**
+- `fix(ui)`: utelat tom systemmelding slik at standardmodellen gjelder - #11838
+- `fix(ui)`: utelat GPU-anbefalinger som ikke passer - #11945
+- `fix(ui)`: bevar prosenttegn i ruteparametere - #11883
+- `fix(ui)`: gjenopprett nodeoperasjonskontroller - #12068
+- `fix(ui)`: test backend-handlinger gjennom menyen deres - #12069
+- `fix(ui)`: størrelsesmodell passer mot klyngen - #11765
+**Annet:**
+- `fix(deps)`: støt go-m1cpu til v0.2.2 for å fikse SIGSEGV på Apple M5 - #11736
+- `fix(downloader)`: gjør file:// installs tilgjengelig igjen - #11734
+- `fix(detection)`: unngå midlertidige bildefiler - #11938
+- `fix(worker)`: løs midlertidige baner i tester - #11944
+- `fix(ci)`: innbundne Discord-utgivelsessammendrag - #11695
+- `fix(ci)`: stoppe e2e-nedbrytningen fra å svikte en grønn suite - #11816
+- `fix(ci)`: løs e2e-bygget og darwin vllm-metallpinnen - #11849
+- `fix(progress)`: stopp statusoppdateringer som begrenser nedlastinger - #11661
+- `fix(oci)`: gjenoppta avbrutt lagnedlastinger - #11688
+---
+## 🧠 Modeller
+140 nye gallerioppføringer denne syklusen, og tar indeksen fra 1707 til 1847.
+Tekstgenerering: Qwopus 3.6, OpenResearcher, LFM2.5 DSpark, Qwen3.8 small destills, Qwen3.8 Flash Next, Qwen3.8 OBLITERATED, Qwen3.8 Cold Fusion, Qwen3.8 GSQ-RCO, UI-Mate 27B, 69BZPH og Homura 5BZPH 9B (inkludert OBLITERATED), Granite 4.2, Tiel-Coder 35B, Thomson 1.0 Small, PhoneLLM og Huihui Qwen3.8 Flash Next.
+Innstøping: WeMM-innstøpingsvarianter.
+EXL3: vllm.cpp EXL3-modeller.
+Visjon: Gemma 4 E4B HauhauCS-varianter.
+Tale: Orukeet lagt til NeMo-talebackend.
+&gt; 🔗 PR-er: #11662, #11658, #11676, #11675, #11672, #11680, #11691, #11714, #11719, #11723, #11766, #11772, #11775, #11775, #11775, #11775, #11775, #11777 #11754, #11751, #11787, #11803, #11912, #11625, #11903, #11921, #11998, #11716
+---
+## 👒 Avhengigheter
+Undermodul og pinnestøt denne syklusen:
+| Prosjekt | Humper |
+|---|---|
+| 0xShug0/audio.cpp | 16 |
+| ggml-org/llama.cpp | 12 |
+| CrispStrobe/CrispASR | 10 |
+| ikawrakow/ik_llama.cpp | 8 |
+| leejet/stable-diffusion.cpp | 7 |
+| mudler/vllm.cpp | 6 |
+| ggml-org/whisper.cpp | 6 |
+| antirez/ds4 | 6 |
+| ServeurpersoCom/omnivoice.cpp | 5 |
+| NVIDIA/NeMo-Speech.cpp | 4 |
+| PrismML-Eng/llama.cpp | 3 |
+| mudler/depth-anything.cpp | 2 |
+| vllm-project/vllm cu130 hjul, vllm-metall (darwin), OpenNMT/CTranslate2 ROCm hjul, TheTom/llama-cpp-turboquant | 1 hver |
+Pluss vllm 0.26.0 til 0.29.0 i Python-backends, lommelykt 2.13.0+xpu til 2.14.0+xpu, grpcio til 1.83.1 på tvers av coqui/rerankers/vllm/template/0.000 2.29.0, LocalAGI og localrecall til v0.6.5, 16 foreldede dependabot-oppføringer fjernet, npm_and_yarn-gruppeoppdateringer og inferensstandarder oppdatert fra usludder.
+---
+## 📖 Dokumentasjon
+Nye sider for CLI benchmark-kommandoen og legitimasjonsfilen / private kilderveiledningen. De distribuerte modusdokumentene dokumenterer flåtedashbordet, CPU-telemetri og de nye endepunktfeilkodene. Modellkonfigurasjon fikk `env:`-kartet, `template.system_messages_after_first` og `context_size`-dokumentasjonen. DCO-guiden klargjør at vedlikeholderdrevet automatisering kan melde seg av. Installasjonsveier ble forenklet, et Apache APISIX omvendt proxy-eksempel ble lagt til, døde ankere og seksjonslenker ble fikset, dokumenterte env var- og CLI-flaggnavn ble korrigert, og containersiden ble fikset for Podman-bildekvalifisering. Et FAQ-notat dekker `OPENAI_BASE_URL` for å peke clients på LocalAI, og Solstone ble lagt til README og ADOPTERS.md.
+&gt; 🔗 PR-er: #11631, #11294, #11850, #11700, #11885, #11884, #11886, #11749, #11904, #11310, #12044, #12045
+---
+## 🙌 Nye bidragsytere
+- @localai-org-bot ga sitt første bidrag i #11631
+- @DanielSwift1992 ga sitt første bidrag i #11686
+- @leilei3167 ga sitt første bidrag i #11715
+- @sz-po ga sitt første bidrag i #11736
+- @blackd ga sitt første bidrag i #11750
+- @ginavalent ga sitt første bidrag i #11806
+- @FiloSpaTeam ga sitt første bidrag i #11802
+- @aimansour ga sitt første bidrag i #11700
+- @simpleqt ga sitt første bidrag i #11885
+- @alex-mazzariol ga sitt første bidrag i #11749
+- @seven7763 ga sitt første bidrag i #11310
+- @QiuLsG ga sitt første bidrag i #11883
+- @SomSamantray ga sitt første bidrag i #11652
+- @devv-shayan ga sitt første bidrag i #11962
+- @Nathan-Roll1 ga sitt første bidrag i #11998
+- @quartzjer ga sitt første bidrag i #12045
+Takk også til @mudler, @anupamme, @mvanhorn, @jimmykarily, @Nold360, @Anai-Guo, @SuperMarioYL, @eglia og @walcz-de for deres bidrag denne syklusen.
+&lt;!-- Release note generert ved hjelp av konfigurasjon i .github/release.yml på master --&gt;
+## Hva er endret
+### Feilrettinger :bug:
+* rettelse: oppgrader ip-adressen til 10.3.1 (CVE-2026-69192) av @anupamme i https://github.com/mudler/LocalAI/pull/11632
+* rettelse: oppgrader github.com/containerd/containerd til 1.7.32 (CVE-2026-46680) av @anupamme i https://github.com/mudler/LocalAI/pull/11634
+* rettelse: oppgrader react-router til 7.18.2, 8.3.0 (GHSA-qwww-vcr4-c8h2) av @anupamme i https://github.com/mudler/LocalAI/pull/11644
+* fix(galleri): tag MTP-aktiverte modeller av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/11653
+* rettelse: oppgrader github.com/containerd/containerd til 1.7.33 (CVE-2026-53488) av @anupamme i https://github.com/mudler/LocalAI/pull/11655
+* fix (galleri): fjern dupliserte Qwopus-oppføringer av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/11670
+* fix(vram): vedvarer ekstern probe-metadata av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/11487
+* fiks (distribuert): gjenopprett node-levelighetstester av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/11694
+* fix(backends): honor enable_thinking=false i sglang og vllm av @leilei3167 i https://github.com/mudler/LocalAI/pull/11715
+* fix(ollama): godta: siste tag på modelloppslag av @leilei3167 i https://github.com/mudler/LocalAI/pull/11732
+* fix(deps): støt go-m1cpu til v0.2.2 for å fikse SIGSEGV på Apple M5 av @sz-po i https://github.com/mudler/LocalAI/pull/11736
+* fix (sanntid): godta GA WebRTC-signalering av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/11778
+* fix(galleri): bruk publisert F16 mmproj for qwythos-9b av @leilei3167 i https://github.com/mudler/LocalAI/pull/11792
+* fix(ds4): skille forhåndsutfylt resonnement fra innhold av @FiloSpaTeam i https://github.com/mudler/LocalAI/pull/11802
+* fix(ds4): håndhev generasjonsgrenser av @FiloSpaTeam i https://github.com/mudler/LocalAI/pull/11821
+* fix (distribuert): overlev en treg kontroll-flydatabase av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/11837
+* fix(ui): utelat tom systemmelding, så standardmodellen gjelder av @leilei3167 i https://github.com/mudler/LocalAI/pull/11838
+* fix(ds4): kanseller forlatt slutning av @FiloSpaTeam i https://github.com/mudler/LocalAI/pull/11822
+* fix(ds4): bygg CUDA-kjerner for målarkitekturen av @FiloSpaTeam i https://github.com/mudler/LocalAI/pull/11840
+* fix(galleri): vedvarer inferensstandarder der lasteren leser dem av @jimmykarily i https://github.com/mudler/LocalAI/pull/11232
+* fix (nedlaster): gjør file:// installs tilgjengelig igjen (#11701) av @Anai-Guo i https://github.com/mudler/LocalAI/pull/11734
+* fix (distribuert): scenelyddeteksjonslyd av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/11907
+* fiks (distribuert): fullfør blokkerte modellopplastinger av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/11910
+* fix (distribuert): løs stier for virtuelle modeller av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/11911
+* fix (diffusere): auto-oppdag CUDA i stedet for å standardisere til CPU av @blackd i https://github.com/mudler/LocalAI/pull/11891
+* fix (galleri): standard audio-cpp-modeller til backend: best by @blackd i https://github.com/mudler/LocalAI/pull/11892
+* fix (distribuert): bundet flyktig iscenesettelse av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/11924
+* fix (deteksjon): unngå midlertidige bildefiler av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/11938
+* fix (sanntid): hopp over svar for tomme transkripsjoner av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/11940
+* fix (sanntid): løs pipeline-taleprofiler av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/11942
+* fix (backends): bundet midlertidige skrapefiler av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/11941
+* fix (arbeider): løs midlertidige baner i tester av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/11944
+* fix (sanntid): støtte stemmeprofilbytte av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/11948
+* fix (distribuert): pass rå JPEG base64 gjennom iscenesettelse av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/11956
+* fix(ui): utelat GPU-anbefalinger som ikke passer av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/11945
+* fikse: foretrekker Intel diffusorene venv SYCL runtime ved oppstart av @mvanhorn i https://github.com/mudler/LocalAI/pull/11971
+* fix(ds4): løs import av Hugging Face-lager av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/11340
+* fix (åpne svar): støtte Codex WebSocket-oppvarming av @aimansour i https://github.com/mudler/LocalAI/pull/11608
+* fix(ui): bevar prosenttegn i ruteparametere av @QiuLsG i https://github.com/mudler/LocalAI/pull/11883
+* fix (hviske): respekter posisjonelt lytteadresseargument av @SomSamantray i https://github.com/mudler/LocalAI/pull/11652
+* fix(auth): omgå API-nøkkelautentisering for CORS forhåndskontroll (OPSJONER) forespørsler fra @SuperMarioYL i https://github.com/mudler/LocalAI/pull/11113
+* fix(backends): honor enable_thinking=false i mlx og vllm-omni av @devv-shayan i https://github.com/mudler/LocalAI/pull/11962
+* fix (raskere-hvisker): installer ctranslate2 manuelt med rocm-støtte før du installerer andre avhengigheter av @eglia i https://github.com/mudler/LocalAI/pull/9839
+* fix(galleri): gjenopprettingsoppføringer slått av batch-PR gjelder av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/12016
+* fix (galleri): bruk innfødt Ministral-verktøyparsing av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/12022
+* fix(ui): gjenopprett nodeoperasjonskontroller av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/12068
+* fix(qwen-tts): gjenopprett CUDA 13 SDPA fallback av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/12067
+* fix(ui): test backend-handlinger gjennom menyen deres av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/12069
+### Spennende nye funksjoner 🎉
+* feat(ui): legg til 'Fokusmodus'-alternativet i chat-innstillingene for å konstant bytte sidefeltets autokollaps av @blackd i https://github.com/mudler/LocalAI/pull/11750
+* bragd(ansikter): replay lagrede ansiktsregistreringer av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/11908
+* [chat] feat: template.system_messages_after_first — slå sammen eller videresend sene systemvendinger av @walcz-de i https://github.com/mudler/LocalAI/pull/11906
+* [model-config] feat: legg til støtte for miljøvariabler for backends av @Nold360 i https://github.com/mudler/LocalAI/pull/10721
+* feat(cli): benchmark konfigurerte tekstmodeller av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/12020
+* feat(nedlastinger): autentiser registre, gallerier og nedlastinger fra en legitimasjonsfil av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/12028
+* feat(noder): legg til kontrollpanel for flåteoperasjoner av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/12046
+* feat: eksponer context_size i /v1/models/capabilities av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/12083
+* [vllm-cpp] kobler lora_adapters/lora_scales til DiT lastetidsfusjon av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/12082
+### 🧠 Modeller
+* feat(galleri): legg til Qwopus 3.6-varianter av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/11662
+* feat(galleri): legg til OpenResearcher-varianter av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/11658
+* feat(galleri): legg til LFM2.5 DSpark-varianter av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/11676
+* feat(galleri): legg til Qwen3.8 små destilleringer av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/11675
+* feat(galleri): legg til UI-Mate 27B-varianter av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/11672
+* feat(galleri): legg til Homura 30B av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/11680
+* feat(galleri): legg til Qwen3.8 OBLITERATED varianter av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/11691
+* feat(galleri): legg til Ornith 1.5 35B-varianter av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/11714
+* feat(galleri): legg til Granite 4.2-varianter av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/11719
+* feat(galleri): legg til Tiel-Coder 35B-varianter av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/11723
+* feat(galleri): legg til Thomson 1.0 Små varianter av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/11766
+* feat(galleri): legg til PhoneLLM-varianter av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/11772
+* feat(galleri): legg til Qwen3.8 Flash Next av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/11763
+* feat(galleri): legg til WeMM-innbyggingsvarianter av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/11775
+* feat(galleri): legg til Granite 4.2-varianter av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/11779
+* feat(galleri): legg til Qwen3.8 Cold Fusion av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/11754
+* feat(galleri): legg til LFM2.5 8B DSpark-varianter av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/11751
+* feat(galleri): legg til Qwen3.8 GSQ-RCO-varianter av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/11787
+* feat(galleri): legg til Ornith 1.5 9B OBLITERATED av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/11803
+* feat(galleri): legg til EXL3 vllm.cpp-modeller av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/11912
+* feat(galleri): legg til Ornith 1.5 35B-varianter av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/11625
+* feat(galleri): legg til Gemma 4 E4B HauhauCS-varianter av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/11903
+* feat(galleri): legg til Huihui Qwen3.8 Flash Next av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/11921
+* [galleri] prestasjon: legg Orukeet til NeMo-talebackend av @Nathan-Roll1 i https://github.com/mudler/LocalAI/pull/11998
+### 📖 Dokumentasjon og eksempler
+* docs(nettsted): forenkle installasjonsveier av @localai-org-bot i https://github.com/mudler/LocalAI/pull/11631
+* dokumenter: legg til Apache APISIX omvendt proxy-eksempel av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/11294
+* docs(dco): la vedlikeholderdrevet automatisering logge av med @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/11850
+* docs(llama-cpp): klargjør multimodal spekulativ dekoding av @aimansour i https://github.com/mudler/LocalAI/pull/11700
+* dokumenter: fiks døde ankere og en død seksjonskobling av @simpleqt i https://github.com/mudler/LocalAI/pull/11885
+* dokumenter: fiks døde lenker i PR-malen og backends dokumenter av @simpleqt i https://github.com/mudler/LocalAI/pull/11884
+* dokumenter: korriger dokumenterte env var og CLI flaggnavn av @simpleqt i https://github.com/mudler/LocalAI/pull/11886
+* Oppdater containers.md for å fikse podman-bildekvalifisering av @alex-mazzariol i https://github.com/mudler/LocalAI/pull/11749
+* docs (integrasjoner): legg til distribusjonspakker-seksjonen av @blackd i https://github.com/mudler/LocalAI/pull/11904
+* docs(faq): merk OPENAI_BASE_URL env var for å peke clients på LocalAI av @seven7763 i https://github.com/mudler/LocalAI/pull/11310
+* Legg til Solstone-applink og bilde til README av @mudler i https://github.com/mudler/LocalAI/pull/12044
+* Legg til solstone til ADOPTERS.md av @quartzjer i https://github.com/mudler/LocalAI/pull/12045
+### 👒 Avhengigheter
+* chore(deps): oppdater kravet om charset-normalizer fra &gt;=3.4.9 til &gt;=3.5.1 i /backend/python/vllm av @dependabot[bot] i https://github.com/mudler/LocalAI/pull/11637
+* chore(deps): fjern 16 dependabot-oppføringer for kataloger som ikke lenger eksisterer av @DanielSwift1992 i https://github.com/mudler/LocalAI/pull/11686
+* oppgave(deps): bump vllm fra 0.26.0 til 0.28.0 i /backend/python/vllm av @dependabot[bot] i https://github.com/mudler/LocalAI/pull/11752
+* oppgave: :arrow_up: Oppdater leejet/stable-diffusion.cpp til `6b3edaaf32cc19e5bb2d819c788bd557eddc8eba` av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/11793
+* oppgave: :arrow_up: Oppdater ggml-org/whisper.cpp til `eacbd8234c6654cdbf2c377f72b2106875479bdc` av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/11796
+* oppgave: :arrow_up: Oppdater CrispStrobe/CrispASR til `18b3e3f8456748a6380dc4c13817df244b695d39` av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/11799
+* oppgave: :arrow_up: Oppdater ikawrakow/ik_llama.cpp til `3c58ae373a0081c884099f435fb16ca720852bf7` av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/11809
+* oppgave: :arrow_up: Oppdater mudler/vllm.cpp til `6a544bdb89eb5a3512ac922241439e45f24d74d4` av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/11797
+* oppgave: :arrow_up: Oppdater 0xShug0/audio.cpp til `bf3315fe4aaa16dc1125f580c29aff90a8900b36` av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/11794
+* oppgave: :arrow_up: Oppdater mudler/depth-anything.cpp til `02ba082274e001a63e50de5a1eb0ccc50c6af4b1` av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/11810
+* oppgave: :arrow_up: Oppdater CrispStrobe/CrispASR til `78c545eb80409b91291642ddb23b3a6dc044fd34` av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/11811
+* oppgave: :arrow_up: Oppdater 0xShug0/audio.cpp til `3497b7cc44753e2c141d8fe60ac42cec433e3281` av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/11818
+* oppgave: :arrow_up: Oppdater mudler/vllm.cpp til `839ea1ceddb787778b6bd86a38a917a1aab74d8f` av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/11817
+* oppgave: :arrow_up: Oppdater ggml-org/llama.cpp til `3466812d1f06728effe7c0f3c0671117f461672d` av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/11798
+* oppgave: :arrow_up: Oppdater 0xShug0/audio.cpp til `f334cff70a68ea3d2e40d6638733e8c1ec434164` av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/11830
+* oppgave: :arrow_up: Oppdater mudler/vllm.cpp til `6bf3abb580982f4fd2e4525ef37802ee0ce28981` av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/11828
+* oppgave: :arrow_up: Oppdater ikawrakow/ik_llama.cpp til `caf7eae5282d840d77e9f91a56df7d2ef28fa612` av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/11842
+* oppgave: :arrow_up: Oppdater NVIDIA/NeMo-Speech.cpp til `56b60d432f1731d6d5b28a4c5a31cbaf871daba1` av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/11846
+* oppgave: :arrow_up: Oppdater CrispStrobe/CrispASR til `ff3945c94cab9191199a5d531a32c4e9535c094b` av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/11829
+* oppgave: :arrow_up: Oppdater 0xShug0/audio.cpp til `c18b7f737aac0a2855e9f963a427498739ad40fe` av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/11843
+* oppgave: :arrow_up: Oppdater ggml-org/llama.cpp til `9cffdcc801582616250520966699cb5b25d28243` av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/11845
+* chore(deps): støt npm_and_yarn-gruppen over 1 katalog med 2 oppdateringer av @dependabot[bot] i https://github.com/mudler/LocalAI/pull/11835
+* oppgave: :arrow_up: Oppdater ikawrakow/ik_llama.cpp til `fe215a8ccdce6b844d2a3a3bbde08ae76a6284bf` av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/11864
+* oppgave(deps): bump grpcio fra 1.83.0 til 1.83.1 i /backend/python/coqui av @dependabot[bot] i https://github.com/mudler/LocalAI/pull/11856
+* oppgave(deps): bump grpcio fra 1.82.1 til 1.83.1 i /backend/python/rerankers av @dependabot[bot] i https://github.com/mudler/LocalAI/pull/11852
+* oppgave(deps): bump grpcio fra 1.83.0 til 1.83.1 i /backend/python/vllm av @dependabot[bot] i https://github.com/mudler/LocalAI/pull/11853
+* oppgave: :arrow_up: Oppdater 0xShug0/audio.cpp til `8fe1ab805555c72aaf06d83828b523dfc6ed796d` av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/11861
+* oppgave: :arrow_up: Oppdater ServeurpersoCom/omnivoice.cpp til `78ce63c90d36b94a765073e8cbe0d241fc114590` av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/11865
+* oppgave: :arrow_up: Oppdater NVIDIA/NeMo-Speech.cpp til `69d7fd46b253043ed6649bf35d68407448912a8e` av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/11863
+* oppgave: :arrow_up: Oppdater ggml-org/whisper.cpp til `52a939a2a762224e255d366c1182b2af4dd1a032` av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/11877
+* oppgave(deps): bump grpcio fra 1.82.1 til 1.83.1 i /backend/python/common/mal av @dependabot[bot] i https://github.com/mudler/LocalAI/pull/11858
+* oppgave: :arrow_up: Oppdater 0xShug0/audio.cpp til `cd98afb3264044aeff33618df486c81de1bee7e7` av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/11878
+* chore(deps): støt npm_and_yarn-gruppen over 1 katalog med 3 oppdateringer av @dependabot[bot] i https://github.com/mudler/LocalAI/pull/11869
+* oppgave: :arrow_up: Oppdater ggml-org/llama.cpp til `427291b5b34cd914a31b3fd3b61a68f6184f4b9f` av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/11866
+* oppgave: :arrow_up: Oppdater CrispStrobe/CrispASR til `c6d4265ae2ee2b8931b09d7d25d5c65c75c36a41` av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/11862
+* oppgave(deps): bump lommelykt fra 2.13.0+xpu til 2.14.0+xpu i /backend/python/common/mal av @dependabot[bot] i https://github.com/mudler/LocalAI/pull/11859
+* oppgave: :arrow_up: Oppdater NVIDIA/NeMo-Speech.cpp til `ffa38cb2408f1e832a36d46fef5e3e1e80d07e6c` av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/11887
+* oppgave: :arrow_up: Oppdater ServeurpersoCom/omnivoice.cpp til `040c8b344d8c670ce1475194751d119b5ef82c78` av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/11890
+* oppgave: :arrow_up: Oppdater 0xShug0/audio.cpp til `c41ffefb44c16345c0ac57a0030f4cd3b5fbc4b8` av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/11888
+* oppgave: :arrow_up: Oppdater ggml-org/llama.cpp til `74a7c897f049c17e7080423aa2111776eff6ebbf` av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/11889
+* oppgave: :arrow_up: Oppdater 0xShug0/audio.cpp til `f6277c1695a83cf388a8282c1c1a8757cf626f18` av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/11899
+* oppgave: :arrow_up: Oppdater ggml-org/llama.cpp til `465e49b9cea78a68b9c244ffb48d0ee24a82873d` av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/11897
+* oppgave: :arrow_up: Oppdater antirez/ds4 til `9ab705347c1775e7599ede7eb81a6255ec7dccb5` av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/11808
+* oppgave: :arrow_up: Oppdater leejet/stable-diffusion.cpp til `d8fb10c02977c8ca999f3fb4e02df9ecf10f7ba6` av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/11898
+* oppgave: :arrow_up: Oppdater ggml-org/llama.cpp til `67672dc5b76f8bc17785a19d3dc6d1463fc2902c` av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/11920
+* oppgave: :arrow_up: Oppdater leejet/stable-diffusion.cpp til `d04e8950c1ec8d30248cbe996682b3182fb1adf6` av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/11919
+* oppgave: :arrow_up: Oppdater mudler/depth-anything.cpp til `14f7461d1f704761a038ac9f50dbde8fdb7275e2` av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/11918
+* oppgave: :arrow_up: Oppdater antirez/ds4 til `f62ca29a308724cde5bc99134ede19104b2a3260` av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/11917
+* oppgave: :arrow_up: Oppdater CrispStrobe/CrispASR til `301acd87b036764973b8bfba71e0a21818036d33` av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/11916
+* oppgave: :arrow_up: Oppdater 0xShug0/audio.cpp til `9c6a282337cc83f227cc10428867a478947706ad` av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/11915
+* oppgave: :arrow_up: Oppdater ggml-org/whisper.cpp til `c44b60b8053bbf2a5c1e014f11323fb3f2485177` av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/11937
+* oppgave: :arrow_up: Oppdater antirez/ds4 til `6289c516273979173abbc062209a81dd3706b804` av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/11936
+* oppgave: :arrow_up: Oppdater NVIDIA/NeMo-Speech.cpp til `a5b6953c4a579a2bbd1c0913ad8a85c2a4d99953` av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/11935
+* oppgave: :arrow_up: Oppdater 0xShug0/audio.cpp til `05e508a70e3600b01454c647cdb122133ba8e64c` av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/11933
+* oppgave: :arrow_up: Oppdater ikawrakow/ik_llama.cpp til `1a2a8604a6c6c6413c06bf9adfc2f64329af4366` av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/11932
+* oppgave: :arrow_up: Oppdater ggml-org/llama.cpp til `f3f1a8f2760f28325a5ec20c05b171e5b7c83a29` av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/11934
+* chore(deps): støt npm_and_yarn-gruppen over 1 katalog med 2 oppdateringer av @dependabot[bot] i https://github.com/mudler/LocalAI/pull/11957
+* oppgave: :arrow_up: Oppdater 0xShug0/audio.cpp til `fa5aaac9266a98c68f8a5c9fcd1ba6ff65875416` av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/11955
+* oppgave: :arrow_up: Oppdater ikawrakow/ik_llama.cpp til `3e416d7f5a9d4cc3195e8171dbf891541ca59c6a` av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/11952
+* oppgave: :arrow_up: Oppdater ggml-org/llama.cpp til `434ddbbc0e30522e897670681e503b797c12b7c1` av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/11953
+* oppgave: :arrow_up: Oppdater vllm-project/vllm cu130-hjulet til `0.29.0` av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/11954
+* oppgave: :arrow_up: Oppdater 0xShug0/audio.cpp til `efb04233dab73aeee4b2912042a90e7b36329061` av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/11964
+* oppgave: :arrow_up: Oppdater ikawrakow/ik_llama.cpp til `3bb386eb68ffee0a5dc7db21da0735d594929eeb` av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/11967
+* oppgave: :arrow_up: Oppdater ggml-org/llama.cpp til `df03399b885831b2a1603b3abb0d8c156808e363` av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/11966
+* oppgave: :arrow_up: Oppdater leejet/stable-diffusion.cpp til `b68d58624d227682eb4b95ef8bcf569cd1311eb5` av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/11965
+* oppgave(deps): bump securego/gosec fra 2.27.1 til 2.29.0 av @dependabot[bot] i https://github.com/mudler/LocalAI/pull/11854
+* oppgave(deps): bump vllm fra 0.28.0 til 0.29.0 i /backend/python/vllm av @dependabot[bot] i https://github.com/mudler/LocalAI/pull/11961
+* oppgave(deps): støt LocalAGI og lokal tilbakekalling til v0.6.5 av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/11985
+* oppgave: :arrow_up: Oppdater leejet/stable-diffusion.cpp til `7f410a3793c5bba8eb198e962ce7a3d6095f9d89` av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/12012
+* oppgave: :arrow_up: Oppdater CrispStrobe/CrispASR til `ab87fba65a4ade1ef30ccaa881458a0914aae557` av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/12011
+* oppgave: :arrow_up: Oppdater 0xShug0/audio.cpp til `5ba81ac54fb071b835680973f8868546b4db372b` av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/12010
+* oppgave: :arrow_up: Oppdater ggml-org/whisper.cpp til `1da4dc82fa7996d4edda05890dca65aeceaafd6d` av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/12009
+* oppgave: :arrow_up: Oppdater OpenNMT/CTranslate2 ROCm-hjulet til `v4.8.2` av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/12004
+* oppgave: :arrow_up: Oppdater ServeurpersoCom/omnivoice.cpp til `2ebbdcf281ce4b632e326011974da5a8b35c6b27` av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/12006
+* oppgave: :arrow_up: Oppdater vllm-metal (darwin) til `v0.29.0` av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/12007
+* oppgave: :arrow_up: Oppdater CrispStrobe/CrispASR til `a4db74cfd13c8674a7815608baaa505e673ce930` av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/12035
+* oppgave: :arrow_up: Oppdater 0xShug0/audio.cpp til `ff1bcc4555ff99c4383329b0b21b52a18cc8b3cd` av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/12033
+* oppgave: :arrow_up: Oppdater antirez/ds4 til `a04f46fa423e45712c8c7e430eff422479f314a3` av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/12013
+* oppgave: :arrow_up: Oppdater mudler/vllm.cpp til `60990ee784101f74f6d1775575e9e89dfb26f73a` av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/12014
+* oppgave: :arrow_up: Oppdater ggml-org/llama.cpp til `5f436dddb440a288ee5611d7d1eca564a6aca9f4` av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/12008
+* oppgave: :arrow_up: Oppdater leejet/stable-diffusion.cpp til `42d6c0ab92fe6595776b28e3f7c8925db79b31f5` av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/12034
+* oppgave: :arrow_up: Oppdater PrismML-Eng/llama.cpp til `d8f26eec76da6d09bb708bcba51ef64b8cd868a3` av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/12005
+* oppgave: :arrow_up: Oppdater TheTom/llama-cpp-turboquant til `407f3237bfb3eeaff61546797de3d8c1a96be748` av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/12003
+* oppgave: :arrow_up: Oppdater ikawrakow/ik_llama.cpp til `7434a014237e55b2e0d36edc2ace6acfb82fea1c` av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/12052
+* oppgave: :arrow_up: Oppdater CrispStrobe/CrispASR til `97cea0919f1b5abfa2395f5791f88a05a0151223` av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/12054
+* oppgave: :arrow_up: Oppdater 0xShug0/audio.cpp til `582a63ca8b6f76235f1b8636e734930218c78c05` av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/12056
+* oppgave: :arrow_up: Oppdater mudler/vllm.cpp til `67c81102777296fdd506945860eb3030b9fad71a` av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/12053
+* oppgave: :arrow_up: Oppdater antirez/ds4 til `9139e2ae58a41503968a500f36f75895c1ba63fc` av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/12062
+* oppgave: :arrow_up: Oppdater PrismML-Eng/llama.cpp til `6ac5eb087009a762a3f61876f7dc152bc8600bf4` av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/12055
+* oppgave: :arrow_up: Oppdater ggml-org/llama.cpp til `96ffdc41ceb055e1c2d3d96667ae6d9f0ccb710b` av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/12057
+* oppgave: :arrow_up: Oppdater ServeurpersoCom/omnivoice.cpp til `3d341e55d365423476f8739d396b9a03d5277055` av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/12059
+* oppgave: :arrow_up: Oppdater ggml-org/whisper.cpp til `1d549b3cecc2d98d76d4ddc2edca0d1512f5d7a0` av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/12060
+* oppgave: :arrow_up: Oppdater leejet/stable-diffusion.cpp til `59c23bce0d82be3a922023ab811194f05b3e2faa` av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/12061
+* oppgave: :arrow_up: Oppdater ServeurpersoCom/omnivoice.cpp til `3c30bdcfe6cc53121bd7a7b377bf8b55f526efa3` av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/12079
+* oppgave: :arrow_up: Oppdater ikawrakow/ik_llama.cpp til `d85a1d7e91e5bc2f83a796542a8d5c436d32c99f` av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/12078
+* oppgave: :arrow_up: Oppdater CrispStrobe/CrispASR til `89dfbc05d1466f6c7517986c6ff85179507431f8` av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/12077
+* oppgave: :arrow_up: Oppdater 0xShug0/audio.cpp til `4af143229384fb6da3f373dc87de145ae954609b` av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/12073
+* oppgave: :arrow_up: Oppdater ggml-org/whisper.cpp til `da54572229bcf64ba367d96c7ef15770376c4280` av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/12076
+* oppgave: :arrow_up: Oppdater mudler/vllm.cpp til `b54db871e8478d0a3450132fa793d30cc336b321` av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/12074
+* oppgave: :arrow_up: Oppdater ggml-org/llama.cpp til `38a5b42d9a3e82e0a586bcd1caed121f36c87a73` av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/12075
+* oppgave: :arrow_up: Oppdater PrismML-Eng/llama.cpp til `7dffb158de30ebb8ef9d64f33c6b0b2d7c1e6313` av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/12072
+* oppgave: :arrow_up: Oppdater antirez/ds4 til `8db1d1d155cb0400a86a86b9c62d0defb3a6148b` av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/12093
+* oppgave: :arrow_up: Oppdater CrispStrobe/CrispASR til `ba3499e7c7f6013a73738cad530b252d59675f49` av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/12092
+### Andre endringer
+* docs(blogg): legg til 4.9 utgivelsespost og dens demo clips av @localai-bot i https://github.com/mudler/LocalAI/pull/11629
+* docs: :arrow_up: oppdater docs-versjon mudler/LocalAI av @localai-bot i https://github.com/mudler/LocalAI/pull/11643
+* oppgave: :arrow_up: Oppdater ggml-org/llama.cpp til `d59d455fd8ea09e5a2e87ce2a9d668267ffb5ccd` av @localai-bot i https://github.com/mudler/LocalAI/pull/11618
+* chore: bump inference standards from unloth by @github-actions[bot] i https://github.com/mudler/LocalAI/pull/11654
+* oppgave: :arrow_up: Oppdater 0xShug0/audio.cpp til `43001a7e0f452d80f4588e613f13332940dd4d3a` av @localai-bot i https://github.com/mudler/LocalAI/pull/11649
+* chore(modellgalleri): :arrow_up: oppdater sjekksum av @localai-bot i https://github.com/mudler/LocalAI/pull/11645
+* feat(xio): gjør kopibufferstørrelsen konfigurerbar av @localai-bot i https://github.com/mudler/LocalAI/pull/11660
+* fix (fremdrift): stopp statusoppdateringer som begrenser nedlastinger av @localai-bot i https://github.com/mudler/LocalAI/pull/11661
+* fix (distribuert): hold iscenesettelsen stabil av @localai-bot i https://github.com/mudler/LocalAI/pull/11663
+* feat(ui): rediger planleggingsregler på plass av @localai-bot i https://github.com/mudler/LocalAI/pull/11667
+* chore(modellgalleri): :arrow_up: oppdater sjekksum av @localai-bot i https://github.com/mudler/LocalAI/pull/11665
+* fiks (distribuert): hold modellreplikaer konfig-konsistente av @localai-bot i https://github.com/mudler/LocalAI/pull/11664
+* oppgave: :arrow_up: Oppdater CrispStrobe/CrispASR til `74bb374a8cc74284348d76a0a6e944180fbe6b07` av @localai-bot i https://github.com/mudler/LocalAI/pull/11650
+* oppgave: :arrow_up: Oppdater 0xShug0/audio.cpp til `4d383be1bff107e823ffc19120dcb6c78d493c0f` av @localai-bot i https://github.com/mudler/LocalAI/pull/11666
+* oppgave: :arrow_up: Oppdater ggml-org/whisper.cpp til `233fe1fc9b48a09e361d3594520838ca266537fe` av @localai-bot i https://github.com/mudler/LocalAI/pull/11648
+* chore(modellgalleri): :arrow_up: oppdater sjekksum av @localai-bot i https://github.com/mudler/LocalAI/pull/11690
+* oppgave: :arrow_up: Oppdater antirez/ds4 til `c1d4597a80e300b803dc642519718f2c999589da` av @localai-bot i https://github.com/mudler/LocalAI/pull/11685
+* chore(nettsted): oppdater tellerne av @localai-bot i https://github.com/mudler/LocalAI/pull/11697
+* fix(ci): bundet Discord-utgivelsessammendrag av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/11695
+* fix(oci): gjenoppta avbrutt lagnedlastinger av @localai-bot i https://github.com/mudler/LocalAI/pull/11688
+* oppgave: :arrow_up: Oppdater CrispStrobe/CrispASR til `ae4474dd8306384a0e697183d863dfc52e69a2fb` av @localai-bot i https://github.com/mudler/LocalAI/pull/11684
+* oppgave: :arrow_up: Oppdater 0xShug0/audio.cpp til `288a2712316470847a730e55db9ac9e5062a2b03` av @localai-bot i https://github.com/mudler/LocalAI/pull/11683
+* feat(swagger): oppdater swagger av @localai-bot i https://github.com/mudler/LocalAI/pull/11682
+* chore(modellgalleri): :robot: legg til 1 ny modell via galleriagent av @localai-bot i https://github.com/mudler/LocalAI/pull/11692
+* chore(modellgalleri): :arrow_up: oppdater sjekksum av @localai-bot i https://github.com/mudler/LocalAI/pull/11707
+* oppgave: :arrow_up: Oppdater ikawrakow/ik_llama.cpp til `0ed847d3140baead542abe3e5e6fe841013e7340` av @localai-bot i https://github.com/mudler/LocalAI/pull/11708
+* oppgave: :arrow_up: Oppdater 0xShug0/audio.cpp til `d25ffac094a9d5a240940b4955ea79ad9b7b4c78` av @localai-bot i https://github.com/mudler/LocalAI/pull/11710
+* oppgave: :arrow_up: Oppdater ggml-org/llama.cpp til `f280b26983ad0fdb705a0d9ebf0503e76f2899b0` av @localai-bot i https://github.com/mudler/LocalAI/pull/11646
+* feat(galleri): legg til Ornith 1.5 397B-varianter av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/11716
+* oppgave: :arrow_up: Oppdater ikawrakow/ik_llama.cpp til `08b500b958a3f1102e6500e5c425e65517d6fb7e` av @localai-bot i https://github.com/mudler/LocalAI/pull/11726
+* oppgave: :arrow_up: Oppdater 0xShug0/audio.cpp til `c79e58899bf13db4d78fd06372da23cc13f55b28` av @localai-bot i https://github.com/mudler/LocalAI/pull/11722
+* oppgave: :arrow_up: Oppdater ggml-org/whisper.cpp til `978113305b2ead22249b881deafa131dc8884911` av @localai-bot i https://github.com/mudler/LocalAI/pull/11711
+* chore(modellgalleri): :arrow_up: oppdater sjekksum av @localai-bot i https://github.com/mudler/LocalAI/pull/11730
+* Rett opp flakete &quot;tests-apple&quot; CI-jobb i modeladmin testsuite av @mudler med @Copilot i https://github.com/mudler/LocalAI/pull/11717
+* oppgave: :arrow_up: Oppdater ggml-org/llama.cpp til `eab8ee41f889ef7823af517e8098fb8a9b3cf601` av @localai-bot i https://github.com/mudler/LocalAI/pull/11724
+* oppgave: :arrow_up: Oppdater leejet/stable-diffusion.cpp til `50d640568388f876b0d63ee6ddb6bc86d997ec64` av @localai-bot i https://github.com/mudler/LocalAI/pull/11725
+* oppgave: :arrow_up: Oppdater mudler/vllm.cpp til `6738e0b4639199f3ff0998815e4d32bfa7fe5be2` av @localai-bot i https://github.com/mudler/LocalAI/pull/11647
+* chore(modellgalleri): :arrow_up: oppdater sjekksum av @localai-bot i https://github.com/mudler/LocalAI/pull/11742
+* oppgave: :arrow_up: Oppdater PrismML-Eng/llama.cpp til `312bb2a93ea2bf798333fa859614fbf913ecb9e2` av @localai-bot i https://github.com/mudler/LocalAI/pull/11740
+* oppgave: :arrow_up: Oppdater vllm-project/vllm cu130-hjulet til `0.28.0` av @localai-bot i https://github.com/mudler/LocalAI/pull/11741
+* oppgave: :arrow_up: Oppdater ikawrakow/ik_llama.cpp til `ef40550042973817ac391ca95a2ff041f512257b` av @localai-bot i https://github.com/mudler/LocalAI/pull/11743
+* oppgave: :arrow_up: Oppdater ggml-org/llama.cpp til `925e1179947ea0c0ebfb0032df18af3a729822be` av @localai-bot i https://github.com/mudler/LocalAI/pull/11744
+* oppgave: :arrow_up: Oppdater 0xShug0/audio.cpp til `db21cbdd60f3d2ff62114bc863781ff8073ac39b` av @localai-bot i https://github.com/mudler/LocalAI/pull/11746
+* oppgave: :arrow_up: Oppdater mudler/depth-anything.cpp til `739992d10bf9472c46dcd4622b14d2b20766c58d` av @localai-bot i https://github.com/mudler/LocalAI/pull/11758
+* oppgave: :arrow_up: Oppdater ikawrakow/ik_llama.cpp til `7cff686d3732bfef5ce18bc4a6115fbceda29c14` av @localai-bot i https://github.com/mudler/LocalAI/pull/11757
+* oppgave: :arrow_up: Oppdater leejet/stable-diffusion.cpp til `be0e34480dada95f8ce9a021bbb95c5de85d67c7` av @localai-bot i https://github.com/mudler/LocalAI/pull/11760
+* oppgave: :arrow_up: Oppdater 0xShug0/audio.cpp til `17751c0e8c48a3d56dcf05eeb60464409ecc69ce` av @localai-bot i https://github.com/mudler/LocalAI/pull/11759
+* oppgave: :arrow_up: Oppdater ggml-org/llama.cpp til `e70802a01f03f0ed31a26338a5664796f3824371` av @localai-bot i https://github.com/mudler/LocalAI/pull/11755
+* fix(ui): størrelsesmodell passer inn mot klyngen og flytt nodeetiketter inn i velgeren av @localai-bot i https://github.com/mudler/LocalAI/pull/11765
+* oppgave: :arrow_up: Oppdater ikawrakow/ik_llama.cpp til `15dddc60b3fc937a9e2a210359ecce392ccdf446` av @localai-bot i https://github.com/mudler/LocalAI/pull/11767
+* oppgave: :arrow_up: Oppdater antirez/ds4 til `8db89fe083ae4d17c9a2428ccd29803d3ae8f577` av @localai-bot i https://github.com/mudler/LocalAI/pull/11768
+* oppgave: :arrow_up: Oppdater ggml-org/llama.cpp til `d7bd3bfcad3e29c7e49fd26f38c79ee3e9a3fd6b` av @localai-bot i https://github.com/mudler/LocalAI/pull/11770
+* feat(distribuert): nøkkelplanleggingsregler av et modellalias av @localai-bot i https://github.com/mudler/LocalAI/pull/11771
+* chore: bump inference standards from unsloth by @github-actions[bot] i https://github.com/mudler/LocalAI/pull/11773
+* oppgave: :arrow_up: Oppdater 0xShug0/audio.cpp til `89a0e9803380880305e9e1b83c93614f9df2c893` av @localai-bot i https://github.com/mudler/LocalAI/pull/11769
+* oppgave: :arrow_up: Oppdater mudler/vllm.cpp til `150b37852c123f7855fb219b37347572ca9427e7` av @localai-bot i https://github.com/mudler/LocalAI/pull/11745
+* feat(stablediffusion-ggml): bygg en ROCm-variant av @localai-bot i https://github.com/mudler/LocalAI/pull/11774
+* chore(modellgalleri): :robot: legg til 1 ny modell via galleriagent av @localai-bot i https://github.com/mudler/LocalAI/pull/11777
+* refactor(worker): iterer nodeetikettpar med SplitSeq av @ginavalent i https://github.com/mudler/LocalAI/pull/11806
+* fix(ci): stoppe e2e-nedbrytningen fra å svikte en grønn suite av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/11816
+* chore(modellgalleri): :arrow_up: oppdater sjekksum av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/11831
+* fix(ci): løsne e2e-bygget og darwin vllm-metallpinnen av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/11849
+* chore(modellgalleri): :arrow_up: oppdater sjekksum av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/11868
+* chore(modellgalleri): :robot: legg til 1 ny modell via galleriagent av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/11880
+* feat(swagger): oppdater swagger av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/11914
+* chore(nettsted): oppdater tellerne av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/11902
+* chore(modellgalleri): :arrow_up: oppdater sjekksum av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/11939
+* chore(modellgalleri): :arrow_up: oppdater sjekksum av @localai-org-maint-bot i https://github.com/mudler/LocalAI/pull/11968
+## Nye bidragsytere
+* @localai-org-bot ga sitt første bidrag i https://github.com/mudler/LocalAI/pull/11631
+* @DanielSwift1992 ga sitt første bidrag i https://github.com/mudler/LocalAI/pull/11686
+* @leilei3167 ga sitt første bidrag i https://github.com/mudler/LocalAI/pull/11715
+* @sz-po ga sitt første bidrag i https://github.com/mudler/LocalAI/pull/11736
+* @blackd ga sitt første bidrag i https://github.com/mudler/LocalAI/pull/11750
+* @ginavalent ga sitt første bidrag i https://github.com/mudler/LocalAI/pull/11806
+* @FiloSpaTeam ga sitt første bidrag i https://github.com/mudler/LocalAI/pull/11802
+* @aimansour ga sitt første bidrag i https://github.com/mudler/LocalAI/pull/11700
+* @simpleqt ga sitt første bidrag i https://github.com/mudler/LocalAI/pull/11885
+* @alex-mazzariol ga sitt første bidrag i https://github.com/mudler/LocalAI/pull/11749
+* @seven7763 ga sitt første bidrag i https://github.com/mudler/LocalAI/pull/11310
+* @QiuLsG ga sitt første bidrag i https://github.com/mudler/LocalAI/pull/11883
+* @SomSamantray ga sitt første bidrag i https://github.com/mudler/LocalAI/pull/11652
+* @devv-shayan ga sitt første bidrag i https://github.com/mudler/LocalAI/pull/11962
+* @Nathan-Roll1 ga sitt første bidrag i https://github.com/mudler/LocalAI/pull/11998
+* @quartzjer ga sitt første bidrag i https://github.com/mudler/LocalAI/pull/12045
+**Full Changelog**: https://github.com/mudler/LocalAI/compare/v4.9.0...v4.10.0
+---
+&gt; **Kilde** [mudder/LocalAI](https://github.com/mudler/LocalAI) · `v4.10.0` · 2026-09-17 · [oppstrømsutgivelse](https://github.com/mudler/LocalAI/releases/tag/v4.10.0)
+*Speilet ordrett for indeksering. Alle rettigheter tilhører oppstrømsprosjektet.*</section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release note-er kommer fra oppstrømsprosjektet og holdes i sin helhet nedenfor. Oppgraderingsdommen, diagrammet og analysen på denne siden er skrevet av STAGS. Opphavsretten forblir hos oppstrømsforfatterne. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/localai/4.11.0"> <span class="k">← Neste</span> <span class="t">v4.11.0</span> </a> <a href="/releases/localai/4.9.0"> <span class="k">Tidligere →</span> <span class="t">v4.9.0</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/mudler/LocalAI/releases/tag/v4.10.0" target="_blank" rel="noopener"> <span>Original på GitHub</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/mudler/LocalAI" target="_blank" rel="noopener"> <span>mudler/LocalAI</span> <span class="d">↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">På denne siden</summary> <nav> <a href="#" class>Høydepunkter</a><a href="#" class>📊 Denne utgivelsen i tall</a><a href="#" class>📌 TL;DR</a><a href="#" class>🚀 Nye funksjoner og store forbedringer</a><a href="#" class="lv3">📊 Instrumentbord for flåteoperasjoner</a><a href="#" class="lv3">🔑 Legitimasjonsfil for private kilder</a><a href="#" class="lv3">📏 local-ai benchmark CLI kommando</a><a href="#" class="lv3">🔧 vllm-cpp LoRA-fusjon ved lastetid</a><a href="#" class="lv3">🌍 Miljøvariabler per modell</a><a href="#" class="lv3">💬 template.systemmessagesafterfirst</a><a href="#" class="lv3">🧠 contextsize i /v1/models/capabilities</a><a href="#" class="lv3">🕵️ Replay av ansiktsregistrering</a><a href="#" class="lv3">🎯 Bytt fokusmodus</a><a href="#" class="lv3">🧰 Mindre funksjoner som er verdt å vite om</a><a href="#" class>🐛 Feilrettinger (recap)</a><a href="#" class>🧠 Modeller</a><a href="#" class>👒 Avhengigheter</a><a href="#" class>📖 Dokumentasjon</a><a href="#" class>🙌 Nye bidragsytere</a><a href="#" class>Hva er endret</a><a href="#" class="lv3">Feilrettinger :bug:</a><a href="#" class="lv3">Spennende nye funksjoner 🎉</a><a href="#" class="lv3">🧠 Modeller</a><a href="#" class="lv3">📖 Dokumentasjon og eksempler</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">Versjonshistorikk</summary> <ul class="rail-list"> <li> <a href="/releases/localai/4.12.1"> <span class="v">v4.12.1</span> <span class="d">26-10-23</span> </a> </li><li> <a href="/releases/localai/4.12.0"> <span class="v">v4.12.0</span> <span class="d">26-10-22</span> </a> </li><li> <a href="/releases/localai/4.11.0"> <span class="v">v4.11.0</span> <span class="d">26-10-02</span> </a> </li><li> <a href="/releases/localai/4.10.0" aria-current="true"> <span class="v">v4.10.0</span> <span class="d">26-09-17</span> </a> </li><li> <a href="/releases/localai/4.9.0"> <span class="v">v4.9.0</span> <span class="d">26-08-20</span> </a> </li><li> <a href="/releases/localai/4.8.2"> <span class="v">v4.8.2</span> <span class="d">26-08-07</span> </a> </li><li> <a href="/releases/localai/4.8.1"> <span class="v">v4.8.1</span> <span class="d">26-08-06</span> </a> </li><li> <a href="/releases/localai/4.8.0"> <span class="v">v4.8.0</span> <span class="d">26-08-05</span> </a> </li> </ul> <a href="/no/releases/localai" class="mono rail-all"> Vis alle 19 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/no/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Åpen kildekode utgivelsesinformasjon, publisert daglig.</p> </div> <div class="footer-col"> <h3>Spor</h3> <ul> <li><a href="/no/releases">Utgivelser</a></li> <li><a href="/no/projects">Prosjekter</a></li> <li><a href="/no/releases.xml">RSS-feed</a></li> </ul> </div> <div class="footer-col"> <h3>Arkiv</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">Kinesisk arkiv</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">Tekniske merknader</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>Meta</h3> <ul> <li><a href="/privacy">Personvernerklæring</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release notes tilhører deres oppstrømsprosjekter.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Søk etter utgivelser"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Søk etter utgivelser, prosjekter, versjoner..." autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

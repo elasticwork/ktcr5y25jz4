@@ -1,0 +1,331 @@
+<!DOCTYPE html><html lang="no" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>codex rust-v0.166.0 — STAGS NextStack</title><meta name="description" content="Added keyboard-driven transcript selection with word, line, and page motions, integrated search, and configurable shortcuts. (#57221, #57222, #57223, #57224)"><meta name="keywords" content="åpen kildekode release notes, release tracker, changelog aggregator, breaking change, deprecation tracker, Kafka releases, Spring Boot releases, Kubernetes releases"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/no/releases/codex/rust-v0.166.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/no/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="codex rust-v0.166.0 — STAGS NextStack"><meta property="og:description" content="Added keyboard-driven transcript selection with word, line, and page motions, integrated search, and configurable shortcuts. (#57221, #57222, #57223, #57224)"><meta property="og:url" content="https://www.stags.cn/no/releases/codex/rust-v0.166.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="no"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"no","description":"STAGS indekserer release note-er fra infrastruktur- og AI-prosjekter – brytende endringer, avskrivninger og migreringer – i én engelsk-første feed.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/no/releases/codex/rust-v0.166.0/#article","headline":"codex rust-v0.166.0 release notes","datePublished":"2026-10-29","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/openai/codex"},"opinion":"重度 TUI 用户可升；贡献者须迁工具链版本，其余可等"}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">Gå til innhold</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/no/" class="brand" aria-label="STAGS NextStack — Åpen kildekode utgivelsesinformasjon"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/no/releases">Utgivelser</a><a href="/no/projects">Prosjekter</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/no/releases" class="navmenu-item">Utgivelser</a><a href="/no/projects" class="navmenu-item">Prosjekter</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Søk etter utgivelser"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Search</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Språk"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">NO</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Språk"> <p class="langmenu-head">Språk</p> <a class="langmenu-item" href="/releases/codex/rust-v0.166.0/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/codex/codex_rust-v0.166.0" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/codex/rust-v0.166.0/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/codex/rust-v0.166.0/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/codex/rust-v0.166.0/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/codex/rust-v0.166.0/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/codex/rust-v0.166.0/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/codex/rust-v0.166.0/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/codex/rust-v0.166.0/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/codex/rust-v0.166.0/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/codex/rust-v0.166.0/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/codex/rust-v0.166.0/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/codex/rust-v0.166.0/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/codex/rust-v0.166.0/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/codex/rust-v0.166.0/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/codex/rust-v0.166.0/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/codex/rust-v0.166.0/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/codex/rust-v0.166.0/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/codex/rust-v0.166.0/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/codex/rust-v0.166.0/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/codex/rust-v0.166.0/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/codex/rust-v0.166.0/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/codex/rust-v0.166.0/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/codex/rust-v0.166.0/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/codex/rust-v0.166.0/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/codex/rust-v0.166.0/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/codex/rust-v0.166.0/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/codex/rust-v0.166.0/" hreflang="no" lang="no" aria-current="true" data-on="true"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/codex/rust-v0.166.0/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/codex/rust-v0.166.0/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/codex/rust-v0.166.0/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/codex/rust-v0.166.0/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/codex/rust-v0.166.0/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/codex/rust-v0.166.0/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/codex/rust-v0.166.0/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/no/">He</a> <span class="sep">/</span> <a href="/no/releases">Utgivelser</a> <span class="sep">/</span> <a href="/no/releases/codex">codex</a> </nav> <h1 class="detail-title"> <span class="p">codex</span> rust-v0.166.0 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">Redaksjonell</span>  <span class="sep" aria-hidden="true"></span> <span>2694 ord · 13 min lest</span>  <span class="by-mode mode-analysis">STAGS analyse</span> </div> <div class="detail-meta"> <span class="chip chip--release">utgivelse</span> <span><span class="k">Publisert</span>Oct 29, 2026</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/openai/codex" target="_blank" rel="noopener"> <span class="k">Kilde</span>openai/codex </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/codex/rust-v0.166.0/"> Engelsk original </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/no/releases/codex/rust-v0.166.0/">Kopier lenken</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">Denne siden er maskinoversatt. Den engelske originalteksten er referansen.</p>  <section aria-labelledby="verdict-h" data-strength="strong" class="verdict surface-raised"> <p class="verdict-eyebrow">STAGS ANALYSE</p> <div class="verdict-hd"> <h2 id="verdict-h">Oppgrader dom</h2> <span class="verdict-level level-upgrade">Anbefalt oppgradering</span> </div> <p class="verdict-text">重度 TUI 用户可升；贡献者须迁工具链版本，其余可等</p> <div class="verdict-row"> <span class="verdict-k">Hvem skal bry seg</span> <span class="verdict-tags"> <span class="tag">重度TUI</span><span class="tag">恢复fork</span><span class="tag">贡献者</span> </span> </div> <div class="verdict-row verdict-risk"> <span class="verdict-k">Risk note</span> <span>贡献者须采用 Node 24.22.1/Rust 1.95.0 与 Bazel V8</span> </div>  </section>    <section data-strength="strong" class="prose analysis-body"><h1>kodex rust-v0.166.0</h1>
+<h2>Høydepunkter</h2>
+<ul>
+<li><strong>TUI-produktivitet</strong> - Tastaturdrevet transkripsjonsvalg støtter nå ord-, linje- og sidebevegelser med konfigurerbare snarveier og integrert søk. Markdown-gjengivelse på tvers av asynkrone forespørsler/svar, klarere bruk av sikkerhetsblokkeringer, <code>codex queue --resume</code> og <code>codex doctor --network-only</code> gjør gjenoppretting av arbeid i kø og nettverksfeilsøking mindre smertefull (#57221, #57222, #57223, #57224, #57259, #57259, #57259, #57259, #57259, #57259, #5,6,5 #57232, #57606).</li>
+<li><strong>Resume/fork correctness</strong> — Godkjente godkjenninger og tillatelser overlever nå CV/fork, mens resonnement-token-regnskap er bevart for å forhindre for tidlig komprimering. Etterkommertråder gjenopprettes når foreldrene deaktiveres, og lokale bildevedlegg overlever gjenoppretting av drepte komponister – viktige rettelser for økter med lang levetid (#57227, #57839, #57635, #57502).</li>
+<li><strong>App-server og frittstående pålitelighet</strong> — Trådoppstart/avslutningsløp er fikset og fullførte kjøretider utgis umiddelbart; TUI-gjentilkobling og offline <code>/quit</code>/<code>/exit</code>-håndtering forbedres også (#57787, #57788, #57820). Den frittstående eksekveren leveres nå i kanoniske CLI- og app-server-pakker, mens macOS-opprydding håndterer installasjoner i bruk og ikke-ASCII-baner (#57837, #57503).</li>
+<li><strong>Bygg/verktøykjedemigrering</strong> — Utviklings- og utgivelsesbygg standardiseres på Node.js 24.22.1 og Rust 1.95.0. Bazel går over til kildebygd V8 med måltilpassede Rust-bindinger og innebygd Windows MSVC-arkivstøtte (#57168, #57373, #57164, #57269, #57644, #57832). Ingen sluttbrukermigrering er spesifisert, men bidragsytere og tilpassede byggepipelines bør ta i bruk disse verktøykjedene og bygge forventninger.</li>
+<li><strong>Oppgraderingsanbefaling</strong> — Verdt å oppgradere for TUI-tunge brukere, langvarige CV/gaffel- eller app-server-arbeidsflyter, og alle som trenger GPT-6.1 Terra i pakkede, Vertex AI- eller Amazon Bedrock-kataloger (#57293). Brukere som ikke påvirkes av disse arbeidsflytene kan hoppe over; dette er en vesentlig utgivelse, ikke en re-tag eller bare metadata-oppdatering, og ingen eksplisitte endringer i sluttbrukerbrudd er oppført.</li>
+</ul>
+<h2>Nye funksjoner</h2>
+<ul>
+<li>Lagt til tastaturdrevet transkripsjonsvalg med ord-, linje- og sidebevegelser, integrert søk og konfigurerbare snarveier. (#57221, #57222, #57223, #57224)</li>
+<li>Gjengitt Markdown konsekvent i asynkrone spørsmål, valg, svar og transkripsjonssvar. (#57259, #57292)</li>
+<li>Lagt til GPT-6.1 Terra til de medfølgende modellkatalogene, Vertex AI og Amazon Bedrock. (#57293)</li>
+<li>Lagt til <code>codex queue --resume</code> for å gjenoppta ulastede tråder etter å ha satt en melding i kø. (#57232)</li>
+<li>Lagt til klarere sikkerhetsblokkforklaringer og valgbare tryggere oppfølgingsspørsmål i TUI. (#57363, #57365)</li>
+<li>Lagt til <code>codex doctor --network-only</code> for fokusert konfigurasjon, tilkobling og WebSocket-diagnostikk. (#57606)</li>
+</ul>
+<h2>Feilrettinger</h2>
+<ul>
+<li>Bevarte godkjente godkjennings- og tillatelsesinnstillinger når du gjenopptar eller gafler tråder. (#57227)</li>
+<li>Bevart lokale bildevedlegg ved gjenoppretting av drept komponisttekst. (#57502)</li>
+<li>Fikset frittstående utgivelsesopprydding på macOS når installasjoner er i bruk eller stier inneholder ikke-ASCII-tegn. (#57503)</li>
+<li>Gjenopprettet skapte etterkommertråder når foreldrene ble fjernet fra arkivet. (#57635)</li>
+<li>Rettet oppstart og avslutning av app-servertråder og utgitt fullførte kjøretider umiddelbart. (#57787, #57788)</li>
+<li>Forbedret gjenoppretting av TUI-gjentilkobling, inkludert offline <code>/quit</code> og <code>/exit</code> håndtering. (#57820)</li>
+<li>Bevart resonnement-token-regnskap på tvers av CV og gaffel for å unngå for tidlig komprimering. (#57839)</li>
+</ul>
+<h2>Arbeidsoppgaver</h2>
+<ul>
+<li>Byttet Bazel til kildebygd V8 med måltilpassede Rust-bindinger og innebygd Windows MSVC-arkivstøtte. (#57164, #57269, #57644, #57832)</li>
+<li>Sendte den frittstående eksekveren i kanoniske CLI og app-server utgivelsespakker. (#57837)</li>
+<li>Standardisert utvikling og utgivelse bygger på Node.js 24.22.1 og Rust 1.95.0. (#57168, #57373)</li>
+</ul>
+<h2>Changelog</h2>
+<p>Full Changelog: https://github.com/openai/codex/compare/rust-v0.165.0...rust-v0.166.0</p>
+<ul>
+<li>#56468 Bevar <code>SystemRoot</code> for Windows-filsystemsandkassehjelpere @jif-oai</li>
+<li>#56477 Flytt beskyttelsesgrenser for godkjenning av grunn til kontekstsammensetning @ioanbudea-OAI</li>
+<li>#56483 Tillat installerte plugin-metadata å hoppe over visningsberikelse @bkotsopoulos</li>
+<li>#56493 Flytt forberedelse av Guardian-verktøybeskrivelse til kontekstsammensetning @ioanbudea-OAI</li>
+<li>#56494 Legg til kanal-upserts på oppslagstavler @felixxia-oai</li>
+<li>#56495 Legg til paginerte kanalabonnementsforespørsler til den lokale oppslagstavlen @felixxia-oai</li>
+<li>#56505 Utsett synkron Guardian tool-call trunkering til forberedelse @ioanbudea-OAI</li>
+<li>#56514 Bevar sporingskontekst gjennom hele verktøyutsendelsen @bkotsopoulos</li>
+<li>#56515 Legg til sporingsinstrumentering for oppstart av svinger og responsstrømming @bkotsopoulos</li>
+<li>#56516 Respekter standardinnstillingene for servergodkjenning under oppstart av TUI @etraut-openai</li>
+<li>#56524 Legg til tur-, verktøy- og ferdighetsattribusjon til spor @bkotsopoulos</li>
+<li>#56525 Fjern svargrensen på 1 MiB for eksplisitte modellkataloger @eternal-openai</li>
+<li>#56530 Registrer ferdigheter og plugin-katalogstørrelser på publikasjonen @TAFOYA-OAI</li>
+<li>#56533 Utsett synkronisering Guardian tool-output trunkering til transkripsjonsforberedelse @ioanbudea-OAI</li>
+<li>#56535 Trekk ut hode-hale-bufferen inn i en hjelpekasse @seanh-oai</li>
+<li>#56543 Spor CV-velger paginering og utvalgsmetadata per backend @bc-openai</li>
+<li>#56552 Initialiser SQLite-databaser med DELETE-journalføring på NFS @dkovalenko-oai</li>
+<li>#56553 Inkluder miljøkroker i trådkroklister @andrewgu-oai</li>
+<li>#56554 Aktiver maskert AWS-legitimasjon for lokal proxy-signering @viyatb-oai</li>
+<li>#56555 Bruk grenser for synkronisering av foresatte meldinger under klargjøring av transkripsjon @ioanbudea-OAI</li>
+<li>#56556 Bruk samtaler for all Guardian v2 asynkron klassifisering @felixxia-oai</li>
+<li>#56557 Øvelse beholdt prøvetaking i Guardian transport tester @felixxia-oai</li>
+<li>#56559 Fjern Guardian øyeblikksbildespesifikke konteksthjelpere @felixxia-oai</li>
+<li>#56560 Tillat konfigurering av GCP-prosjekt og plassering i leverandørinnstillingene @alexsong-oai</li>
+<li>#57164 Flytt V8 Bazel-byggegrafen til Codex @seanh-oai</li>
+<li>#57165 Håndhev V8-artefaktprofiler ved Bazel-målgrensene @seanh-oai</li>
+<li>#57166 Overflate automatisk markedsplassoppdateringsfeil som oppstartadvarsler @dkovalenko-oai</li>
+<li>#57167 Spor CUA-verktøyanrop og deduplisere livssyklushendelser @trpcic-openai</li>
+<li>#57168 Sentraliser Node.js versjonsvalg på 24.22.1 @anp-oai</li>
+<li>#57169 Tydeliggjør konfigurasjonslasteren APIs og del interaktivt påloggingsoppsett @smurching-oai</li>
+<li>#57170 Oppdater forhåndsbygd argument-comment-lint til <code>rust-v0.164.0</code> @tamird</li>
+<li>#57171 Integrer kjøretidsautentisering i modellforespørsler @cooper-oai</li>
+<li>#57172 Vis livssyklustidsstempler på app-server-trådelementer @charliemarsh-oai</li>
+<li>#57174 Legg til hemmelig erstatning for forespørselstekst i MITM-hooks @viyatb-oai</li>
+<li>#57175 Integrer config-server policyer med oppstart og autentisering @smurching-oai</li>
+<li>#57176 Utsett Guardian Node REPL output trunkering til umiddelbar forberedelse @ioanbudea-OAI</li>
+<li>#57178 Rute FedRAMP API-nøkler til offentlige endepunkter som standard @lsingh-oai</li>
+<li>#57179 Konsolider asynkronisert topptekstautentisering i <code>apply_auth_headers</code> @cooper-oai</li>
+<li>#57180 Legg til begrensnings-bevisst frittstående nettverk proxy-konfigurasjon @viyatb-oai</li>
+<li>#57181 Legg til valgfrie navn til untrusted tilleggskontekst @akira-oai</li>
+<li>#57185 Sentraliser unified exec output rendering @anp-oai</li>
+<li>#57186 Feil stengt på ulesbare glob-søk-rotmetadatafeil @viyatb-oai</li>
+<li>#57187 Tillat rådgivende utrullingsbudsjetter med valgfri grensehåndhevelse @nvogt-oai</li>
+<li>#57188 Legg til en overstyring av legitimasjonsfil for GCP-leverandørautentisering @alexsong-oai</li>
+<li>#57191 Les unified exec output direkte fra stdout og stderr @anp-oai</li>
+<li>#57192 Gatekapasitetsoppdagelse V2 på eksekutørversjon @TAFOYA-OAI</li>
+<li>#57193 Bevar mislykkede <code>write_stdin</code>-anrop i replay av utrullingssporing @cassirer-openai</li>
+<li>#57194 Klassifiser utrullingsverktøykall etter deres kjøretidsbehandler @cassirer-openai</li>
+<li>#57196 Isoler MCP-innganger og tidsavbrudd for innringere som deler en forbindelse @charliemarsh-oai</li>
+<li>#57197 Tydeliggjør kompetansevekslingssammendrag i TUI @fcoury-oai</li>
+<li>#57198 Rapporter den lokale kommandoens arbeidskatalog i PreToolUse hooks @eternal-openai</li>
+<li>#57199 Truncate utrulling JSON sammendrag ved UTF-8 tegngrenser @cassirer-openai</li>
+<li>#57201 Fang direkte-verktøyets kritiske veier bak et funksjonsflagg @taohong339</li>
+<li>#57202 Bevar verktøyets utsendelsesspenn på tvers av runtime futures @trpcic-openai</li>
+<li>#57203 Bevar kommando cwd i tillatelse og post-verktøykroker @eternal-openai</li>
+<li>#57204 Registrer <code>untrusted_as_tool_output</code>-funksjonsflagget @akira-oai</li>
+<li>#57206 Ignorer crypto-bigint timing-rådgivningen i avhengighetssjekker @etraut-openai</li>
+<li>#57207 Attributtgodkjenning venter på å verktøyet timing for kritisk bane @taohong339</li>
+<li>#57208 Forplant nedlastingsfeil i installasjonsprogrammet i frittstående Unix-oppdateringer @etraut-openai</li>
+<li>#57209 Rapporter tidtaking av kritisk bane i analytics @taohong339</li>
+<li>#57210 Legg til registrering av registreringsprotokoll for lokale stdio MCP-servere @charliemarsh-oai</li>
+<li>#57211 Del kvalifiserte lokale stdio MCP-tilkoblinger på tvers av chatter @charliemarsh-oai</li>
+<li>#57212 Aktiver zstd-komprimering for kodemodus gRPC-svar @cayoub-oai</li>
+<li>#57215 Koordiner CV-velgerkilder uavhengig @bc-openai</li>
+<li>#57218 Støtte forhandlet WebSocket-komprimering i den eksterne app-serveren client @thorvald-oai</li>
+<li>#57220 Logg app-server WebSocket-komprimeringsstatistikk @thorvald-oai</li>
+<li>#57221 Utvid tastaturnavigering og valg i transkripsjonen @fcoury-oai</li>
+<li>#57222 Integrer Finn med transkripsjonsvalgmodus @fcoury-oai</li>
+<li>#57223 Knytt tastaturvalg til transkripsjonsoverlegg @fcoury-oai</li>
+<li>#57224 Korriger inndataruting for transkripsjonsvalg og bevar komponistutkast @fcoury-oai</li>
+<li>#57225 Legg til administrert håndhevelse av DELETE-journalføring på NFS @dkovalenko-oai</li>
+<li>#57226 Tillat NFS-databasemigrering med delte filtillatelser @dkovalenko-oai</li>
+<li>#57227 Behold godkjente tillatelser når du gjenopptar og deler tråder @charliemarsh-oai</li>
+<li>#57228 Gi fjernkontrollparing en frist på 35 sekunder @etraut-openai</li>
+<li>#57229 Forenkle levering av cellefullføring i kodemodus @cconger</li>
+<li>#57232 Legg til valgfri gjenopptakelse av tråder til <code>codex queue</code> @etraut-openai</li>
+<li>#57233 Stopp dotenv-lasting på vedvarende I/O-feil @etraut-openai</li>
+<li>#57234 Forhindre legitimasjonskollisjoner i registerautenteringstestarmaturer @jif-oai</li>
+<li>#57235 Tag exec_command telemetri med den konfigurerte shell snapshot-modusen @jif-oai</li>
+<li>#57238 Øvelse V2 gyting i subagent kontekst arvetester @tamird</li>
+<li>#57239 Gjør MCP HTTP-probe-timeout-testen deterministisk @jif-oai</li>
+<li>#57240 Bundet minnegrunnlinjefiler og gjenopprett ufullstendige øyeblikksbilder @dhruvgupta-oai</li>
+<li>#57241 Overhold konfigurerte meldingsgrenser for krypterte vergeutskrifter @ioanbudea-OAI</li>
+<li>#57242 Reduser standard forsinkelse av trådavlasting til ett minutt @jif-oai</li>
+<li>#57243 Pause Tokio-tid i oppstartsutkast-overleveringstester @goodman-oai</li>
+<li>#57244 Vent på prosessfullføring i den enhetlige gjenbrukstesten @goodman-oai</li>
+<li>#57245 Stabiliser den avviste kømeldingstesten @goodman-oai</li>
+<li>#57247 Slipp utrullingsvedlikeholdslåsen når beskyttelsen slippes @goodman-oai</li>
+<li>#57248 Få påloggingstoken-oppdateringstester til å vente på autentiseringspublisering @goodman-oai</li>
+<li>#57249 Tillat deaktivering av forhåndshenting av plugin-oppdagelse ved oppstart av app-server @zamoshchin-openai</li>
+<li>#57251 Vis innfødt dollartrådbruk for ENT26-planer @jif-oai</li>
+<li>#57253 Tillat langsom oppstart av demonen mens du oppdager tidlige prosessutganger @etraut-openai</li>
+<li>#57255 Registrer gjennomgått unntak for zstd sikkerhetsrådgivning @charliemarsh-oai</li>
+<li>#57256 Hold overordnet historikk unna vedlagte trådvisninger @btraut-openai</li>
+<li>#57257 Unngå unødvendig koblingskatalogarbeid for verktøyforslag @charliemarsh-oai</li>
+<li>#57258 Reduser ekstern plugin katalog cache probing overhead @charliemarsh-oai</li>
+<li>#57259 Gjengi Markdown i TUI async-spørsmålsvalg @imac-oai</li>
+<li>#57260 Sentraliser forberedelse og godkjenningshandlinger for tillatelsesforespørsel @swastik-oai</li>
+<li>#57261 Separat <code>apply_patch</code> forespørselsforberedelse fra utførelse @swastik-oai</li>
+<li>#57262 Legg til inkrementelle ferdighetskataloger bak <code>skill_catalog_deltas</code> @adaley-openai</li>
+<li>#57263 Støtte modellkatalogtekst for advarsler om tillatelsesbane @goodman-oai</li>
+<li>#57265 Vis effektive behandlingsnivåer i TUI-statusoverflater @etraut-openai</li>
+<li>#57267 Hold skysamtaleinnstillinger servereide i TUI @bc-openai</li>
+<li>#57268 Rekordårsaker til at innebygd TUI starter @etraut-openai</li>
+<li>#57269 Legg til opprinnelige Windows MSVC V8-kildearkivbygg @seanh-oai</li>
+<li>#57270 Last inn skykonfigurasjon for sandbox og eksterne exec-server-kommandoer @abhinav-oai</li>
+<li>#57271 Aktiver tekstvalg og muserulling i advarselsvisningen @imac-oai</li>
+<li>#57272 Legg til kontrakter for avkortingsprotokoll for utdata i kodemodus @seanh-oai</li>
+<li>#57273 Avvis ikke-støttede alternativer for <code>codex queue</code> @etraut-openai</li>
+<li>#57274 Utsett REPL-bevis gjengivelse til synkron kontekstforberedelse @ioanbudea-OAI</li>
+<li>#57275 Bevar metadata for feil ved bildegenerering for premium bruksgrenser @jimxie-oai</li>
+<li>#57276 Støttevindusprefikser for utvidelse verdensstatsseksjoner @fc-oai</li>
+<li>#57277 Bruk crates.io-utgivelsen av <code>i18n-config</code> @goodman-oai</li>
+<li>#57278 Refactor agent spawning, oppstart og kommunikasjonshjelpere @rhan-oai</li>
+<li>#57279 Gjengi untrusted tilleggskontekst som navngitte verktøyutganger @akira-oai</li>
+<li>#57280 Bevar fullstendige MCP-resultater i utrullingsspor @cassirer-openai</li>
+<li>#57281 Aktiver agentnavigering for eksterne App Server-økter @etraut-openai</li>
+<li>#57282 Fremme avrundede token-tellinger til neste kompakte enhet @etraut-openai</li>
+<li>#57284 Express TUI-musefangst som en eksplisitt policy @imac-oai</li>
+<li>#57285 La terminalen håndtere lenker i utvidede spørsmål @imac-oai</li>
+<li>#57286 Støtt <code>network_proxy</code> i administrerte krav @viyatb-oai</li>
+<li>#57287 Bevar deklarasjoner av overordnet verktøy i prediksjonsgafler @keyz</li>
+<li>#57290 Legg til en plugin-prosessvert med begrenset IPC og livssyklusadministrasjon @joesavona</li>
+<li>#57291 Representer brukermeldingspresentasjon med en enum @imac-oai</li>
+<li>#57292 Gjengi asynkrone spørsmål og svar med Markdown i TUI @imac-oai</li>
+<li>#57293 Legg til GPT-6.1 Terra til modellkatalogene @BOZHANG-OAI</li>
+<li>#57294 Pakk ut plugin-managerfeil og bokssanntidsoverleveringsruting @TAFOYA-OAI</li>
+<li>#57295 Utsett synkrone Guardian-bevisgrenser til forberedelse @ioanbudea-OAI</li>
+<li>#57304 Overflateoppdaterings-token-avvisningsfeil under arbeidsområderuting @smurching-oai</li>
+<li>#57307 Bump <code>openai/fence</code> til <code>v0.12.2</code> i retningslinjene for blobstørrelse @joesavona</li>
+<li>#57311 Bevar verktøyutdataversjoner og historierekkefølge i utrullingsspor @cassirer-openai</li>
+<li>#57312 Sentralisere Guardian root kontekst forberedelse @ioanbudea-OAI</li>
+<li>#57313 Standard gateway OAuth-levering til autorisasjonsbærer-tokens @smurching-oai</li>
+<li>#57314 Formater alle Rust-kilder og ryd opp i depotsjekker @joesavona</li>
+<li>#57315 Hold mislykkede subagenter fra å merke oppgaver som trenger oppmerksomhet @bc-openai</li>
+<li>#57317 Legg til kortfattede tips for eksplisitt valgte plugins @adaley-openai</li>
+<li>#57325 Legg til modellkatalogfelt for granulære godkjenningsmaler @goodman-oai</li>
+<li>#57342 Separat TUI-økt-forberedelse for gjenoppta fra aktivering @bc-openai</li>
+<li>#57352 Bevar barnesignalfeil i npm-omslaget @dkovalenko-oai</li>
+<li>#57353 Unngå forhåndskontroll av objektidentitet for MXC-banebevilgninger @iceweasel-oai</li>
+<li>#57357 Rapporter når NFS-databasemigrering ikke finner noen databaser @dkovalenko-oai</li>
+<li>#57358 Serialiser sesjonsindeksmutasjoner på tvers av prosesser @dkovalenko-oai</li>
+<li>#57360 Bound venter på trådskriver-koordinasjonslåsen @dkovalenko-oai</li>
+<li>#57363 Forklar sikkerhetspolicyblokker med svingomfanget bruk i TUI @etraut-openai</li>
+<li>#57365 Tilby sikrere omskrivninger etter sikkerhetsblokkeringer i TUI @etraut-openai</li>
+<li>#57366 Vis det valgte ChatGPT-arbeidsområdet i <code>/status</code> @etraut-openai</li>
+<li>#57373 Fest Rust verktøykjede til 1.95.0 @TAFOYA-OAI</li>
+<li>#57391 Tøm ventende terminalrapporter før du går tilbake til skallet @etraut-openai</li>
+<li>#57393 Gjengi integralgrenser og matriser i parentes i TUI-matematikk @etraut-openai</li>
+<li>#57394 Legg til eksperimentelt GCP-kontooppsett til appserveren @alexsong-oai</li>
+<li>#57420 Gjør tidsstempler for trådelementer valgfrie i TypeScript-eksport @keyz</li>
+<li>#57425 Sentralisere Guardian root kontekst forberedelse @ioanbudea-OAI</li>
+<li>#57430 Testmål herkomst i eksisterende arbeiders Guardian-anmeldelser @jif-oai</li>
+<li>#57433 Legg til synkron Guardian-anmeldelse for native tool calls @jif-oai</li>
+<li>#57435 Pakk ut unified exec-kommandoforberedelse til en gjenbrukbar modul @swastik-oai</li>
+<li>#57438 Bær forberedte kommandoer gjennom enhetlig utførelse @swastik-oai</li>
+<li>#57439 Bevar Guardian-forespørselsmetadata med egendefinerte OpenAI-base-URLer @jif-oai</li>
+<li>#57441 Legg til Guardian native multi-agent historie funksjon flagg @jif-oai</li>
+<li>#57448 Bevar native multi-agent-anrop i Guardian anmeldelseshistorikk @jif-oai</li>
+<li>#57451 Rute tilstandsendre multiagentanrop gjennom Guardian anmeldelse @jif-oai</li>
+<li>#57452 Skille policybegrensede kapasitetsfeil fra serveroverbelastninger @toml-openai</li>
+<li>#57455 Sentraliser Guardian-klassifisering av multi-agent verktøykall @jif-oai</li>
+<li>#57458 Flytt beregning av Guardian-tokenbruk inn i anmelderkassen @jif-oai</li>
+<li>#57462 Sett alltid kodemodusverktøybeskrivelser foran navneområdebeskrivelser @swastik-oai</li>
+<li>#57468 Fiks for vergeoverleveringshån for innfødte historietester @jif-oai</li>
+<li>#57474 Test kryptert opprinnelig anropshistorikk på tvers av Guardian-anmeldelser @jif-oai</li>
+<li>#57476 Flytt Guardian-sesjonshjelpere inn i anmelderkassen @jif-oai</li>
+<li>#57478 Flytt forespørselstyper for foresattes godkjenning inn i anmelderkassen @jif-oai</li>
+<li>#57483 Hopp over urelaterte indekserte utrullinger under valgt trådmigrering @charliemarsh-oai</li>
+<li>#57488 Flytt foresattes komposisjon inn i anmelderkassen @jif-oai</li>
+<li>#57493 Flytt Guardian-handling JSON-formatering inn i anmelderkassen @jif-oai</li>
+<li>#57494 Sentraliser synkron Guardian-kontekstforberedelse @ioanbudea-OAI</li>
+<li>#57500 Legg til et alternativ for å utelate beskrivelser fra ferdighetskataloger @adaley-openai</li>
+<li>#57501 Gjengi unnslippede prosenttegn i TUI-matematikk @etraut-openai</li>
+<li>#57502 Bevar lokale bildevedlegg når du gjenoppretter drept tekst @etraut-openai</li>
+<li>#57503 Fiks beskjæring av macOS frittstående utgivelse @etraut-openai</li>
+<li>#57504 Bruk det opprinnelige clipboardet for WSL SSH-økter med X11-videresending @etraut-openai</li>
+<li>#57506 Flytt Guardian-forespørselstilordninger inn i anmelderkassen @jif-oai</li>
+<li>#57507 Løs konvensjoner for Guardian-kommandobane i <code>ReviewAction</code> @swastik-oai</li>
+<li>#57508 Legg til en avgrenset V8-kjøretid for UI-plugin-prosesser @joesavona</li>
+<li>#57509 Trekk ut Guardian planlagte handlingssamling inn i anmelderkassen @jif-oai</li>
+<li>#57512 Lås eksplisitt opp demon PID-reservasjonsprober på Unix @jif-oai</li>
+<li>#57513 Bytt ut npm-omslaget med den opprinnelige binære filen ved å bruke <code>execve</code> @bolinfest</li>
+<li>#57514 Legg til eksperimentell ChatGPT-arbeidsområdebytte til app-server @dhruvgupta-oai</li>
+<li>#57515 Begrens MXC volumutvidelsesonder til symbolske lenker @iceweasel-oai</li>
+<li>#57516 Legg til linjeelementer for profil og leverandørstatus @etraut-openai</li>
+<li>#57519 Utsett synkron Guardian hjerteslagkompresjon til forberedelse @ioanbudea-OAI</li>
+<li>#57522 Legg til isolerte anmeldelser i gruppen for foresatte anmeldere @swastik-oai</li>
+<li>#57533 Slipp tomme PID-probelåser eksplisitt på Unix @jif-oai</li>
+<li>#57538 Behold vertstildelte brukerinndata-IDer i svarmeldinger @zbrunson-openai</li>
+<li>#57542 Legg til modellstyrt litteratursøk til frittstående nettsøk @rhan-oai</li>
+<li>#57552 Utsett og bevar bildegenererings-IDer @jimxie-oai</li>
+<li>#57553 Tillat utskifting av dynamiske verktøy mellom modelltrinn @sdcoffey</li>
+<li>#57554 Hold innsendte meldinger skyggelagt når terminalfarger ikke er tilgjengelige @bc-openai</li>
+<li>#57563 Unngå å beholde unødvendige utdataelementer i HTTP-svarstrømmer @btraut-openai</li>
+<li>#57564 Bevar rikt komponistinnhold i Vim-registre @bc-openai</li>
+<li>#57567 Tillat katalog URL-overstyring for den innebygde OpenAI-leverandøren @jamy-OAI</li>
+<li>#57568 Konfigurer minnekonsolideringstjenestenivåer uavhengig @mandal-OAI</li>
+<li>#57569 Bevar prosessutdata og kontroller svar under mottrykk @ztanner-oai</li>
+<li>#57572 Støtte Apps-verktøykataloger uten delte øyeblikksbilder @bkotsopoulos</li>
+<li>#57573 Legg til filsystemfri klassifisering av avskjærte patch-kommandoer @swastik-oai</li>
+<li>#57575 Refactor HTTP client konstruksjon og forespørselsutførelse @bz-openai</li>
+<li>#57581 Tillat modellkataloger å tilpasse overskrifter for godkjenningsinstruksjoner @goodman-oai</li>
+<li>#57584 Bevar utgangsgrenser gjennom token-trunkering @seanh-oai</li>
+<li>#57585 Erstatt utilgjengelige bildereferanser i modellforespørsler @kchainani-oai</li>
+<li>#57586 Legg til vertsreservert V2-underlag APIs @rhan-oai</li>
+<li>#57589 Legg til en frittstående <code>codex-exec-server</code> kjørbar @dkovalenko-oai</li>
+<li>#57590 Send <code>codex-exec-server</code> i CLI og app-serverpakker @dkovalenko-oai</li>
+<li>#57593 Fjern tomme lokale oppsamlingsrutingsfiler @fcoury-oai</li>
+<li>#57597 Bevar WebSocket-sondebevis og reduser diagnostiske detaljer @dob-oai</li>
+<li>#57598 Cache tom ekstern ferdighetsoppdagelse med filsystemklokker @adams-oai</li>
+<li>#57599 Støttekatalogoverskrifter for lagrede kommando-prefiks-meldinger @goodman-oai</li>
+<li>#57606 Legg til <code>codex doctor --network-only</code> for fokusert nettverksdiagnostikk @dob-oai</li>
+<li>#57607 Del kjøretidsautentisering med modellleverandører og kataloger @cooper-oai</li>
+<li>#57612 Deaktiver terminalstatussekvenser på eldre VTE-backends @fcoury-oai</li>
+<li>#57615 Bevar utrullingssporing på tvers av gjeninnlastinger av subagent @cassirer-openai</li>
+<li>#57618 Slipp samplingsmeldinger etter strømoppsett @btraut-openai</li>
+<li>#57626 Vis grunnfjellsoppsett for eksplisitt konfigurerte OpenAI-leverandører @alexsong-oai</li>
+<li>#57628 Slutt å sende <code>codex-exec-server</code> i utgivelsesartefakter @fcoury-oai</li>
+<li>#57635 Gjenopprett skapte etterkommere når du fjerner arkivering av en tråd @etraut-openai</li>
+<li>#57638 Legg til OpenTelemetry kravtyper til app-serverprotokollen @arnavpatidar-OAI</li>
+<li>#57644 Generer Rust-bindinger som matcher Bazel-bygde V8-arkiver @seanh-oai</li>
+<li>#57649 Støtte for administrerte OpenTelemetry-konfigurasjonskrav @abhinav-oai</li>
+<li>#57654 Redact OTEL-eksportørhoder i app-serverkonfigurasjonssvar @arnavpatidar-OAI</li>
+<li>#57657 Rett opp sporing av eksportøraktivering etter kontobytter @arnavpatidar-OAI</li>
+<li>#57658 Støtte administrerte OpenTelemetry-metadata og PEM client-identiteter @abhinav-oai</li>
+<li>#57667 Fjern frakoblet levering fra <code>review/start</code> @yansenzhou-oai</li>
+<li>#57692 Vent på turprofiler før du fastslår prøvetakingstall i sporetester @ioanbudea-OAI</li>
+<li>#57697 Flytt Guardian anmeldelsesstatus til anmelderutvidelsen @jif-oai</li>
+<li>#57698 Move Guardian kontekstpolicy og spørsmål inn i anmelderutvidelsen @jif-oai</li>
+<li>#57702 Flytt Guardian-anmeldelsesbevis inn i anmelderutvidelsen @jif-oai</li>
+<li>#57710 Bevar tilhørighet til foreldreruting for Guardian-anmeldelser @jif-oai</li>
+<li>#57720 Flytt <code>ReviewAction</code> inn i Guardian-anmelderkassen @jif-oai</li>
+<li>#57723 Deaktiver optimalisering for Bazel-skjemageneratoren på forespørsel @jif-oai</li>
+<li>#57729 Fjern <code>free_guardian</code>-konfigurasjonen fra Guardian-tester @ioanbudea-OAI</li>
+<li>#57741 Separate Rust-kilder kun for test fra Bazel-biblioteket og binære innganger @jif-oai</li>
+<li>#57742 Unngå å rekompilere Bazel-integrasjonstester for runtime fixture-endringer @jif-oai</li>
+<li>#57743 Flytt Guardian MCP-eliciteringshjelpere inn i anmelderkassen @jif-oai</li>
+<li>#57757 Avslør Guardian-vurderinger i responsstrømmer @jif-oai</li>
+<li>#57758 Inkluder terminalstartkommandoer i Guardian stdin anmeldelser @jif-oai</li>
+<li>#57770 Respekter modellkatalogens opprinnelse når du velger Guardian-anmeldere @ioanbudea-OAI</li>
+<li>#57774 Hopp over ikke-vanlige filer når du oppdager innlimte bildebaner @etraut-openai</li>
+<li>#57782 Begrens kodemodusverterstatning til øktopptak @aakash-oai</li>
+<li>#57783 Ekskluder ikke-relaterte nettverksandeler fra MXC-standarden leser @iceweasel-oai</li>
+<li>#57787 Fiks app-server trådlytter oppstart og avslutning løp @charliemarsh-oai</li>
+<li>#57788 Slipp app-server-tråd kjøretider etter avslutning @charliemarsh-oai</li>
+<li>#57789 Oppdater modellkatalogen én gang når Guardians standard anmelder mangler @jif-oai</li>
+<li>#57790 Sentraliser synkron Guardian umiddelbar forberedelse @ioanbudea-OAI</li>
+<li>#57796 Forleng GitHub-utgivelsesleseforsøk og legg til jitter @imac-oai</li>
+<li>#57800 Utfyllingsutførelseselementer gjennom paginert historikk @btraut-openai</li>
+<li>#57817 Koble fra sanntidssidebåndobservatører uten å avslutte økten @jiahao-oai</li>
+<li>#57818 Reduser unødvendig arbeid i konfigurasjonsbehandling @bc-openai</li>
+<li>#57819 Last inn opptil åtte plugins samtidig @bc-openai</li>
+<li>#57820 Forbedre gjenoppretting av TUI-gjenoppretting og håndtering av offline exit @etraut-openai</li>
+<li>#57824 Inkluder direkte vedlagte tråder i diagnostiske opplastinger @btraut-openai</li>
+<li>#57825 Oppdater CI-oppsettet for å bruke <code>meta/install-dotslash</code> @seanh-oai</li>
+<li>#57832 Bygg V8 fra kilden som standard i Bazel @seanh-oai</li>
+<li>#57834 Legg til isolerte Guardian-vurderinger for forberedte handlinger @swastik-oai</li>
+<li>#57835 Begrens samtidige kontroller av bildetilgjengelighet til åtte @kchainani-oai</li>
+<li>#57836 Angi resultattypen for bildegenerering i kodemodus @alicec-oai</li>
+<li>#57837 Send den frittstående eksekveren i utgivelsespakker @dkovalenko-oai</li>
+<li>#57839 Behold resonnementstokenregnskap på tvers av CV og gaffel @andrewgu-oai</li>
+<li>#57840 Valider trådleverandører før du fortsetter og skriv inn @abhinav-oai</li>
+<li>#57841 Legg til valgfri prøvetaking av prosessberegninger for kodemodusverter @aakash-oai</li>
+</ul>
+<hr />
+<blockquote>
+<p><strong>Kilde</strong> <a href="https://github.com/openai/codex">openai/codex</a> · <code>rust-v0.166.0</code> · 2026-10-29 · <a href="https://github.com/openai/codex/releases/tag/rust-v0.166.0">oppstrømsutgivelse</a>
+<em>Speilet ordrett for indeksering. Alle rettigheter tilhører oppstrømsprosjektet.</em></p>
+</blockquote></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release note-er kommer fra oppstrømsprosjektet og holdes i sin helhet nedenfor. Oppgraderingsdommen, diagrammet og analysen på denne siden er skrevet av STAGS. Opphavsretten forblir hos oppstrømsforfatterne. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/codex/rust-v0.167.0"> <span class="k">← Neste</span> <span class="t">rust-v0.167.0</span> </a> <a href="/releases/codex/rust-v0.165.0"> <span class="k">Tidligere →</span> <span class="t">rust-v0.165.0</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/openai/codex/releases/tag/rust-v0.166.0" target="_blank" rel="noopener"> <span>Original på GitHub</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/openai/codex" target="_blank" rel="noopener"> <span>openai/codex</span> <span class="d">↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">På denne siden</summary> <nav> <a href="#" class>Høydepunkter</a><a href="#" class>Nye funksjoner</a><a href="#" class>Feilrettinger</a><a href="#" class>Arbeidsoppgaver</a><a href="#" class>Changelog</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">Versjonshistorikk</summary> <ul class="rail-list"> <li> <a href="/releases/codex/rust-v0.171.0"> <span class="v">rust-v0.171.0</span> <span class="d">26-11-20</span> </a> </li><li> <a href="/releases/codex/rust-v0.170.0"> <span class="v">rust-v0.170.0</span> <span class="d">26-11-18</span> </a> </li><li> <a href="/releases/codex/rust-v0.169.1"> <span class="v">rust-v0.169.1</span> <span class="d">26-11-17</span> </a> </li><li> <a href="/releases/codex/rust-v0.169.0"> <span class="v">rust-v0.169.0</span> <span class="d">26-11-13</span> </a> </li><li> <a href="/releases/codex/rust-v0.168.0"> <span class="v">rust-v0.168.0</span> <span class="d">26-11-13</span> </a> </li><li> <a href="/releases/codex/rust-v0.167.2"> <span class="v">rust-v0.167.2</span> <span class="d">26-11-11</span> </a> </li><li> <a href="/releases/codex/rust-v0.167.1"> <span class="v">rust-v0.167.1</span> <span class="d">26-11-10</span> </a> </li><li> <a href="/releases/codex/rust-v0.167.0"> <span class="v">rust-v0.167.0</span> <span class="d">26-11-06</span> </a> </li> </ul> <a href="/no/releases/codex" class="mono rail-all"> Vis alle 14 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/no/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Åpen kildekode utgivelsesinformasjon, publisert daglig.</p> </div> <div class="footer-col"> <h3>Spor</h3> <ul> <li><a href="/no/releases">Utgivelser</a></li> <li><a href="/no/projects">Prosjekter</a></li> <li><a href="/no/releases.xml">RSS-feed</a></li> </ul> </div> <div class="footer-col"> <h3>Arkiv</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">Kinesisk arkiv</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">Tekniske merknader</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>Meta</h3> <ul> <li><a href="/privacy">Personvernerklæring</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release notes tilhører deres oppstrømsprosjekter.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Søk etter utgivelser"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Søk etter utgivelser, prosjekter, versjoner..." autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

@@ -1,0 +1,661 @@
+<!DOCTYPE html><html lang="no" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>tokenspeed v0.1.0 — STAGS NextStack</title><meta name="description" content="Use CUDA routing gemm for LongCat · Update README · Add PyTorch index-url for rocm.txt requirements · [AMD]Avoid Exceeding LDS Limit"><meta name="keywords" content="åpen kildekode release notes, release tracker, changelog aggregator, breaking change, deprecation tracker, Kafka releases, Spring Boot releases, Kubernetes releases"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/no/releases/tokenspeed/0.1.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/no/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="tokenspeed v0.1.0 — STAGS NextStack"><meta property="og:description" content="Use CUDA routing gemm for LongCat · Update README · Add PyTorch index-url for rocm.txt requirements · [AMD]Avoid Exceeding LDS Limit"><meta property="og:url" content="https://www.stags.cn/no/releases/tokenspeed/0.1.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="no"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"no","description":"STAGS indekserer release note-er fra infrastruktur- og AI-prosjekter – brytende endringer, avskrivninger og migreringer – i én engelsk-første feed.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/no/releases/tokenspeed/0.1.0/#article","headline":"tokenspeed v0.1.0 release notes","datePublished":"2026-07-24","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/lightseekorg/tokenspeed"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">Gå til innhold</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/no/" class="brand" aria-label="STAGS NextStack — Åpen kildekode utgivelsesinformasjon"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/no/releases">Utgivelser</a><a href="/no/projects">Prosjekter</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/no/releases" class="navmenu-item">Utgivelser</a><a href="/no/projects" class="navmenu-item">Prosjekter</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Søk etter utgivelser"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Search</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Språk"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">NO</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Språk"> <p class="langmenu-head">Språk</p> <a class="langmenu-item" href="/releases/tokenspeed/0.1.0/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/tokenspeed/tokenspeed_v0.1.0" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/tokenspeed/0.1.0/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/tokenspeed/0.1.0/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/tokenspeed/0.1.0/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/tokenspeed/0.1.0/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/tokenspeed/0.1.0/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/tokenspeed/0.1.0/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/tokenspeed/0.1.0/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/tokenspeed/0.1.0/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/tokenspeed/0.1.0/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/tokenspeed/0.1.0/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/tokenspeed/0.1.0/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/tokenspeed/0.1.0/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/tokenspeed/0.1.0/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/tokenspeed/0.1.0/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/tokenspeed/0.1.0/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/tokenspeed/0.1.0/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/tokenspeed/0.1.0/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/tokenspeed/0.1.0/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/tokenspeed/0.1.0/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/tokenspeed/0.1.0/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/tokenspeed/0.1.0/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/tokenspeed/0.1.0/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/tokenspeed/0.1.0/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/tokenspeed/0.1.0/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/tokenspeed/0.1.0/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/tokenspeed/0.1.0/" hreflang="no" lang="no" aria-current="true" data-on="true"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/tokenspeed/0.1.0/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/tokenspeed/0.1.0/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/tokenspeed/0.1.0/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/tokenspeed/0.1.0/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/tokenspeed/0.1.0/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/tokenspeed/0.1.0/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/tokenspeed/0.1.0/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/no/">He</a> <span class="sep">/</span> <a href="/no/releases">Utgivelser</a> <span class="sep">/</span> <a href="/no/releases/tokenspeed">tokenspeed</a> </nav> <h1 class="detail-title"> <span class="p">tokenspeed</span> v0.1.0 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">Redaksjonell</span>  <span class="sep" aria-hidden="true"></span> <span>6215 ord · 29 min lest</span>  <span class="by-mode mode-mirror">Ordrett speil</span> </div> <div class="detail-meta"> <span class="chip chip--minor">me</span> <span><span class="k">Publisert</span>Jul 24, 2026</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/lightseekorg/tokenspeed" target="_blank" rel="noopener"> <span class="k">Kilde</span>lightseekorg/tokenspeed </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/tokenspeed/0.1.0/"> Engelsk original </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/no/releases/tokenspeed/0.1.0/">Kopier lenken</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">Denne siden er maskinoversatt. Den engelske originalteksten er referansen.</p>      <section data-strength="weak" class="prose analysis-body"><h1>tokenspeed v0.1.0</h1>
+<h2>Hva er endret</h2>
+<ul>
+<li>Bruk CUDA routing gemm for LongCat av @zhyncs i https://github.com/lightseekorg/tokenspeed/pull/1</li>
+<li>Oppdater README av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/2</li>
+<li>Legg til PyTorch indeks-url for rocm.txt-krav av @antiagainst i https://github.com/lightseekorg/tokenspeed/pull/3</li>
+<li>[AMD]Unngå å overskride LDS-grensen av @knwng i https://github.com/lightseekorg/tokenspeed/pull/4</li>
+<li>Hopp over FA4-registrering på B300 (SM 10.3) av @antiagainst i https://github.com/lightseekorg/tokenspeed/pull/5</li>
+<li>Oppdater README med ny intro og ytelsesdiagram av @yubofredwang i https://github.com/lightseekorg/tokenspeed/pull/9</li>
+<li>rettelse: Drep server med PID i agentic_bench.sh av @syuoni i https://github.com/lightseekorg/tokenspeed/pull/17</li>
+<li>fiks: Unngå stor FP32-init for hoppet over MLA-ref-kontroller av @huangzhilin-hzl i https://github.com/lightseekorg/tokenspeed/pull/12</li>
+<li>Støtt EvalScope-bokstabellscoreparsing av @zhyncs i https://github.com/lightseekorg/tokenspeed/pull/19</li>
+<li>dekoder_lag: Python 3.10 compat (erstatt PEP 695 generikk med TypeVar/Generic) av @andyluo7 i https://github.com/lightseekorg/tokenspeed/pull/23</li>
+<li>feat(PD): støtte mamba-cache av @XucSh i https://github.com/lightseekorg/tokenspeed/pull/14</li>
+<li>plattform: hardkode MI300/MI350 LDS-størrelse; sonde /sys/class/kfd for xGMI-topologi av @andyluo7 i https://github.com/lightseekorg/tokenspeed/pull/25
+*perf(K2.5): fiks langsom tokenisering og legg til oppvarming for agentbenk av @syuoni i https://github.com/lightseekorg/tokenspeed/pull/31</li>
+<li>perf(K2.5): Still inn num_tokens for router_gemm og fused_a_gemm av @syuoni i https://github.com/lightseekorg/tokenspeed/pull/33</li>
+<li>Legg til Kimi K2.5 agent perf CI-oppgave av @zhyncs i https://github.com/lightseekorg/tokenspeed/pull/29</li>
+<li>Fiks agentiske perf CI-utløsere av @zhyncs i https://github.com/lightseekorg/tokenspeed/pull/34</li>
+<li>[AMD] Legg til eval ci og fiks kv store adr på mi355 av @borontion i https://github.com/lightseekorg/tokenspeed/pull/36</li>
+<li>[AMD]Bruk Iris Communication Ops som standard av @knwng i https://github.com/lightseekorg/tokenspeed/pull/38</li>
+<li>perf: standard TF32 på for FP32 cuBLAS (ruter GEMMs) av @LorrinWWW i https://github.com/lightseekorg/tokenspeed/pull/35</li>
+<li>fix: mamba-prefiksbuffer av @tuanzhangCS i https://github.com/lightseekorg/tokenspeed/pull/15</li>
+<li>Still inn spekulative dekodingsstandarder av @zhyncs i https://github.com/lightseekorg/tokenspeed/pull/40</li>
+<li>feat(deepseek-v4): legg til mega_moe og komprimert KV perf-bane av @dongjiyingdjy i https://github.com/lightseekorg/tokenspeed/pull/30</li>
+<li>Fiks GPT-OSS MXFP4 skala dtype av @zhyncs i https://github.com/lightseekorg/tokenspeed/pull/42</li>
+<li>perf: optimaliser qwen3.5 kjøretidsforberedelseskostnad av @minedec i https://github.com/lightseekorg/tokenspeed/pull/32</li>
+<li>[AMD]Oppgrader triton_kernels-pakken av @knwng i https://github.com/lightseekorg/tokenspeed/pull/37</li>
+<li>fix (planlegger): hold host_node_ref i live på tvers av fremover FSM-tilstander av @roycho96 i https://github.com/lightseekorg/tokenspeed/pull/41</li>
+<li>MiniMax-M2 H100 FP8-optimaliseringer av @FlamingoPg i https://github.com/lightseekorg/tokenspeed/pull/10</li>
+<li>perf(eviction): O(k log N) utkastelse via vedvarende LRU satt av @qywu i https://github.com/lightseekorg/tokenspeed/pull/18</li>
+<li>Flytt benchmark-skript under kjøretidstester av @zhyncs i https://github.com/lightseekorg/tokenspeed/pull/44</li>
+<li>perf: unngå GPU-synkronisering i utvidet metadata for å gjenopprette overlapping for trtllm mha av @LorrinWWW i https://github.com/lightseekorg/tokenspeed/pull/45</li>
+<li>[metrics] 1/N: gi nytt navn til samlere og ryd opp i død kode av @yubofredwang i https://github.com/lightseekorg/tokenspeed/pull/7</li>
+<li>Legg til arbeidsflyt for å oppdatere tokenspeed-kernel FlashInfer av @zhyncs i https://github.com/lightseekorg/tokenspeed/pull/46</li>
+<li>Rett opp FlashInfer-oppdateringsarbeidsflytgrenen push av @zhyncs i https://github.com/lightseekorg/tokenspeed/pull/48</li>
+<li>Oppdater tokenspeed-kernel FlashInfer til 0.6.11 av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/49</li>
+<li>Undertrykk FlashAttention JIT cache feilsøkingslogger av @zhyncs i https://github.com/lightseekorg/tokenspeed/pull/50</li>
+<li>Standard spekulativ utkastkvantisering til ukvantisert av @zhyncs i https://github.com/lightseekorg/tokenspeed/pull/52</li>
+<li>Standard forhåndsutfyllingstokenbudsjetter til 8k av @zhyncs i https://github.com/lightseekorg/tokenspeed/pull/53</li>
+<li>Juster spekulative konfigurasjonstoken-trinn av @zhyncs i https://github.com/lightseekorg/tokenspeed/pull/54</li>
+<li>Bruk FlashInfer-hjulindeks for JIT-cache av @zhyncs i https://github.com/lightseekorg/tokenspeed/pull/55</li>
+<li>Oppdater tokenspeed-fa4-avhengighet av @zhyncs i https://github.com/lightseekorg/tokenspeed/pull/56</li>
+<li>eval: legg til qwen3.5 aime25 eval av @minedec i https://github.com/lightseekorg/tokenspeed/pull/43</li>
+<li>Fjern runtime cutlass DSL-avhengighet av @zhyncs i https://github.com/lightseekorg/tokenspeed/pull/59</li>
+<li>Flytt nvtx-avhengighet til tokenspeed-kjerne av @zhyncs i https://github.com/lightseekorg/tokenspeed/pull/60</li>
+<li>Oppdater veiledning for agentavhengighet av @zhyncs i https://github.com/lightseekorg/tokenspeed/pull/61</li>
+<li>Undertrykk støyende CUTLASS DSL-advarsler fra @zhyncs i https://github.com/lightseekorg/tokenspeed/pull/62</li>
+<li>Undertrykk TensorRT-LLM INFO oppstartslogger av @zhyncs i https://github.com/lightseekorg/tokenspeed/pull/63</li>
+<li>Test MTP spekulativ konfig CLI paritet av @zhyncs i https://github.com/lightseekorg/tokenspeed/pull/64</li>
+<li>Fjern standard eval prefill args av @zhyncs i https://github.com/lightseekorg/tokenspeed/pull/65</li>
+<li>test: dekk tensorparallelle aliaser av @zhyncs i https://github.com/lightseekorg/tokenspeed/pull/66</li>
+<li>ci: bruk tp alias i eval configs av @zhyncs i https://github.com/lightseekorg/tokenspeed/pull/67</li>
+<li>Bruk pakket tokenspeed-triton-kernels-avhengighet av @zhyncs i https://github.com/lightseekorg/tokenspeed/pull/68</li>
+<li>Bruk pakket tokenspeed-iris-avhengighet av @zhyncs i https://github.com/lightseekorg/tokenspeed/pull/70</li>
+<li>Fjern FlashInfer JIT-bufferkravet av @zhyncs i https://github.com/lightseekorg/tokenspeed/pull/71</li>
+<li>Aktiver FA4 prefill head dim 256 by @zhyncs i https://github.com/lightseekorg/tokenspeed/pull/73</li>
+<li>eval: temp satt aime25-terskel til 0.86 av @minedec i https://github.com/lightseekorg/tokenspeed/pull/75</li>
+<li>perf(K2.5): sikringsinnbygging og skjult norm i MLA eagle3 av @syuoni i https://github.com/lightseekorg/tokenspeed/pull/78</li>
+<li>Fiks tokenspeed protonimport av @borontion i https://github.com/lightseekorg/tokenspeed/pull/79</li>
+<li>feat(deepseek-v4): legg til planlegger-administrerte skyvevindusbuffergrupper av @SimonCqk i https://github.com/lightseekorg/tokenspeed/pull/51</li>
+<li>fix(qwen3): lodd tensor-parallell informasjon gjennom MLP-lag av @qywu i https://github.com/lightseekorg/tokenspeed/pull/80</li>
+<li>fix: runtime_stats.py -&gt; runtime_states.py av @raayandhar i https://github.com/lightseekorg/tokenspeed/pull/82</li>
+<li>Avgrens tredjeparts attribusjonsmerknader fra @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/84</li>
+<li>feat: støtte num_heads = 64 for TokenSpeed MLA-dekoding av @dishengbin i https://github.com/lightseekorg/tokenspeed/pull/85</li>
+<li>Legg til KV-cache-hendelser til planleggeren av @Aphoh i https://github.com/lightseekorg/tokenspeed/pull/8</li>
+<li>Oppdater Python installasjonsbaner for å avsløre pakker fra underprosess pip av @borontion i https://github.com/lightseekorg/tokenspeed/pull/91</li>
+<li>Integrer attn backend med attn kjernevalg av @borontion i https://github.com/lightseekorg/tokenspeed/pull/90</li>
+<li>Legg til --model-path alias for --model av @zhyncs i https://github.com/lightseekorg/tokenspeed/pull/92</li>
+<li>Fiks KV-cache-hendelses-hash-ytelse av @Aphoh i https://github.com/lightseekorg/tokenspeed/pull/87</li>
+<li>perf(K2.5): deaktiver innebygd TP og hopp over concat for EAGEL3 drafter loop av @syuoni i https://github.com/lightseekorg/tokenspeed/pull/94</li>
+<li>feat(deepseek-v4): gjør raske oppmerksomhetsbaner av @dongjiyingdjy i https://github.com/lightseekorg/tokenspeed/pull/93</li>
+<li>perf: optimaliser mamba-prefiksbufferytelsen av @minedec i https://github.com/lightseekorg/tokenspeed/pull/77</li>
+<li>feat(cli): ts serve — smg gateway + gRPC motor av @lite-keke i https://github.com/lightseekorg/tokenspeed/pull/97</li>
+<li>ci: installer smg deps fra whl index av @zhyncs i https://github.com/lightseekorg/tokenspeed/pull/99</li>
+<li>ci: pin smg install deps av @zhyncs i https://github.com/lightseekorg/tokenspeed/pull/100</li>
+<li>oppgave: fjern gammel server og parsere av @LorrinWWW i https://github.com/lightseekorg/tokenspeed/pull/98</li>
+<li>Oppdater SMG-pakkepinner av @zhyncs i https://github.com/lightseekorg/tokenspeed/pull/101</li>
+<li>fix(ci): fiks resonnementparser for ci av @LorrinWWW i https://github.com/lightseekorg/tokenspeed/pull/102</li>
+<li>Pakke tokenspeed-mla binære objekter av @zhyncs i https://github.com/lightseekorg/tokenspeed/pull/104</li>
+<li>Løs plattformspesifikke MLA-binære objekter av @zhyncs i https://github.com/lightseekorg/tokenspeed/pull/106</li>
+<li>Legg til tokenspeed-mla versjonsoppdateringsarbeidsflyt av @zhyncs i https://github.com/lightseekorg/tokenspeed/pull/107</li>
+<li>Oppdater tokenspeed-mla til 0.1.2 av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/108</li>
+<li>Legg til tokenspeed-kernel MLA-oppdateringsarbeidsflyt av @zhyncs i https://github.com/lightseekorg/tokenspeed/pull/109</li>
+<li>Oppdater tokenspeed-kernel MLA til 0.1.2 av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/110</li>
+<li>Test tokenspeed-mla binær prefill av @zhyncs i https://github.com/lightseekorg/tokenspeed/pull/111</li>
+<li>Bruk rålenker for tokenspeed-mla-bilder av @zhyncs i https://github.com/lightseekorg/tokenspeed/pull/112</li>
+<li>Standard SMG-serverport til 8000 av @zhyncs i https://github.com/lightseekorg/tokenspeed/pull/114</li>
+<li>Standard SMG-resonnementparser til ingen av @zhyncs i https://github.com/lightseekorg/tokenspeed/pull/115</li>
+<li>Fjern redundant eval resonnementparser ingen av @zhyncs i https://github.com/lightseekorg/tokenspeed/pull/116</li>
+<li>Rydd opp i gamle serveroppstartsreferanser av @zhyncs i https://github.com/lightseekorg/tokenspeed/pull/117</li>
+<li>test: legg til tokenspeed mla-tester av @dishengbin i https://github.com/lightseekorg/tokenspeed/pull/118</li>
+<li>[fix] Korriger gfx950 LDS-størrelse til 160 KB av @benenzhu i https://github.com/lightseekorg/tokenspeed/pull/119</li>
+<li>fix: støtte deaktivering av KV-prefiksbuffer mens Mamba-tilstandsbufferen holdes funksjonell av @tuanzhangCS i https://github.com/lightseekorg/tokenspeed/pull/76</li>
+<li>fiks for å bruke max_num_pages for spec-decode topk page_table buffere av @roycho96 i https://github.com/lightseekorg/tokenspeed/pull/125</li>
+<li>perf(K2.5): aktiver AR-Norm-fusjon og smeltet FP8-dekoding for MLA Eagle3 av @syuoni i https://github.com/lightseekorg/tokenspeed/pull/124</li>
+<li>perf: optimaliser flashinfer sampling backend av @syuoni i https://github.com/lightseekorg/tokenspeed/pull/105</li>
+<li>perf(K2.5): Optimaliser lm_head av @yweng0828 i https://github.com/lightseekorg/tokenspeed/pull/126</li>
+<li>feat(cli): skriv ut TokenSpeed-banner på <code>ts serve</code>-oppstart av @zhyncs i https://github.com/lightseekorg/tokenspeed/pull/127</li>
+<li>ci(cli): kjør CLI enhetstester i <code>ut-runtime-1gpu</code> av @zhyncs i https://github.com/lightseekorg/tokenspeed/pull/129</li>
+<li>feat(cli): aksepter posisjonsmodell arg i <code>ts serve</code> av @zhyncs i https://github.com/lightseekorg/tokenspeed/pull/128</li>
+<li>feat(cli): deaktiver smg-kretsbryter og prøver igjen som standard av @zhyncs i https://github.com/lightseekorg/tokenspeed/pull/130</li>
+<li>Avgrens tredjeparts attribusjonsmerknader fra @zhyncs i https://github.com/lightseekorg/tokenspeed/pull/131</li>
+<li>Rett opp standard for sampling av backend på ikke-NVIDIA-plattformer av @zhyncs i https://github.com/lightseekorg/tokenspeed/pull/135</li>
+<li>feat(cli): standard smg-gateway-loggnivå for å advare av @zhyncs i https://github.com/lightseekorg/tokenspeed/pull/136</li>
+<li>oppgave: slipp det gamle agentic_benchmark-treet av @zhyncs i https://github.com/lightseekorg/tokenspeed/pull/137</li>
+<li>chore(ci): slipp <code>--stream</code> og generasjonskonfigurasjon fra gpt-oss gpqa eval av @zhyncs i https://github.com/lightseekorg/tokenspeed/pull/139</li>
+<li>fiks: deaktiver standard maks nye tokens av @LorrinWWW i https://github.com/lightseekorg/tokenspeed/pull/141</li>
+<li>[AMD] Fiks prøvetakingsbackend fra smg av @borontion i https://github.com/lightseekorg/tokenspeed/pull/143</li>
+<li>deps: bytt SMG-gateway-pakker til <code>tokenspeed-smg</code> av @zhyncs i https://github.com/lightseekorg/tokenspeed/pull/144</li>
+<li>feat(xgrammar): få tilbake strukturelle tagger av xgrammar for å støtte json med resonnement av @LorrinWWW i https://github.com/lightseekorg/tokenspeed/pull/138</li>
+<li>feat(deepseek-v4): støtte blandede forhåndsutfyllings-/dekodebatcher av @dongjiyingdjy i https://github.com/lightseekorg/tokenspeed/pull/122</li>
+<li>oppgave: cleanup noqa av @zhyncs i https://github.com/lightseekorg/tokenspeed/pull/147</li>
+<li>fix (cli): forvarm HF tokenizer cache før lansering av smg gateway av @zhyncs i https://github.com/lightseekorg/tokenspeed/pull/148</li>
+<li>perf(K2.5): optimaliser små kjerner i EAGEL3 drafter loop av @syuoni i https://github.com/lightseekorg/tokenspeed/pull/142</li>
+<li>fix (benk): legg til strøm sock_read + tidsavbrudd per forespørsel for å oppheve blokkeringen av samling av @jasl i https://github.com/lightseekorg/tokenspeed/pull/134</li>
+<li>feat(modeller): legg til Qwen2 / Qwen2.5 tett LM-støtte av @qywu i https://github.com/lightseekorg/tokenspeed/pull/39</li>
+<li>perf: grensenett for h2d-kopi per lag av @LorrinWWW i https://github.com/lightseekorg/tokenspeed/pull/150</li>
+<li>fix (cli): pin smg prometheus-porten til 8413 som standard av @zhyncs i https://github.com/lightseekorg/tokenspeed/pull/151</li>
+<li>ci(pipeline): pkill <code>smg::router</code> i foreldet prosessopprydding av @zhyncs i https://github.com/lightseekorg/tokenspeed/pull/152</li>
+<li>fix(spec-decode): avvis speculative_eagle_topk &gt; 1 ved oppstart av @elwhyjay i https://github.com/lightseekorg/tokenspeed/pull/155</li>
+<li>oppgave: bruk StreamFork i DSv4 av @syuoni i https://github.com/lightseekorg/tokenspeed/pull/157</li>
+<li>fix(server-args): begrense --speculative-eagle-topk til 1 av @zhyncs i https://github.com/lightseekorg/tokenspeed/pull/158</li>
+<li>perf: standard slå på tokenizer cache. av @LorrinWWW i https://github.com/lightseekorg/tokenspeed/pull/160</li>
+<li>docs: oppdater parser lanseringseksempler av @mmangkad i https://github.com/lightseekorg/tokenspeed/pull/163</li>
+<li>fix (kjøretid): utvide BF16 CUTLASS MoE autotune-området med @FlamingoPg i https://github.com/lightseekorg/tokenspeed/pull/161</li>
+<li>[AMD]Støtt a-fp8-w-mxfp4 gpt-oss-120b-modell av @knwng i https://github.com/lightseekorg/tokenspeed/pull/154</li>
+<li>refactor: forovermoduskonsolidering av @syuoni i https://github.com/lightseekorg/tokenspeed/pull/164</li>
+<li>fix (cache): emit AllBlocksCleared kun ved tilbakestilling, ikke alle match_prefix av @roycho96 i https://github.com/lightseekorg/tokenspeed/pull/166</li>
+<li>perf(cache): hold side-id-tensorer på GPU gjennom free_group_end av @roycho96 i https://github.com/lightseekorg/tokenspeed/pull/167</li>
+<li>perf(sampling): fuse min-p renorm i flashinfer full backend av @elwhyjay i https://github.com/lightseekorg/tokenspeed/pull/156</li>
+<li>feat(deepseek-v4): legg til vedvarende topk-bane av @dongjiyingdjy i https://github.com/lightseekorg/tokenspeed/pull/172</li>
+<li>perf: legg til gluon fp16 prefill-kjerne av @borontion i https://github.com/lightseekorg/tokenspeed/pull/165</li>
+<li>fix(deepseek-v4): korrigert profilering for å estimere cachekapasitet.  av @SimonCqk i https://github.com/lightseekorg/tokenspeed/pull/173</li>
+<li>test: bruk mi350-plattformen for å bety både mi350x/mi355x av @antiagainst i https://github.com/lightseekorg/tokenspeed/pull/175</li>
+<li>fix (server-args): bump tp4 gpu_memory_utilization til 0.95 av @zhyncs i https://github.com/lightseekorg/tokenspeed/pull/177</li>
+<li>perf(qwen3): kutt H100-dekodekjernetid -8 % med smeltede skrittbevisste kjerner av @qywu i https://github.com/lightseekorg/tokenspeed/pull/81</li>
+<li>Perf[Qwen3.5]: eliminer Mamba-mellomtilstandsmemcpy i MTP-målverifisering av @tuanzhangCS i https://github.com/lightseekorg/tokenspeed/pull/159</li>
+<li>feat(mla): standard forhåndsutfyllingsbackend til binær, bump til 0.1.3 av @zhyncs i https://github.com/lightseekorg/tokenspeed/pull/180</li>
+<li>oppgave: fjern duplikat av LayerDoneCounte av @wtsung i https://github.com/lightseekorg/tokenspeed/pull/185</li>
+<li>feat(qwen3): legg til Qwen3 MoE kausal LM-støtte av @qywu i https://github.com/lightseekorg/tokenspeed/pull/181</li>
+<li>ci: legg til arbeidsflyt til bump tokenspeed-smg* pyproject pins av @zhyncs i https://github.com/lightseekorg/tokenspeed/pull/186</li>
+<li>Oppdater tokenspeed-smg* pinner til 1.4.1.post20260519 / 0.4.7.post20260519 / 0.5.3.post20260519 av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/187</li>
+<li>chore(cli): slipp _overwrite_sampling_backend smg-løsning av @zhyncs i https://github.com/lightseekorg/tokenspeed/pull/188</li>
+<li>fiks lekkasje for planleggingskrav til bassengflytting av @curious-whq i https://github.com/lightseekorg/tokenspeed/pull/182</li>
+<li>Fiks Qwen3 FP8 MoE aktiveringsskalalayout av @qywu i https://github.com/lightseekorg/tokenspeed/pull/189</li>
+<li>test (inline-detokenizer): godta referanseutganger med maskinvarevarianter via multiref ROUGE-L av @qywu i https://github.com/lightseekorg/tokenspeed/pull/190</li>
+<li>funksjon: bruk delt prefill for prefiksbuffer i mha backend av @borontion i https://github.com/lightseekorg/tokenspeed/pull/178</li>
+<li>feat(deepseek-v4): overlappende rutede og delte MoE-eksperter av @dongjiyingdjy i https://github.com/lightseekorg/tokenspeed/pull/192</li>
+<li>feat: legg til DeepSeek V4-parserstøtte av @dongjiyingdjy i https://github.com/lightseekorg/tokenspeed/pull/193</li>
+<li>perf(K2.5): optimaliser top_k_renorm_prob + top_p_renorm_prob av @yweng0828 i https://github.com/lightseekorg/tokenspeed/pull/184</li>
+<li>Tokenspeed MLA prefill kjerneperf optimering av @dishengbin i https://github.com/lightseekorg/tokenspeed/pull/197</li>
+<li>chore(mla): standard forhåndsutfylling tilbake til cutedsl av @zhyncs i https://github.com/lightseekorg/tokenspeed/pull/201</li>
+<li>Oppdater tokenspeed-kernel MLA til 0.1.3 av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/202</li>
+<li>feat(deepseek-v4): redskapsprefiksbufring på enhetssiden for v4 hybrid cache. av @SimonCqk i https://github.com/lightseekorg/tokenspeed/pull/146</li>
+<li>refactor(deepseek-v4): rydd opp i hjelpe- og kjernebaner av @dongjiyingdjy i https://github.com/lightseekorg/tokenspeed/pull/203</li>
+<li>perf: legg til gluon fp16 dekode kjerne av @borontion i https://github.com/lightseekorg/tokenspeed/pull/191</li>
+<li>fiks: fiks feilen at kv-cache-poolstørrelsen er for liten. av @tuanzhangCS i https://github.com/lightseekorg/tokenspeed/pull/194</li>
+<li>Unngå å tømme FlashInfer-bufferen i PR CI av @zhyncs i https://github.com/lightseekorg/tokenspeed/pull/209</li>
+<li>perf(qwen3.5): smelt q/k GemmaRMSNorm til én triton-lansering av @elwhyjay i https://github.com/lightseekorg/tokenspeed/pull/196</li>
+<li>chore(ci): rute agent perf til b300-4gpu av @zhyncs i https://github.com/lightseekorg/tokenspeed/pull/211</li>
+<li>feat(kjerne): legg til taukjerne api av @borontion i https://github.com/lightseekorg/tokenspeed/pull/208</li>
+<li>fix (deepseek-v4): avgrens cache-størrelsen og delt ekspertkommunikasjon av @dongjiyingdjy i https://github.com/lightseekorg/tokenspeed/pull/213</li>
+<li>perf: TokenSpeed MLA dekode kjerneoptimalisering for num_heads=16 av @dishengbin i https://github.com/lightseekorg/tokenspeed/pull/212</li>
+<li>perf(K2.5): integrer cutedsl argmax av @yweng0828 i https://github.com/lightseekorg/tokenspeed/pull/210</li>
+<li>perf(K2.5): støtte deterministisk topk og fjern maybe_broadcast av @yweng0828 i https://github.com/lightseekorg/tokenspeed/pull/206</li>
+<li>Oppdater tokenspeed-mla til 0.1.4 av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/214</li>
+<li>Oppdater tokenspeed-kernel MLA til 0.1.4 av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/215</li>
+<li>Tilbakestill &quot;Oppdater tokenspeed-kernel MLA til 0.1.4 (#215)&quot; av @zhyncs i https://github.com/lightseekorg/tokenspeed/pull/218</li>
+<li>NFC: Flytt MoE-referansekjerner til numerikk av @antiagainst i https://github.com/lightseekorg/tokenspeed/pull/219</li>
+<li>NFC: Flytt NVFP4 SwiGLU GEMM-omslag til cute_dsl av @antiagainst i https://github.com/lightseekorg/tokenspeed/pull/220</li>
+<li>feat(kjerne): legg til kvantiseringskjerne api av @borontion i https://github.com/lightseekorg/tokenspeed/pull/216</li>
+<li>test(kjerne): lås offentlig API kjernevalg av @antiagainst i https://github.com/lightseekorg/tokenspeed/pull/221</li>
+<li>Tilbakestill &quot;perf: TokenSpeed MLA decode kernel optimization for num_heads=16 (#212)&quot; av @zhyncs i https://github.com/lightseekorg/tokenspeed/pull/222</li>
+<li>ci: test in-tree tokenspeed-mla når kildene endres av @zhyncs i https://github.com/lightseekorg/tokenspeed/pull/223</li>
+<li>Feat: blandet prefill-decode batching (del 3: kompatibilitet med spekulativ dekoding for MLA-modeller) av @syuoni i https://github.com/lightseekorg/tokenspeed/pull/205</li>
+<li>perf(qwen3.5): fuse attn_output_gate sigmoid+mul + drop gate omforme kopi av @elwhyjay i https://github.com/lightseekorg/tokenspeed/pull/198</li>
+<li>fix (deepseek-v4): aktiver DeepSeek-V4-enhetstester på CI av @syuoni i https://github.com/lightseekorg/tokenspeed/pull/224</li>
+<li>Oppdater tokenspeed-mla til 0.1.5 av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/225</li>
+<li>Oppdater tokenspeed-kernel MLA til 0.1.5 av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/226</li>
+<li>Legg til qwen3.5-397b-a17b nvfp4 perf CI-oppgave av @minedec i https://github.com/lightseekorg/tokenspeed/pull/195</li>
+<li>Perf[Qwen3.5]: noen kjernesikringsoptimaliseringer. av @tuanzhangCS i https://github.com/lightseekorg/tokenspeed/pull/228</li>
+<li>fix(hf_transformers_utils): sentraliser arkitekturoppløsning; Ikke-sikker av @zhyncs i https://github.com/lightseekorg/tokenspeed/pull/231</li>
+<li>ci(pr-test): bestå HF_TOKEN til enhetstestjobber av @zhyncs i https://github.com/lightseekorg/tokenspeed/pull/233</li>
+<li>feat(ci): legg til valgfritt prioritetsfelt til oppgave yaml av @zhyncs i https://github.com/lightseekorg/tokenspeed/pull/234</li>
+<li>perf[Qwen3.5]: slå sammen små kjerner i MoE-blokken. av @tuanzhangCS i https://github.com/lightseekorg/tokenspeed/pull/235</li>
+<li>perf(qwen3.5): reduser prefill memcpy sync og mamba update overhead av @minedec i https://github.com/lightseekorg/tokenspeed/pull/229</li>
+<li>feat(ci): skriv ut perf-referanse sammenligningstabell med % av @zhyncs i https://github.com/lightseekorg/tokenspeed/pull/237</li>
+<li>feat(kvstore): støtte mamba l2-bufferoverføringer av @XucSh i https://github.com/lightseekorg/tokenspeed/pull/162</li>
+<li>fix(env): legg til manglende kjøretidspakker til PACKAGE_LIST av @yurekami i https://github.com/lightseekorg/tokenspeed/pull/240</li>
+<li>refactor(deepseek-v4): rydd opp oppmerksomhetsmetadata og cache-hjelpere av @dongjiyingdjy i https://github.com/lightseekorg/tokenspeed/pull/242</li>
+<li>chore(qwen3.5): juster qwen perf tps terskel med @minedec i https://github.com/lightseekorg/tokenspeed/pull/241</li>
+<li>feat (runtime): støtte multimodal VLM av @chenht2022 i https://github.com/lightseekorg/tokenspeed/pull/236</li>
+<li>ci(perf-qwen3.5-agent): rute til gb200-4gpu-perf runner av @zhyncs i https://github.com/lightseekorg/tokenspeed/pull/245</li>
+<li>fix (kjerne): slipp Triton-leverandøren av CUDA inkluderer bane fra nvcc -I av @zhyncs i https://github.com/lightseekorg/tokenspeed/pull/247</li>
+<li>ci(perf): legg til Qwen3.5-NVFP4 agent perf på b200-8gpu av @zhyncs i https://github.com/lightseekorg/tokenspeed/pull/250</li>
+<li>fix (logits): unngå nan i smeltet softcap av @elwhyjay i https://github.com/lightseekorg/tokenspeed/pull/183</li>
+<li>oppgave(smg): bump deps til post20260525 + bruk passthrough-parser av @zhyncs i https://github.com/lightseekorg/tokenspeed/pull/252</li>
+<li>feat(moe): tillat Fp8FlashinferCutlassBackend på ep_size=1 når eksplisitt tvunget av @qywu i https://github.com/lightseekorg/tokenspeed/pull/244</li>
+<li>Fix: fiks en hengefeil i tp-serveren. av @tuanzhangCS i https://github.com/lightseekorg/tokenspeed/pull/248</li>
+<li>fix(deepseek-v4): shard attn_sink for tensor-parallell &gt; 1 av @dongjiyingdjy i https://github.com/lightseekorg/tokenspeed/pull/254</li>
+<li>fix (deepseek-v4): korrekt opptaksoverkreditt for state-family paged-cache-grupper av @dongjiyingdjy i https://github.com/lightseekorg/tokenspeed/pull/249</li>
+<li>refactor: rydd opp triton kernel moe backend av @borontion i https://github.com/lightseekorg/tokenspeed/pull/267</li>
+<li>ci(eval): bruk --repeats 3 på gpt-oss-120b gpqa-diamond for å undertrykke støy fra @qywu i https://github.com/lightseekorg/tokenspeed/pull/278</li>
+<li>fix: manglende årsaksmaske for attn extend kernel av @borontion i https://github.com/lightseekorg/tokenspeed/pull/271</li>
+<li>fix(kvstore): koble fra skriv og utfør strøm av @XucSh i https://github.com/lightseekorg/tokenspeed/pull/279</li>
+<li>perf(sampling): sikring logits fp32 cast til argmax eller softmax av @syuoni i https://github.com/lightseekorg/tokenspeed/pull/262</li>
+<li>fix(vlm): bytt ut mm pad-IDer i drafter før draft embed_tokens av @chenht2022 i https://github.com/lightseekorg/tokenspeed/pull/265</li>
+<li>Oppdater tokenspeed-smg* pinner til 1.4.1.post20260527 / 0.4.8.post20260527 / 0.5.3.post20260527 av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/283</li>
+<li>Bruk operandformatsignaturer for kjernevalg av @antiagainst i https://github.com/lightseekorg/tokenspeed/pull/230</li>
+<li>Gjør dtype-rollefiltrering eksplisitt av @antiagainst i https://github.com/lightseekorg/tokenspeed/pull/289</li>
+<li>perf: sikring kv skriv for dekoding kun av @borontion i https://github.com/lightseekorg/tokenspeed/pull/281</li>
+<li>doc: Legg til nyheter på README.md av @tuanzhangCS i https://github.com/lightseekorg/tokenspeed/pull/292</li>
+<li>fix(vlm): klem gpu_memory_utilization betinget og legg til --language-model-only av @chenht2022 i https://github.com/lightseekorg/tokenspeed/pull/266</li>
+<li>ci(eval): legg til Kimi-K2.5-NVFP4 ocr_bench-oppgave av @zhyncs i https://github.com/lightseekorg/tokenspeed/pull/253</li>
+<li>refactor(deepseek-v4): innfødt deep_gemm FP8 GEMM + snapshot-fiks av @dongjiyingdjy i https://github.com/lightseekorg/tokenspeed/pull/288</li>
+<li>ci(perf): legg til 1m perf benk for qwen3.5 av @minedec i https://github.com/lightseekorg/tokenspeed/pull/264</li>
+<li>perf(Spec Decode): hopp over dødposisjonsberegning i draft catch-up step(decode) av @rjzhb i https://github.com/lightseekorg/tokenspeed/pull/217</li>
+<li>ci(eval): sett kimi-k2.5 ocr-bench score_threshold til 0.9 av @chenht2022 i https://github.com/lightseekorg/tokenspeed/pull/299</li>
+<li>ci(perf): legg til qwen3.5 agentic perf ci bs16-deksel av @minedec i https://github.com/lightseekorg/tokenspeed/pull/257</li>
+<li>refactor: drop legacy attn backends by @borontion i https://github.com/lightseekorg/tokenspeed/pull/307</li>
+<li>refactor: oppdater videre metadata i mha backend av @borontion i https://github.com/lightseekorg/tokenspeed/pull/303</li>
+<li>perf: optimaliser logits allgather og parallelliser eagle3 input-projeksjon av @syuoni i https://github.com/lightseekorg/tokenspeed/pull/295</li>
+<li>Rydd opp i foreldede GPU CI-prosessgrupper av @zhyncs i https://github.com/lightseekorg/tokenspeed/pull/316</li>
+<li>ferdigheter: Legg til en ferdighet for å halvere tritonfrigjøring for regresjoner av @antiagainst i https://github.com/lightseekorg/tokenspeed/pull/322</li>
+<li>Dokument tokenspeed-kernel backend-veiledning av @zhyncs i https://github.com/lightseekorg/tokenspeed/pull/323</li>
+<li>deps(kjerne): fest triton til 3.7.10.post20260505 av @antiagainst i https://github.com/lightseekorg/tokenspeed/pull/320</li>
+<li>Veiledning for dokumentavhengighetsvalg av @zhyncs i https://github.com/lightseekorg/tokenspeed/pull/324</li>
+<li>deps(kjerne): oppdater triton til 3.7.10.post20260531 av @antiagainst i https://github.com/lightseekorg/tokenspeed/pull/325</li>
+<li>Last oppstrømproduserte innganger bare etter gridDepSync av @wangbo981016 i https://github.com/lightseekorg/tokenspeed/pull/327</li>
+<li>test: forleng agentbenken av @syuoni i https://github.com/lightseekorg/tokenspeed/pull/312</li>
+<li>fiks: sjekk blandet batch i mha backend basert på fremovermodus av @borontion i https://github.com/lightseekorg/tokenspeed/pull/334</li>
+<li>feat(entrypoints): legg til HTTP-serversidevogn ved siden av smg-gateway av @qywu i https://github.com/lightseekorg/tokenspeed/pull/308</li>
+<li>fix(deepseek-v4): lukk MTP-akseptgapet av @Xiangyi1996 i https://github.com/lightseekorg/tokenspeed/pull/207</li>
+<li>fix(dp): fiks qwen 3.5 data parallell feil. av @tuanzhangCS i https://github.com/lightseekorg/tokenspeed/pull/309</li>
+<li>perf: Optimaliser inter-iterasjon liten op av @yweng0828 i https://github.com/lightseekorg/tokenspeed/pull/291</li>
+<li>oppgave: bruk -O3 -use_fast_math for tokenspeed_kernel kompilering av @syuoni i https://github.com/lightseekorg/tokenspeed/pull/285</li>
+<li>fix (PD): fiks PD-spekulative bootstrap-inndata seeding av @XucSh i https://github.com/lightseekorg/tokenspeed/pull/286</li>
+<li>Fix (spesifikasjonsdekoding): fange opp trimfeil av @rjzhb i https://github.com/lightseekorg/tokenspeed/pull/335</li>
+<li>perf(kjerne): optimaliser mha-kjernen for skyvevinduskasse av @borontion i https://github.com/lightseekorg/tokenspeed/pull/336</li>
+<li>Utsett rapportering av feilreferanse for perf.referanse fra @zhyncs i https://github.com/lightseekorg/tokenspeed/pull/340</li>
+<li>perf(deepseek-v4): dekode oppmerksomhetsoptimaliseringer av @dongjiyingdjy i https://github.com/lightseekorg/tokenspeed/pull/339</li>
+<li>perf: legg til Gluon MoE-kjerner for GPT-OSS av @knwng i https://github.com/lightseekorg/tokenspeed/pull/314</li>
+<li>feat: reduser DeepSeek V4-prefikstilstandsbilde med gjenbruk av @SimonCqk i https://github.com/lightseekorg/tokenspeed/pull/329</li>
+<li>Oppdater tokenspeed-kernel FlashInfer til 0.6.11.post3 av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/347</li>
+<li>[Perf] Optimaliserer belastninger i gfx950 fp16 dekodekjernen av @Yu-Zhewen i https://github.com/lightseekorg/tokenspeed/pull/313</li>
+<li>fix: NAN-feil i dp-tilfelle årsak til dummy-inndata/data av @tuanzhangCS i https://github.com/lightseekorg/tokenspeed/pull/341</li>
+<li>Slipp ikke-eksisterende cuda_${SM} ekstra fra TokenSpeed-installasjon av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/350</li>
+<li>fix (deepseek-v4): utsett mega-MoE-oppvarming og fiks MoE TP-vektbelastning av @dongjiyingdjy i https://github.com/lightseekorg/tokenspeed/pull/356</li>
+<li>perf(gdn): bruk flashinfer sm100 prefill-kjerne for Qwen3.5 GDN av @elwhyjay i https://github.com/lightseekorg/tokenspeed/pull/331</li>
+<li>[Perf] Parallell split-k-reduksjon i mha_decode_fp16_gfx950-kjernen av @Yu-Zhewen i https://github.com/lightseekorg/tokenspeed/pull/353</li>
+<li>chore(logits): slipp forhåndsutfylling gather_ids fallback i LogitsProcessor av @rjzhb i https://github.com/lightseekorg/tokenspeed/pull/352</li>
+<li>fix(cute_dsl): hopp over CuTe DSL argmax-kjerne på H20 GPUer av @botieking98 i https://github.com/lightseekorg/tokenspeed/pull/311</li>
+<li>Oppdater tokenspeed-smg* pinner til 1.4.1.post20260607 / 0.4.8.post20260607 / 0.5.3.post20260607 av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/371</li>
+<li>feat(motor): pause/gjenoppta planleggerkontroll API av @HJSang i https://github.com/lightseekorg/tokenspeed/pull/346</li>
+<li>perf(deepseek-v4): dekode kjernefusjon og rutingoptimalisering av @dongjiyingdjy i https://github.com/lightseekorg/tokenspeed/pull/375</li>
+<li>Del leverandørkjernepakker av @antiagainst i https://github.com/lightseekorg/tokenspeed/pull/367</li>
+<li>Tilbakestill &quot;Split leverandørkjernepakker&quot; av @antiagainst i https://github.com/lightseekorg/tokenspeed/pull/378</li>
+<li>fix(cudagraph): sett ctx.global_bs til fangst for utkast til MoE all-gather av @tuanzhangCS i https://github.com/lightseekorg/tokenspeed/pull/369</li>
+<li>feat (deepseek-v4): støtte gjenbruk av MTP-prefiksbuffer av @SimonCqk i https://github.com/lightseekorg/tokenspeed/pull/361</li>
+<li>ci(eval): legg til DeepSeek V4-Flash eval CI-oppgaver av @dongjiyingdjy i https://github.com/lightseekorg/tokenspeed/pull/344</li>
+<li>[AMD] moe: smeltet enkelt-kjerne Gluon-ruting rask bane for small-M-dekoding (gfx950) av @panditsa i https://github.com/lightseekorg/tokenspeed/pull/363</li>
+<li>fikse: cpu buffer racing for prøvetaking. av @LorrinWWW i https://github.com/lightseekorg/tokenspeed/pull/376</li>
+<li>Fjern mini lastbalanser fra @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/384</li>
+<li>perf: TokenSpeed MLA dekode kjerneoptimalisering for num_heads=16 av @dishengbin i https://github.com/lightseekorg/tokenspeed/pull/255</li>
+<li>Oppdater tokenspeed-mla til 0.1.6 av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/385</li>
+<li>Oppdater tokenspeed-kernel MLA til 0.1.6 av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/386</li>
+<li>Oppdater tilelang til 0.1.11 av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/387</li>
+<li>fix(ci): slapp av mm25-determinismevakter for å tolerere -use_fast_math-nær-tiet av @LorrinWWW i https://github.com/lightseekorg/tokenspeed/pull/388</li>
+<li>Legg til PD Qwen3.5 HTTP-arbeider av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/389</li>
+<li>fix (planlegger): fjern TreeNode fra mamba_leaves_ før prune frigjør den av @tuanzhangCS i https://github.com/lightseekorg/tokenspeed/pull/357</li>
+<li>feat(gdn): erstatt gdn bruk h_track path med flashinfer prefill gdn av @minedec i https://github.com/lightseekorg/tokenspeed/pull/377</li>
+<li>Legg til tokenspeed mooncake-avhengighet av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/391</li>
+<li>Legg til AMD Gluon sampling argmax av @antiagainst i https://github.com/lightseekorg/tokenspeed/pull/379</li>
+<li>Støtte DP-sampling for spesifikasjonsdekoding av @yubofredwang i https://github.com/lightseekorg/tokenspeed/pull/232</li>
+<li>Prøv ROCm pip-installasjoner på nytt av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/396</li>
+<li>fix(mamba): gate per-draft-token pool budsjett på speculative_algorithm av @rucnyz i https://github.com/lightseekorg/tokenspeed/pull/397</li>
+<li>feat(pd): heterogen tp-støtte av @XucSh i https://github.com/lightseekorg/tokenspeed/pull/345</li>
+<li>ci(qwen3.5): legg til qwen3.5 397b pd ci (1p1d) av @minedec i https://github.com/lightseekorg/tokenspeed/pull/400</li>
+<li>Begrens apache-tvm-ffi til 0.1.11 av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/401</li>
+<li>Cap apache-tvm-ffi i CUDA-krav av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/402</li>
+<li>ci: legg til gpt-oss perf ci på mi350 av @borontion i https://github.com/lightseekorg/tokenspeed/pull/394</li>
+<li>Feat: legg til mla backend og kjerner av @borontion i https://github.com/lightseekorg/tokenspeed/pull/373</li>
+<li>perf(gdn): smeltet QKV delt Triton-kjerne for GDN-prefill av @elwhyjay i https://github.com/lightseekorg/tokenspeed/pull/380</li>
+<li>Oppdater tokenspeed-deepgemm til 2.5.0.post20260604 av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/410</li>
+<li>[CI] Bruk ny etikett for gfx950 benchmark-jobber av @antiagainst i https://github.com/lightseekorg/tokenspeed/pull/408</li>
+<li>ci: bytte AMD 2GPU-løperetikett av @antiagainst i https://github.com/lightseekorg/tokenspeed/pull/414</li>
+<li>Legg til small-M Gluon warp-decode MoE-bane for GPT-OSS av @panditsa i https://github.com/lightseekorg/tokenspeed/pull/403</li>
+<li>Del AMD Gluon-kjerner-pakke av @antiagainst i https://github.com/lightseekorg/tokenspeed/pull/404</li>
+<li>Fiks ROCm CI AMD kjerneinstallasjon av @antiagainst i https://github.com/lightseekorg/tokenspeed/pull/417</li>
+<li>refactor(spec-decode): forenkle Llama Eagle3 oppmerksomhetsbane for #217 (1/3) av @rjzhb i https://github.com/lightseekorg/tokenspeed/pull/390</li>
+<li>fix(moe): fiks divider null-feil og vakt nvfp4 flashinfer frem på tom input fra @rjzhb i https://github.com/lightseekorg/tokenspeed/pull/415</li>
+<li>perf(gdn): fjern gdn prefill unødvendig h_state-kopi av @minedec i https://github.com/lightseekorg/tokenspeed/pull/409</li>
+<li>Legg til sm103a til standard CUDA-buer av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/420</li>
+<li>fix (kjerne): Fiks gluon MoE GEMM numerisk feil av @Max191 i https://github.com/lightseekorg/tokenspeed/pull/421</li>
+<li>perf(deepseek-v4): forhåndskompiler deep_gemm JIT-kjerner ved oppstart av @dongjiyingdjy i https://github.com/lightseekorg/tokenspeed/pull/398</li>
+<li>ci(gpt-oss): erstatt gjennomstrømning til utgangsgjennomstrømning med @borontion i https://github.com/lightseekorg/tokenspeed/pull/422</li>
+<li>Oppdater README-status av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/424</li>
+<li>Synkroniser env-pakkeliste med avhengigheter av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/425</li>
+<li>Legg til Qwen3.5 PD AIME25 eval CI av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/426</li>
+<li>feat(kjerne): introduser enhetlig moe-kjerne api av @borontion i https://github.com/lightseekorg/tokenspeed/pull/374</li>
+<li>perf(deepseek-v4): tett deep_gemm warmup M-sweep + fp8_einsum-dekning av @dongjiyingdjy i https://github.com/lightseekorg/tokenspeed/pull/427</li>
+<li>Oppdater tokenspeed-smg avhengighetspinner av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/428</li>
+<li>Legg til manglende tokenspeed copyright-overskrifter av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/430</li>
+<li>Fjern ubrukte Python kjøretidshjelpere av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/431</li>
+<li>perf(kjerne): optimaliser mha-skyvevindu-prefill-kjerne av @borontion i https://github.com/lightseekorg/tokenspeed/pull/432</li>
+<li>[AMD] warp_decode-forbedringer av @panditsa i https://github.com/lightseekorg/tokenspeed/pull/423</li>
+<li>ci: vis AMD GPU-informasjon av @antiagainst i https://github.com/lightseekorg/tokenspeed/pull/435</li>
+<li>fix: begrense intern aktivering dtype-trekk for moe-plan av @borontion i https://github.com/lightseekorg/tokenspeed/pull/436</li>
+<li>ci: oppdater AMD GPU-løperetiketter av @antiagainst i https://github.com/lightseekorg/tokenspeed/pull/438</li>
+<li>fix (runtime bug): MoE kollektiv dimensjonering og aux skjult fangst under heterogen TP av @rjzhb i https://github.com/lightseekorg/tokenspeed/pull/419</li>
+<li>perf(qwen3.5): bruk nvfp4_gemm_swiglu_nvfp4_quant i delte eksperter av @minedec i https://github.com/lightseekorg/tokenspeed/pull/433</li>
+<li>Oppgrader transformatorer til 5.12.0 av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/440</li>
+<li>perf(kjerne): cap all-layer KV writeback grid for å unngå sultende samtidig beregning av @LorrinWWW i https://github.com/lightseekorg/tokenspeed/pull/439</li>
+<li>Oppgrader xgrammar til 0.2.2 av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/441</li>
+<li>Slapp av openai-avhengighetens nedre grense av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/442</li>
+<li>Fjern ubrukt tilelang-avhengighet av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/443</li>
+<li>feat(moe): legg til trtllm mxint4 (INT4 W4A16 group-32) MoE-bane for Kimi-K2.x av @chenht2022 i https://github.com/lightseekorg/tokenspeed/pull/444</li>
+<li>fix(cudagraph): seed warmup seq_lens til q_len for å unngå NAN av @rjzhb i https://github.com/lightseekorg/tokenspeed/pull/446</li>
+<li>feat(motor): Sleep / Wake Up API (release/resume_memory_occupation) av @HJSang i https://github.com/lightseekorg/tokenspeed/pull/393</li>
+<li>chore (lisens): bruk LightSeek header på dvale/vekke filer av @HJSang i https://github.com/lightseekorg/tokenspeed/pull/449</li>
+<li>fiks pd-dekode TP4-&gt;DP4EP4-feil av @tuanzhangCS i https://github.com/lightseekorg/tokenspeed/pull/448</li>
+<li>feat(mla): decode-context-parallel (DCP) støtte i MLA-dekodingskjernen av @RomaA2000 i https://github.com/lightseekorg/tokenspeed/pull/364</li>
+<li>Oppdater tokenspeed-mla til 0.1.7 av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/451</li>
+<li>Oppdater tokenspeed-kernel MLA til 0.1.7 av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/452</li>
+<li>Legg til InstantTensor vektlaster (--lastformat instanttensor) av @gongwei-130 i https://github.com/lightseekorg/tokenspeed/pull/418</li>
+<li>Oppdater tokenspeed-flashmla til 1.0.0.post20260615 av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/458</li>
+<li>dokumenter: flytt DeepSeek V4 til modelloppskrifter (Flash + Pro, MTP) av @dongjiyingdjy i https://github.com/lightseekorg/tokenspeed/pull/463</li>
+<li>tilbake: fjern instanttensor loader av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/462</li>
+<li>[AMD] Støtt Kimi K2.5 MXFP4 som serveres av @qedawkins i https://github.com/lightseekorg/tokenspeed/pull/454</li>
+<li>feat: støtte trtllm backend-funksjoner i mha backend av @borontion i https://github.com/lightseekorg/tokenspeed/pull/445</li>
+<li>opprydding: fjern ubrukte lineære oppmerksomhetshjelpere av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/467</li>
+<li>refactor(spec-decode): forenkle Qwen3.5 NextN oppmerksomhetsbane for #217 (2/3) av @rjzhb i https://github.com/lightseekorg/tokenspeed/pull/429</li>
+<li>feat (runtime): forbedre per-forespørsel NaN oppdage, rense og isolere numerisk korrupte forespørsler av @LorrinWWW i https://github.com/lightseekorg/tokenspeed/pull/434</li>
+<li>chore(deps): oppdater smg-pakker av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/471</li>
+<li>chore(deps): oppdater smg-pakker av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/475</li>
+<li>Feat: ta i bruk trtllm-stil spesifikasjonsdekoder api i mha backend av @borontion i https://github.com/lightseekorg/tokenspeed/pull/465</li>
+<li>oppgave(deps): oppdater tokenspeed-fa4 av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/481</li>
+<li>feat(kjerne): registrer FA4 for SM 103 av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/474</li>
+<li>ci: bruk standard mha og moe backend for gpt-oss ci av @borontion i https://github.com/lightseekorg/tokenspeed/pull/479</li>
+<li>perf(Reduce Scatter): Skaler redusere-spredning CTA-telling dynamisk av @rjzhb i https://github.com/lightseekorg/tokenspeed/pull/457</li>
+<li>ci: bruk FA4 mm oppmerksomhet for Kimi OCR eval av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/482</li>
+<li>Fjern tvungen NCCL-poststrømoverstyring av @zhyncs i https://github.com/lightseekorg/tokenspeed/pull/483</li>
+<li>Bruk transformatorer dtype config field av @zhyncs i https://github.com/lightseekorg/tokenspeed/pull/484</li>
+<li>fix (deepseek-v4): slipp erstattet innvendige fortsettelsestilstand-øyeblikksbilder av @dongjiyingdjy i https://github.com/lightseekorg/tokenspeed/pull/460</li>
+<li>perf(kjerne): Optimaliser Kimi Vision FA4 QKV + RoPE av @qimcis i https://github.com/lightseekorg/tokenspeed/pull/477</li>
+<li>perf(kjerne): Optimaliser MoE prefill GEMMs for gfx950 av @Max191 i https://github.com/lightseekorg/tokenspeed/pull/464</li>
+<li>Rengjør Qwen3.5-tauparametere av @zhyncs i https://github.com/lightseekorg/tokenspeed/pull/485</li>
+<li>fiks (logg): forhindre TP dødlås fra loggrørmottrykk under høyt forespørselsloggvolum av @LorrinWWW i https://github.com/lightseekorg/tokenspeed/pull/486</li>
+<li>ci: legg til mi350 1gpu gpt-oss perf benk av @antiagainst i https://github.com/lightseekorg/tokenspeed/pull/487</li>
+<li>Oppdater tokenspeed-smg pins til 20260620 av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/488</li>
+<li>ci: deduplicate mi350/mi355 gpt-oss benk yaml av @antiagainst i https://github.com/lightseekorg/tokenspeed/pull/489</li>
+<li>fix(vlm): konkatte rutenett per element i compute_mrope_positions av @chenht2022 i https://github.com/lightseekorg/tokenspeed/pull/490</li>
+<li>Oppdater tokenspeed-smg pins til 20260621 av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/492</li>
+<li>feat(serve): standard ts tjener til smg passthrough-rutingspolicy av @slin1237 i https://github.com/lightseekorg/tokenspeed/pull/491</li>
+<li>fix(cudagraph): slipp bs=0 fangst ved max_num_seqs=1 av @chenht2022 i https://github.com/lightseekorg/tokenspeed/pull/493</li>
+<li>Korriger gfx950 Gluon MoE forhåndstilt W2 OOB-tilganger av @antiagainst i https://github.com/lightseekorg/tokenspeed/pull/495</li>
+<li>feat(logprobs): output token logprobs i vLLM- og SGLang-formater av @HJSang i https://github.com/lightseekorg/tokenspeed/pull/337</li>
+<li>perf(kjerne): dekod ved middels batchstørrelser av @panditsa i https://github.com/lightseekorg/tokenspeed/pull/470</li>
+<li>Foreldet oppdatering av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/496</li>
+<li>[Modell] GLM-5-støtte: DSA sparsom oppmerksomhet, MTP-spekulativ dekoding, CUDA-grafdekoding av @FlamingoPg i https://github.com/lightseekorg/tokenspeed/pull/348</li>
+<li>Oppdater smg-avhengigheter av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/497</li>
+<li>oppgave: gjør cuda arch konfigurerbar av @LorrinWWW i https://github.com/lightseekorg/tokenspeed/pull/498</li>
+<li>feat(video) Generaliser multimodal kjøretidsstøtte og legg til Qwen3.5-video av @yechank-nvidia i https://github.com/lightseekorg/tokenspeed/pull/354</li>
+<li>fix(mla): bruk MTP årsaksmaske i BF16/FP16-dekodekjernen av @zcnrex i https://github.com/lightseekorg/tokenspeed/pull/469</li>
+<li>fix(mla): vakt LSE skriver når return_lse=False i BF16-dekoder av @zcnrex i https://github.com/lightseekorg/tokenspeed/pull/468</li>
+<li>fix(cache): utvide loc til int64 i MLA KV-buffer Triton-kjerner for å forhindre int32-adresseoverflyt av @LorrinWWW i https://github.com/lightseekorg/tokenspeed/pull/501</li>
+<li>Oppdater tokenspeed-mla til 0.1.8 av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/504</li>
+<li>Oppdater tokenspeed-kernel MLA til 0.1.8 av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/505</li>
+<li>Legg til tokenspeed-kernel-amd utgivelsesarbeidsflyt av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/507</li>
+<li>Fiks tokenspeed-kernel-amd-publiseringsmål av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/508</li>
+<li>reparasjon (spesifikasjon): fjern V4 MTP spesielle fremovermoduser av @Xiangyi1996 i https://github.com/lightseekorg/tokenspeed/pull/503</li>
+<li>Fiks b200 runner env-oppslag med etikettoverstyringer av @zhyncs i https://github.com/lightseekorg/tokenspeed/pull/511</li>
+<li>feat(kjerne): Knytt vektforprosessorer til kjerner av @Max191 i https://github.com/lightseekorg/tokenspeed/pull/480</li>
+<li>Lavere GPQA Diamond-evalterskel av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/514</li>
+<li>Retting: GLM5 DSA MTP TP4 IMA-feil av @FlamingoPg i https://github.com/lightseekorg/tokenspeed/pull/509</li>
+<li>Fix: gjenbruk logits all-gather-arbeidsområde av @syuoni i https://github.com/lightseekorg/tokenspeed/pull/515</li>
+<li>feat(dflash): Legg til DFlash-støtte av @yweng0828 i https://github.com/lightseekorg/tokenspeed/pull/472</li>
+<li>fix(pd): fiks Mamba-sjekkpunktoverlevering av @XucSh i https://github.com/lightseekorg/tokenspeed/pull/516</li>
+<li>Lag CODE_OF_CONDUCT av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/517</li>
+<li>Lag SIKKERHET av @torchspec-bot i https://github.com/lightseekorg/tokenspeed/pull/518</li>
+<li>perf(kjerne): optimaliser Qwen vision QKV roterende layout av @qimcis i https://github.com/lightseekorg/tokenspeed/pull/456</li>
+<li>Oppdater README News av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/523</li>
+<li>fix(kjerne): offset utenfor rekkevidde for kv-cache av @borontion i https://github.com/lightseekorg/tokenspeed/pull/522</li>
+<li>Fiks opprydding av gammel handlingsbuffer av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/524</li>
+<li>Bump tokenspeed-kernel-amd til 0.1.1 av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/525</li>
+<li>perf(deepseek-v4): MHC med utsatt tilstand fremover for krysslagsfusjon av @dongjiyingdjy i https://github.com/lightseekorg/tokenspeed/pull/529</li>
+<li>fix (oppmerksomhet): bruk int64 paged-KV-adressering i MHA Triton-kjerner av @raikonenfnu i https://github.com/lightseekorg/tokenspeed/pull/530</li>
+<li>feat: distribuert argmax for EAGLE grådig sampling av @syuoni i https://github.com/lightseekorg/tokenspeed/pull/519</li>
+<li>Legg til AMD Kimi MXFP4 CI-jobb av @qedawkins i https://github.com/lightseekorg/tokenspeed/pull/476</li>
+<li>fix(glm5.2): fiks indexer_topk_prefil-parametere for batched long prefill IMA av @syuoni i https://github.com/lightseekorg/tokenspeed/pull/533</li>
+<li>fix: dekomponer PrecisionConfig fra tokenspeed-kernel-amd gluon moe av @borontion i https://github.com/lightseekorg/tokenspeed/pull/535</li>
+<li>fix(quant): respekter lagvis kvantiseringsekskludering for MoE-eksperter av @jaywme i https://github.com/lightseekorg/tokenspeed/pull/527</li>
+<li>fix (dflash): fiks serverl henge-problem for dflash og legg til ci eval av @yweng0828 i https://github.com/lightseekorg/tokenspeed/pull/531</li>
+<li>Del AMD og NVIDIA PR CI av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/537</li>
+<li>fix (spesifikasjon): kjør EAGLE3 aux-fangstlag fra utkastkonfigurasjonen av @jaywme i https://github.com/lightseekorg/tokenspeed/pull/526</li>
+<li>fix(sampling): fused_topk_topp PDL-løp som forårsaker IMA av @jaywme i https://github.com/lightseekorg/tokenspeed/pull/536</li>
+<li>ci: bytt midlertidig til å bruke mi355-1gpu-benk for 1gpu ci av @antiagainst i https://github.com/lightseekorg/tokenspeed/pull/538</li>
+<li>ci: bytt MI35x tilbake til standard 1GPU CI av @antiagainst i https://github.com/lightseekorg/tokenspeed/pull/540</li>
+<li>dokumenter: legg til blogg og snakk README-lenke av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/541</li>
+<li>feat(log): legg til --log-request-stats per forespørsel statistikklogging av @LorrinWWW i https://github.com/lightseekorg/tokenspeed/pull/512</li>
+<li>fix(nvfp4): bruk globale skalaer per halv gate/opp for trtllm fused MoE av @jaywme i https://github.com/lightseekorg/tokenspeed/pull/543</li>
+<li>fiks: fiks cutedsl argmax for NaN-innganger og slipp nå overflødige vakter av @syuoni i https://github.com/lightseekorg/tokenspeed/pull/552</li>
+<li>fix(glm-5.2): fjern unødvendig DSA KV-cache og flashmla DSA-bane av @syuoni i https://github.com/lightseekorg/tokenspeed/pull/554</li>
+<li>fix (runtime): herde MTP-dekodingsbanen mot NaN, overløp og tilstandskorrupsjon av @tuanzhangCS i https://github.com/lightseekorg/tokenspeed/pull/506</li>
+<li>Lag CONTRIBUTING av @torchspec-bot i https://github.com/lightseekorg/tokenspeed/pull/559</li>
+<li>Oppdater tokenspeed-smg avhengighetspinner av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/561</li>
+<li>Lag styring av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/564</li>
+<li>fix (planlegger): ta hensyn til terminaltilstandssjekkpunkter ved opptak av @dongjiyingdjy i https://github.com/lightseekorg/tokenspeed/pull/562</li>
+<li>chore(kernel): bump flashinfer til 0.6.13, legg til &lt;cfloat&gt; include av @jaywme i https://github.com/lightseekorg/tokenspeed/pull/539</li>
+<li>Parallell planleggeren C++ lint av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/566</li>
+<li>fix (planlegger): klem hybrid TakeFirst side-justert for å forhindre OwnedP... av @khushgx i https://github.com/lightseekorg/tokenspeed/pull/565</li>
+<li>Fiks innsamlede MXFP4-aktiveringsskalaer i Gluon MoE av @qedawkins i https://github.com/lightseekorg/tokenspeed/pull/534</li>
+<li>Fiks GB200 FlashInfer JIT cache-synkronisering av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/567</li>
+<li>Legg til GLM NVFP4 AIME26 CI av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/569</li>
+<li>fix(ci): løs GB200 CI FlashInfer JIT cache-feil av @minedec i https://github.com/lightseekorg/tokenspeed/pull/570</li>
+<li>Opprinnelig glm 5.2-støtte på amd av @borontion i https://github.com/lightseekorg/tokenspeed/pull/528</li>
+<li>feat(glm-5.2): støtte hierarkisk (vert/L2) KV-cache for DSA av @syuoni i https://github.com/lightseekorg/tokenspeed/pull/572</li>
+<li>fix (sampling): CuteDSL argmax krasjer serveren på tom rad input av @rjzhb i https://github.com/lightseekorg/tokenspeed/pull/545</li>
+<li>fix (oppmerksomhet): avgir naturlig logg LSE fra gluon mha prefill av @Yu-Zhewen i https://github.com/lightseekorg/tokenspeed/pull/571</li>
+<li>Bruk tokenspeed-spdlog for planlegger-bygg av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/576</li>
+<li>Rett opp oppmerksomhet LSE-testmatematikkimport av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/577</li>
+<li>[GLM] perf: Optimaliser GLM DSA-dekoding topp-k av @FlamingoPg i https://github.com/lightseekorg/tokenspeed/pull/573</li>
+<li>fix (oppmerksomhet): behandle window_left som eksklusivt av @Yu-Zhewen i https://github.com/lightseekorg/tokenspeed/pull/578</li>
+<li>test: glm-5.2 agentbenk av @syuoni i https://github.com/lightseekorg/tokenspeed/pull/532</li>
+<li>Fiks DP-cache-størrelsen av @tuanzhangCS i https://github.com/lightseekorg/tokenspeed/pull/574</li>
+<li>Legg til Triton-sampling-backends sammen med FlashInfer av @FlamingoPg i https://github.com/lightseekorg/tokenspeed/pull/280</li>
+<li>test: legg til dp4ep4-deksel i CI av @tuanzhangCS i https://github.com/lightseekorg/tokenspeed/pull/453</li>
+<li>test: fiks glm-5.2 agentbenk av @syuoni i https://github.com/lightseekorg/tokenspeed/pull/581</li>
+<li>ci: deaktiver distributed_argmax på qwen3.5 MTP drafter av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/582</li>
+<li>perf(glm-5.2): slipp full-topk-bane og hadamard-transform, bruk flashinfer LayerNorm for DSA-dekodebane av @syuoni i https://github.com/lightseekorg/tokenspeed/pull/586</li>
+<li>Delte NVIDIA ARM PR-tester av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/588</li>
+<li>Legg til SPDX-kildeattribusjoner av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/591</li>
+<li>chore(glm-5.2): opprydding av bf16 index_k cache for DSA av @syuoni i https://github.com/lightseekorg/tokenspeed/pull/590</li>
+<li>Fiks ruffsjekk av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/593</li>
+<li>perf(deepseek-v4): aktiver MTP-overlappingsplanlegging med sidebuffer av @dongjiyingdjy i https://github.com/lightseekorg/tokenspeed/pull/583</li>
+<li>fix(perf): fiks qwen3.5 tp8 agent ci perf regresjon av @minedec i https://github.com/lightseekorg/tokenspeed/pull/594</li>
+<li>fiks (spesifikasjon): fiks Kimi DP EAGLE3 heng med blandet trinn av @chenht2022 i https://github.com/lightseekorg/tokenspeed/pull/596</li>
+<li>prestasjon (oppmerksomhet): legg til gluon MHA forleng kjerne for gfx950 av @Yu-Zhewen i https://github.com/lightseekorg/tokenspeed/pull/587</li>
+<li>Feat: brytbar CUDA-graf for forhåndsfylling fremover av @nperrin-fr i https://github.com/lightseekorg/tokenspeed/pull/597</li>
+<li>fix(deepseek-v3): Rute DeepSeek-sammenslåingstilstand gjennom enhetlig backend av @Max191 i https://github.com/lightseekorg/tokenspeed/pull/602</li>
+<li>perf(glm-5.2): fjern per-token utvidelse av seq_lens og block_table for DSA-dekodingsbane av @syuoni i https://github.com/lightseekorg/tokenspeed/pull/599</li>
+<li>Oppdater smg-avhengighetspinner av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/606</li>
+<li>fix(kjerne): Rett opp tilganger utenfor grensene i gluon MoE topk-implementering av @Max191 i https://github.com/lightseekorg/tokenspeed/pull/605</li>
+<li>Oppdater CODEOWNERS av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/607</li>
+<li>feat(gdn): Opprinnelig støtte for ruting av chunk prefill gjennom kjerneregisteret av @raikonenfnu i https://github.com/lightseekorg/tokenspeed/pull/595</li>
+<li>fix (deepseek-v4): størrelse CUDA graf skyve-vindu fange til fullt vindu. av @SimonCqk i https://github.com/lightseekorg/tokenspeed/pull/613</li>
+<li>feat (disaggregering): legg til EPD encode pipeline av @chenht2022 i https://github.com/lightseekorg/tokenspeed/pull/548</li>
+<li>Legg til Gluon fused MoE-støtte for dynamiske MXFP4-aktiveringer av @qedawkins i https://github.com/lightseekorg/tokenspeed/pull/603</li>
+<li>Oppdater smg-avhengigheter av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/615</li>
+<li>Legg til gfx950 Gluon dense16 GEMM av @antiagainst i https://github.com/lightseekorg/tokenspeed/pull/598</li>
+<li>perf(deepseek-v4): desinfiser SWA-sporkartlegging én gang per trinn av @Xiangyi1996 i https://github.com/lightseekorg/tokenspeed/pull/614</li>
+<li>fix (planlegger): hold hybrid mamba-match på enhetsbanen av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/612</li>
+<li>Oppdater smg-avhengighetspinner av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/619</li>
+<li>Legg til planlegger PyPI-publisering av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/623</li>
+<li>Fiks planlegger PyPI-hjulpublisering av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/624</li>
+<li>refactor(spec-decode): forenkle deepseekV3/GLM oppmerksomhetsbane for #217 (3/3) av @rjzhb i https://github.com/lightseekorg/tokenspeed/pull/544</li>
+<li>ci: slipp mi350-1gpu-benk av @antiagainst i https://github.com/lightseekorg/tokenspeed/pull/629</li>
+<li>ci: gate tokenspeed-kernel publisering av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/628</li>
+<li>prestasjon (oppmerksomhet): legg til fp8-støtte til gfx950 gluon MHA-kjerner av @Yu-Zhewen i https://github.com/lightseekorg/tokenspeed/pull/625</li>
+<li>(kjerne): Gluonkjerne for BF16 MoE på GFX950 av @panditsa i https://github.com/lightseekorg/tokenspeed/pull/626</li>
+<li>ci: Prøv på nytt mislyktes siste hovedjobber av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/633</li>
+<li>ci: reaktiver mi350-1gpu-benk og støtte valgfrie jobber av @antiagainst i https://github.com/lightseekorg/tokenspeed/pull/632</li>
+<li>refactor(oppmerksomhet): konsolider gfx950 gluon MHA-oppsett til delt hjelper av @Yu-Zhewen i https://github.com/lightseekorg/tokenspeed/pull/635</li>
+<li>Oppdater triton til &gt;= 3.8.10.post20260709 av @antiagainst i https://github.com/lightseekorg/tokenspeed/pull/636</li>
+<li>ci: Prøv på nytt mislykkede godkjente PR-jobber av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/637</li>
+<li>ci: slipp org-medlemskapsporten for godkjente PR-repriser av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/638</li>
+<li>Legg til sammendrag av arbeidsflyt på nytt av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/639</li>
+<li>KV-Cache Refactor del 1: Introduser Unified Block Pool av @wangbo981016 i https://github.com/lightseekorg/tokenspeed/pull/447</li>
+<li>Slipp tokenspeed-mla 0.1.9 av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/641</li>
+<li>Støtt Heterogen block_size av @wangbo981016 i https://github.com/lightseekorg/tokenspeed/pull/647</li>
+<li>feat(oppmerksomhet): trtllm-backend bruker flate KV-cache-tabeller per gruppe av @nperrin-fr i https://github.com/lightseekorg/tokenspeed/pull/642</li>
+<li>Oppgrader CuTeDSL til 4.6.0 av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/640</li>
+<li>fix (kjerne): unngå å blande CUDA-verktøysettoverskrifter av @lucifer1004 i https://github.com/lightseekorg/tokenspeed/pull/644</li>
+<li>Rydd opp flate KV-cache-tester av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/650</li>
+<li>feat(spes): EAGLE3/MTP spekulativ dekoding på den flate KV-cache-banen av @nperrin-fr i https://github.com/lightseekorg/tokenspeed/pull/649</li>
+<li>fix (kjerne): bruk Triton FP8 kvantisering på SM120 av @lucifer1004 i https://github.com/lightseekorg/tokenspeed/pull/646</li>
+<li>build(deps): bump tokenspeed-deepgemm til 2.5.0.post20260629 av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/653</li>
+<li>Oppdater merkevarebanneret til høyoppløselig gjennomsiktig ressurs av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/656</li>
+<li>Oppdater README av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/657</li>
+<li>prestasjon (multimodal): støtte ASR og Omni-tenker av @chenht2022 i https://github.com/lightseekorg/tokenspeed/pull/654</li>
+<li>funksjon: aktiver prefill CUDA-grafen som standard av @nperrin-fr i https://github.com/lightseekorg/tokenspeed/pull/611</li>
+<li>[AMD] fix(gluon): støtte dynamisk MXFP4-kombinasjon K=256 av @raikonenfnu i https://github.com/lightseekorg/tokenspeed/pull/658</li>
+<li>[GLM] perf: Integrer TRT-LLM cutedsl topk av @yweng0828 i https://github.com/lightseekorg/tokenspeed/pull/634</li>
+<li>ci: tillat ekskludering av utilgjengelige løperetiketter av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/663</li>
+<li>fix (kjerne): Mask gluon MoE tail-k forhåndslaster av @Max191 i https://github.com/lightseekorg/tokenspeed/pull/666</li>
+<li>feat(rl): vektoverføringskontrollplan for RL online vektsynkronisering av @qywu i https://github.com/lightseekorg/tokenspeed/pull/546</li>
+<li>feat(profil): kjør Proton via /start_profile kontrollplanet av @antiagainst i https://github.com/lightseekorg/tokenspeed/pull/655</li>
+<li>fix (planlegger): tell aktive sider på tvers av grupper av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/669</li>
+<li>Legg til flat KV-cache-bytte til planleggerutgivelsesarbeidsflyt av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/673</li>
+<li>Bump tokenspeed-scheduler til 0.1.1 av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/674</li>
+<li>fix (prefill-graf): ulovlig minnetilgang på den flate KV-cache-banen av @nperrin-fr i https://github.com/lightseekorg/tokenspeed/pull/667</li>
+<li>feat(kjerne): legg til a4w4 gluon moe for forhåndsberegnet topp-k av @borontion i https://github.com/lightseekorg/tokenspeed/pull/671</li>
+<li>Rute MLA RoPE KV skriver gjennom innebygging av API av @qedawkins i https://github.com/lightseekorg/tokenspeed/pull/643</li>
+<li>refactor(kjerne): bruk runtime-rutereksperttellinger av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/675</li>
+<li>refactor: slipp ad-hoc bruk av er hip av @borontion i https://github.com/lightseekorg/tokenspeed/pull/676</li>
+<li>ci: la konfigurerte depoter kjøre GPU-arbeidsflyter av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/677</li>
+<li>[AMD] Opprinnelig støtte for qwen3.5-397b-a17b-mxfp4 på AMD-maskinvare av @raikonenfnu i https://github.com/lightseekorg/tokenspeed/pull/592</li>
+<li>build(deps): bump tokenspeed-smg-pakker til post20260714 av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/679</li>
+<li>Legg til quack-kjerner til CUDA tredjeparts krav av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/680</li>
+<li>Legg til MHA backend-skalaargumenter av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/682</li>
+<li>fix(sampling): fiks fused_topk_topp feiljustert adressekrasj uten å miste float4-gjennomstrømming av @nperrin-fr i https://github.com/lightseekorg/tokenspeed/pull/683</li>
+<li>perf: flat sidetabelleksport av @nperrin-fr i https://github.com/lightseekorg/tokenspeed/pull/681</li>
+<li>Bump tokenspeed-scheduler til 0.1.2 av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/684</li>
+<li>feat(kjerne): legg til gfx950 Gluon mxfp4 MoE-dekoding og forhåndsfyll kjerner av @panditsa i https://github.com/lightseekorg/tokenspeed/pull/670</li>
+<li>Legg til NVIDIA- og AMD-løper Docker-filer av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/685</li>
+<li>ci: fiks AMD-bildenavneområdet av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/686</li>
+<li>Feat: støtte Qwen3.5 DFlash og dens optimaliseringer av @minedec i https://github.com/lightseekorg/tokenspeed/pull/510</li>
+<li>Legg til manglende opphavsrettsoverskrifter av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/687</li>
+<li>Legg til Inkling-oppskrifter av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/690</li>
+<li>Oppdater Inkling-lenken av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/691</li>
+<li>Legg til Inkling dag 0-støttenyheter av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/692</li>
+<li>feat(kjerne): Legg til gluonkjerne for DSA av @Max191 i https://github.com/lightseekorg/tokenspeed/pull/627</li>
+<li>perf(kjerne): tune gfx950 A4W4 MXFP4 MoE for Kimi-K2.5 (decode cap + prefill fle) av @panditsa i https://github.com/lightseekorg/tokenspeed/pull/698</li>
+<li>Legg til TML Inkling-støtte av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/689</li>
+<li>ci: fjern m2 ui av @borontion i https://github.com/lightseekorg/tokenspeed/pull/704</li>
+<li>Oppdater SMG-pakkepinner av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/705</li>
+<li>Oppdater tokenspeed-mla til 0.2.0 av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/707</li>
+<li>Oppdater tokenspeed-kernel MLA til 0.2.0 av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/708</li>
+<li>feat(kjerne): Legg til batch matmul API av @qedawkins i https://github.com/lightseekorg/tokenspeed/pull/668</li>
+<li>ci: legg til inkling eval ci av @borontion i https://github.com/lightseekorg/tokenspeed/pull/703</li>
+<li>ci: oppdater FlashInfer til 0.6.15 av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/713</li>
+<li>fiks (inkling): krever SMG-parsere ved oppstart av @chenht2022 i https://github.com/lightseekorg/tokenspeed/pull/712</li>
+<li>fix(kvcache): rute negative sider til dummy-siden i flat_decode_locs av @nperrin-fr i https://github.com/lightseekorg/tokenspeed/pull/709</li>
+<li>fiks: cast NVFP4 utsatte rutevekter til bf16 av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/716</li>
+<li>feat(kjerne): legg til mxfp MoE Gluon-kjerne på gfx1250 av @knwng i https://github.com/lightseekorg/tokenspeed/pull/710</li>
+<li>feat(kjerne): legg til gfx950 Gluon bf16 MLA-dekoding og forhåndsfyll kjerner av @Yu-Zhewen i https://github.com/lightseekorg/tokenspeed/pull/664</li>
+<li>[AMD] Legg til startstøtte for pipelined GFX1250 Gluon MHA prefill av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/719</li>
+<li>fix (runtime): gjenopprett Qwen3.5 OCRBench-nøyaktigheten for å fjerne blokkering av CI av @chenht2022 i https://github.com/lightseekorg/tokenspeed/pull/715</li>
+<li>ci(eval): legg til Qwen3.5-aggregat og EPD OCRBench-dekning av @chenht2022 i https://github.com/lightseekorg/tokenspeed/pull/549</li>
+<li>perf(kjerne): optimaliser gfx950 gluon MHA forleng kjernen av @Yu-Zhewen i https://github.com/lightseekorg/tokenspeed/pull/717</li>
+<li>fix(profil): barriere TP peers før svar på en proton /stop_profile av @antiagainst i https://github.com/lightseekorg/tokenspeed/pull/722</li>
+<li>Stabiliser B200-agentutførelse av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/725</li>
+<li>feat(profil): slå sammen Proton- og VizTracer-spor til én tidslinje av @antiagainst i https://github.com/lightseekorg/tokenspeed/pull/662</li>
+<li>build: fjern dupliserte kvakk-kjerner-krav fra @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/726</li>
+<li>oppgave: legg til tokenspeed-kernel-amd copyright-overskrifter av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/727</li>
+<li>build: bump tokenspeed-kjernepakker til 0.1.2 av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/728</li>
+<li>bygg: pin tokenspeed-kernel-amd 0.1.2 av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/729</li>
+<li>ci: Aktiver mi355x på nytt og slipp mi350x 1gpu benk av @antiagainst i https://github.com/lightseekorg/tokenspeed/pull/732</li>
+<li>refactor (spesifikasjon): separat flerlags MTP fra Eagle av @syuoni i https://github.com/lightseekorg/tokenspeed/pull/730</li>
+<li>bragd (multimodal): legg til koderdataparallellisme på varenivå av @chenht2022 i https://github.com/lightseekorg/tokenspeed/pull/731</li>
+<li>test(kjerne): bekreft kjernevalg på tvers av plattformer og slipp forventet_kjernenavn av @antiagainst i https://github.com/lightseekorg/tokenspeed/pull/659</li>
+<li>feat(profil): Legg til flerrangs sporingssammenslåingsstøtte av @antiagainst i https://github.com/lightseekorg/tokenspeed/pull/734</li>
+<li>oppgave: fjern legacy spec_decode-pakke og død ScheduleBatch-bane av @syuoni i https://github.com/lightseekorg/tokenspeed/pull/739</li>
+<li>refactor(epd): promoter epd-pakke og delt mooncake-overføringsmodul av @FC-Li i https://github.com/lightseekorg/tokenspeed/pull/743</li>
+<li>Oppdater tokenspeed-smg* pinner til 1.8.0.post20260720 / 0.4.14.post20260720 / 0.7.0.post20260720 av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/744</li>
+<li>[GLM] perf: optimaliser indekser små kjerner av @yweng0828 i https://github.com/lightseekorg/tokenspeed/pull/742</li>
+<li>perf(gdn): bruk flashinfer decode gdn-kjerne av @tuanzhangCS i https://github.com/lightseekorg/tokenspeed/pull/700</li>
+<li>Feat: legg til grunnleggende MiniMax M3-støtte av @FlamingoPg i https://github.com/lightseekorg/tokenspeed/pull/733</li>
+<li>feat(m3): støtte Eagle3.1 draft checkpoints av @FlamingoPg i https://github.com/lightseekorg/tokenspeed/pull/751</li>
+<li>feat(m3): NVFP4 sjekkpunktstøtte med blandet presisjon av @syuoni i https://github.com/lightseekorg/tokenspeed/pull/749</li>
+<li>fix(kjerne): Utvid sammenslåtte RoPE KV triton kjernebufferforskyvninger til i64 av @Max191 i https://github.com/lightseekorg/tokenspeed/pull/748</li>
+<li>fiks: klare polstrede, knusebare grafoverleveringer av @FlamingoPg i https://github.com/lightseekorg/tokenspeed/pull/741</li>
+<li>deps: oppdater TokenSpeed Triton-avhengigheter av @antiagainst i https://github.com/lightseekorg/tokenspeed/pull/753</li>
+<li>Oppdater tokenspeed-mla til 0.2.1 av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/755</li>
+<li>Oppdater tokenspeed-kernel MLA til 0.2.1 av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/754</li>
+<li>Oppdater FlashInfer til 0.6.15.post1 av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/757</li>
+<li>ci: legg til tokenspeed-kernel-amd release livssyklus arbeidsflyter av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/756</li>
+<li>build: oppdater tokenspeed-kernel-amd til 0.1.3 av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/760</li>
+<li>build: synkroniser tokenspeed-kernel med AMD 0.1.3 av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/761</li>
+<li>feat(m3): støtte FP8 KV cache av @syuoni i https://github.com/lightseekorg/tokenspeed/pull/759</li>
+<li>refactor(cache): gjør BlockRef til et delt håndtak av @wangbo981016 i https://github.com/lightseekorg/tokenspeed/pull/762</li>
+<li>fix(qwen3.5): Fiks Qwen3.5 FP8 vektbelastning av @minedec i https://github.com/lightseekorg/tokenspeed/pull/766</li>
+<li>feat(m3): adopter MiniMax MSA CuTe-DSL sparsom prefill delta på SM100 av @syuoni i https://github.com/lightseekorg/tokenspeed/pull/764</li>
+<li>fiks (inkling): sikring av dMel-oppslag+sum til bundet lydkodeminne av @nperrin-fr i https://github.com/lightseekorg/tokenspeed/pull/771</li>
+<li>Bump tokenspeed-scheduler til 0.1.3 av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/772</li>
+<li>ci: fjern eldre Docker utgivelsesfiler av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/773</li>
+<li>ci: støtte daterte tokenspeed-kernel-utgivelser av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/774</li>
+<li>perf(m3): flashinfer cute-dsl backend for MXFP8 (1,32) tett GEMM av @syuoni i https://github.com/lightseekorg/tokenspeed/pull/765</li>
+<li>perf(m3): integrer CuTeDSL MSA block-score kjerner av @syuoni i https://github.com/lightseekorg/tokenspeed/pull/775</li>
+<li>ci: deaktiver tenkning og tillat lengre kontekst for qwen3.5 eval/pd-tilfeller av @minedec i https://github.com/lightseekorg/tokenspeed/pull/776</li>
+<li>Fiks tokenspeed-kernel runtime-avhengighetsmetadata av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/778</li>
+<li>perf(m3): optimaliser MiniMax M3 MoE og MSA av @syuoni i https://github.com/lightseekorg/tokenspeed/pull/779</li>
+<li>perf(m3): optimaliser MiniMax M3 oppmerksomhetsmodul av @syuoni i https://github.com/lightseekorg/tokenspeed/pull/781</li>
+<li>bygg: erklær TokenSpeed kjøretidsavhengigheter av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/783</li>
+<li>ci: bruk trusted publisering for PyPI av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/784</li>
+<li>test(m3): aktiver MiniMax-M3 CI (erstatter M2.7) og legg til en agent benchmark av @syuoni i https://github.com/lightseekorg/tokenspeed/pull/785</li>
+<li>ci: legg til utgivelse Docker publisering av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/788</li>
+<li>ci: legg til ROCm 7.2 tokenspeed-kernel release workflow av @borontion i https://github.com/lightseekorg/tokenspeed/pull/787</li>
+<li>ci: legg til TokenSpeed-utgivelsesarbeidsflyt av @lightseek-bot i https://github.com/lightseekorg/tokenspeed/pull/792</li>
+</ul>
+<h2>Nye bidragsytere</h2>
+<ul>
+<li>@zhyncs ga sitt første bidrag i https://github.com/lightseekorg/tokenspeed/pull/1</li>
+<li>@antiagainst ga sitt første bidrag i https://github.com/lightseekorg/tokenspeed/pull/3</li>
+<li>@knwng ga sitt første bidrag i https://github.com/lightseekorg/tokenspeed/pull/4</li>
+<li>@yubofredwang ga sitt første bidrag i https://github.com/lightseekorg/tokenspeed/pull/9</li>
+<li>@syuoni ga sitt første bidrag i https://github.com/lightseekorg/tokenspeed/pull/17</li>
+<li>@huangzhilin-hzl ga sitt første bidrag i https://github.com/lightseekorg/tokenspeed/pull/12</li>
+<li>@andyluo7 ga sitt første bidrag i https://github.com/lightseekorg/tokenspeed/pull/23</li>
+<li>@XucSh ga sitt første bidrag i https://github.com/lightseekorg/tokenspeed/pull/14</li>
+<li>@LorrinWWW ga sitt første bidrag i https://github.com/lightseekorg/tokenspeed/pull/35</li>
+<li>@tuanzhangCS ga sitt første bidrag i https://github.com/lightseekorg/tokenspeed/pull/15</li>
+<li>@dongjiyingdjy ga sitt første bidrag i https://github.com/lightseekorg/tokenspeed/pull/30</li>
+<li>@minedec ga sitt første bidrag i https://github.com/lightseekorg/tokenspeed/pull/32</li>
+<li>@roycho96 ga sitt første bidrag i https://github.com/lightseekorg/tokenspeed/pull/41</li>
+<li>@FlamingoPg ga sitt første bidrag i https://github.com/lightseekorg/tokenspeed/pull/10</li>
+<li>@SimonCqk ga sitt første bidrag i https://github.com/lightseekorg/tokenspeed/pull/51</li>
+<li>@raayandhar ga sitt første bidrag i https://github.com/lightseekorg/tokenspeed/pull/82</li>
+<li>@Aphoh ga sitt første bidrag i https://github.com/lightseekorg/tokenspeed/pull/8</li>
+<li>@lite-keke ga sitt første bidrag i https://github.com/lightseekorg/tokenspeed/pull/97</li>
+<li>@benenzhu ga sitt første bidrag i https://github.com/lightseekorg/tokenspeed/pull/119</li>
+<li>@yweng0828 ga sitt første bidrag i https://github.com/lightseekorg/tokenspeed/pull/126</li>
+<li>@jasl ga sitt første bidrag i https://github.com/lightseekorg/tokenspeed/pull/134</li>
+<li>@elwhyjay ga sitt første bidrag i https://github.com/lightseekorg/tokenspeed/pull/155</li>
+<li>@mmangkad ga sitt første bidrag i https://github.com/lightseekorg/tokenspeed/pull/163</li>
+<li>@wtsung ga sitt første bidrag i https://github.com/lightseekorg/tokenspeed/pull/185</li>
+<li>@curious-whq ga sitt første bidrag i https://github.com/lightseekorg/tokenspeed/pull/182</li>
+<li>@yurekami ga sitt første bidrag i https://github.com/lightseekorg/tokenspeed/pull/240</li>
+<li>@rjzhb ga sitt første bidrag i https://github.com/lightseekorg/tokenspeed/pull/217</li>
+<li>@wangbo981016 ga sitt første bidrag i https://github.com/lightseekorg/tokenspeed/pull/327</li>
+<li>@Xiangyi1996 ga sitt første bidrag i https://github.com/lightseekorg/tokenspeed/pull/207</li>
+<li>@Yu-Zhewen ga sitt første bidrag i https://github.com/lightseekorg/tokenspeed/pull/313</li>
+<li>@botieking98 ga sitt første bidrag i https://github.com/lightseekorg/tokenspeed/pull/311</li>
+<li>@HJSang ga sitt første bidrag i https://github.com/lightseekorg/tokenspeed/pull/346</li>
+<li>@panditsa ga sitt første bidrag i https://github.com/lightseekorg/tokenspeed/pull/363</li>
+<li>@rucnyz ga sitt første bidrag i https://github.com/lightseekorg/tokenspeed/pull/397</li>
+<li>@Max191 ga sitt første bidrag i https://github.com/lightseekorg/tokenspeed/pull/421</li>
+<li>@RomaA2000 ga sitt første bidrag i https://github.com/lightseekorg/tokenspeed/pull/364</li>
+<li>@gongwei-130 ga sitt første bidrag i https://github.com/lightseekorg/tokenspeed/pull/418</li>
+<li>@qedawkins ga sitt første bidrag i https://github.com/lightseekorg/tokenspeed/pull/454</li>
+<li>@slin1237 ga sitt første bidrag i https://github.com/lightseekorg/tokenspeed/pull/491</li>
+<li>@yechank-nvidia ga sitt første bidrag i https://github.com/lightseekorg/tokenspeed/pull/354</li>
+<li>@zcnrex ga sitt første bidrag i https://github.com/lightseekorg/tokenspeed/pull/469</li>
+<li>@torchspec-bot ga sitt første bidrag i https://github.com/lightseekorg/tokenspeed/pull/518</li>
+<li>@jaywme ga sitt første bidrag i https://github.com/lightseekorg/tokenspeed/pull/527</li>
+<li>@khushgx ga sitt første bidrag i https://github.com/lightseekorg/tokenspeed/pull/565</li>
+<li>@nperrin-fr ga sitt første bidrag i https://github.com/lightseekorg/tokenspeed/pull/597</li>
+<li>@lucifer1004 ga sitt første bidrag i https://github.com/lightseekorg/tokenspeed/pull/644</li>
+<li>@FC-Li ga sitt første bidrag i https://github.com/lightseekorg/tokenspeed/pull/743
+<strong>Full Changelog</strong>: https://github.com/lightseekorg/tokenspeed/commits/v0.1.0</li>
+</ul>
+<hr />
+<blockquote>
+<p><strong>Kilde</strong> <a href="https://github.com/lightseekorg/tokenspeed">lightseekorg/tokenspeed</a> · <code>v0.1.0</code> · 2026-07-24 · <a href="https://github.com/lightseekorg/tokenspeed/releases/tag/v0.1.0">oppstrømsutgivelse</a>
+<em>Speilet ordrett for indeksering. Alle rettigheter tilhører oppstrømsprosjektet.</em></p>
+</blockquote></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release note-er kommer fra oppstrømsprosjektet og holdes i sin helhet nedenfor. Oppgraderingsdommen, diagrammet og analysen på denne siden er skrevet av STAGS. Opphavsretten forblir hos oppstrømsforfatterne. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/tokenspeed/0.1.1"> <span class="k">← Neste</span> <span class="t">v0.1.1</span> </a> <span></span> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/lightseekorg/tokenspeed/releases/tag/v0.1.0" target="_blank" rel="noopener"> <span>Original på GitHub</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/lightseekorg/tokenspeed" target="_blank" rel="noopener"> <span>lightseekorg/tokenspeed</span> <span class="d">↗</span> </a> </li> </ul> </div>  <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">Versjonshistorikk</summary> <ul class="rail-list"> <li> <a href="/releases/tokenspeed/0.1.1"> <span class="v">v0.1.1</span> <span class="d">26-10-06</span> </a> </li><li> <a href="/releases/tokenspeed/0.1.0" aria-current="true"> <span class="v">v0.1.0</span> <span class="d">26-07-24</span> </a> </li> </ul> <a href="/no/releases/tokenspeed" class="mono rail-all"> Vis alle 2 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/no/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Åpen kildekode utgivelsesinformasjon, publisert daglig.</p> </div> <div class="footer-col"> <h3>Spor</h3> <ul> <li><a href="/no/releases">Utgivelser</a></li> <li><a href="/no/projects">Prosjekter</a></li> <li><a href="/no/releases.xml">RSS-feed</a></li> </ul> </div> <div class="footer-col"> <h3>Arkiv</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">Kinesisk arkiv</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">Tekniske merknader</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>Meta</h3> <ul> <li><a href="/privacy">Personvernerklæring</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release notes tilhører deres oppstrømsprosjekter.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Søk etter utgivelser"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Søk etter utgivelser, prosjekter, versjoner..." autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

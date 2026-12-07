@@ -1,0 +1,614 @@
+<!DOCTYPE html><html lang="no" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>diffusers v0.37.0 — STAGS NextStack</title><meta name="description" content="Modular Diffusers introduces a new way to build diffusion pipelines by composing reusable blocks. Instead of writing entire pipelines from scratch, you can now mix and match building blocks to create custom workflows…"><meta name="keywords" content="åpen kildekode release notes, release tracker, changelog aggregator, breaking change, deprecation tracker, Kafka releases, Spring Boot releases, Kubernetes releases"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/no/releases/diffusers/0.37.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/no/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="diffusers v0.37.0 — STAGS NextStack"><meta property="og:description" content="Modular Diffusers introduces a new way to build diffusion pipelines by composing reusable blocks. Instead of writing entire pipelines from scratch, you can now mix and match building blocks to create custom workflows…"><meta property="og:url" content="https://www.stags.cn/no/releases/diffusers/0.37.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="no"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"no","description":"STAGS indekserer release note-er fra infrastruktur- og AI-prosjekter – brytende endringer, avskrivninger og migreringer – i én engelsk-første feed.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/no/releases/diffusers/0.37.0/#article","headline":"diffusers v0.37.0 release notes","datePublished":"2026-03-05","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/huggingface/diffusers"},"opinion":"Transformers v5 或 Modular 用户可升并回归；其余可等"}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">Gå til innhold</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/no/" class="brand" aria-label="STAGS NextStack — Åpen kildekode utgivelsesinformasjon"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/no/releases">Utgivelser</a><a href="/no/projects">Prosjekter</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/no/releases" class="navmenu-item">Utgivelser</a><a href="/no/projects" class="navmenu-item">Prosjekter</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Søk etter utgivelser"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Search</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Språk"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">NO</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Språk"> <p class="langmenu-head">Språk</p> <a class="langmenu-item" href="/releases/diffusers/0.37.0/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/diffusers/diffusers_v0.37.0" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/diffusers/0.37.0/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/diffusers/0.37.0/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/diffusers/0.37.0/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/diffusers/0.37.0/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/diffusers/0.37.0/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/diffusers/0.37.0/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/diffusers/0.37.0/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/diffusers/0.37.0/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/diffusers/0.37.0/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/diffusers/0.37.0/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/diffusers/0.37.0/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/diffusers/0.37.0/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/diffusers/0.37.0/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/diffusers/0.37.0/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/diffusers/0.37.0/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/diffusers/0.37.0/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/diffusers/0.37.0/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/diffusers/0.37.0/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/diffusers/0.37.0/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/diffusers/0.37.0/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/diffusers/0.37.0/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/diffusers/0.37.0/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/diffusers/0.37.0/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/diffusers/0.37.0/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/diffusers/0.37.0/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/diffusers/0.37.0/" hreflang="no" lang="no" aria-current="true" data-on="true"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/diffusers/0.37.0/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/diffusers/0.37.0/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/diffusers/0.37.0/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/diffusers/0.37.0/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/diffusers/0.37.0/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/diffusers/0.37.0/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/diffusers/0.37.0/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/no/">He</a> <span class="sep">/</span> <a href="/no/releases">Utgivelser</a> <span class="sep">/</span> <a href="/no/releases/diffusers">diffusers</a> </nav> <h1 class="detail-title"> <span class="p">diffusers</span> v0.37.0 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">Redaksjonell</span>  <span class="sep" aria-hidden="true"></span> <span>4589 ord · 21 min lest</span>  <span class="by-mode mode-analysis">STAGS analyse</span> </div> <div class="detail-meta"> <span class="chip chip--minor">me</span> <span><span class="k">Publisert</span>Mar 5, 2026</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/huggingface/diffusers" target="_blank" rel="noopener"> <span class="k">Kilde</span>huggingface/diffusers </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/diffusers/0.37.0/"> Engelsk original </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/no/releases/diffusers/0.37.0/">Kopier lenken</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">Denne siden er maskinoversatt. Den engelske originalteksten er referansen.</p>  <section aria-labelledby="verdict-h" data-strength="strong" class="verdict surface-raised"> <p class="verdict-eyebrow">STAGS ANALYSE</p> <div class="verdict-hd"> <h2 id="verdict-h">Oppgrader dom</h2> <span class="verdict-level level-upgrade">Anbefalt oppgradering</span> </div> <p class="verdict-text">Transformers v5 或 Modular 用户可升并回归；其余可等</p> <div class="verdict-row"> <span class="verdict-k">Hvem skal bry seg</span> <span class="verdict-tags"> <span class="tag">Modular Diffusers</span><span class="tag">Transformers v5</span> </span> </div> <div class="verdict-row verdict-risk"> <span class="verdict-k">Risk note</span> <span>Modular 是补充非替代，受影响流程要回归</span> </div> <div class="verdict-row verdict-evidence"> <span class="verdict-k">Bevis</span> <span class="verdict-links"> <a href="https://github.com/huggingface/diffusers/pull/12930" target="_blank" rel="noopener">Bevis 1 ↗</a> </span> </div> </section>    <section data-strength="strong" class="prose analysis-body"><h1>diffusorer v0.37.0</h1>
+<h2>Høydepunkter</h2>
+<ul>
+<li><strong>Modular pipeline-utarbeiding</strong> — <code>Modular Diffusers</code> introduserer gjenbrukbare, komponerbare blokker for å bygge tilpassede rørledninger sammen med den eksisterende <code>DiffusionPipeline</code>-klassen. Den presenteres som et komplement snarere enn en erstatning, uten noen migrasjon beskrevet; oppgrader hvis du ofte bygger egendefinerte arbeidsflyter, ellers er denne funksjonen alene valgfri.</li>
+<li><strong>Nye modeller og muligheter</strong> — Legger til rørledninger inkludert <code>Flux2KleinPipeline</code>, JSON-kontrollert <code>FIBO Edit</code>, RGBA-lagsdekomponering med <code>Qwen-Image-Layered</code>, <code>GLM-Image</code>, lydsynkronisert videogenerering med <code>LTX-2</code>, og <code>Helios</code> videomodellen. Disse utvider meningsfullt tilgjengelige generasjons- og redigeringsalternativer, men maskinvarekrav og arbeidsbelastningsspesifikk kvalitet trenger fortsatt validering.</li>
+<li><strong>Inferensytelse og skalering</strong> — Introduserer <code>MagCache</code>- og <code>TaylorSeer</code>-bufring, nye kontekstparallelle backends som Unified Sequence Parallel Attention og Ulysses Anything Attention, bredere CP-støtte og <code>&quot;cpu&quot;</code> <code>device_map</code> på pipelinenivå. Brukere som optimaliserer ventetid eller distribuert slutning bør evaluere denne utgivelsen; changelog gir ikke arbeidsbelastningsuavhengige hastighetsgarantier.</li>
+<li><strong>Kompatibilitet og rettelser</strong> — Utgivelsen krever full funksjonalitet med Transformers v5, inkludert å erstatte fjernet <code>MT5Tokenizer</code>-bruk med <code>T5Tokenizer</code> for Transformers v5.0+. Den fikser også berørte arbeidsflyter, inkludert Wan 2.1 I2V/Qwen-Image kontekstparallellisme, Flux2 img2img, LTX-2 multi-video CFG-inferens og torchao/GGUF-håndtering. Transformers v5-brukere og brukere av disse rørledningene bør oppgradere og regresjonsteste; ingen eksplisitte bruddendringer eller nødvendige migreringstrinn er oppført, så stabile upåvirkede arbeidsflyter kan med rimelighet utsettes.</li>
+</ul>
+<h2>Modulære diffusorer</h2>
+<p>Modular Diffusers introduserer en ny måte å bygge diffusjonsrørledninger ved å komponere gjenbrukbare blokker. I stedet for å skrive hele pipelines fra bunnen av, kan du nå mikse og matche byggeklosser for å lage tilpassede arbeidsflyter skreddersydd for dine spesifikke behov! Dette kompletterer den eksisterende <code>DiffusionPipeline</code>-klassen, og gir en mer fleksibel måte å lage tilpassede diffusjonsrørledninger på.
+Finn flere detaljer om hvordan du kommer i gang med Modular Diffusers <a href="https://huggingface.co/docs/diffusers/en/modular_diffusers/quickstart">her</a>, og sjekk også ut <a href="https://huggingface.co/blog/modular-diffusers">kunngjøringsinnlegget</a>.</p>
+<h2>Nye rørledninger og modeller</h2>
+<h3>Bilde 🌆</h3>
+<p>– <a href="https://huggingface.co/docs/diffusers/en/api/pipelines/z_image">Z Image Omni Base</a>: Z-Image er grunnmodellen i Z-Image-familien, konstruert for god kvalitet, robust generativt mangfold, bred stilistisk dekning og presis umiddelbar overholdelse. Mens Z-Image-Turbo er bygget for hastighet, er Z-Image en udestillert transformator med full kapasitet designet for å være ryggraden for skapere, forskere og utviklere som krever det høyeste nivået av kreativ frihet. Takk til @RuoyiDufor for å bidra med dette i #12857.
+– <a href="https://huggingface.co/docs/diffusers/main/en/api/pipelines/flux2#diffusers.Flux2KleinPipeline">Flux2 Klein</a>:FLUX.2 [Klein] forener generering og redigering i én enkelt kompakt arkitektur, og leverer toppmoderne kvalitet med ende-til-ende-slutning på så lite som under ett sekund. Bygget for applikasjoner som krever bildegenerering i sanntid uten å ofre kvalitet, og kjører på forbrukermaskinvare, med så lite som 13 GB VRAM.</p>
+<ul>
+<li><a href="https://huggingface.co/Qwen/Qwen-Image-Layered">Qwen Image Layered</a>: Qwen-Image-Layered er en modell som er i stand til å dekomponere et bilde i flere RGBA-lag. Denne lagdelte representasjonen låser opp iboende redigerbarhet: hvert lag kan manipuleres uavhengig uten å påvirke annet innhold. Takk til @naykun for å bidra med dette i #12853.</li>
+<li><a href="https://huggingface.co/docs/diffusers/main/en/api/pipelines/bria_fibo_edit">FIBO Edit</a>: Fibo Edit er en 8B parameter bilde-til-bilde-modell som introduserer et nytt paradigme for strukturert kontroll, som opererer på JSON-innganger paret med kildebilder for å muliggjøre deterministiske og repeterbare redigeringsarbeidsflyter. Med innfødt maskering for granulær presisjon, går den utover enkel promptbasert diffusjon for å tilby eksplisitt, tolkbar kontroll optimalisert for produksjonsmiljøer. Dens lette arkitektur er designet for dyp tilpasning, og gir forskere mulighet til å bygge spesialiserte &quot;Rediger&quot;-modeller for domenespesifikke oppgaver samtidig som den leverer estetisk kvalitet på toppnivå. Takk galbria for at du bidro med det i <a href="https://github.com/huggingface/diffusers/pull/12930">https://github.com/huggingface/diffusers/pull/12930</a>.</li>
+<li><a href="https://huggingface.co/docs/diffusers/main/en/api/pipelines/cosmos">Cosmos Predict2.5</a>: Cosmos-Predict2.5, den nyeste versjonen av Cosmos World Foundation Models (WFMs)-familien, spesialisert for å simulere og forutsi verdens fremtidige tilstand. Takk til @miguelmartin75 for å bidra med det i #12852.</li>
+<li><a href="https://huggingface.co/docs/diffusers/main/en/api/pipelines/cosmos">Cosmos Transfer2.5</a>: Cosmos-Transfer2.5 er en betinget verdensgenerasjonsmodell med adaptiv multimodal kontroll, som produserer verdenssimuleringer av høy kvalitet avhengig av flere kontrollinnganger. Disse inngangene kan ha forskjellige modaliteter – inkludert kanter, uskarp video, segmenteringskart og dybdekart. Takk til @miguelmartin75 for å bidra med det i #13066.</li>
+<li><a href="https://huggingface.co/docs/diffusers/main/en/api/pipelines/glm_image">GLM-Image</a>: GLM-Image er en bildegenereringsmodell som tar i bruk en hybrid autoregressiv + diffusjonsdekoderarkitektur, som effektivt skyver den øvre grensen for visuell troskap og finkornede detaljer. I generell bildegenereringskvalitet samsvarer den med industristandard LDM-baserte tilnærminger, samtidig som den viser betydelige fordeler i kunnskapsintensive bildegenereringsscenarier. Takk til @zRzRzRzRzRzRzR for å bidra med det i <a href="https://github.com/huggingface/diffusers/pull/12973">https://github.com/huggingface/diffusers/pull/12973</a>.</li>
+<li><a href="https://huggingface.co/docs/diffusers/main/api/models/autoencoder_rae">RAE</a>: Representation Autoencoders (aka RAE) er et spennende alternativ til tradisjonelle VAE-er, vanligvis brukt i området for latent-romdiffusjonsmodeller for bildegenerering. RAE-er utnytter forhåndstrente synskodere og trener lette dekodere for oppgaven med rekonstruksjon.</li>
+</ul>
+<h3>Video + lyd 🎥 🎼</h3>
+<ul>
+<li><a href="https://huggingface.co/docs/diffusers/main/en/api/pipelines/ltx2">LTX-2</a>: LTX-2 er en lydkondisjonert tekst-til-video-generasjonsmodell som kan generere videoer med synkronisert lyd. Full og destillert modellslutning, så vel som to-trinns inferens med romlig sampling, støttes. Vi støtter også en kondisjoneringsrørledning som gjør det mulig å passere forskjellige forhold (som bilder, serier med bilder osv.). Sjekk ut dokumentene for å lære mer!</li>
+<li><a href="https://huggingface.co/docs/diffusers/main/api/pipelines/helios">Helios</a>: Helios er en 14B videogenerasjonsmodell som kjører med 17 FPS på en enkelt NVIDIA H100 GPU og støtter generering i minuttskala samtidig som den matcher en sterk baseline i kvalitet. Takk til @SHYuanBest for å bidra med dette i <a href="https://github.com/huggingface/diffusers/pull/13208">https://github.com/huggingface/diffusers/pull/13208</a>.</li>
+</ul>
+<h2>Forbedringer av kjernebiblioteket</h2>
+<h3>Nye caching-metoder</h3>
+<ul>
+<li><a href="https://github.com/huggingface/diffusers/pull/12744">MagCache</a> — takket være @AlanPonnachan!</li>
+<li><a href="https://github.com/huggingface/diffusers/pull/12648/">TaylorSeer</a> — takket være @toilaluan!</li>
+</ul>
+<h3>Ny kontekst-parallelisme (CP) backends</h3>
+<ul>
+<li><a href="https://github.com/huggingface/diffusers/pull/12693">Unified Sequence Parallel oppmerksomhet</a> — takket være @Bissmella!</li>
+<li><a href="https://github.com/huggingface/diffusers/pull/12996">Ulysses Anything Attention</a> - takket være @DefTruth!</li>
+</ul>
+<h3>Diverse</h3>
+<ul>
+<li>Mambo-G-veiledning: Ny guideimplementering (#12862)</li>
+<li>Laplace-planlegger for DDPM (#11320)</li>
+<li>Egendefinerte Sigmas i UniPCMultistepScheduler (#12109)</li>
+<li>MultiControlNet-støtte for SD3 Inpainting (#11251)</li>
+<li>Kontekstparallell i innfødt flash-oppmerksomhet (#12829)</li>
+<li>NPU Ulysses Attention Support (#12919)</li>
+<li>Fiks Wan 2.1 I2V Context Parallel Inference (#12909)</li>
+<li>Fiks Qwen-Image Context Parallel Inference (#12970)</li>
+<li>Introduksjon til <code>@apply_lora_scale</code> dekorator for å forenkle modelldefinisjoner (#12994)</li>
+<li>Introduksjon av pipeline-nivå &quot;cpu&quot; <code>device_map</code> (#12811)</li>
+<li>Aktiver CP for kjernebaserte oppmerksomhetsbackends (#12812)</li>
+<li>Diffusorer er fullt funksjonelle med Transformers V5 (https://github.com/huggingface/diffusers/pull/12976)
+Mange av funksjonene/forbedringene ovenfor kom som en del av <a href="https://github.com/huggingface/diffusers/issues/12635">MVP-programmet</a> vi har kjørt. Utrolig takk til bidragsyterne!</li>
+</ul>
+<h2>Feilrettinger</h2>
+<ul>
+<li>Fiks QwenImageEditPlus på NPU (#13017)</li>
+<li>Fiks MT5Tokenizer → bruk <code>T5Tokenizer</code> for transformatorer v5.0+ kompatibilitet (#12877)</li>
+<li>Fiks Wan/WanI2V patchification (#13038)</li>
+<li>Fiks LTX-2-inferens med <code>num_videos_per_prompt &gt; 1</code> og CFG (#13121)</li>
+<li>Fiks Flux2 img2img-prediksjon (#12855)</li>
+<li>Fiks QwenImage <code>txt_seq_lens</code>-håndtering (#12702)</li>
+<li>Rett opp <code>prefix_token_len</code>-feil (#12845)</li>
+<li>Fiks ftfy-importer i Wan og SkyReels-V2 (#12314, #13113)</li>
+<li>Fiks <code>is_fsdp</code>-bestemmelse (#12960)</li>
+<li>Fiks GLM-bilde <code>get_image_features</code> API (#13052)</li>
+<li>Fiks Wan 2.2 når en av transformatorene ikke er til stede (#13055)</li>
+<li>Løs guideproblem (#13147)</li>
+<li>Fiks torchao quantizer for nye versjoner (#12901)</li>
+<li>Fiks GGUF for ukvantiserte typer med ukvantiserte kjerner (#12498)</li>
+<li>Gjør Qwens skjulte tilstander sammenhengende for torchao (#13081)</li>
+<li>Gjør Flux skjulte tilstander sammenhengende (#13068)</li>
+<li>Fiks Kandinsky 5 hardkodet CUDA autocast (#12814)</li>
+<li>Fiks <code>aiter</code> tilgjengelighetssjekk (#13059)</li>
+<li>Rett opp oppmerksomhetsmaskesjekk for ikke-støttede backends (#12892)</li>
+<li>Tillat <code>prompt</code> og <code>prior_token_ids</code> samtidig i <code>GlmImagePipeline</code> (#13092)</li>
+<li>GLM-Image batch-støtte (#13007)</li>
+<li>Cosmos 2.5 Video2World rammeekstraksjonsfiks (#13018)</li>
+<li>ResNet: bruk bare sammenhengende i treningsmodus (#12977)</li>
+</ul>
+<h2>Alle forpliktelser</h2>
+<ul>
+<li>[PRX] Forbedre modellsamlingen av @WaterKnight1998 i #12787</li>
+<li>Forbedre docstrings og skriv hint i scheduling_dpmsolver_singlestep.py av @delmalih i #12798</li>
+<li>[Modular]z-bilde av @yiyixuxu i #12808</li>
+<li>Fiks Qwen Edit Plus modulært for multi-image input av @sayakpaul i #12601</li>
+<li>[WIP] Legg til Flux2 modulær av @DN6 i #12763</li>
+<li>[docs] forbedre distributed inference cp docs.  av @sayakpaul i #12810</li>
+<li>etter utgivelsen 0.36.0 av @sayakpaul i #12804</li>
+<li>Oppdater distributed_inference.md for å korrigere syntaks av @sayakpaul i #12827</li>
+<li>[lora] Fjern unødvendige lora-dokumenter og legg til &quot; # Kopiert fra ...&quot; av @sayakpaul i #12824</li>
+<li>støtte CP i native flash oppmerksomhet av @sywangyi i #12829</li>
+<li>[qwen-image] rediger 2511 støtte av @naykun i #12839</li>
+<li>fiks pytest tests/pipelines/pixart_sigma/test_pixart.py::PixArtSigmaPi… av @sywangyi i #12842</li>
+<li>Støtte for control-lora av @lavinal712 i #10686</li>
+<li>Legg til støtte for LongCat-Image av @junqiangwu i #12828</li>
+<li>fiks prefix_token_len-feilen av @junqiangwu i #12845</li>
+<li>utvide TorchAoTest::test_model_memory_usage til en annen plattform av @sywangyi i #12768</li>
+<li>Qwen Image Layered Support av @naykun i #12853</li>
+<li>Z-Image-Turbo ControlNet av @hlky i #12792</li>
+<li>Cosmos Predict2.5 Base: inferensrørledning, planlegger og chkpt-konvertering av @miguelmartin75 i #12852</li>
+<li>mer oppdatering i modulær av @yiyixuxu i #12560</li>
+<li>Funksjon: Legg til Mambo-G Guidance som guider av @MatrixTeam-AI i #12862</li>
+<li>Legg til <code>OvisImagePipeline</code> i <code>AUTO_TEXT2IMAGE_PIPELINES_MAPPING</code> av @alvarobartt i #12876</li>
+<li>Cosmos Predict2.5 14b Conversion av @miguelmartin75 i #12863</li>
+<li>Bruk <code>T5Tokenizer</code> i stedet for <code>MT5Tokenizer</code> (fjernet i Transformers v5.0+) av @alvarobartt i #12877</li>
+<li>Legg til z-image-omni-base-implementering av @RuoyiDu i #12857</li>
+<li>fiks torchao quantizer for nye torchao-versjoner av @vkuzo i #12901</li>
+<li>fiks Qwen Image Transformer-kartleggingsfunksjonen for enkeltfiler for å være konsistent med andre loader APIs av @mbalabanski i #12894</li>
+<li>Z-Image-Turbo from_single_file-fiks av @hlky i #12888</li>
+<li>oppgave: fikse utviklerversjonen i setup.py av @DefTruth i #12904</li>
+<li>Community Pipeline: Legg til z-image differensial img2img av @r4inm4ker i #12882</li>
+<li>Rett opp skrivefeil i src/diffusers/pipelines/cosmos/pipeline_cosmos2_5_predict.py av @miguelmartin75 i #12914</li>
+<li>Fiks wan 2.1 i2v-kontekst parallelt med @DefTruth i #12909</li>
+<li>fikse bruken av device_map i CP-dokumenter av @sayakpaul i #12902</li>
+<li>[kjerne] fjern unødvendige autoencoder-metoder ved underklassifisering fra <code>AutoencoderMixin</code> av @sayakpaul i #12873</li>
+<li>Oppdag 2.0 vs 2.1 ZImageControlNetModel av @hlky i #12861</li>
+<li>Refactor miljøvariabeltilordninger i arbeidsflyt av @paulinebm i #12916</li>
+<li>Legg til codeQL arbeidsflyt av @paulinebm i #12917</li>
+<li>Slett .github/workflows/codeql.yml av @paulinebm (direkte commit på v0.37.0-release)</li>
+<li>CodeQL arbeidsflyt for sikkerhetsanalyse av @paulinebm (direkte commit på v0.37.0-release)</li>
+<li>Se etter oppmerksomhetsmaske i backends som ikke støtter den av @dxqb i #12892</li>
+<li>[Flux.1] forbedre pos embed for ascend npu ved å beregne på npu av @zhangtao0408 i #12897</li>
+<li>LTX Video 0.9.8 lang multi-prompt av @yaoqih i #12614</li>
+<li>Legg til FSDP-alternativ for Flux2 av @leisuzz i #12860</li>
+<li>Legg til transformatorbufferkontekst for SkyReels-V2-rørledninger og oppdateringsdokumenter av @tolgacangoz i #12837</li>
+<li>[dokumenter] fikser torchao skrivefeil.  av @sayakpaul i #12883</li>
+<li>Oppdater wan.md for å fjerne unødvendige hfoptions av @sayakpaul i #12890</li>
+<li>Forbedre docstrings og skriv hint i scheduling_edm_euler.py av @delmalih i #12871</li>
+<li>[Modular] Video for Mellon av @asomoza i #12924</li>
+<li>Legg til LTX 2.0 Video Pipelines av @dg845 i #12915</li>
+<li>Legg til miljøvariabler til kassen trinn av @paulinebm i #12927</li>
+<li>Forbedre docstrings og skriv hint i scheduling_consistency_decoder.py av @delmalih i #12928</li>
+<li>Fix: Fjern hardkodet CUDA autocast i Kandinsky 5 for å fikse importadvarsel fra @adi776borate i #12814</li>
+<li>Oppgrader GitHub Actions for Node 24-kompatibilitet av @salmanmkc i #12865</li>
+<li>fiks advarselen torch_dtype er avskrevet av @msdsm i #12841</li>
+<li>[NPU] npu oppmerksomhet aktivere ulysses av @TmacAaron i #12919</li>
+<li>Torchao floatx versjonsvakt av @howardzhang-cv i #12923</li>
+<li>Feilretting for dreambooth flux2 img2img2 av @leisuzz i #12825</li>
+<li>[Modular] qwen refactor av @yiyixuxu i #12872</li>
+<li>[modulær] Tester for tilpassede blokker i modulære diffusorer av @sayakpaul i #12557</li>
+<li>[chore] fjern controlnet-implementeringer utenfor controlnet-modulen.  av @sayakpaul i #12152</li>
+<li>[kjerne] Håndter fremdriftslinje og logging i distribuerte miljøer av @sayakpaul i #12806</li>
+<li>Forbedre docstrings og skriv hint i scheduling_consistency_models.py av @delmalih i #12931</li>
+<li>[Funksjon] MultiControlNet-støtte for SD3Impainting av @ishan-modi i #11251</li>
+<li>Laplace Scheduler for DDPM av @gapatron i #11320</li>
+<li>Lagre vae.config.scaling_factor for å forhindre manglende attr-referanse (sdxl avansert dreambooth-treningsskript) av @Teriks i #12346</li>
+<li>Legg til trådsikre omslag for komponenter i pipeline (examples/server-async/utils/requestscopedpipeline.py) av @FredyRivera-dev i #12515</li>
+<li>[Research] Latent Perceptual Loss (LPL) for Stable Diffusion XL av @kashif i #11573</li>
+<li>Endre tidstrinnsenhet til cpu for xla av @bhavya01 i #11501</li>
+<li>[LoRA] legg til lora_alpha til sana README av @linoytsaban i #11780</li>
+<li>Rett opp feil paramtyper, dokumenter og håndteringer noise=Ingen i scale_noise av FlowMatching-planleggere av @Promisery i #11669</li>
+<li>[dokumenter] Ekstern slutning av @stevhliu i #12372</li>
+<li>Juster HunyuanVideoConditionEmbedding med CombinedTimestepGuidanceTextProjEmbeddings av @samutamm i #12316</li>
+<li>[Fix] syntaks i QwenImageEditPlusPipeline av @SahilCarterr i #12371</li>
+<li>Rett opp ftfy navnefeil i Wan pipeline av @dsocek i #12314</li>
+<li>[modulær] feil tidlig i <code>enable_auto_cpu_offload</code> av @sayakpaul i #12578</li>
+<li>[ChronoEdit] støtter flere loras av @zhangjiewu i #12679</li>
+<li>fiks hvordan <code>is_fsdp</code> bestemmes av @sayakpaul i #12960</li>
+<li>[LoRA] legg til LoRA-støtte til LTX-2 av @sayakpaul i #12933</li>
+<li>Rett opp: skrivefeil i autoencoder_dc.py av @tvelovraf i #12687</li>
+<li>[Modular] better docstring av @yiyixuxu i #12932</li>
+<li>[docs] polsk caching-dokumenter.  av @sayakpaul i #12684</li>
+<li>Rett opp skrivefeil av @omahs i #12705</li>
+<li>Rett opp lenken til diffedit implementeringsreferanse av @JuanFKurucz i #12708</li>
+<li>Fiks QwenImage txt_seq_lens-håndtering av @kashif i #12702</li>
+<li>Feilretting for flux2 img2img2-prediksjon av @leisuzz i #12855</li>
+<li>Legg til flagg til <code>PeftLoraLoaderMixinTests</code> for å aktivere/deaktivere tekstkoder LoRA-tester av @dg845 i #12962</li>
+<li>Legg til Unified Sequence Parallel oppmerksomhet av @Bissmella i #12693</li>
+<li>[Modular] Endringer for bruk av WAN I2V av @asomoza i #12959</li>
+<li>Z rz rz rz rz rz rz r cogview av @sayakpaul i #12973</li>
+<li>Oppdater distributed_inference.md for å flytte seksjoner av @sayakpaul i #12971</li>
+<li>[chore] gjør transformatorversjonssjekk strengere for glm-bilde.  av @sayakpaul i #12974</li>
+<li>Fjern 8-bits enhetsbegrensning av @SunMarc i #12972</li>
+<li><code>disable_mmap</code> i pipeline <code>from_pretrained</code> av @hlky i #12854</li>
+<li>[Modular] mellon utils av @yiyixuxu i #12978</li>
+<li>LongCat Image pipeline: Tillat avlasting/kvantisering av text_encoder-komponent av @Yahweasel i #12963</li>
+<li>Legg til <code>ChromaInpaintPipeline</code> av @hameerabbasi i #12848</li>
+<li>fiks Qwen-Image-seriens kontekst parallelt med @DefTruth i #12970</li>
+<li>Flux2 klein av @yiyixuxu i #12982</li>
+<li>[modulær] fiks en feil i mellon param og forbedre docstrings av @yiyixuxu i #12980</li>
+<li>legg til klein docs.  av @sayakpaul i #12984</li>
+<li>LTX 2 Single File Support av @dg845 i #12983</li>
+<li>[kjerne] feiler elegant når attn-backend x cp-kombinasjonen ikke støttes.  av @sayakpaul i #12832</li>
+<li>Forbedre docstrings og skriv hint i scheduling_cosine_dpmsolver_multistep.py av @delmalih i #12936</li>
+<li>[Dokumenter] Erstatt root CONTRIBUTING.md med symbolkobling til kildedokumenter av @delmalih i #12986</li>
+<li>lag stil &amp;&amp; lag kvalitet av @sayakpaul (direkte forpliktelse på v0.37.0-release)</li>
+<li>Tilbakestill &quot;lag stil &amp;&amp; lag kvalitet&quot; av @sayakpaul (direkte forpliktelse på v0.37.0-release)</li>
+<li>[chore] lage stil for å presse nye endringer.  av @sayakpaul i #12998</li>
+<li>Fibo edit pipeline av @galbria i #12930</li>
+<li>Fiks variabelnavn i docstring for PeftAdapterMixin.set_adapters av @geekuillaume i #13003</li>
+<li>Forbedre docstrings og skriv hint i scheduling_ddim_cogvideox.py av @delmalih i #12992</li>
+<li>[planlegger] Støtt tilpassede sigmas i UniPCMultistepScheduler av @a-r-r-o-w i #12109</li>
+<li>feat: accelerate longcat-image med regional kompilering av @lgyStoic i #13019</li>
+<li>Forbedre docstrings og skriv hint i scheduling_ddim_flax.py av @delmalih i #13010</li>
+<li>Forbedre docstrings og skriv hint i scheduling_ddim_inverse.py av @delmalih i #13020</li>
+<li>fikse Docker-filer for cuda og xformers.  av @sayakpaul i #13022</li>
+<li>Resnet bruker kun sammenhengende i treningsmodus.  av @jiqing-feng i #12977</li>
+<li>feat: legg til qkv projeksjonssikring for longcat transformatorer av @lgyStoic i #13021</li>
+<li>Forbedre docstrings og skriv hint i scheduling_ddim_parallel.py av @delmalih i #13023</li>
+<li>Forbedre docstrings og skriv hint i scheduling_ddpm_flax.py av @delmalih i #13024</li>
+<li>Forbedre docstrings og skriv hint i scheduling_ddpm_parallel.py av @delmalih i #13027</li>
+<li>Fjern <code>*pooled_*</code>-omtaler fra Chroma inpaint av @hameerabbasi i #13026</li>
+<li>Flagg Flax-planleggere som avviklet av @delmalih i #13031</li>
+<li>[modulær] legg til auto_docstring og flere dokumentrelaterte refactors av @yiyixuxu i #12958</li>
+<li>Oppgrader GitHub Actions til nyeste versjoner av @salmanmkc i #12866</li>
+<li>[Fra enkeltfil] støtter <code>from_single_file</code>-metoden for <code>WanAnimateTransformer3DModel</code> av @samadwar i #12691</li>
+<li>Rett opp: Cosmos2.5 Video2World-rammeutvinning og legg til standard negativ melding fra @adi776borate i #13018</li>
+<li>[GLM-Image] Legg til batchstøtte for GlmImagePipeline av @JaredforReal i #13007</li>
+<li>[Qwen] unngå å lage oppmerksomhetsmasker når det ikke er polstring av @kashif i #12987</li>
+<li>[modulær] støtte klein av @yiyixuxu i #13002</li>
+<li>[QwenImage] fikser umiddelbare isolasjonstester av @sayakpaul i #13042</li>
+<li>rask tok-oppdatering av @itazap i #13036</li>
+<li>bytt til CUDA 12.9.  av @sayakpaul i #13045</li>
+<li>fjern torchao autoquant fra diffusordokumenter av @vkuzo i #13048</li>
+<li>dokumenter: forbedre docstring scheduling_dpm_cogvideox.py av @delmalih i #13044</li>
+<li>Fiks Wan/WanI2V patchification av @Jayce-Ping i #13038</li>
+<li>LTX2-destillert sjekkpunktstøtte av @rootonchair i #12934</li>
+<li>[wan] fikser lagvise oppkastingstester på CPU av @sayakpaul i #13039</li>
+<li>[ci] uniforme kjøretider og hjul for pytorch cuda.  av @sayakpaul i #13047</li>
+<li>dokumenter: fiks grammatikk i fp16_safetensors CLI advarsel av @Olexandr88 i #13040</li>
+<li>[wan] fikser wan 2.2 når en av transformatorene ikke er tilstede.  av @sayakpaul i #13055</li>
+<li>[feilretting] GLM-bilde passer til nye <code>get_image_features</code> API av @JaredforReal i #13052</li>
+<li>Rett opp kontroll av tilgjengeligheten av aiter av @lauri9 i #13059</li>
+<li>[Modular] legg til en ekte hurtigstartguide av @yiyixuxu i #13029</li>
+<li>feat: støtte Ulysses Anything Attention av @DefTruth i #12996</li>
+<li>Refaktormodelltester av @DN6 i #12822</li>
+<li>[Flux2] Fiks LoRA-lasting for Flux2 Klein ved adaptivt å telle transformatorblokker av @songkey i #13030</li>
+<li>[Modular] loader relatert av @yiyixuxu i #13025</li>
+<li>[Modular] mellon doc etc av @yiyixuxu i #13051</li>
+<li>[modulær] endre malen modulært rørledningskort av @sayakpaul i #13072</li>
+<li>Legg til støtte for Magcache av @AlanPonnachan i #12744</li>
+<li>[dokumenter] Rett opp syntaksfeil i kvantiseringskonfigurasjonen av @sayakpaul i #13076</li>
+<li>dokumenter: forbedre docstring scheduling_dpmsolver_multistep_inverse.py av @delmalih i #13083</li>
+<li>[kjerne] gjør flux skjulte tilstander sammenhengende av @sayakpaul i #13068</li>
+<li>[kjerne] gjør qwen skjulte tilstander sammenhengende for å gjøre Torchao lykkelig.  av @sayakpaul i #13081</li>
+<li>Feature/zimage inpaint pipeline av @CalamitousFelicitousness i #13006</li>
+<li>GGUF-fiks for ikke-kvantiserte typer ved bruk av unquantize-kjerner av @dxqb i #12498</li>
+<li>dokumenter: forbedre docstring scheduling_dpmsolver_multistep_inverse.py av @delmalih i #13085</li>
+<li>[modulær] forenkle komponentbehandlingsdokumentet av @yiyixuxu i #13088</li>
+<li>ZImageControlNet cfg av @hlky i #13080</li>
+<li>[Modular] refactor Wan: modulære rørledninger etter oppgave etc av @yiyixuxu i #13063</li>
+<li>[Modular] guard <code>ModularPipeline.blocks</code>-attributt av @yiyixuxu i #13014</li>
+<li>LTX 2 Forbedre <code>encode_video</code> ved å godta flere inngangstyper av @dg845 i #13057</li>
+<li>Z-bilde lora-trening av @linoytsaban i #13056</li>
+<li>[modulær] legg til modulære tester for Z-Image og Wan av @sayakpaul i #13078</li>
+<li>[Dokumenter] Legg til veiledning for AutoModel med tilpasset kode av @DN6 i #13099</li>
+<li>[SkyReelsV2] Fiks ftfy-import av @asomoza i #13113</li>
+<li>[lora] fikser ikke-diffusere lora nøkkelhåndtering for flux2 av @sayakpaul i #13119</li>
+<li>[CI] Refactor Wan-modelltester av @DN6 i #13082</li>
+<li>dokumenter: forbedre docstring scheduling_edm_dpmsolver_multistep.py av @delmalih i #13122</li>
+<li>[Fix] Tillat at <code>prompt</code> og <code>prior_token_ids</code> leveres samtidig i <code>GlmImagePipeline</code> av @JaredforReal i #13092</li>
+<li>dokumenter: forbedre docstring scheduling_flow_match_euler_discrete.py av @delmalih i #13127</li>
+<li>Cosmos Transfer2.5 inferenspipeline: general/{seg, depth, blur, edge} av @miguelmartin75 i #13066</li>
+<li>[modulær] legg til tester for robust modellbelastning.  av @sayakpaul i #13120</li>
+<li>Fiks LTX-2 Inference når <code>num_videos_per_prompt &gt; 1</code> og CFG er aktivert av @dg845 i #13121</li>
+<li>[CI] Reparer <code>setuptools</code> <code>pkg_resources</code>-feil av @dg845 i #13129</li>
+<li>dokumenter: forbedre docstring scheduling_flow_match_heun_discrete.py av @delmalih i #13130</li>
+<li>[CI] Fiks <code>setuptools</code> <code>pkg_resources</code> Bug for PR GPU-tester av @dg845 i #13132</li>
+<li>fikse skriving av kosmos transformator.  av @sayakpaul i #13134</li>
+<li>Solnedgang Python 3.8 og bli kvitt eksplisitt <code>typing</code>-eksport der det er mulig av @sayakpaul i #12524</li>
+<li>feat: implementer application_lora_scale for å fjerne boilerplate.  av @sayakpaul i #12994</li>
+<li>[docs] fiks ltx2 i2v docstring.  av @sayakpaul i #13135</li>
+<li>[Modular] legg til forskjellige pipeinblokker til init av @yiyixuxu i #13145</li>
+<li>fiks MT5Tokenizer av @yiyixuxu i #13146</li>
+<li>fiks guider av @yiyixuxu i #13147</li>
+<li>[Modular] oppdateringsdokument for <code>ModularPipeline</code> av @yiyixuxu i #13100</li>
+<li>[Modular] legg til eksplisitt arbeidsflytstøtte av @yiyixuxu i #13028</li>
+<li>[LTX2] Rett opp feil lora mixin av @asomoza i #13144</li>
+<li>[Rørledninger] Fjern k-diffusjon ved @DN6 i #13152</li>
+<li>[tester] godtar recompile_limit fra brukeren i tester av @sayakpaul i #13150</li>
+<li>[kjerne] støtter enhetstype device_maps for å jobbe med avlasting.  av @sayakpaul i #12811</li>
+<li>[Bug] Fiks QwenImageEditPlus-serien på NPU av @zhangtao0408 i #13017</li>
+<li>[CI] Legg til ftfy som en testavhengighet av @DN6 i #13155</li>
+<li>dokumenter: forbedre docstring scheduling_flow_match_lcm.py av @delmalih i #13160</li>
+<li>[docs] legg til dokumenter for qwenimagelayered av @stevhliu i #13158</li>
+<li>Flux2: Tensor-tupler kan forårsake problemer for sjekkpunkt av @dxqb i #12777</li>
+<li>[CI] Tilbakestill <code>setuptools</code> CI-fiks ettersom de sviktende rørledningene er avviklet av @dg845 i #13149</li>
+<li>Fiks <code>ftfy</code>-import for PRX Pipeline av @dg845 i #13154</li>
+<li>[kjerne] Aktiver CP for kjernebaserte oppmerksomhetsbackends av @sayakpaul i #12812</li>
+<li>fjern deps relatert til test fra ci av @sayakpaul i #13164</li>
+<li>[CI] Fiks nye LoRAHotswap-tester av @DN6 i #13163</li>
+<li>[gguf][torch.compile time] Konverter til vanlig tensor tidligere i dequantize_gguf_tensor av @anijain2305 i #13166</li>
+<li>Støtt Flux Klein peft (fal) lora-format av @asomoza i #13169</li>
+<li>Fiks T5GemmaEncoder-lasting for transformatorer 5.x kompositt T5GemmaConfig av @DavidBert i #13143</li>
+<li>Tillat Automodel å bruke <code>from_config</code> med tilpasset kode.  av @DN6 i #13123</li>
+<li>Rett opp AutoModel <code>typing</code> importfeil av @dg845 i #13178</li>
+<li>migrer til <code>transformers</code> v5 av @sayakpaul i #12976</li>
+<li>fix: grasiøs fallback når oppmerksomhetsbackends ikke klarer å importeres av @sym-bot i #13060</li>
+<li>[docs] Fiks torchrun kommando argumentrekkefølge i docs av @sayakpaul i #13181</li>
+<li>[oppmerksomhet backends] bruk dedikerte wrappers fra fa3 for cp.  av @sayakpaul i #13165</li>
+<li>Cosmos Transfer2.5 Auto-Regressive Inference Pipeline av @miguelmartin75 i #13114</li>
+<li>Rett opp feil <code>do_classifier_free_guidance</code>-terskel i ZImagePipeline av @kirillsst i #13183</li>
+<li>Fiks Flash Attention 3-grensesnitt for nytt FA3-returformat av @veeceey i #13173</li>
+<li>Rett opp LTX-2 bilde-til-video generasjonsfeil i to trinn generering av @Songrui625 i #13187</li>
+<li>Fikser Kohya loras lasting: Flux.1-dev loras med TE (&quot;lora_te1_&quot; prefiks) av @christopher5106 i #13188</li>
+<li>[Modular] oppdater dokumentet for autorørledningsblokker av @yiyixuxu i #13148</li>
+<li>[tester] konsistenstester for modulær indeks av @sayakpaul i #13192</li>
+<li>[modulær] fallback til default_blocks_name ved lasting av basisblokkklasser i ModularPipeline av @yiyixuxu i #13193</li>
+<li>[chore]-oppdateringer i pypi-publiseringsarbeidsflyten.  av @sayakpaul i #12805</li>
+<li>[tester] aktiverer cpu-avlastningstest i torchao uten kompilering.  av @sayakpaul i #12704</li>
+<li>fjern db utils fra benchmarking av @sayakpaul i #13199</li>
+<li>[AutoModel] Fiks feil med undermapper og lokale modellbaner når du laster inn tilpasset kode av @DN6 i #13197</li>
+<li>[AutoModel] Tillat registrering av <code>auto_map</code> til modellkonfigurasjon av @DN6 i #13186</li>
+<li>[Modular] Lagre modulære rørledningsvekter til Hub av @DN6 i #13168</li>
+<li>dokumenter: forbedre docstring scheduling_ipndm.py av @delmalih i #13198</li>
+<li>Rydd opp tilfeldige filer ved @DN6 i #13202</li>
+<li>[modulær]Oppdater modellkortet for å inkludere arbeidsflyt av @yiyixuxu i #13195</li>
+<li>[modulær] sender ikke trust_remote_code til eksterne reposer av @yiyixuxu i #13204</li>
+<li>[Modular] implementer kravvalidering for tilpassede blokker av @sayakpaul i #12196</li>
+<li>cogvideo eksempel: Distribuer VAE-videokoding på tvers av prosesser i CogVideoX LoRA-trening av @jiqing-feng i #13207</li>
+<li>Rett opp gruppeavlastingsfeil av @SHYuanBest i #13211</li>
+<li>Legg til Helios-14B Video Generation Pipelines av @dg845 i #13208</li>
+<li>[Z-Image] Fiks flere <code>do_classifier_free_guidance</code>-terskler av @asomoza i #13212</li>
+<li>[lora] fikse zimage lora-konvertering til støtte for mer lora.  av @sayakpaul i #13209</li>
+<li>legger til lora-støtte til z-image controlnet-rørledninger av @christopher5106 i #13200</li>
+<li>Legg til LTX2 Condition Pipeline av @dg845 i #13058</li>
+<li>Fiks Helios papirlenke i dokumentasjonen av @SHYuanBest i #13213</li>
+<li>[oppmerksomhet backends] endre til oppdatert repo og versjon.  av @sayakpaul i #13161</li>
+<li>Feat: implementere rae autoencoder.  av @Ando233 i #13046</li>
+<li>Utgivelse: v0.37.0-release av @sayakpaul (direkte forpliktelse på v0.37.0-release)</li>
+</ul>
+<h2>Betydelige samfunnsbidrag</h2>
+<p>Følgende bidragsytere har gjort betydelige endringer i biblioteket i løpet av den siste utgivelsen:</p>
+<ul>
+<li>@delmalih
+<ul>
+<li>Forbedre docstrings og skriv hint i scheduling_dpmsolver_singlestep.py (#12798)</li>
+<li>Forbedre docstrings og skriv hint i scheduling_edm_euler.py (#12871)</li>
+<li>Forbedre docstrings og skriv hint i scheduling_consistency_decoder.py (#12928)</li>
+<li>Forbedre docstrings og skriv hint i scheduling_consistency_models.py (#12931)</li>
+<li>Forbedre docstrings og skriv hint i scheduling_cosine_dpmsolver_multistep.py (#12936)</li>
+<li>[Dokumenter] Erstatt root CONTRIBUTING.md med symbolkobling til kildedokumenter (#12986)</li>
+<li>Forbedre docstrings og skriv hint i scheduling_ddim_cogvideox.py (#12992)</li>
+<li>Forbedre docstrings og skriv hint i scheduling_ddim_flax.py (#13010)</li>
+<li>Forbedre docstrings og skriv hint i scheduling_ddim_inverse.py (#13020)</li>
+</ul>
+</li>
+<li>Forbedre docstrings og skriv hint i scheduling_ddim_parallel.py (#13023)
+<ul>
+<li>Forbedre docstrings og skriv hint i scheduling_ddpm_flax.py (#13024)</li>
+<li>Forbedre docstrings og skriv hint i scheduling_ddpm_parallel.py (#13027)</li>
+<li>Flagg Flax-planleggere som foreldet (#13031)</li>
+<li>dokumenter: forbedre docstring scheduling_dpm_cogvideox.py (#13044)</li>
+<li>dokumenter: forbedre docstring scheduling_dpmsolver_multistep_inverse.py (#13083)</li>
+<li>docs: forbedre docstring scheduling_dpmsolver_multistep_inverse.py (#13085)</li>
+<li>dokumenter: forbedre docstring scheduling_edm_dpmsolver_multistep.py (#13122)</li>
+<li>dokumenter: forbedre docstring scheduling_flow_match_euler_discrete.py (#13127)</li>
+<li>docs: forbedre docstring scheduling_flow_match_heun_discrete.py (#13130)</li>
+<li>dokumenter: forbedre docstring scheduling_flow_match_lcm.py (#13160)</li>
+<li>dokumenter: forbedre docstring scheduling_ipndm.py (#13198)</li>
+</ul>
+</li>
+<li>@yiyixuxu
+<ul>
+<li>[Modular]z-bilde (#12808)</li>
+<li>mer oppdatering i modulær (#12560)</li>
+<li>[Modular] qwen-refaktor (#12872)</li>
+<li>[Modular] bedre docstring (#12932)</li>
+<li>[Modular] mellon utils (#12978)</li>
+<li>Flux2 klein (#12982)</li>
+<li>[modulær] fiks en feil i mellon param og forbedre docstrings (#12980)</li>
+<li>[modulær] legg til auto_docstring og flere dokumentrelaterte refactors (#12958)</li>
+<li>[modulær] støtte klein (#13002)</li>
+<li>[Modular]legg til en ekte hurtigstartguide (#13029)</li>
+<li>[Modular] lasterrelatert (#13025)</li>
+<li>[Modular] mellon doc etc (#13051)</li>
+<li>[modulær] forenkle komponentbehandlingsdokument (#13088)</li>
+<li>[Modular] refactor Wan: modulære rørledninger etter oppgave osv. (#13063)</li>
+<li>[Modular] guard <code>ModularPipeline.blocks</code>-attributt (#13014)</li>
+<li>[Modular] legg til forskjellige pipeinblokker til init (#13145)</li>
+<li>fikse MT5Tokenizer (#13146)</li>
+<li>fikse guider (#13147)</li>
+<li>[Modular] oppdateringsdokument for <code>ModularPipeline</code> (#13100)</li>
+<li>[Modular] legg til eksplisitt arbeidsflytstøtte (#13028)</li>
+<li>[Modular] oppdater dokumentet for autorørledningsblokker (#13148)</li>
+<li>[modulært] fallback til default_blocks_name ved lasting av basisblokkklasser i ModularPipeline (#13193)</li>
+<li>[modulær]Oppdater modellkortet for å inkludere arbeidsflyt (#13195)</li>
+<li>[modulær] sender ikke trust_remote_code til eksterne repos (#13204)</li>
+</ul>
+</li>
+<li>@sayakpaul
+<ul>
+<li>Fiks Qwen Edit Plus modulær for flerbildeinngang (#12601)</li>
+<li>[docs] forbedre distributed inference cp docs. (#12810)</li>
+<li>etter utgivelse 0.36.0 (#12804)</li>
+<li>Oppdater distributed_inference.md for å korrigere syntaks (#12827)</li>
+<li>[lora] Fjern unødvendige lora-dokumenter og legg til &quot;# Copied from ...&quot; (#12824)</li>
+<li>fikse bruken av device_map i CP-dokumenter (#12902)</li>
+<li>[kjerne] fjern unødvendige autoencoder-metoder ved underklassifisering fra <code>AutoencoderMixin</code> (#12873)</li>
+<li>[dokumenter] fikser torchao skrivefeil. (#12883)</li>
+<li>Oppdater wan.md for å fjerne unødvendige hfoptions (#12890)</li>
+<li>[modulær] Tester for tilpassede blokker i modulære diffusorer (#12557)</li>
+<li>[chore] fjern controlnet-implementeringer utenfor controlnet-modulen. (#12152)</li>
+<li>[kjerne] Håndter fremdriftslinje og logging i distribuerte miljøer (#12806)</li>
+<li>[modulær] feil tidlig i <code>enable_auto_cpu_offload</code> (#12578)</li>
+<li>fiks hvordan <code>is_fsdp</code> bestemmes (#12960)</li>
+<li>[LoRA] legg til LoRA-støtte til LTX-2 (#12933)</li>
+<li>[docs] polsk caching-dokumenter. (#12684)</li>
+<li>Z rz rz rz rz rz rz r cogview (#12973)</li>
+<li>Oppdater distributed_inference.md for å flytte seksjoner (#12971)</li>
+<li>[chore] gjør transformatorversjonssjekk strengere for glm-bilde. (#12974)</li>
+<li>legg til klein docs. (#12984)</li>
+</ul>
+</li>
+<li>[kjerne] feiler elegant når attn-backend x cp-kombinasjonen ikke støttes. (#12832)
+<ul>
+<li>lag stil og lag kvalitet</li>
+<li>Tilbakestill &quot;lag stil &amp;&amp; lag kvalitet&quot;</li>
+<li>[chore] lage stil for å presse nye endringer. (#12998)</li>
+<li>fikse Docker-filer for cuda og xformers. (#13022)</li>
+<li>[QwenImage] fikse isolasjonstester (#13042)</li>
+<li>bytt til CUDA 12.9. (#13045)</li>
+<li>[wan] fikse lagvise oppkastingstester på CPU (#13039)</li>
+<li>[ci] uniforme kjøretider og hjul for pytorch cuda. (#13047)</li>
+<li>[wan] fikser wan 2.2 når en av transformatorene ikke er til stede. (#13055)</li>
+<li>[modulær] endre malen for modulært rørledningskort (#13072)</li>
+<li>[dokumenter] Rett opp syntaksfeil i kvantiseringskonfigurasjon (#13076)</li>
+<li>[kjerne] gjør flux skjulte tilstander sammenhengende (#13068)</li>
+<li>[kjerne] gjør qwen skjulte tilstander sammenhengende for å gjøre Torchao lykkelig. (#13081)</li>
+<li>[modulær] legg til modulære tester for Z-Image og Wan (#13078)</li>
+<li>[lora] fikser ikke-diffusere lora nøkkelhåndtering for flux2 (#13119)</li>
+<li>[modulær] legg til tester for robust modellbelastning. (#13120)</li>
+<li>fikse skriving av kosmos transformator. (#13134)</li>
+<li>Solnedgang Python 3.8 og bli kvitt eksplisitt <code>typing</code>-eksport der det er mulig (#12524)</li>
+<li>feat: implementer application_lora_scale for å fjerne boilerplate. (#12994)</li>
+<li>[docs] fiks ltx2 i2v docstring. (#13135)</li>
+<li>[tester] godtar recompile_limit fra brukeren i tester (#13150)</li>
+<li>[kjerne] støtter enhetstype device_maps for å jobbe med avlasting. (#12811)</li>
+<li>[kjerne] Aktiver CP for kjernebaserte oppmerksomhetsbackends (#12812)</li>
+<li>fjern deps relatert til test fra ci (#13164)</li>
+<li>migrer til <code>transformers</code> v5 (#12976)</li>
+<li>[docs] Fiks torchrun kommando argumentrekkefølge i docs (#13181)</li>
+<li>[oppmerksomhet backends] bruk dedikerte wrappers fra fa3 for cp. (#13165)</li>
+<li>[tester] konsistenstester for modulær indeks (#13192)</li>
+<li>[chore]-oppdateringer i pypi-publiseringsarbeidsflyten. (#12805)</li>
+<li>[tester] aktiverer cpu-avlastningstest i torchao uten kompilering. (#12704)</li>
+<li>fjern db utils fra benchmarking (#13199)</li>
+<li>[Modular] implementer kravvalidering for egendefinerte blokker (#12196)</li>
+<li>[lora] fikse zimage lora-konvertering til støtte for mer lora. (#13209)</li>
+<li>[oppmerksomhet backends] endre til oppdatert repo og versjon. (#13161)</li>
+<li>Utgivelse: v0.37.0-release</li>
+</ul>
+</li>
+<li>@DN6
+<ul>
+<li>[WIP] Legg til Flux2 modulær (#12763)</li>
+<li>Refaktormodelltester (#12822)</li>
+<li>[Dokumenter] Legg til veiledning for AutoModel med egendefinert kode (#13099)</li>
+<li>[CI] Refactor Wan-modelltester (#13082)</li>
+<li>[Rørledninger] Fjern k-diffusjon (#13152)</li>
+<li>[CI] Legg til ftfy som en testavhengighet (#13155)</li>
+<li>[CI] Fiks nye LoRAHotswap-tester (#13163)</li>
+<li>Tillat Automodel å bruke <code>from_config</code> med tilpasset kode. (#13123)</li>
+<li>[AutoModel] Fiks feil med undermapper og lokale modellbaner når du laster inn tilpasset kode (#13197)</li>
+<li>[AutoModel] Tillat registrering av <code>auto_map</code> til modellkonfigurasjon (#13186)</li>
+<li>[Modular] Lagre modulære rørledningsvekter til Hub (#13168)</li>
+<li>Rydd opp tilfeldige filer (#13202)</li>
+</ul>
+</li>
+<li>@naykun
+<ul>
+<li>[qwen-image] edit 2511-støtte (#12839)</li>
+<li>Qwen Image Layered Support (#12853)</li>
+</ul>
+</li>
+<li>@junqiangwu
+<ul>
+<li>Legg til støtte for LongCat-Image (#12828)</li>
+<li>fiks prefix_token_len-feilen (#12845)</li>
+</ul>
+</li>
+<li>@hlky
+<ul>
+<li>Z-Image-Turbo ControlNet (#12792)</li>
+<li>Z-Image-Turbo from_single_file fix (#12888)</li>
+<li>Oppdag 2.0 vs 2.1 ZImageControlNetModel (#12861)</li>
+<li><code>disable_mmap</code> i pipeline <code>from_pretrained</code> (#12854)</li>
+<li>ZImageControlNet cfg (#13080)</li>
+</ul>
+</li>
+<li>@miguelmartin75</li>
+<li>Cosmos Predict2.5 Base: inferensrørledning, planlegger og chkpt-konvertering (#12852)
+<ul>
+<li>Cosmos Predict2.5 14b-konvertering (#12863)</li>
+<li>Rett opp skrivefeil i src/diffusers/pipelines/cosmos/pipeline_cosmos2_5_predict.py (#12914)</li>
+<li>Cosmos Transfer2.5 inferenspipeline: generell/{seg, dybde, uskarphet, kant} (#13066)</li>
+<li>Cosmos Transfer2.5 Auto-Regressive Inference Pipeline (#13114)</li>
+</ul>
+</li>
+<li>@RuoyiDu
+<ul>
+<li>Legg til z-image-omni-base-implementering (#12857)</li>
+</ul>
+</li>
+<li>@r4inm4ker
+<ul>
+<li>Fellesskapspipeline: Legg til z-image-differensial img2img (#12882)</li>
+</ul>
+</li>
+<li>@yaoqih
+<ul>
+<li>LTX Video 0.9.8 lang multiprompt (#12614)</li>
+</ul>
+</li>
+<li>@dg845
+<ul>
+<li>Legg til LTX 2.0 videorørledninger (#12915)</li>
+<li>Legg til flagg til <code>PeftLoraLoaderMixinTests</code> for å aktivere/deaktivere LoRA-tester for tekstkoder (#12962)</li>
+<li>Støtte for LTX 2 enkeltfil (#12983)</li>
+<li>LTX 2 Forbedre <code>encode_video</code> ved å godta flere inngangstyper (#13057)</li>
+<li>Fiks LTX-2 Inference når <code>num_videos_per_prompt &gt; 1</code> og CFG er aktivert (#13121)</li>
+<li>[CI] Reparer <code>setuptools</code> <code>pkg_resources</code>-feil (#13129)</li>
+<li>[CI] Fiks <code>setuptools</code> <code>pkg_resources</code>-feil for PR GPU-tester (#13132)</li>
+<li>[CI] Tilbakestill <code>setuptools</code> CI-fiks ettersom de sviktende rørledningene er avviklet (#13149)</li>
+<li>Fiks <code>ftfy</code>-import for PRX Pipeline (#13154)</li>
+<li>Fiks AutoModel <code>typing</code> importfeil (#13178)</li>
+<li>Legg til Helios-14B Video Generation Pipelines (#13208)</li>
+<li>Legg til LTX2 Condition Pipeline (#13058)</li>
+</ul>
+</li>
+<li>@kashif
+<ul>
+<li>[Research] Latent Perceptual Loss (LPL) for Stable Diffusion XL (#11573)</li>
+<li>Fiks QwenImage txt_seq_lens-håndtering (#12702)</li>
+<li>[Qwen] unngå å lage oppmerksomhetsmasker når det ikke er polstring (#12987)</li>
+</ul>
+</li>
+<li>@bhavya01
+<ul>
+<li>Endre tidstrinnsenhet til cpu for xla (#11501)</li>
+</ul>
+</li>
+<li>@linoytsaban
+<ul>
+<li>[LoRA] legg til lora_alpha til sana README (#11780)</li>
+<li>Z-bilde lora-trening (#13056)</li>
+</ul>
+</li>
+<li>@stevhliu
+<ul>
+<li>[dokumenter] Ekstern slutning (#12372)</li>
+<li>[docs] legg til dokumenter for qwenimagelayered (#13158)</li>
+</ul>
+</li>
+<li>@hameerabbasi
+<ul>
+<li>Legg til <code>ChromaInpaintPipeline</code> (#12848)</li>
+<li>Fjern <code>*pooled_*</code>-omtaler fra Chroma inpaint (#13026)</li>
+</ul>
+</li>
+<li>@galbria
+<ul>
+<li>Fibo edit pipeline (#12930)</li>
+</ul>
+</li>
+<li>@JaredforReal
+<ul>
+<li>[GLM-Image] Legg til batchstøtte for GlmImagePipeline (#13007)</li>
+<li>[feilretting] GLM-bilde passer til nye <code>get_image_features</code> API (#13052)</li>
+<li>[Fix] Tillat at <code>prompt</code> og <code>prior_token_ids</code> leveres samtidig i <code>GlmImagePipeline</code> (#13092)</li>
+</ul>
+</li>
+<li>@rootonchair
+<ul>
+<li>Støtte for LTX2-destillert sjekkpunkt (#12934)</li>
+</ul>
+</li>
+<li>@AlanPonnachan
+<ul>
+<li>Legg til støtte for Magcache (#12744)</li>
+</ul>
+</li>
+<li>@CalamitousFelicitousness
+<ul>
+<li>Feature/zimage inpaint pipeline (#13006)</li>
+</ul>
+</li>
+<li>@Ando233
+<ul>
+<li>Feat: implementere rae autoencoder. (#13046)</li>
+</ul>
+</li>
+</ul>
+<hr />
+<blockquote>
+<p><strong>Kilde</strong> <a href="https://github.com/huggingface/diffusers">huggingface/diffusers</a> · <code>v0.37.0</code> · 2026-03-05 · <a href="https://github.com/huggingface/diffusers/releases/tag/v0.37.0">oppstrømsutgivelse</a>
+<em>Speilet ordrett for indeksering. Alle rettigheter tilhører oppstrømsprosjektet.</em></p>
+</blockquote></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release note-er kommer fra oppstrømsprosjektet og holdes i sin helhet nedenfor. Oppgraderingsdommen, diagrammet og analysen på denne siden er skrevet av STAGS. Opphavsretten forblir hos oppstrømsforfatterne. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/diffusers/0.37.1"> <span class="k">← Neste</span> <span class="t">v0.37.1</span> </a> <a href="/releases/diffusers/0.36.0"> <span class="k">Tidligere →</span> <span class="t">v0.36.0</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/huggingface/diffusers/releases/tag/v0.37.0" target="_blank" rel="noopener"> <span>Original på GitHub</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/huggingface/diffusers" target="_blank" rel="noopener"> <span>huggingface/diffusers</span> <span class="d">↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">På denne siden</summary> <nav> <a href="#" class>Høydepunkter</a><a href="#" class>Modulære diffusorer</a><a href="#" class>Nye rørledninger og modeller</a><a href="#" class="lv3">Bilde 🌆</a><a href="#" class="lv3">Video + lyd 🎥 🎼</a><a href="#" class>Forbedringer av kjernebiblioteket</a><a href="#" class="lv3">Nye caching-metoder</a><a href="#" class="lv3">Ny kontekst-parallelisme (CP) backends</a><a href="#" class="lv3">Diverse</a><a href="#" class>Feilrettinger</a><a href="#" class>Alle forpliktelser</a><a href="#" class>Betydelige samfunnsbidrag</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">Versjonshistorikk</summary> <ul class="rail-list"> <li> <a href="/releases/diffusers/0.43.0"> <span class="v">v0.43.0</span> <span class="d">26-11-12</span> </a> </li><li> <a href="/releases/diffusers/0.42.1"> <span class="v">v0.42.1</span> <span class="d">26-10-27</span> </a> </li><li> <a href="/releases/diffusers/0.42.0"> <span class="v">v0.42.0</span> <span class="d">26-10-23</span> </a> </li><li> <a href="/releases/diffusers/0.41.0"> <span class="v">v0.41.0</span> <span class="d">26-10-06</span> </a> </li><li> <a href="/releases/diffusers/0.40.0"> <span class="v">v0.40.0</span> <span class="d">26-08-20</span> </a> </li><li> <a href="/releases/diffusers/0.39.0"> <span class="v">v0.39.0</span> <span class="d">26-07-03</span> </a> </li><li> <a href="/releases/diffusers/0.38.0"> <span class="v">v0.38.0</span> <span class="d">26-05-01</span> </a> </li><li> <a href="/releases/diffusers/0.37.1"> <span class="v">v0.37.1</span> <span class="d">26-03-25</span> </a> </li> </ul> <a href="/no/releases/diffusers" class="mono rail-all"> Vis alle 16 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/no/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Åpen kildekode utgivelsesinformasjon, publisert daglig.</p> </div> <div class="footer-col"> <h3>Spor</h3> <ul> <li><a href="/no/releases">Utgivelser</a></li> <li><a href="/no/projects">Prosjekter</a></li> <li><a href="/no/releases.xml">RSS-feed</a></li> </ul> </div> <div class="footer-col"> <h3>Arkiv</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">Kinesisk arkiv</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">Tekniske merknader</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>Meta</h3> <ul> <li><a href="/privacy">Personvernerklæring</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release notes tilhører deres oppstrømsprosjekter.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Søk etter utgivelser"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Søk etter utgivelser, prosjekter, versjoner..." autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

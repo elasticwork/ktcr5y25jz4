@@ -1,0 +1,331 @@
+<!DOCTYPE html><html lang="hi" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>codex rust-v0.166.0 — STAGS NextStack</title><meta name="description" content="Added keyboard-driven transcript selection with word, line, and page motions, integrated search, and configurable shortcuts. (#57221, #57222, #57223, #57224)"><meta name="keywords" content="ओपन सोर्स release notes, रिलीज ट्रैकर, changelog एग्रीगेटर, ब्रेकिंग चेंजेस, डेप्रिकेशन ट्रैकर, काफ्का रिलीज, Spring Boot रिलीज, Kubernetes रिलीज"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/hi/releases/codex/rust-v0.166.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/hi/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="codex rust-v0.166.0 — STAGS NextStack"><meta property="og:description" content="Added keyboard-driven transcript selection with word, line, and page motions, integrated search, and configurable shortcuts. (#57221, #57222, #57223, #57224)"><meta property="og:url" content="https://www.stags.cn/hi/releases/codex/rust-v0.166.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="hi"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"hi","description":"STAGS बुनियादी ढांचे और AI परियोजनाओं से release note को अनुक्रमित करता है - परिवर्तन, बहिष्करण और माइग्रेशन को तोड़कर - एक अंग्रेजी-प्रथम फ़ीड में।","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/hi/releases/codex/rust-v0.166.0/#article","headline":"codex rust-v0.166.0 release notes","datePublished":"2026-10-29","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/openai/codex"},"opinion":"重度 TUI 用户可升；贡献者须迁工具链版本，其余可等"}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">सामग्री पर जाएं</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/hi/" class="brand" aria-label="STAGS NextStack — ओपन-सोर्स रिलीज़ इंटेलिजेंस"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/hi/releases">विज्ञप्ति</a><a href="/hi/projects">परियोजनाओं</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/hi/releases" class="navmenu-item">विज्ञप्ति</a><a href="/hi/projects" class="navmenu-item">परियोजनाओं</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="खोज विज्ञप्ति"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Search</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="भाषा"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">HI</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="भाषा"> <p class="langmenu-head">भाषा</p> <a class="langmenu-item" href="/releases/codex/rust-v0.166.0/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/codex/codex_rust-v0.166.0" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/codex/rust-v0.166.0/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/codex/rust-v0.166.0/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/codex/rust-v0.166.0/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/codex/rust-v0.166.0/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/codex/rust-v0.166.0/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/codex/rust-v0.166.0/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/codex/rust-v0.166.0/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/codex/rust-v0.166.0/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/codex/rust-v0.166.0/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/codex/rust-v0.166.0/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/codex/rust-v0.166.0/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/codex/rust-v0.166.0/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/codex/rust-v0.166.0/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/codex/rust-v0.166.0/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/codex/rust-v0.166.0/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/codex/rust-v0.166.0/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/codex/rust-v0.166.0/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/codex/rust-v0.166.0/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/codex/rust-v0.166.0/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/codex/rust-v0.166.0/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/codex/rust-v0.166.0/" hreflang="hi" lang="hi" aria-current="true" data-on="true"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/codex/rust-v0.166.0/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/codex/rust-v0.166.0/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/codex/rust-v0.166.0/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/codex/rust-v0.166.0/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/codex/rust-v0.166.0/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/codex/rust-v0.166.0/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/codex/rust-v0.166.0/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/codex/rust-v0.166.0/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/codex/rust-v0.166.0/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/codex/rust-v0.166.0/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/codex/rust-v0.166.0/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/codex/rust-v0.166.0/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/hi/">घर</a> <span class="sep">/</span> <a href="/hi/releases">विज्ञप्ति</a> <span class="sep">/</span> <a href="/hi/releases/codex">codex</a> </nav> <h1 class="detail-title"> <span class="p">codex</span> rust-v0.166.0 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">संपादकीय</span>  <span class="sep" aria-hidden="true"></span> <span>3629 शब्द · 17 मिनट पढ़ा</span>  <span class="by-mode mode-analysis">STAGS विश्लेषण</span> </div> <div class="detail-meta"> <span class="chip chip--release">मुक्त करना</span> <span><span class="k">प्रकाशित</span>Oct 29, 2026</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/openai/codex" target="_blank" rel="noopener"> <span class="k">स्रोत</span>openai/codex </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/codex/rust-v0.166.0/"> अंग्रेजी मूल </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/hi/releases/codex/rust-v0.166.0/">लिंक की प्रतिलिपि करें</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">यह पृष्ठ मशीनी अनुवादित है। अंग्रेज़ी मूल पाठ ही प्रामाणिक है।</p>  <section aria-labelledby="verdict-h" data-strength="strong" class="verdict surface-raised"> <p class="verdict-eyebrow">स्टैग्स विश्लेषण</p> <div class="verdict-hd"> <h2 id="verdict-h">अपग्रेड का फैसला</h2> <span class="verdict-level level-upgrade">अनुशंसित उन्नयन</span> </div> <p class="verdict-text">重度 TUI 用户可升；贡献者须迁工具链版本，其余可等</p> <div class="verdict-row"> <span class="verdict-k">किसे परवाह करनी चाहिए</span> <span class="verdict-tags"> <span class="tag">重度TUI</span><span class="tag">恢复fork</span><span class="tag">贡献者</span> </span> </div> <div class="verdict-row verdict-risk"> <span class="verdict-k">जोखिम नोट</span> <span>贡献者须采用 Node 24.22.1/Rust 1.95.0 与 Bazel V8</span> </div>  </section>    <section data-strength="strong" class="prose analysis-body"><h1>कोडेक्स rust-v0.166.0</h1>
+<h2>हाइलाइट्स</h2>
+<ul>
+<li><strong>टीयूआई उत्पादकता</strong> - कीबोर्ड-संचालित ट्रांसक्रिप्ट चयन अब कॉन्फ़िगर करने योग्य शॉर्टकट और एकीकृत खोज के साथ शब्द, पंक्ति और पृष्ठ गति का समर्थन करता है। एसिंक संकेतों/उत्तरों में मार्कडाउन रेंडरिंग, स्पष्ट सुरक्षा-ब्लॉक सहारा, <code>codex queue --resume</code>, और <code>codex doctor --network-only</code> कतारबद्ध कार्य पुनर्प्राप्ति और नेटवर्क समस्या निवारण को कम दर्दनाक बनाते हैं (#57221, #57222, #57223, #57224, #57259, #57292, #57363, #57365, #57232, #57606).</li>
+<li><strong>रेज़्यूमे/फोर्क की शुद्धता</strong> - स्वीकृत स्वीकृतियां और अनुमतियां अब रेज्युमे/फोर्क से बची रहती हैं, जबकि समय से पहले संकुचन को रोकने के लिए रीज़निंग-टोकन लेखांकन को संरक्षित किया जाता है। वंशज धागे अपने माता-पिता को असंग्रहीत करते समय बहाल हो जाते हैं, और स्थानीय छवि अनुलग्नक मारे गए-संगीतकार बहाली से बच जाते हैं - लंबे समय तक चलने वाले सत्रों के लिए महत्वपूर्ण सुधार (#57227, #57839, #57635, #57502)।</li>
+<li><strong>ऐप-सर्वर और स्टैंडअलोन विश्वसनीयता</strong> - थ्रेड स्टार्टअप/शटडाउन रेस तय की जाती हैं और पूर्ण रनटाइम तुरंत जारी किए जाते हैं; टीयूआई पुन:कनेक्शन और ऑफ़लाइन <code>/quit</code>/<code>/exit</code> हैंडलिंग में भी सुधार हुआ है (#57787, #57788, #57820)। स्टैंडअलोन निष्पादक अब कैनोनिकल CLI और ऐप-सर्वर पैकेज में शिप करता है, जबकि macOS क्लीनअप उपयोग में आने वाले इंस्टॉलेशन और गैर-ASCII पथ (#57837, #57503) को संभालता है।</li>
+<li><strong>बिल्ड/टूलचेन माइग्रेशन</strong> - विकास और रिलीज बिल्ड Node.js 24.22.1 और Rust 1.95.0 पर मानकीकृत हैं। बेज़ल लक्ष्य-मिलान Rust बाइंडिंग और मूल Windows MSVC संग्रह समर्थन (#57168, #57373, #57164, #57269, #57644, #57832) के साथ स्रोत-निर्मित V8 पर चला जाता है। कोई अंतिम-उपयोगकर्ता माइग्रेशन निर्दिष्ट नहीं है, लेकिन योगदानकर्ताओं और कस्टम बिल्ड पाइपलाइनों को इन टूलचेन को अपनाना चाहिए और अपेक्षाएं बनानी चाहिए।</li>
+<li><strong>अपग्रेड अनुशंसा</strong> - टीयूआई-भारी उपयोगकर्ताओं, लंबे समय तक चलने वाले रिज्यूमे/फोर्क या ऐप-सर्वर वर्कफ़्लोज़ और बंडल, वर्टेक्स एआई, या अमेज़ॅन बेडरॉक कैटलॉग (#57293) में जीपीटी-जेडजेडपीएच39जेडजेड टेरा की आवश्यकता वाले किसी भी व्यक्ति के लिए अपग्रेड करने लायक। इन वर्कफ़्लो से अप्रभावित उपयोगकर्ता छोड़ सकते हैं; यह एक वास्तविक रिलीज़ है, न कि री-टैग या मेटाडेटा-केवल अपडेट, और कोई स्पष्ट अंतिम-उपयोगकर्ता ब्रेकिंग परिवर्तन सूचीबद्ध नहीं हैं।</li>
+</ul>
+<h2>नई सुविधाएँ</h2>
+<ul>
+<li>शब्द, पंक्ति और पृष्ठ गति, एकीकृत खोज और कॉन्फ़िगर करने योग्य शॉर्टकट के साथ कीबोर्ड-संचालित ट्रांसक्रिप्ट चयन जोड़ा गया। (#57221, #57222, #57223, #57224)</li>
+<li>एसिंक प्रश्नों, विकल्पों, उत्तरों और प्रतिलेख उत्तरों में लगातार मार्कडाउन प्रदान किया गया। (#57259, #57292)</li>
+<li>बंडल, वर्टेक्स एआई और अमेज़ॅन बेडरॉक मॉडल कैटलॉग में GPT-6.1 टेरा जोड़ा गया। (#57293)</li>
+<li>संदेश को कतारबद्ध करने के बाद अनलोड किए गए थ्रेड को फिर से शुरू करने के लिए <code>codex queue --resume</code> जोड़ा गया। (#57232)</li>
+<li>टीयूआई में स्पष्ट सुरक्षा-ब्लॉक स्पष्टीकरण और चयन योग्य सुरक्षित अनुवर्ती संकेत जोड़े गए। (#57363, #57365)</li>
+<li>केंद्रित कॉन्फ़िगरेशन, कनेक्टिविटी और वेबसॉकेट डायग्नोस्टिक्स के लिए <code>codex doctor --network-only</code> जोड़ा गया। (#57606)</li>
+</ul>
+<h2>बग समाधान</h2>
+<ul>
+<li>थ्रेड को फिर से शुरू करते या फोर्क करते समय स्वीकृत अनुमोदन और अनुमति सेटिंग्स को संरक्षित किया जाता है। (#57227)</li>
+<li>मारे गए कंपोज़र टेक्स्ट को पुनर्स्थापित करते समय स्थानीय छवि अनुलग्नक को संरक्षित किया गया। (#57502)</li>
+<li>जब इंस्टॉलेशन उपयोग में हो या पथ में गैर-ASCII वर्ण हों तो macOS पर स्टैंडअलोन रिलीज़ क्लीनअप को ठीक किया गया। (#57503)</li>
+<li>अपने मूल को असंग्रहीत करते समय उत्पन्न वंशज धागे को पुनर्स्थापित किया गया। (#57635)</li>
+<li>ऐप-सर्वर थ्रेड स्टार्टअप और शटडाउन रेस को ठीक किया गया और पूर्ण रनटाइम को तुरंत जारी किया गया। (#57787, #57788)</li>
+<li>ऑफ़लाइन <code>/quit</code> और <code>/exit</code> हैंडलिंग सहित बेहतर TUI पुन: कनेक्शन पुनर्प्राप्ति। (#57820)</li>
+<li>समयपूर्व संकुचन से बचने के लिए बायोडाटा और फोर्क में संरक्षित तर्क-टोकन लेखांकन। (#57839)</li>
+</ul>
+<h2>काम</h2>
+<ul>
+<li>लक्ष्य-मिलान Rust बाइंडिंग और मूल Windows MSVC संग्रह समर्थन के साथ बेज़ेल को स्रोत-निर्मित V8 पर स्विच किया गया। (#57164, #57269, #57644, #57832)</li>
+<li>स्टैंडअलोन निष्पादक को कैनोनिकल CLI और ऐप-सर्वर रिलीज़ पैकेज में भेज दिया गया। (#57837)</li>
+<li>Node.js 24.22.1 और Rust 1.95.0 पर मानकीकृत विकास और रिलीज बिल्ड। (#57168, #57373)</li>
+</ul>
+<h2>Changelog</h2>
+<p>पूर्ण Changelog: https://github.com/openai/codex/compare/rust-v0.165.0...rust-v0.166.0</p>
+<ul>
+<li>#56468 विंडोज फाइल सिस्टम सैंडबॉक्स हेल्पर्स के लिए <code>SystemRoot</code> को संरक्षित करें @jif-oai</li>
+<li>#56477 गार्जियन अनुमोदन कारण कैप को संदर्भ संरचना @ioanbudea-OAI में ले जाएं</li>
+<li>#56483 स्थापित प्लगइन मेटाडेटा को प्रदर्शन संवर्धन को छोड़ने की अनुमति दें @bkotsopoulos</li>
+<li>#56493 गार्जियन टूल विवरण तैयारी को संदर्भ रचना @ioanbudea-OAI में ले जाएं</li>
+<li>#56494 संदेश बोर्ड @felixxia-oai पर चैनल अप्सर्ट जोड़ें</li>
+<li>#56495 स्थानीय संदेश बोर्ड @felixxia-oai पर पृष्ठांकित चैनल सदस्यता क्वेरी जोड़ें</li>
+<li>#56505 तैयारी के लिए सिंक्रोनस गार्जियन टूल-कॉल ट्रंकेशन को स्थगित करें @ioanbudea-OAI</li>
+<li>#56514 टूल डिस्पैच के दौरान ट्रेसिंग संदर्भ को सुरक्षित रखें @bkotsopoulos</li>
+<li>#56515 टर्न स्टार्टअप और रिस्पॉन्स स्ट्रीमिंग @bkotsopoulos के लिए ट्रेस इंस्ट्रूमेंटेशन जोड़ें</li>
+<li>#56516 टीयूआई स्टार्टअप @etraut-openai के दौरान सर्वर अनुमोदन नीति डिफ़ॉल्ट का सम्मान करें</li>
+<li>#56524 ट्रेस @bkotsopoulos में टर्न, टूल और कौशल एट्रिब्यूशन जोड़ें</li>
+<li>#56525 स्पष्ट मॉडल कैटलॉग @eternal-openai के लिए 1 MiB प्रतिक्रिया सीमा हटाएँ</li>
+<li>#56530 प्रकाशन @TAFOYA-OAI पर रिकॉर्ड कौशल और प्लगइन कैटलॉग आकार</li>
+<li>#56533 ट्रांसक्रिप्ट तैयारी के लिए गार्जियन टूल-आउटपुट ट्रंकेशन को सिंक करें @ioanbudea-OAI</li>
+<li>#56535 हेड-टेल बफ़र को यूटिलिटी क्रेट @seanh-oai में निकालें</li>
+<li>#56543 ट्रैक रेज़्युमे पिकर पेजिनेशन और चयन मेटाडेटा प्रति बैकएंड @bc-openai</li>
+<li>#56552 NFS पर DELETE जर्नलिंग के साथ SQLite डेटाबेस आरंभ करें @dkovalenko-oai</li>
+<li>#56553 थ्रेड हुक लिस्टिंग में पर्यावरण हुक शामिल करें @andrewgu-oai</li>
+<li>#56554 स्थानीय प्रॉक्सी हस्ताक्षर के लिए नकाबपोश AWS क्रेडेंशियल सक्षम करें @viyatb-oai</li>
+<li>#56555 प्रतिलेख तैयारी @ioanbudea-OAI के दौरान सिंक गार्जियन संदेश सीमा लागू करें</li>
+<li>#56556 सभी गार्जियन v2 एसिंक वर्गीकरण @felixxia-oai के लिए वार्तालापों का उपयोग करें</li>
+<li>#56557 व्यायाम ने गार्जियन परिवहन परीक्षणों में नमूनाकरण बरकरार रखा @felixxia-oai</li>
+<li>#56559 गार्जियन स्नैपशॉट-विशिष्ट संदर्भ सहायक @felixxia-oai निकालें</li>
+<li>#56560 प्रदाता सेटिंग्स @alexsong-oai में GCP प्रोजेक्ट और स्थान को कॉन्फ़िगर करने की अनुमति दें</li>
+<li>#57164 V8 बेज़ल बिल्ड ग्राफ़ को कोडेक्स @seanh-oai में ले जाएँ</li>
+<li>#57165 बाज़ेल लक्ष्य सीमाओं @seanh-oai पर V8 आर्टिफैक्ट प्रोफाइल लागू करें</li>
+<li>#57166 स्टार्टअप चेतावनियों के रूप में सतह स्वचालित बाज़ार अद्यतन विफलताएं @dkovalenko-oai</li>
+<li>#57167 सीयूए टूल कॉल को ट्रैक करें और जीवनचक्र की घटनाओं को डीडुप्लिकेट करें @trpcic-openai</li>
+<li>#57168 24.22.1 @anp-oai पर Node.js संस्करण चयन को केंद्रीकृत करें</li>
+<li>#57169 कॉन्फ़िगरेशन लोडर APIs को स्पष्ट करें और इंटरैक्टिव लॉगिन सेटअप @smurching-oai साझा करें</li>
+<li>#57170 पूर्वनिर्मित तर्क-टिप्पणी-लिंट को <code>rust-v0.164.0</code> @tamird पर अपडेट करें</li>
+<li>#57171 रनटाइम प्रमाणीकरण को मॉडल अनुरोधों @cooper-oai में एकीकृत करें</li>
+<li>#57172 ऐप-सर्वर थ्रेड आइटम पर जीवनचक्र टाइमस्टैम्प को उजागर करें @charliemarsh-oai</li>
+<li>#57174 एमआईटीएम हुक में स्कोप्ड अनुरोध-बॉडी गुप्त प्रतिस्थापन जोड़ें @viyatb-oai</li>
+<li>#57175 कॉन्फ़िगरेशन-सर्वर नीतियों को स्टार्टअप और प्रमाणीकरण के साथ एकीकृत करें @smurching-oai</li>
+<li>#57176 शीघ्र तैयारी होने तक गार्जियन नोड आरईपीएल आउटपुट ट्रंकेशन को स्थगित करें @ioanbudea-OAI</li>
+<li>#57178 डिफ़ॉल्ट रूप से FedRAMP API कुंजियों को सरकारी एंडपॉइंट पर रूट करें @lसिंह-oai</li>
+<li>#57179 <code>apply_auth_headers</code> @cooper-oai में async हेडर प्रमाणीकरण को समेकित करें</li>
+<li>#57180 बाधा-जागरूक स्टैंडअलोन नेटवर्क प्रॉक्सी कॉन्फ़िगरेशन जोड़ें @viyatb-oai</li>
+<li>#57181 untrusted अतिरिक्त संदर्भ में वैकल्पिक नाम जोड़ें @अकीरा-ओई</li>
+<li>#57185 एकीकृत कार्यकारी आउटपुट रेंडरिंग को केंद्रीकृत करें @anp-oai</li>
+<li>#57186 अपठनीय ग्लोब खोज रूट मेटाडेटा त्रुटियों पर विफल @viyatb-oai</li>
+<li>#57187 वैकल्पिक सीमा प्रवर्तन @nvogt-oai के साथ सलाहकार रोलआउट बजट की अनुमति दें</li>
+<li>#57188 जीसीपी प्रदाता प्रमाणीकरण के लिए एक क्रेडेंशियल फ़ाइल ओवरराइड जोड़ें @alexsong-oai</li>
+<li>#57191 सीधे stdout और stderr @anp-oai से एकीकृत निष्पादन आउटपुट पढ़ें</li>
+<li>#57192 निष्पादक संस्करण @TAFOYA-OAI पर गेट क्षमता खोज V2</li>
+<li>#57193 रोलआउट ट्रेस रीप्ले में विफल <code>write_stdin</code> कॉल को संरक्षित करें @कैसिरर-ओपनाई</li>
+<li>#57194 रोलआउट टूल कॉल को उनके रनटाइम हैंडलर @कैसिरर-ओपनाई द्वारा वर्गीकृत करें</li>
+<li>#57196 कनेक्शन साझा करने वाले कॉल करने वालों के लिए एमसीपी इनपुट और टाइमआउट को अलग करें @charliemarsh-oai</li>
+<li>#57197 टीयूआई @fcoury-oai में कौशल टॉगल सारांश स्पष्ट करें</li>
+<li>#57198 PreToolUse हुक्स @eternal-openai में स्थानीय कमांड वर्किंग डायरेक्टरी की रिपोर्ट करें</li>
+<li>#57199 UTF-8 वर्ण सीमाओं पर ट्रंकेट रोलआउट JSON सारांश @कैसिरर-ओपनाई</li>
+<li>#57201 फीचर फ़्लैग @taohong339 के पीछे डायरेक्ट-टूल महत्वपूर्ण पथ कैप्चर करें</li>
+<li>#57202 रनटाइम फ़्यूचर्स @trpcic-openai में टूल डिस्पैच स्पैन को सुरक्षित रखें</li>
+<li>#57203 अनुमति और पोस्ट-टूल हुक में कमांड सीडब्ल्यूडी को सुरक्षित रखें @इटरनल-ओपनाई</li>
+<li>#57204 <code>untrusted_as_tool_output</code> फीचर फ़्लैग @ अकीरा-ओई पंजीकृत करें</li>
+<li>#57206 निर्भरता जांच में क्रिप्टो-बिगिंट टाइमिंग सलाह पर ध्यान न दें @etraut-openai</li>
+<li>#57207 विशेषता अनुमोदन टूल क्रिटिकल-पाथ टाइमिंग @taohong339 की प्रतीक्षा करता है</li>
+<li>#57208 स्टैंडअलोन यूनिक्स अपडेट में इंस्टॉलर डाउनलोड विफलताओं का प्रचार करें @etraut-openai</li>
+<li>#57209 एनालिटिक्स @taohong339 में रिपोर्ट टर्न क्रिटिकल-पाथ टाइमिंग</li>
+<li>#57210 स्थानीय stdio MCP सर्वर के लिए ऑप्ट-इन प्रोटोकॉल खोज जोड़ें @charliemarsh-oai</li>
+<li>#57211 पात्र स्थानीय स्टूडियो एमसीपी कनेक्शन को @charliemarsh-oai चैट में साझा करें</li>
+<li>#57212 कोड-मोड gRPC प्रतिक्रियाओं के लिए zstd संपीड़न सक्षम करें @cayoub-oai</li>
+<li>#57215 बायोडाटा पिकर स्रोतों को स्वतंत्र रूप से समन्वयित करें @bc-openai</li>
+<li>#57218 रिमोट ऐप-सर्वर client @thorvald-oai में बातचीत के जरिए वेबसॉकेट संपीड़न का समर्थन करें</li>
+<li>#57220 लॉग ऐप-सर्वर वेबसॉकेट कम्प्रेशन आँकड़े @थोरवाल्ड-ओएआई</li>
+<li>#57221 ट्रांसक्रिप्ट @fcoury-oai में कीबोर्ड नेविगेशन और चयन का विस्तार करें</li>
+<li>#57222 प्रतिलेख चयन मोड @fcoury-oai के साथ खोज को एकीकृत करें</li>
+<li>#57223 ट्रांसक्रिप्ट ओवरले में वायर कीबोर्ड चयन @fcoury-oai</li>
+<li>#57224 ट्रांसक्रिप्ट चयन इनपुट रूटिंग को ठीक करें और कंपोजर ड्राफ्ट को संरक्षित करें @fcoury-oai</li>
+<li>#57225 NFS @dkovaleno-oai पर DELETE जर्नलिंग का प्रबंधित प्रवर्तन जोड़ें</li>
+<li>#57226 साझा फ़ाइल अनुमतियों के साथ एनएफएस डेटाबेस माइग्रेशन की अनुमति दें @dkovalenko-oai</li>
+<li>#57227 थ्रेड को फिर से शुरू और फोर्क करते समय स्वीकृत अनुमतियों को सुरक्षित रखें @charliemarsh-oai</li>
+<li>#57228 रिमोट कंट्रोल पेयरिंग को 35 सेकंड की समय सीमा दें @etraut-openai</li>
+<li>#57229 कोड-मोड सेल पूर्णता डिलीवरी @cconger को सरल बनाएं</li>
+<li>#57232 <code>codex queue</code> @etraut-openai में वैकल्पिक थ्रेड पुनः प्रारंभ जोड़ें</li>
+<li>#57233 लगातार I/O त्रुटियों पर dotenv लोडिंग रोकें @etraut-openai</li>
+<li>#57234 रजिस्ट्री प्रमाणीकरण परीक्षण फिक्स्चर में क्रेडेंशियल टकराव रोकें @jif-oai</li>
+<li>#57235 कॉन्फ़िगर शेल स्नैपशॉट मोड @jif-oai के साथ exec_command टेलीमेट्री टैग करें</li>
+<li>#57238 सबएजेंट संदर्भ वंशानुक्रम परीक्षणों में व्यायाम V2 स्पॉनिंग @tamird</li>
+<li>#57239 एमसीपी HTTP जांच टाइमआउट परीक्षण को नियतात्मक @jif-oai बनाएं</li>
+<li>#57240 बाउंड मेमोरी बेसलाइन फ़ाइलें और अधूरे स्नैपशॉट पुनर्प्राप्त करें @ ध्रुवगुप्ता-ओएआई</li>
+<li>#57241 एन्क्रिप्टेड गार्जियन ट्रांसक्रिप्ट के लिए ऑनर द्वारा कॉन्फ़िगर की गई संदेश सीमाएं @ioanbudea-OAI</li>
+<li>#57242 डिफ़ॉल्ट थ्रेड अनलोड विलंब को एक मिनट तक कम करें @jif-oai</li>
+<li>#57243 स्टार्टअप ड्राफ्ट हैंडऑफ़ परीक्षणों में टोकियो समय रोकें @गुडमैन-ओएआई</li>
+<li>#57244 एकीकृत निष्पादन पुन: उपयोग परीक्षण @गुडमैन-ओएआई में प्रक्रिया पूरी होने की प्रतीक्षा करें</li>
+<li>#57245 अस्वीकृत कतार संदेश परीक्षण @goodman-oai को स्थिर करें</li>
+<li>#57247 रोलआउट रखरखाव लॉक को तब रिलीज़ करें जब उसका गार्ड गिर जाए @गुडमैन-ओएआई</li>
+<li>#57248 लॉगिन टोकन-रीफ्रेश परीक्षण बनाएं, प्रामाणिक प्रकाशन @goodman-oai की प्रतीक्षा करें</li>
+<li>#57249 ऐप-सर्वर स्टार्टअप @zamoshchin-openai पर प्लगइन डिस्कवरी प्रीफ़ेच को अक्षम करने की अनुमति दें</li>
+<li>#57251 ईएनटी26 योजनाओं के लिए मूल डॉलर थ्रेड उपयोग दिखाएं @jif-oai</li>
+<li>#57253 प्रारंभिक प्रक्रिया निकास @etraut-openai का पता लगाते हुए धीमे डेमॉन स्टार्टअप की अनुमति दें</li>
+<li>#57255 जेएसटीडी सुरक्षा सलाह @charliemarsh-oai के लिए रिकॉर्ड समीक्षा अपवाद</li>
+<li>#57256 मूल इतिहास को संलग्न थ्रेड दृश्यों से दूर रखें @btraut-openai</li>
+<li>#57257 टूल सुझावों के लिए अनावश्यक कनेक्टर निर्देशिका कार्य से बचें @charliemarsh-oai</li>
+<li>#57258 ओवरहेड @charliemarsh-oai जांच कर रिमोट प्लगइन कैटलॉग कैश को कम करें</li>
+<li>#57259 टीयूआई एसिंक प्रश्न विकल्प @ आईमैक-ओएआई में मार्कडाउन प्रस्तुत करें</li>
+<li>#57260 अनुमति अनुरोध की तैयारी और अनुमोदन कार्यों को केंद्रीकृत करें @swastik-oai</li>
+<li>#57261 <code>apply_patch</code> अनुरोध तैयारी को निष्पादन से अलग करें @swastik-oai</li>
+<li>#57262 <code>skill_catalog_deltas</code> @adaley-openai के पीछे वृद्धिशील कौशल कैटलॉग जोड़ें</li>
+<li>#57263 अनुमति पथ चेतावनियों के लिए समर्थन मॉडल-कैटलॉग शब्दांकन @गुडमैन-ओएआई</li>
+<li>#57265 टीयूआई स्थिति सतहों @etraut-openai में प्रभावी प्रसंस्करण स्तर दिखाएं</li>
+<li>#57267 TUI @bc-openai में क्लाउड वार्तालाप सेटिंग सर्वर-स्वामित्व वाली रखें</li>
+<li>#57268 एम्बेडेड टीयूआई प्रारंभ होने के कारण रिकॉर्ड करें @etraut-openai</li>
+<li>#57269 मूल Windows MSVC V8 स्रोत संग्रह जोड़ें @seanh-oai</li>
+<li>#57270 सैंडबॉक्स और रिमोट एक्ज़ीक्यूटिव-सर्वर कमांड के लिए क्लाउड कॉन्फ़िगरेशन लोड करें @अभिनव-ओएआई</li>
+<li>#57271 चेतावनी व्यूअर @imac-oai में टेक्स्ट चयन और माउस स्क्रॉलिंग सक्षम करें</li>
+<li>#57272 कोड-मोड आउटपुट ट्रंकेशन प्रोटोकॉल अनुबंध @seanh-oai जोड़ें</li>
+<li>#57273 <code>codex queue</code> @etraut-openai के लिए असमर्थित विकल्पों को अस्वीकार करें</li>
+<li>#57274 समकालिक संदर्भ तैयारी के लिए आरईपीएल साक्ष्य प्रतिपादन को स्थगित करें @ioanbudea-OAI</li>
+<li>#57275 प्रीमियम उपयोग सीमा के लिए छवि निर्माण विफलता मेटाडेटा को संरक्षित करें @jimxie-oai</li>
+<li>#57276 एक्सटेंशन विश्व-राज्य अनुभागों के लिए समर्थन विंडो उपसर्ग @fc-oai</li>
+<li>#57277 <code>i18n-config</code> @goodman-oai के crates.io रिलीज़ का उपयोग करें</li>
+<li>#57278 रिफैक्टर एजेंट स्पॉनिंग, स्टार्टअप, और संचार सहायक @rhan-oai</li>
+<li>#57279 नामित टूल आउटपुट के रूप में untrusted अतिरिक्त संदर्भ प्रस्तुत करें @अकीरा-ओएआई</li>
+<li>#57280 रोलआउट ट्रेस @कैसिरर-ओपनाई में पूर्ण एमसीपी परिणाम सुरक्षित रखें</li>
+<li>#57281 दूरस्थ ऐप सर्वर सत्र @etraut-openai के लिए एजेंट नेविगेशन सक्षम करें</li>
+<li>#57282 अगली कॉम्पैक्ट इकाई @etraut-openai में गोलाकार टोकन गिनती को बढ़ावा दें</li>
+<li>#57284 टीयूआई माउस कैप्चर को एक स्पष्ट नीति के रूप में व्यक्त करें @imac-oai</li>
+<li>#57285 टर्मिनल को विस्तारित प्रश्नों में लिंक संभालने दें @imac-oai</li>
+<li>#57286 प्रबंधित आवश्यकताओं में <code>network_proxy</code> का समर्थन करें @viyatb-oai</li>
+<li>#57287 प्रेडिक्शन फोर्क्स @कीज़ में पैरेंट टूल घोषणाओं को सुरक्षित रखें</li>
+<li>#57290 बाउंडेड आईपीसी और जीवनचक्र प्रबंधन @joesavona के साथ एक प्लगइन प्रक्रिया होस्ट जोड़ें</li>
+<li>#57291 एक एनम @imac-oai के साथ उपयोगकर्ता संदेश प्रस्तुति का प्रतिनिधित्व करें</li>
+<li>#57292 टीयूआई @imac-oai में मार्कडाउन के साथ एसिंक प्रश्न और उत्तर प्रस्तुत करें</li>
+<li>#57293 मॉडल कैटलॉग में GPT-6.1 टेरा जोड़ें @BOZHANG-OAI</li>
+<li>#57294 प्लगइन मैनेजर त्रुटियों और बॉक्स रीयलटाइम हैंडऑफ़ रूटिंग को निकालें @TAFOYA-OAI</li>
+<li>#57295 @ioanbudea-OAI की तैयारी के लिए सिंक्रोनस गार्जियन साक्ष्य सीमा को स्थगित करें</li>
+<li>#57304 कार्यक्षेत्र रूटिंग @smurching-oai के दौरान सरफेस रिफ्रेश-टोकन अस्वीकृति त्रुटियाँ</li>
+<li>#57307 ब्लॉब आकार नीति में <code>openai/fence</code> से <code>v0.12.2</code> तक बम्प करें @joesavona</li>
+<li>#57311 रोलआउट ट्रेस में टूल आउटपुट संस्करण और इतिहास क्रम को संरक्षित करें @कैसिरर-ओपनाई</li>
+<li>#57312 गार्जियन रूट संदर्भ तैयारी को केंद्रीकृत करें @ioanbudea-OAI</li>
+<li>#57313 डिफ़ॉल्ट गेटवे OAuth डिलिवरी प्राधिकरण वाहक टोकन @smurching-oai को</li>
+<li>#57314 सभी Rust स्रोतों को प्रारूपित करें और रिपॉजिटरी चेक साफ़ करें @joesavona</li>
+<li>#57315 असफल उप-एजेंटों को कार्यों को ध्यान देने की आवश्यकता के रूप में चिह्नित करने से रोकें @bc-openai</li>
+<li>#57317 स्पष्ट रूप से चयनित प्लगइन्स के लिए ऑप्ट-इन संक्षिप्त संकेत जोड़ें @adaley-openai</li>
+<li>#57325 ग्रैन्युलर अप्रूवल टेम्प्लेट @गुडमैन-ओएआई के लिए मॉडल कैटलॉग फ़ील्ड जोड़ें</li>
+<li>#57342 सक्रियण @bc-openai से अलग टीयूआई सत्र फिर से शुरू करने की तैयारी</li>
+<li>#57352 एनपीएम रैपर में चाइल्ड सिग्नल विफलताओं को संरक्षित करें @dkovalenko-oai</li>
+<li>#57353 एमएक्ससी पथ अनुदान के लिए वस्तु-पहचान पूर्व उड़ान से बचें @iceweasel-oai</li>
+<li>#57357 रिपोर्ट करें जब एनएफएस डेटाबेस माइग्रेशन में कोई डेटाबेस न मिले @dkovalenko-oai</li>
+<li>#57358 प्रक्रियाओं में सत्र सूचकांक उत्परिवर्तन को क्रमबद्ध करें @dkovalenko-oai</li>
+<li>#57360 बाउंड थ्रेड राइटर कोऑर्डिनेशन लॉक का इंतजार कर रहा है @dkovalenko-oai</li>
+<li>#57363 टीयूआई @etraut-openai में टर्न-स्कोप्ड रिकोर्स के साथ सुरक्षा नीति ब्लॉकों की व्याख्या करें</li>
+<li>#57365 टीयूआई @etraut-openai में सुरक्षा अवरोधों के बाद सुरक्षित पुनर्लेखन की पेशकश करें</li>
+<li>#57366 <code>/status</code> @etraut-openai में चयनित चैटजीपीटी कार्यक्षेत्र दिखाएं</li>
+<li>#57373 Rust टूलचेन को 1.95.0 @TAFOYA-OAI पर पिन करें</li>
+<li>#57391 शेल @etraut-openai पर लौटने से पहले लंबित टर्मिनल रिपोर्ट को हटा दें</li>
+<li>#57393 टीयूआई गणित में अभिन्न सीमाएं और कोष्ठक वाले मैट्रिक्स प्रस्तुत करें @etraut-openai</li>
+<li>#57394 ऐप सर्वर @alexsong-oai में प्रयोगात्मक GCP खाता सेटअप जोड़ें</li>
+<li>#57420 TypeScript निर्यात में थ्रेड आइटम टाइमस्टैम्प को वैकल्पिक बनाएं @keyz</li>
+<li>#57425 गार्जियन रूट संदर्भ तैयारी को केंद्रीकृत करें @ioanbudea-OAI</li>
+<li>#57430 मौजूदा कर्मचारियों के गार्जियन समीक्षाओं में परीक्षण लक्ष्य उद्गम @jif-oai</li>
+<li>#57433 देशी टूल कॉल @jif-oai के लिए ऑप्ट-इन सिंक्रोनस गार्जियन समीक्षा जोड़ें</li>
+<li>#57435 एकीकृत निष्पादन कमांड तैयारी को पुन: प्रयोज्य मॉड्यूल में निकालें @swastik-oai</li>
+<li>#57438 तैयार कमांड को एकीकृत निष्पादन @swastik-oai के माध्यम से ले जाएं</li>
+<li>#57439 कस्टम ओपनएआई बेस यूआरएल @jif-oai के साथ गार्जियन अनुरोध मेटाडेटा को संरक्षित करें</li>
+<li>#57441 गार्जियन नेटिव मल्टी-एजेंट हिस्ट्री फीचर फ़्लैग @jif-oai जोड़ें</li>
+<li>#57448 गार्जियन समीक्षा इतिहास @jif-oai में मूल मल्टी-एजेंट कॉल को सुरक्षित रखें</li>
+<li>#57451 गार्जियन समीक्षा @jif-oai के माध्यम से राज्य-परिवर्तनशील मल्टी-एजेंट कॉल को रूट करें</li>
+<li>#57452 नीति-प्रतिबंधित क्षमता विफलताओं को सर्वर ओवरलोड से अलग करें @toml-openai</li>
+<li>#57455 मल्टी-एजेंट टूल कॉल @jif-oai का केंद्रीकृत गार्जियन वर्गीकरण</li>
+<li>#57458 गार्जियन टोकन उपयोग गणना को समीक्षक क्रेट @jif-oai में ले जाएं</li>
+<li>#57462 हमेशा नेमस्पेस विवरण @swastik-oai से पहले कोड मोड टूल विवरण डालें</li>
+<li>#57468 मूल इतिहास परीक्षणों के लिए गार्जियन हैंडऑफ़ मॉक ठीक करें @jif-oai</li>
+<li>#57474 गार्डियन समीक्षाओं @jif-oai पर एन्क्रिप्टेड मूल कॉल इतिहास का परीक्षण करें</li>
+<li>#57476 गार्जियन सत्र सहायकों को समीक्षक क्रेट @jif-oai में ले जाएं</li>
+<li>#57478 गार्जियन अनुमोदन अनुरोध प्रकारों को समीक्षक क्रेट @jif-oai में ले जाएं</li>
+<li>#57483 चयनित थ्रेड माइग्रेशन के दौरान असंबंधित अनुक्रमित रोलआउट छोड़ें @charliemarsh-oai</li>
+<li>#57488 गार्जियन प्रॉम्प्ट रचना को समीक्षक क्रेट @jif-oai में ले जाएँ</li>
+<li>#57493 गार्जियन कार्रवाई JSON फ़ॉर्मेटिंग को समीक्षक टोकरे में ले जाएँ @jif-oai</li>
+<li>#57494 सिंक्रोनस गार्जियन संदर्भ तैयारी को केंद्रीकृत करें @ioanbudea-OAI</li>
+<li>#57500 कौशल कैटलॉग @adaley-openai से विवरण हटाने का विकल्प जोड़ें</li>
+<li>#57501 रेंडर TUI गणित @etraut-openai में प्रतिशत चिह्नों से बच गया</li>
+<li>#57502 मारे गए टेक्स्ट @etraut-openai को पुनर्स्थापित करते समय स्थानीय छवि अनुलग्नकों को सुरक्षित रखें</li>
+<li>#57503 macOS स्टैंडअलोन रिलीज़ प्रूनिंग को ठीक करें @etraut-openai</li>
+<li>#57504 X11 अग्रेषण @etraut-openai के साथ WSL SSH सत्रों के लिए मूल clipboard का उपयोग करें</li>
+<li>#57506 गार्जियन अनुरोध मैपिंग को समीक्षक क्रेट @jif-oai में ले जाएं</li>
+<li>#57507 <code>ReviewAction</code> @swastik-oai के अंदर गार्जियन कमांड पथ सम्मेलनों का समाधान करें</li>
+<li>#57508 यूआई प्लगइन प्रक्रियाओं के लिए एक बाउंडेड वी8 रनटाइम जोड़ें @joesavona</li>
+<li>#57509 गार्जियन नियोजित-कार्य असेंबली को समीक्षक क्रेट @jif-oai में निकालें</li>
+<li>#57512 यूनिक्स @jif-oai पर डेमॉन पीआईडी आरक्षण जांच को स्पष्ट रूप से अनलॉक करें</li>
+<li>#57513 <code>execve</code> @bolinfest का उपयोग करके npm रैपर को मूल बाइनरी से बदलें</li>
+<li>#57514 ऐप-सर्वर पर प्रायोगिक चैटजीपीटी वर्कस्पेस स्विचिंग जोड़ें @ध्रुवगुप्ता-ओएआई</li>
+<li>#57515 एमएक्ससी वॉल्यूम विस्तार जांच को प्रतीकात्मक लिंक @iceweasel-oai तक सीमित करें</li>
+<li>#57516 प्रोफ़ाइल और प्रदाता स्थिति लाइन आइटम @etraut-openai जोड़ें</li>
+<li>#57519 @ioanbudea-OAI की तैयारी के लिए सिंक्रोनस गार्जियन दिल की धड़कन संपीड़न को स्थगित करें</li>
+<li>#57522 अभिभावक समीक्षक पूल @swastik-oai में पृथक समीक्षाएँ जोड़ें</li>
+<li>#57533 यूनिक्स @jif-oai पर स्पष्ट रूप से खाली पीआईडी जांच लॉक जारी करें</li>
+<li>#57538 प्रतिक्रिया संदेशों में होस्ट-असाइन किए गए उपयोगकर्ता इनपुट आईडी को सुरक्षित रखें @zbrunson-openai</li>
+<li>#57542 मॉडल-गेटेड साहित्य खोज को स्टैंडअलोन वेब खोज @rhan-oai में जोड़ें</li>
+<li>#57552 छवि निर्माण आईडी को उजागर करें और जारी रखें @jimxie-oai</li>
+<li>#57553 मॉडल चरणों @sdcoffey के बीच गतिशील उपकरणों को बदलने की अनुमति दें</li>
+<li>#57554 टर्मिनल रंग अनुपलब्ध होने पर सबमिट किए गए संकेतों को छायांकित रखें @bc-openai</li>
+<li>#57563 HTTP प्रतिक्रिया स्ट्रीम @btraut-openai में अनावश्यक आउटपुट आइटम को बनाए रखने से बचें</li>
+<li>#57564 विम रजिस्टर @bc-openai में समृद्ध संगीतकार सामग्री को सुरक्षित रखें</li>
+<li>#57567 अंतर्निहित ओपनएआई प्रदाता @jamy-OAI के लिए कैटलॉग यूआरएल ओवरराइड की अनुमति दें</li>
+<li>#57568 मेमोरी समेकन सेवा स्तरों को स्वतंत्र रूप से कॉन्फ़िगर करें @मंडल-ओएआई</li>
+<li>#57569 बैकप्रेशर @ztanner-oai के तहत प्रक्रिया आउटपुट और नियंत्रण उत्तरों को संरक्षित करें</li>
+<li>#57572 साझा स्नैपशॉट के बिना समर्थन ऐप्स टूल कैटलॉग @bkotsopoulos</li>
+<li>#57573 इंटरसेप्टेड पैच कमांड का फ़ाइल सिस्टम-मुक्त वर्गीकरण जोड़ें @swastik-oai</li>
+<li>#57575 रिफैक्टर HTTP client निर्माण और अनुरोध निष्पादन @bz-openai</li>
+<li>#57581 मॉडल कैटलॉग को अनुमोदन निर्देश शीर्षक @गुडमैन-ओएआई को अनुकूलित करने की अनुमति दें</li>
+<li>#57584 टोकन ट्रंकेशन @seanh-oai के माध्यम से आउटपुट सीमाओं को संरक्षित करें</li>
+<li>#57585 मॉडल अनुरोधों में अनुपलब्ध छवि संदर्भ बदलें @kchinani-oai</li>
+<li>#57586 होस्ट-आरक्षित V2 चाइल्ड क्रिएशन APIs @rhan-oai जोड़ें</li>
+<li>#57589 एक स्टैंडअलोन <code>codex-exec-server</code> निष्पादन योग्य जोड़ें @dkovaleno-oai</li>
+<li>#57590 CLI में जहाज <code>codex-exec-server</code> और ऐप-सर्वर पैकेज @dkovalenko-oai</li>
+<li>#57593 खाली स्थानीय स्टेजिंग रूटिंग फ़ाइलें @fcoury-oai हटाएँ</li>
+<li>#57597 वेबसॉकेट जांच साक्ष्य सुरक्षित रखें और डायग्नोस्टिक विवरण संपादित करें @dob-oai</li>
+<li>#57598 कैश ख़ाली रिमोट कौशल खोज फ़ाइल सिस्टम के साथ @एडम्स-ओएआई देखता है</li>
+<li>#57599 सहेजे गए कमांड-उपसर्ग नोटिस के लिए समर्थन कैटलॉग शीर्षक @गुडमैन-ओएआई</li>
+<li>#57606 केंद्रित नेटवर्क डायग्नोस्टिक्स @dob-oai के लिए <code>codex doctor --network-only</code> जोड़ें</li>
+<li>#57607 मॉडल प्रदाताओं और कैटलॉग @cooper-oai के साथ रनटाइम प्रमाणीकरण साझा करें</li>
+<li>#57612 पुराने वीटीई बैकएंड पर टर्मिनल स्थिति अनुक्रम अक्षम करें @fcoury-oai</li>
+<li>#57615 सब-एजेंट रीलोड में रोलआउट ट्रेसिंग को सुरक्षित रखें @कैसिरर-ओपनाई</li>
+<li>#57618 स्ट्रीम सेटअप @btraut-openai के बाद नमूनाकरण संकेत जारी करें</li>
+<li>#57626 स्पष्ट रूप से कॉन्फ़िगर किए गए OpenAI प्रदाताओं के लिए बेडरॉक सेटअप दिखाएं @alexsong-oai</li>
+<li>#57628 रिलीज़ कलाकृतियों में <code>codex-exec-server</code> की शिपिंग रोकें @fcoury-oai</li>
+<li>#57635 @etraut-openai थ्रेड को असंग्रहीत करते समय उत्पन्न वंशजों को पुनर्स्थापित करें</li>
+<li>#57638 ऐप-सर्वर प्रोटोकॉल में OpenTelemetry आवश्यकता प्रकार जोड़ें @arnavpatidar-OAI</li>
+<li>#57644 Rust बाइंडिंग उत्पन्न करें जो बेज़ेल-निर्मित V8 अभिलेखागार से मेल खाती हो @seanh-oai</li>
+<li>#57649 प्रबंधित OpenTelemetry कॉन्फ़िगरेशन आवश्यकताओं का समर्थन @अभिनव-ओएआई</li>
+<li>#57654 ऐप-सर्वर कॉन्फ़िगरेशन प्रतिक्रियाओं में ओटीईएल निर्यातक हेडर को रेडैक्ट करें @arnavpatidar-OAI</li>
+<li>#57657 @arnavpatidar-OAI खाता स्विच करने के बाद ट्रेस निर्यातक सक्रियण को ठीक करें</li>
+<li>#57658 समर्थन प्रबंधित OpenTelemetry मेटाडेटा और PEM client पहचान @अभिनव-ओएआई</li>
+<li>#57667 <code>review/start</code> @yansenzhou-oai से अलग डिलीवरी हटाएं</li>
+<li>#57692 ट्रेस परीक्षणों में नमूना गणना पर जोर देने से पहले टर्न प्रोफाइल की प्रतीक्षा करें @ioanbudea-OAI</li>
+<li>#57697 गार्जियन समीक्षा स्थिति को समीक्षक एक्सटेंशन @jif-oai में ले जाएं</li>
+<li>#57698 गार्जियन संदर्भ नीति और संकेतों को समीक्षक एक्सटेंशन @jif-oai में ले जाएं</li>
+<li>#57702 गार्जियन समीक्षा साक्ष्य को समीक्षक एक्सटेंशन @jif-oai में ले जाएं</li>
+<li>#57710 गार्जियन समीक्षाओं के लिए पेरेंट रूटिंग एफ़िनिटी को संरक्षित करें @jif-oai</li>
+<li>#57720 <code>ReviewAction</code> को गार्जियन समीक्षक टोकरे में ले जाएँ @jif-oai</li>
+<li>#57723 ऑन-डिमांड बेज़ल स्कीमा जनरेटर के लिए अनुकूलन अक्षम करें @jif-oai</li>
+<li>#57729 गार्जियन परीक्षण @ioanbudea-OAI से <code>free_guardian</code> कॉन्फ़िगरेशन हटाएं</li>
+<li>#57741 बेज़ेल लाइब्रेरी और बाइनरी इनपुट से केवल-परीक्षण Rust स्रोतों को अलग करें @jif-oai</li>
+<li>#57742 रनटाइम फिक्स्चर परिवर्तनों के लिए बेज़ेल एकीकरण परीक्षणों को पुन: संकलित करने से बचें @jif-oai</li>
+<li>#57743 गार्जियन एमसीपी एलीसिटेशन हेल्पर्स को समीक्षक क्रेट में ले जाएं @jif-oai</li>
+<li>#57757 प्रतिक्रिया स्ट्रीम @jif-oai में गार्जियन आकलन को उजागर करें</li>
+<li>#57758 गार्जियन स्टडिन समीक्षा @jif-oai में टर्मिनल लॉन्च कमांड शामिल करें</li>
+<li>#57770 गार्जियन समीक्षक @ioanbudea-OAI का चयन करते समय मॉडल कैटलॉग मूल का सम्मान करें</li>
+<li>#57774 चिपकाए गए छवि पथों का पता लगाने पर गैर-नियमित फ़ाइलों को छोड़ें @etraut-openai</li>
+<li>#57782 कोड-मोड होस्ट प्रतिस्थापन को सत्र प्रवेश तक सीमित करें @आकाश-ओएआई</li>
+<li>#57783 एमएक्ससी डिफॉल्ट से असंबंधित नेटवर्क शेयरों को बाहर निकालें @iceweasel-oai</li>
+<li>#57787 ऐप-सर्वर थ्रेड श्रोता स्टार्टअप और शटडाउन रेस को ठीक करें @charliemarsh-oai</li>
+<li>#57788 शटडाउन के बाद ऐप-सर्वर थ्रेड रनटाइम जारी करें @charliemarsh-oai</li>
+<li>#57789 गार्जियन का डिफ़ॉल्ट समीक्षक गायब होने पर मॉडल कैटलॉग को एक बार ताज़ा करें @jif-oai</li>
+<li>#57790 सिंक्रोनस गार्जियन प्रॉम्प्ट तैयारी को केंद्रीकृत करें @ioanbudea-OAI</li>
+<li>#57796 GitHub रिलीज़ को बढ़ाएँ, पुनः प्रयास पढ़ें और जिटर जोड़ें @imac-oai</li>
+<li>#57800 पृष्ठांकित इतिहास के माध्यम से बैकफ़िल निष्पादन पूर्णता आइटम @btraut-openai</li>
+<li>#57817 @jiahao-oai सत्र समाप्त किए बिना रीयलटाइम साइडबैंड पर्यवेक्षकों को अलग करें</li>
+<li>#57818 कॉन्फ़िगरेशन प्रोसेसिंग @bc-openai में अनावश्यक कार्य कम करें</li>
+<li>#57819 @bc-openai पर एक साथ आठ प्लगइन्स लोड करें</li>
+<li>#57820 टीयूआई रीकनेक्ट रिकवरी और ऑफ़लाइन निकास हैंडलिंग @etraut-openai में सुधार करें</li>
+<li>#57824 डायग्नोस्टिक अपलोड @btraut-openai में सीधे संलग्न थ्रेड शामिल करें</li>
+<li>#57825 <code>meta/install-dotslash</code> @seanh-oai का उपयोग करने के लिए CI सेटअप अपडेट करें</li>
+<li>#57832 बाज़ेल @seanh-oai में डिफ़ॉल्ट रूप से स्रोत से V8 बनाएं</li>
+<li>#57834 तैयार कार्यों के लिए पृथक अभिभावक मूल्यांकन जोड़ें @swastik-oai</li>
+<li>#57835 समवर्ती छवि उपलब्धता जांच को आठ @kchinani-oai तक सीमित करें</li>
+<li>#57836 छवि निर्माण परिणाम प्रकार को कोड मोड @alicec-oai में घोषित करें</li>
+<li>#57837 स्टैंडअलोन निष्पादक को रिलीज पैकेज में शिप करें @dkovalenko-oai</li>
+<li>#57839 रिज्यूम और फोर्क @andrewgu-oai में रीजनिंग टोकन अकाउंटिंग को सुरक्षित रखें</li>
+<li>#57840 बायोडाटा और इनपुट @अभिनव-ओई से पहले थ्रेड प्रदाताओं को सत्यापित करें</li>
+<li>#57841 कोड-मोड होस्ट के लिए वैकल्पिक प्रक्रिया मेट्रिक्स नमूनाकरण जोड़ें @aakash-oai</li>
+</ul>
+<hr />
+<blockquote>
+<p><strong>स्रोत</strong> <a href="https://github.com/openai/codex">openai/codex</a> · <code>rust-v0.166.0</code> · 2026-10-29 · <a href="https://github.com/openai/codex/releases/tag/rust-v0.166.0">अपस्ट्रीम रिलीज</a>
+<em>अनुक्रमण के लिए शब्दशः प्रतिबिंबित। सभी अधिकार अपस्ट्रीम प्रोजेक्ट के हैं।</em></p>
+</blockquote></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release note अपस्ट्रीम प्रोजेक्ट से आते हैं और नीचे पूरी तरह रखे जाते हैं। इस पृष्ठ पर अपग्रेड निर्णय, आरेख और विश्लेषण STAGS द्वारा लिखे गए हैं। कॉपीराइट अपस्ट्रीम लेखकों के पास रहता है। </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/codex/rust-v0.167.0"> <span class="k">← अगला</span> <span class="t">rust-v0.167.0</span> </a> <a href="/releases/codex/rust-v0.165.0"> <span class="k">पहले का →</span> <span class="t">rust-v0.165.0</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/openai/codex/releases/tag/rust-v0.166.0" target="_blank" rel="noopener"> <span>GitHub पर मूल</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/openai/codex" target="_blank" rel="noopener"> <span>openai/codex</span> <span class="d">↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">इस पेज पर</summary> <nav> <a href="#" class>हाइलाइट्स</a><a href="#" class>नई सुविधाएँ</a><a href="#" class>बग समाधान</a><a href="#" class>काम</a><a href="#" class>Changelog</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">संस्करण इतिहास</summary> <ul class="rail-list"> <li> <a href="/releases/codex/rust-v0.171.0"> <span class="v">rust-v0.171.0</span> <span class="d">26-11-20</span> </a> </li><li> <a href="/releases/codex/rust-v0.170.0"> <span class="v">rust-v0.170.0</span> <span class="d">26-11-18</span> </a> </li><li> <a href="/releases/codex/rust-v0.169.1"> <span class="v">rust-v0.169.1</span> <span class="d">26-11-17</span> </a> </li><li> <a href="/releases/codex/rust-v0.169.0"> <span class="v">rust-v0.169.0</span> <span class="d">26-11-13</span> </a> </li><li> <a href="/releases/codex/rust-v0.168.0"> <span class="v">rust-v0.168.0</span> <span class="d">26-11-13</span> </a> </li><li> <a href="/releases/codex/rust-v0.167.2"> <span class="v">rust-v0.167.2</span> <span class="d">26-11-11</span> </a> </li><li> <a href="/releases/codex/rust-v0.167.1"> <span class="v">rust-v0.167.1</span> <span class="d">26-11-10</span> </a> </li><li> <a href="/releases/codex/rust-v0.167.0"> <span class="v">rust-v0.167.0</span> <span class="d">26-11-06</span> </a> </li> </ul> <a href="/hi/releases/codex" class="mono rail-all"> सभी 14 देखें →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/hi/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>ओपन-सोर्स रिलीज़ इंटेलिजेंस, दैनिक प्रकाशित।</p> </div> <div class="footer-col"> <h3>रास्ता</h3> <ul> <li><a href="/hi/releases">विज्ञप्ति</a></li> <li><a href="/hi/projects">परियोजनाओं</a></li> <li><a href="/hi/releases.xml">आरएसएस फीड</a></li> </ul> </div> <div class="footer-col"> <h3>पुरालेख</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">चीनी पुरालेख</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">तकनीकी नोट्स</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>मेटा</h3> <ul> <li><a href="/privacy">गोपनीयता नीति</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release notes उनकी अपस्ट्रीम परियोजनाओं से संबंधित हैं।</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="खोज विज्ञप्ति"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="रिलीज़, प्रोजेक्ट, संस्करण खोजें..." autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

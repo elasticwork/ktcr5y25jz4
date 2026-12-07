@@ -1,0 +1,296 @@
+<!DOCTYPE html><html lang="hi" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>trl v1.9.0 — STAGS NextStack</title><meta name="description" content="Long-standing request finally landed. GRPO and RLOO rely on RepeatSampler to repeat each prompt num_generations times and group them across processes — but samplers can't attach to iterable datasets (no length, no…"><meta name="keywords" content="ओपन सोर्स release notes, रिलीज ट्रैकर, changelog एग्रीगेटर, ब्रेकिंग चेंजेस, डेप्रिकेशन ट्रैकर, काफ्का रिलीज, Spring Boot रिलीज, Kubernetes रिलीज"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/hi/releases/trl/1.9.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/hi/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="trl v1.9.0 — STAGS NextStack"><meta property="og:description" content="Long-standing request finally landed. GRPO and RLOO rely on RepeatSampler to repeat each prompt num_generations times and group them across processes — but samplers can't attach to iterable datasets (no length, no…"><meta property="og:url" content="https://www.stags.cn/hi/releases/trl/1.9.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="hi"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"hi","description":"STAGS बुनियादी ढांचे और AI परियोजनाओं से release note को अनुक्रमित करता है - परिवर्तन, बहिष्करण और माइग्रेशन को तोड़कर - एक अंग्रेजी-प्रथम फ़ीड में।","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/hi/releases/trl/1.9.0/#article","headline":"trl v1.9.0 release notes","datePublished":"2026-07-21","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/huggingface/trl"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">सामग्री पर जाएं</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/hi/" class="brand" aria-label="STAGS NextStack — ओपन-सोर्स रिलीज़ इंटेलिजेंस"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/hi/releases">विज्ञप्ति</a><a href="/hi/projects">परियोजनाओं</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/hi/releases" class="navmenu-item">विज्ञप्ति</a><a href="/hi/projects" class="navmenu-item">परियोजनाओं</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="खोज विज्ञप्ति"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Search</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="भाषा"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">HI</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="भाषा"> <p class="langmenu-head">भाषा</p> <a class="langmenu-item" href="/releases/trl/1.9.0/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/trl/trl_v1.9.0" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/trl/1.9.0/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/trl/1.9.0/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/trl/1.9.0/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/trl/1.9.0/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/trl/1.9.0/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/trl/1.9.0/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/trl/1.9.0/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/trl/1.9.0/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/trl/1.9.0/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/trl/1.9.0/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/trl/1.9.0/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/trl/1.9.0/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/trl/1.9.0/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/trl/1.9.0/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/trl/1.9.0/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/trl/1.9.0/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/trl/1.9.0/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/trl/1.9.0/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/trl/1.9.0/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/trl/1.9.0/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/trl/1.9.0/" hreflang="hi" lang="hi" aria-current="true" data-on="true"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/trl/1.9.0/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/trl/1.9.0/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/trl/1.9.0/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/trl/1.9.0/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/trl/1.9.0/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/trl/1.9.0/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/trl/1.9.0/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/trl/1.9.0/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/trl/1.9.0/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/trl/1.9.0/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/trl/1.9.0/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/trl/1.9.0/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/hi/">घर</a> <span class="sep">/</span> <a href="/hi/releases">विज्ञप्ति</a> <span class="sep">/</span> <a href="/hi/releases/trl">trl</a> </nav> <h1 class="detail-title"> <span class="p">trl</span> v1.9.0 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">संपादकीय</span>  <span class="sep" aria-hidden="true"></span> <span>3384 शब्द · 16 मिनट पढ़ा</span>  <span class="by-mode mode-mirror">शब्दशः दर्पण</span> </div> <div class="detail-meta"> <span class="chip chip--minor">नाबालिग</span> <span><span class="k">प्रकाशित</span>Jul 21, 2026</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/huggingface/trl" target="_blank" rel="noopener"> <span class="k">स्रोत</span>huggingface/trl </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/trl/1.9.0/"> अंग्रेजी मूल </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/hi/releases/trl/1.9.0/">लिंक की प्रतिलिपि करें</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">यह पृष्ठ मशीनी अनुवादित है। अंग्रेज़ी मूल पाठ ही प्रामाणिक है।</p>      <section data-strength="weak" class="prose analysis-body"><h1>trl v1.9.0</h1>
+<h2>विशेषताएँ</h2>
+<h3>GRPPO और RLOO में पुनरावर्तनीय/स्ट्रीमिंग डेटासेट</h3>
+<p>लंबे समय से चला आ रहा अनुरोध आखिरकार पूरा हुआ। GRPO और RLOO प्रत्येक प्रॉम्प्ट को <code>num_generations</code> बार दोहराने और उन्हें प्रक्रियाओं में समूहित करने के लिए <code>RepeatSampler</code> पर भरोसा करते हैं - लेकिन सैंपलर पुनरावर्तनीय डेटासेट (कोई लंबाई, कोई अनुक्रमणिका नहीं) से जुड़ नहीं सकते हैं, और पुराने व्यवहार ने चुपचाप सैंपलर को बायपास कर दिया, चुपचाप लाभ गणना को भ्रष्ट कर दिया।
+एक नया <code>repeat_iterable_dataset</code> जनरेटर सूचकांकों को पुन: व्यवस्थित करने के बजाय स्वयं स्ट्रीम को परिवर्तित करके <code>RepeatSampler</code> के सटीक क्रम को पुन: उत्पन्न करता है। प्रशिक्षक <code>IterableDataset.from_generator</code> के माध्यम से पुनरावृत्त डेटासेट को लपेटते हैं, <code>dispatch_batches=False</code> को बाध्य करते हैं, और क्रॉस-प्रोसेस एकत्रीकरण के बाद त्वरित समूहों को संरक्षित करने के लिए प्रति-प्रक्रिया स्ट्रीम को शार्प करते हैं।</p>
+<pre><code class="language-python">from datasets import load_dataset
+from trl import GRPOConfig, GRPOTrainer
+
+dataset = load_dataset(&quot;trl-lib/DeepMath-103K&quot;, split=&quot;train&quot;, streaming=True)
+
+trainer = GRPOTrainer(
+    model=&quot;Qwen/Qwen3-4B&quot;,
+    args=GRPOConfig(max_steps=1000),  # required for iterable datasets
+    train_dataset=dataset,
+    reward_funcs=accuracy_reward,
+)
+</code></pre>
+<p>पुनरावर्तनीय डेटासेट (कोई लंबाई नहीं) के लिए <code>max_steps</code> आवश्यक है। यदि <code>dispatch_batches=True</code> को पुनरावर्तनीय डेटासेट के साथ जोड़ा जाता है तो एक स्पष्ट त्रुटि भी उत्पन्न होती है।
+https://github.com/huggingface/trl/pull/6351 में @albertvillanova द्वारा</p>
+<h3>पर्यावरण के स्वामित्व वाले डेटासेट</h3>
+<p>जब <code>environment_factory</code> प्रदान किया जाता है, तो पर्यावरण अब डेटा का स्वामी हो सकता है। <code>train_dataset</code> वैकल्पिक हो जाता है: <code>reset()</code> संकेत लौटाता है। अब केवल लूप को चलाने के लिए डमी डेटासेट का निर्माण नहीं करना पड़ेगा।</p>
+<pre><code class="language-python">class WordleEnv:
+    def reset(self, **kwargs) -&gt; str:      # returns the prompt
+        self._target = sample(words)
+        return f&quot;Guess a {len(self._target)}-letter word.&quot;
+    def get_reward(self) -&gt; float:
+        return 1.0 if self._solved else 0.0
+    def guess(self, word: str) -&gt; str:     # exposed tool
+        self._solved = word == self._target
+        return _feedback(word, self._target)
+
+trainer = GRPOTrainer(
+    model=&quot;Qwen/Qwen3-4B&quot;,
+    args=GRPOConfig(max_steps=1000),
+    environment_factory=WordleEnv,          # no train_dataset needed
+)
+</code></pre>
+<p><code>GRPOTrainer</code> और <code>AsyncGRPOTrainer</code> दोनों पर लागू होता है। प्रदान किया गया <code>train_dataset</code> अभी भी पहले की तरह ही काम करता है; बहु-पर्यावरण रूटिंग डेटासेट अब <strong><code>environment</code>-केवल</strong> हो सकते हैं (कोई <code>prompt</code> कॉलम आवश्यक नहीं है)।
+https://github.com/huggingface/trl/pull/6349 में @qgallouedec द्वारा</p>
+<h3>AsyncGRPO में संदेश-स्तरीय रोलआउट</h3>
+<p>मल्टी-टर्न वार्तालाप से प्रशिक्षण पंक्तियाँ बनाने का एक ऑप्ट-इन तरीका। संदेश मोड बातचीत को संदेश के रूप में रखता है और <strong>प्रत्येक मोड़ पर पूरी चीज़ को फिर से टोकन देता है</strong>, फिर जाँचता है कि क्या ताज़ा टोकन अभी भी अब तक रखे गए टोकन के साथ शुरू होते हैं। यदि हां → नया भाग जोड़ें (टोकन मोड के समान)। यदि नहीं → एक पुनर्लेखन हुआ → पंक्ति बंद करें और एक नई पंक्ति खोलें जो मॉडल द्वारा वास्तव में पढ़े गए से मेल खाती हो।</p>
+<pre><code class="language-python">AsyncGRPOConfig(
+    rollout_protocol=&quot;message&quot;,   # &quot;token&quot; (default) | &quot;message&quot;
+    fork_threshold_tokens=1024,   # message-mode only
+)
+</code></pre>
+<p>प्रति-मोड़ बहाव को <strong>क्लीन</strong> (जोड़ें), <strong>वास्तविक</strong> (अंतिम-उत्तर पूंछ डगमगाना → उसी पंक्ति को ओवरराइट करें), या <strong>फोर्क</strong> (वास्तविक पुनर्लेखन → नई पंक्ति) के रूप में वर्गीकृत किया गया है। प्रति वार्तालाप एक लाभ, इससे उत्पन्न प्रत्येक पंक्ति पर मुहर लगी; टोकन-मीन हानि के तहत एक कांटा अदृश्य है। भविष्य के वृक्ष-प्रक्षेपवक्र समर्थन के लिए पाइपलाइन स्थापित करता है - स्कोरिंग पहले से ही शाखा-अज्ञेयवादी है (<code>rollout_id</code> द्वारा समूह)।
+https://github.com/huggingface/trl/pull/6250 में @AminDiro द्वारा</p>
+<h3>AsyncGRPO: <code>VLLMClient</code> और डिकौपल्ड वेट सिंक</h3>
+<p>v1.8 के रोलआउट वर्कर विभाजन का अनुवर्ती। एक छोटा <code>VLLMClient</code> एकल स्थान बन जाता है जो vLLM सर्वर को HTTP बोलता है (<code>wait_for_server_ready</code>, <code>get_max_model_len</code>, <code>pause</code>/<code>resume</code> के लिए नामित विधियां, वजन-अद्यतन समापन बिंदु - स्टेटलेस, इसलिए चुनने योग्य)। जनरेशन जानबूझकर रोलआउट चाइल्ड में अपने स्वयं के async <code>aiohttp</code> सत्र पर रहता है।
+वेट सिंक अब <code>rollout_worker</code> से स्वतंत्र कॉन्फ़िगरेशन से बनाया गया है (पहले एक कस्टम रोलआउट वर्कर ने इसे <code>None</code> पर सेट किया था), और एक नए <code>WeightTransferProtocol</code> के माध्यम से इंजेक्ट किया जा सकता है। <code>token_budget</code> अब <code>get_max_model_len()</code> पर डिफ़ॉल्ट होने से पहले <code>/health</code> का इंतजार करता है, इसलिए धीमी गति से शुरू होने वाला वीएलएलएम रन को विफल करने के बजाय इंतजार करता है।
+https://github.com/huggingface/trl/pull/6269 में @AminDiro द्वारा</p>
+<h3><code>DistillationTrainer</code> रिफैक्टर</h3>
+<p>एक ~13-पीआर स्वीप जो भविष्य की स्थिरता के लिए प्रयोगात्मक <code>DistillationTrainer</code> को नया आकार देता है:</p>
+<ul>
+<li><strong>शिक्षक-सर्वर पथ के लिए <code>ServerDistillationTrainer</code></strong> निकालें (#6454)</li>
+<li><strong>आईडब्ल्यू-ओपीडी</strong> को एक समर्पित प्रायोगिक प्रशिक्षक के पास ले जाएं (#6453)</li>
+<li><strong>बेस ट्रेनर से स्थानीय विरल टॉप-1 हानि पथ हटाएं</strong> (#6455)</li>
+<li><strong>बेस सामान्यीकृत जेएसडी हानि से टॉप-के समर्थन हटाएं</strong> (#6456)</li>
+<li><strong>टोकनकर्ता पहचान के बजाय शब्दावली आकार के आधार पर शिक्षक को मान्य करें</strong> (#6457)</li>
+<li><strong><code>lmbda</code> को हटाएं और हटाएं</strong> ऑन/ऑफ-पॉलिसी मिश्रण और ऑफ-पॉलिसी प्रशिक्षण शाखा (#6458, #6460); GKD पेपर पुनरुत्पादन अब <code>GKDTrainer</code> (#6459) पर इंगित करता है</li>
+<li><strong><code>messages</code> (#6461) के साथ एक <code>prompt</code> कॉलम स्वीकार करें</strong>; <strong>संदेश-प्रारूप डेटासेट को हटाएं</strong> (#6474)</li>
+<li>⚠️ <strong>जनरेट किए गए पूर्णता टोकन की गणना करने के लिए <code>num_items_in_batch</code></strong> को ठीक करें - ऑन-पॉलिसी प्रशिक्षण के लिए हानि विभाजक गलत था (डेटासेट पूर्णता की गणना की गई, जेनरेट की गई नहीं) और <strong>केवल-प्रॉम्प्ट डेटासेट पर NaN'd</strong>। यह पुराने पथ पर किसी के लिए हानि मान बदल देता है (#6478)</li>
+<li>उद्देश्य और ऑन/ऑफ-पॉलिसी व्यवहार पर शुरू से अंत तक प्रारंभिक पिन (#6450, #6451, #6452)
+सभी @qgallouedec द्वारा।</li>
+</ul>
+<h3>नया IW-OPD आसवन उद्देश्य</h3>
+<p>प्रायोगिक <code>DistillationTrainer</code> पर एक वैकल्पिक उद्देश्य के रूप में महत्व-भारित ऑन-पॉलिसी डिस्टिलेशन भूमि - नमूना-टोकन शिक्षक और रोलआउट लॉगप्रोब से निर्मित अलग IW-OPD लाभ (<code>use_vllm=True</code> होने पर कैश्ड वीएलएलएम रोलआउट लॉगप्रोब के साथ)।</p>
+<pre><code class="language-python">DistillationConfig(
+    distillation_objective=&quot;iw_opd&quot;,
+    iw_opd_gamma=1.0,
+    iw_opd_epsilon=0.2,
+    lmbda=1.0, reverse_kl_top_1_mode=&quot;sampled&quot;,  # required
+)
+</code></pre>
+<p>अब उपरोक्त रिफैक्टर के भाग के रूप में अपने स्वयं के प्रयोगात्मक ट्रेनर में विभाजित हो गया है।
+https://github.com/huggingface/trl/pull/6191 में @kashif द्वारा</p>
+<h3>GRPO/RLOO के लिए <code>log_multimodal</code></h3>
+<p>यह नियंत्रित करने के लिए नया कॉन्फ़िगरेशन टॉगल करता है कि मल्टीमॉडल पूर्णताओं से छवियां ट्रैकर्स में लॉग की गई हैं या नहीं। प्रयोगात्मक डीपीपीओ और जीआरपीओ-विथ-रीप्ले-बफर पर भी लागू किया गया।
+https://github.com/huggingface/trl/pull/5408 में @apardyl द्वारा और https://github.com/huggingface/trl/pull/6352 में @albertvillanova द्वारा</p>
+<h3>वीएलएलएम संस्करण स्वीप</h3>
+<ul>
+<li>https://github.com/huggingface/trl/pull/6355 में @qgallouedec द्वारा vLLM 0.24.0 का समर्थन करें</li>
+<li>https://github.com/huggingface/trl/pull/6406 में @qgallouedec द्वारा vLLM 0.25.0 और 0.25.1 का समर्थन करें</li>
+<li>https://github.com/huggingface/trl/pull/6404 में @qgallouedec द्वारा vLLM 0.16 ड्रॉप करें</li>
+</ul>
+<h3>अन्य</h3>
+<ul>
+<li>https://github.com/huggingface/trl/pull/6335 में @albertvillanova द्वारा केटीओ केएल पूर्णता निर्माण को एकल बैच मानचित्र में सरल बनाएं</li>
+<li>https://github.com/huggingface/trl/pull/6362 में @albertvillanova द्वारा रेपो में सुरक्षा नीति जोड़ें</li>
+<li>https://github.com/huggingface/trl/pull/5870 में @sergiopaniego द्वारा <code>generate_rollout_completions</code> हटाया गया</li>
+<li>https://github.com/huggingface/trl/pull/6337 में @sergiopaniego द्वारा GKD ऑन-पॉलिसी जेनरेशन में स्पष्ट तटस्थ <code>top_p</code> सेट करें</li>
+<li>https://github.com/huggingface/trl/pull/6326 में @albertvillanova द्वारा <code>evaluate</code> में <code>eval_dataset</code> के रूप में <code>DatasetDict</code> और <code>IterableDatasetDict</code> का समर्थन करें</li>
+<li>https://github.com/huggingface/trl/pull/6385 में @AminDiro द्वारा AsyncGRPO कांटा-स्वतंत्र युग गणना</li>
+<li>https://github.com/huggingface/trl/pull/6377 में @qgallouedec द्वारा स्थिर प्रशिक्षकों के साथ <code>AsyncGRPOTrainer</code> आर्ग हैंडलिंग को संरेखित करें</li>
+<li>https://github.com/huggingface/trl/pull/6411 में @qgallouedec द्वारा GRPPO और RLOO में <code>auto_find_batch_size</code> को अस्वीकार करें</li>
+<li>https://github.com/huggingface/trl/pull/6320 में @qgallouedec द्वारा SFT में काट-छाँट के बाद पूरी तरह से छिपाए गए उदाहरण छोड़ें</li>
+<li>https://github.com/huggingface/trl/pull/6321 में @qgallouedec द्वारा DPO और KTO में काट-छाँट के बाद कोई पूर्णता न बचे हुए उदाहरण छोड़ें</li>
+<li>https://github.com/huggingface/trl/pull/6410 में @qgalloouedec द्वारा टेलीमेट्री अनुमति सूची में <code>GMPOTrainer</code> जोड़ें</li>
+<li><code>[GRPO]</code> स्पष्ट <code>max_tool_calling_iterations=0</code> को शून्य मानें, https://github.com/huggingface/trl/pull/6423 में @Strongich द्वारा असीमित नहीं</li>
+<li>https://github.com/huggingface/trl/pull/6422 में @davanstrien द्वारा <code>hf</code> CLI के साथ पेपर पढ़ने पर पेपर इंडेक्स में एक टिप जोड़ें</li>
+</ul>
+<h2>निंदा और निष्कासन</h2>
+<ul>
+<li><strong>https://github.com/huggingface/trl/pull/6402 में @qgalloouedec द्वारा प्रयोगात्मक DPPO ट्रेनर को हटाएं</strong></li>
+<li><strong><code>DistillationTrainer</code> में <code>messages</code>-प्रारूप डेटासेट को हटा दें</strong> - इसके बजाय <code>prompt</code> कॉलम का उपयोग करें - https://github.com/huggingface/trl/pull/6474 में @qgallouedec द्वारा</li>
+<li><strong><code>DistillationTrainer</code> में <code>lmbda</code> ऑन/ऑफ-पॉलिसी मिश्रण को अस्वीकार करें</strong> - https://github.com/huggingface/trl/pull/6458 और https://github.com/huggingface/trl/pull/6460 में @qgallouedec द्वारा ऑफ-पॉलिसी पथ पूरी तरह से हटा दिया गया है</li>
+</ul>
+<h2>ठीक करता है</h2>
+<ul>
+<li><strong>जीआरपीओ/आरएलओओ में टोकन-भारित मेट्रिक्स के पक्षपाती क्रॉस-रैंक एकत्रीकरण को ठीक करें</strong> - प्रति-रैंक टोकन गणना भिन्न होने पर माध्य-साधन पक्षपाती था; अब वास्तविक वैश्विक माध्य के लिए अंश + गिनती को संयुक्त रूप से कम कर देता है। <code>clip_ratio/low_min</code> / <code>high_max</code> को प्रति-रैंक-बैच-मीन (डीपी-लेआउट-स्वतंत्र) के बजाय प्रति-पूर्णता के लिए भी ठीक करता है। केवल लॉगिंग, कोई हानि परिवर्तन नहीं। https://github.com/huggingface/trl/pull/6380 में @qgallouedec द्वारा</li>
+<li><strong>DPO/KTO <code>use_liger_kernel</code> को डीपस्पीड ज़ीरो-3 के अंतर्गत ठीक करें</strong> @qgallouedec द्वारा https://github.com/huggingface/trl/pull/6372 में</li>
+<li><strong>https://github.com/huggingface/trl/pull/6356 में @qgallouedec द्वारा सभी प्रशिक्षकों में PEFT + Zero-3 + ग्रेडिएंट चेकपॉइंटिंग के लिए <code>use_reentrant=True</code> को बल दें</strong></li>
+<li><strong>DPO और KTO में डीपस्पीड के साथ <code>precompute_ref_log_probs=True</code> को ठीक करें</strong> https://github.com/huggingface/trl/pull/6403 में @qgallouedec द्वारा</li>
+<li><strong>https://github.com/huggingface/trl/pull/6330 में @qgallouedec द्वारा FSDP2 / डीपस्पीड ज़ीरो-3</strong> के तहत <code>cast_lm_head_to_fp32</code> को ठीक करें</li>
+<li><strong>Qwen3-परिवार प्रशिक्षण चैट टेम्प्लेट में दूषित तर्क ब्लॉकों को ठीक करें</strong> - दोनों-टैग गार्ड ने स्व-निर्मित सोच निशान (मॉडल आउटपुट पर SFT / आसवन) के रीप्ले को तोड़ दिया; मूल <code>&lt;/think&gt;</code>-केवल चेक पर वापस लौटाया गया। https://github.com/huggingface/trl/pull/6363 में @qgallouedec द्वारा</li>
+<li><strong>GKD और GOLD में <code>pad_token_id == eos_token_id</code> होने पर EOS को ठीक करें</strong> https://github.com/huggingface/trl/pull/6357 में @roycho96 द्वारा</li>
+<li><strong>https://github.com/huggingface/trl/pull/6439 में @Functionhx द्वारा GRPO ट्रंकेटेड-कम्प्लीशन हानि सामान्यीकरण को ठीक करें</strong></li>
+<li><strong><code>chosen</code> से अग्रणी टोकन छोड़ने वाले <code>apply_chat_template</code> को ठीक करें</strong> जब https://github.com/huggingface/trl/pull/6433 में @sohumt123 द्वारा <code>rejected</code> के विरुद्ध प्रॉम्प्ट सामान्य उपसर्ग सिकुड़ता है</li>
+<li>जब इनाम फ़ंक्शन <code>functools.partial</code> या https://github.com/huggingface/trl/pull/6313 में @qgallouedec द्वारा कॉल करने योग्य उदाहरण हो तो क्रैश को ठीक करें</li>
+<li>https://github.com/huggingface/trl/pull/6343 में @sergiopaniego द्वारा <code>prepare_peft_model</code> में QLoRA + FSDP1 मिश्रित-dtype क्रैश को ठीक करें</li>
+<li>https://github.com/huggingface/trl/pull/6359 में @roycho96 द्वारा शीघ्र अंत रखते हुए, पीढ़ी से पहले गोल्ड ऑन-पॉलिसी संकेतों को छोटा करें</li>
+<li>https://github.com/huggingface/trl/pull/6348 में @Functionhx द्वारा DPO/KTO <code>precompute_ref_log_probs</code> में <code>FileNotFoundError</code> को ठीक करें</li>
+<li>https://github.com/huggingface/trl/pull/6413 में @albertvillanova द्वारा ट्रांसफार्मर के MoE डिकोड अनुकूलन परिवर्तन के बाद <code>GeometricMixtureWrapper.generate()</code> क्रैश को ठीक करें</li>
+<li>https://github.com/huggingface/trl/pull/6340 में @sergiopaniego द्वारा मल्टीमॉडल मॉडल कॉन्फ़िगरेशन के लिए GKD <code>vocab_size</code> जांच को ठीक करें</li>
+<li>https://github.com/huggingface/trl/pull/6329 में @sergiopaniego द्वारा OpenEnv docker-छवि उदाहरण बूटस्ट्रैप को ठीक करें</li>
+<li>GRPO और RLOO में https://github.com/huggingface/trl/pull/6324 में @albertvillanova द्वारा <code>IterableDataset</code> के लिए त्रुटि प्रकार को ठीक करें</li>
+<li>https://github.com/huggingface/trl/pull/6325 में @albertvillanova द्वारा अयुग्मित-वरीयता डेटा के साथ स्ट्रीमिंग डेटासेट पर KTO मूल्यांकन क्रैश को ठीक करें</li>
+<li>https://github.com/huggingface/trl/pull/6370 में @albertvillanova द्वारा निर्देशित <code>eval_dataset</code> और <code>precompute_ref_log_probs</code> के साथ दुर्घटना का मूल्यांकन करने वाले DPO/KTO को ठीक करें</li>
+<li>DPO/KTO डबल-प्रीप्रोसेसिंग <code>eval_dataset</code> को ठीक करें जो https://github.com/huggingface/trl/pull/6434 में @albertvillanova द्वारा <code>evaluate()</code> को भेजा गया है।</li>
+<li>जब DPO/KTO https://github.com/huggingface/trl/pull/6443 में @albertvillanova द्वारा eval समय पर सही संदर्भ लॉग-प्रोब की पूर्व-गणना नहीं कर सके, तो उठाएँ</li>
+<li>https://github.com/huggingface/trl/pull/6364 और https://github.com/huggingface/trl/pull/6366 में @albertvillanova द्वारा GRPPO और DPPO पर्यावरण लूप में इनपुट संकेतों के इन-प्लेस म्यूटेशन से बचें</li>
+<li>KTO को DPO के साथ संरेखित करें: https://github.com/huggingface/trl/pull/6425 में @qgallouedec द्वारा लाइगर पथ में <code>lm_head.bias</code> पर <code>hasattr</code> गार्ड ड्रॉप करें</li>
+<li>KTO को DPO के साथ संरेखित करें: https://github.com/huggingface/trl/pull/6424 में @qgallouedec द्वारा <code>logits/chosen</code> और <code>logits/rejected</code> मेट्रिक्स को ठीक करें</li>
+<li>https://github.com/huggingface/trl/pull/6394 में @kashif द्वारा गैर-वीएलएलएम ऑन-पॉलिसी गोल्ड टेस्ट स्टब्स में गुम <code>eos_token_id</code> को ठीक करें</li>
+<li>https://github.com/huggingface/trl/pull/6390 में @DaoyuanLi2816 द्वारा <code>BEMACallback</code> <code>bias_power</code> डॉकस्ट्रिंग को ठीक करें</li>
+</ul>
+<h2>दस्तावेज़ीकरण और उदाहरण</h2>
+<ul>
+<li>GRPO और RLOO में पुनरावर्तनीय डेटासेट के लिए दस्तावेज़ <code>max_steps</code> आवश्यकता @albertvillanova द्वारा https://github.com/huggingface/trl/pull/6432 में</li>
+<li>https://github.com/huggingface/trl/pull/6374 में @qgallouedec द्वारा <code>AsyncGRPOConfig.max_completion_length</code> विवरण को <code>GRPOConfig</code> के साथ संरेखित करें</li>
+<li>https://github.com/huggingface/trl/pull/6375 में @qgallouedec द्वारा <code>AsyncGRPOTrainer.processing_class</code> डॉकस्ट्रिंग को <code>GRPOTrainer</code> के साथ संरेखित करें</li>
+<li>https://github.com/huggingface/trl/pull/6376 में @qgallouedec द्वारा <code>AsyncGRPOTrainer</code> clip-अनुपात टिप्पणी को <code>GRPOTrainer</code> के साथ संरेखित करें</li>
+<li>https://github.com/huggingface/trl/pull/6373 में @qgalloouedec द्वारा <code>loss_type</code> के लिए त्रुटि संदेश का स्वरूपण ठीक करें</li>
+<li>https://github.com/huggingface/trl/pull/6464 में @albertvillanova द्वारा <code>BEMACallback</code> <code>bias_power=0.0</code> परीक्षण का भ्रामक नाम ठीक करें</li>
+</ul>
+<h2>सीआई</h2>
+<ul>
+<li>https://github.com/huggingface/trl/pull/6353 में @albertvillanova द्वारा प्रत्येक CI परीक्षण के बाद vLLM कोलोकेट मोड प्रक्रिया समूह को नष्ट करें</li>
+<li>https://github.com/huggingface/trl/pull/6338 में @albertvillanova द्वारा केएल हानि के साथ पुनरावृत्त डेटासेट पर केटीओ प्रशिक्षण का परीक्षण करें</li>
+<li>https://github.com/huggingface/trl/pull/6336 और https://github.com/huggingface/trl/pull/6371 में @albertvillanova द्वारा कोर ट्रेनर <code>init</code> / <code>evaluate()</code> परीक्षणों में सभी समर्थित <code>eval_dataset</code> इनपुट प्रकारों का परीक्षण करें</li>
+<li>https://github.com/huggingface/trl/pull/6395, https://github.com/huggingface/trl/pull/6396, https://github.com/huggingface/trl/pull/6397, https://github.com/huggingface/trl/pull/6398 और https://github.com/huggingface/trl/pull/6399 में @albertvillanova द्वारा प्रायोगिक GRPPO / ऑनलाइन-DPO / SFT और आसवन / वरीयता / BCO+CPO+ORPO+PRM प्रशिक्षकों के लिए <code>eval_dataset</code> init परीक्षण जोड़ें</li>
+<li>https://github.com/huggingface/trl/pull/6445 में @albertvillanova द्वारा GRPPO परीक्षणों में प्रयोगात्मक <code>environment_factory</code> चेतावनी को शांत करें</li>
+<li>GRPO परीक्षणों / DPO+KTO लाइगर परीक्षणों में @albertvillanova द्वारा https://github.com/huggingface/trl/pull/6446 और https://github.com/huggingface/trl/pull/6463 में नए PEFT पर मौन PEFT <code>ensure_weight_tying</code> चेतावनी</li>
+<li>CI में सौम्य <code>bitsandbytes</code> <code>_check_is_size</code> <code>FutureWarning</code> को @albertvillanova द्वारा https://github.com/huggingface/trl/pull/6448 में नजरअंदाज करें</li>
+<li>https://github.com/huggingface/trl/pull/6436 में @albertvillanova द्वारा Liger SAPO हानि से सौम्य <code>IndexPutBackward0</code> चेतावनी पर ध्यान न दें</li>
+<li>https://github.com/huggingface/trl/pull/6465 में @albertvillanova द्वारा Python 3.14 पर <code>torch.jit.script_method</code> चेतावनी को फ़िल्टर किया गया</li>
+<li>https://github.com/huggingface/trl/pull/6467 में @albertvillanova द्वारा Python 3.14 पर ट्राइटन <code>AnnAssign</code> <code>DeprecationWarning</code> फ़िल्टर करें</li>
+<li>https://github.com/huggingface/trl/pull/6418 में @albertvillanova द्वारा दी गई <code>create_reference_model</code> अवनति चेतावनी को ठीक करें</li>
+<li>https://github.com/huggingface/trl/pull/6419 में @albertvillanova द्वारा गोल्ड ट्रेनर CI परीक्षणों में अनकैप्ड क्रॉस-आर्किटेक्चर वीएलएम चेतावनी को ठीक करें</li>
+<li>https://github.com/huggingface/trl/pull/6421 में @qgallouedec द्वारा #6321 के बाद <code>dpo</code> अपरिवर्तनीय संदर्भ को पुनः रिकॉर्ड करें</li>
+<li>https://github.com/huggingface/trl/pull/6431 में @albertvillanova द्वारा KTO में बैच लेबल की अनावश्यक <code>torch.tensor</code> री-रैपिंग को हटाएं</li>
+<li>https://github.com/huggingface/trl/pull/6442 में @dependabot[bot] द्वारा 10 अपडेट के साथ कार्रवाई समूह को 1 निर्देशिका में बढ़ाएं</li>
+</ul>
+<h2>नए योगदानकर्ता</h2>
+<ul>
+<li>@Functionhx ने https://github.com/huggingface/trl/pull/6348 में अपना पहला योगदान दिया</li>
+<li>@sohumt123 ने https://github.com/huggingface/trl/pull/6433 में अपना पहला योगदान दिया</li>
+</ul>
+<h2>क्या बदला है</h2>
+<ul>
+<li>⬆️ https://github.com/huggingface/trl/pull/6347 में @qgallouedec द्वारा बम्प देव संस्करण</li>
+<li>https://github.com/huggingface/trl/pull/6348 में @Functionhx द्वारा DPO/KTO precompute_ref_log_probs में FileNotFoundError को ठीक करें</li>
+<li>https://github.com/huggingface/trl/pull/5408 में @apardyl द्वारा छवि लॉगिंग को नियंत्रित करने के लिए GRPOConfig और RLOOConfig में <code>log_multimodal</code> पैरामीटर जोड़ें</li>
+<li>https://github.com/huggingface/trl/pull/6337 में @sergiopaniego द्वारा GKD ऑन-पॉलिसी जेनरेशन में स्पष्ट तटस्थ टॉप_पी सेट करें</li>
+<li>https://github.com/huggingface/trl/pull/6340 में @sergiopaniego द्वारा मल्टीमॉडल मॉडल कॉन्फ़िगरेशन के लिए GKD vocab_size चेक को ठीक करें</li>
+<li>https://github.com/huggingface/trl/pull/6329 में @sergiopaniego द्वारा OpenEnv docker-छवि उदाहरण बूटस्ट्रैप को ठीक करें</li>
+<li>https://github.com/huggingface/trl/pull/6352 में @albertvillanova द्वारा DPPO और GRPPO-with-replay-buffer प्रयोगात्मक प्रशिक्षकों में log_multimodal को संरेखित करें</li>
+<li>https://github.com/huggingface/trl/pull/6343 में @sergiopaniego द्वारा तैयार_peft_model में QLoRA + FSDP1 मिश्रित-dtype क्रैश को ठीक करें</li>
+<li>https://github.com/huggingface/trl/pull/6353 में @albertvillanova द्वारा प्रत्येक CI परीक्षण के बाद vLLM कोलोकेट मोड प्रक्रिया समूह को नष्ट करें</li>
+<li>https://github.com/huggingface/trl/pull/6324 में @albertvillanova द्वारा GRPPO और RLOO में IterableDataset के लिए त्रुटि प्रकार को ठीक करें</li>
+<li>https://github.com/huggingface/trl/pull/6325 में @albertvillanova द्वारा अयुग्मित-वरीयता डेटा के साथ स्ट्रीमिंग डेटासेट पर KTO मूल्यांकन क्रैश को ठीक करें</li>
+<li>https://github.com/huggingface/trl/pull/6326 में @albertvillanova द्वारा मूल्यांकन में eval_dataset के रूप में DatasetDict और IterableDatasetDict का समर्थन करें</li>
+<li>https://github.com/huggingface/trl/pull/6335 में @albertvillanova द्वारा केटीओ केएल पूर्णता निर्माण को एकल बैच मानचित्र में सरल बनाएं</li>
+<li>https://github.com/huggingface/trl/pull/6250 में @AineDiro द्वारा रैखिक प्रक्षेप पथ के साथ संदेश स्तर रोलआउट लागू करें</li>
+<li>https://github.com/huggingface/trl/pull/6362 में @albertvillanova द्वारा रेपो में सुरक्षा नीति जोड़ें</li>
+<li>https://github.com/huggingface/trl/pull/5870 में @sergiopaniego द्वारा <code>generate_rollout_completions</code> हटाया गया</li>
+<li>जब इनाम फ़ंक्शन <code>functools.partial</code> या https://github.com/huggingface/trl/pull/6313 में @qgallouedec द्वारा कॉल करने योग्य उदाहरण हो तो क्रैश को ठीक करें</li>
+<li>https://github.com/huggingface/trl/pull/6320 में @qgallouedec द्वारा SFT में काट-छाँट के बाद पूरी तरह से छिपाए गए उदाहरण छोड़ें</li>
+<li>https://github.com/huggingface/trl/pull/6330 में @qgallouedec द्वारा FSDP2 / डीपस्पीड ज़ीरो-3 के तहत <code>cast_lm_head_to_fp32</code> को ठीक करें</li>
+<li>https://github.com/huggingface/trl/pull/6355 में @qgallouedec द्वारा vLLM 0.24.0 के लिए समर्थन जोड़ें</li>
+<li>https://github.com/huggingface/trl/pull/6372 में @qgallouedec द्वारा डीपस्पीड ज़ीरो-3 के अंतर्गत DPO/KTO <code>use_liger_kernel</code> को ठीक करें</li>
+<li>https://github.com/huggingface/trl/pull/6338 में @albertvillanova द्वारा केएल हानि के साथ पुनरावृत्त डेटासेट पर केटीओ प्रशिक्षण का परीक्षण करें</li>
+<li>https://github.com/huggingface/trl/pull/6364 में @albertvillanova द्वारा GRPPO वातावरण लूप में इनपुट संकेतों के इन-प्लेस म्यूटेशन से बचें</li>
+<li>https://github.com/huggingface/trl/pull/6366 में @albertvillanova द्वारा DPPO वातावरण लूप में इनपुट संकेतों के इन-प्लेस म्यूटेशन से बचें</li>
+<li>https://github.com/huggingface/trl/pull/6370 में @albertvillanova द्वारा dict eval_dataset और precompute_ref_log_probs के साथ DPO/KTO मूल्यांकन क्रैश को ठीक करें</li>
+<li>https://github.com/huggingface/trl/pull/6336 में @albertvillanova द्वारा कोर ट्रेनर init परीक्षणों में सभी समर्थित eval_dataset इनपुट प्रकारों का परीक्षण करें</li>
+<li>https://github.com/huggingface/trl/pull/6371 में @albertvillanova द्वारा कोर ट्रेनर मूल्यांकन () परीक्षणों में सभी समर्थित eval_dataset इनपुट प्रकारों का परीक्षण करें</li>
+<li>https://github.com/huggingface/trl/pull/6321 में @qgallouedec द्वारा DPO और KTO में काट-छाँट के बाद कोई पूर्णता न बचे हुए उदाहरण छोड़ें</li>
+<li>जब GKD में पैड_टोकन_आईडी eos_token_id के बराबर हो और https://github.com/huggingface/trl/pull/6357 में @roycho96 द्वारा GOLD हो तो EOS को छिपाए जाने को ठीक करें</li>
+<li>https://github.com/huggingface/trl/pull/6359 में @roycho96 द्वारा शीघ्र अंत रखते हुए, पीढ़ी से पहले गोल्ड ऑन-पॉलिसी संकेतों को छोटा करें</li>
+<li>https://github.com/huggingface/trl/pull/6394 में @kashif द्वारा गैर-vLLM ऑन-पॉलिसी गोल्ड टेस्ट स्टब्स में गुम eos_token_id को ठीक करें
+*https://github.com/huggingface/trl/pull/6191 में @kashif द्वारा iw-opd आसवन जोड़ें</li>
+<li>https://github.com/huggingface/trl/pull/6356 में @qgallouedec द्वारा सभी प्रशिक्षकों में PEFT + Zero-3 + ग्रेडिएंट चेकपॉइंटिंग के लिए <code>use_reentrant=True</code> को बाध्य करें</li>
+<li>https://github.com/huggingface/trl/pull/6413 में @albertvillanova द्वारा ट्रांसफॉर्मर के MoE डिकोड ऑप्टिमाइज़ेशन परिवर्तन के बाद ज्योमेट्रिकमिक्सचररैपर.जेनरेट() क्रैश को ठीक करें</li>
+<li>https://github.com/huggingface/trl/pull/6395 में @albertvillanova द्वारा प्रायोगिक GRPPO-परिवार प्रशिक्षकों के लिए eval_dataset init परीक्षण जोड़ें</li>
+<li>https://github.com/huggingface/trl/pull/6396 में @albertvillanova द्वारा प्रयोगात्मक ऑनलाइन-डीपीओ-परिवार प्रशिक्षकों के लिए eval_dataset init परीक्षण जोड़ें</li>
+<li>https://github.com/huggingface/trl/pull/6397 में @albertvillanova द्वारा प्रायोगिक SFT और आसवन प्रशिक्षकों के लिए eval_dataset init परीक्षण जोड़ें</li>
+<li>https://github.com/huggingface/trl/pull/6398 में @albertvillanova द्वारा प्रायोगिक वरीयता प्रशिक्षकों के लिए eval_dataset init परीक्षण जोड़ें</li>
+<li>https://github.com/huggingface/trl/pull/6399 में @albertvillanova द्वारा प्रायोगिक BCO, CPO, ORPO और PRM प्रशिक्षकों के लिए eval_dataset init परीक्षण जोड़ें</li>
+<li>https://github.com/huggingface/trl/pull/6363 में @qgallouedec द्वारा Qwen3-परिवार प्रशिक्षण चैट टेम्पलेट्स में दूषित तर्क ब्लॉकों को ठीक करें</li>
+<li>https://github.com/huggingface/trl/pull/6419 में @albertvillanova द्वारा गोल्ड ट्रेनर CI परीक्षणों में अनकैप्ड क्रॉस-आर्किटेक्चर वीएलएम चेतावनी को ठीक करें</li>
+<li>https://github.com/huggingface/trl/pull/6418 में @albertvillanova द्वारा create_reference_model बहिष्करण चेतावनी को ठीक करें</li>
+<li>https://github.com/huggingface/trl/pull/6410 में @qgalloouedec द्वारा टेलीमेट्री अनुमति सूची में <code>GMPOTrainer</code> जोड़ें</li>
+<li>Async grpo vllm client @AminDiro द्वारा https://github.com/huggingface/trl/pull/6269</li>
+<li>https://github.com/huggingface/trl/pull/6421 में @qgallouedec द्वारा #6321 के बाद <code>dpo</code> अपरिवर्तनीय संदर्भ को पुनः रिकॉर्ड करें</li>
+<li>https://github.com/huggingface/trl/pull/6422 में @davanstrien द्वारा hf CLI के साथ पेपर पढ़ने पर पेपर इंडेक्स में एक टिप जोड़ें</li>
+<li>[जीआरपीओ] https://github.com/huggingface/trl/pull/6423 में @Strongich द्वारा स्पष्ट max_tool_calling_iterations=0 को शून्य मानें, असीमित नहीं</li>
+<li>KTO को DPO के साथ संरेखित करें: https://github.com/huggingface/trl/pull/6425 में @qgallouedec द्वारा लिगर पथ में <code>lm_head.bias</code> पर <code>hasattr</code> गार्ड ड्रॉप करें</li>
+<li>KTO को DPO के साथ संरेखित करें: https://github.com/huggingface/trl/pull/6424 में @qgallouedec द्वारा <code>logits/chosen</code> और <code>logits/rejected</code> मेट्रिक्स को ठीक करें</li>
+<li>https://github.com/huggingface/trl/pull/6351 में @albertvillanova द्वारा GRPPO और RLOO में पुनरावृत्त डेटासेट का समर्थन करें</li>
+<li>https://github.com/huggingface/trl/pull/6376 में @qgallouedec द्वारा <code>AsyncGRPOTrainer</code> clip-अनुपात टिप्पणी को <code>GRPOTrainer</code> के साथ संरेखित करें</li>
+<li>https://github.com/huggingface/trl/pull/6436 में @albertvillanova द्वारा Liger SAPO हानि से सौम्य IndexPutBackward0 चेतावनी को अनदेखा करें</li>
+<li>https://github.com/huggingface/trl/pull/6374 में @qgallouedec द्वारा <code>AsyncGRPOConfig.max_completion_length</code> विवरण को <code>GRPOConfig</code> के साथ संरेखित करें</li>
+<li>https://github.com/huggingface/trl/pull/6373 में @qgallouedec द्वारा loss_type के लिए त्रुटि संदेश का स्वरूपण ठीक करें</li>
+<li>https://github.com/huggingface/trl/pull/6375 में @qgallouedec द्वारा <code>AsyncGRPOTrainer.processing_class</code> डॉकस्ट्रिंग को <code>GRPOTrainer</code> के साथ संरेखित करें</li>
+<li>https://github.com/huggingface/trl/pull/6431 में @albertvillanova द्वारा KTO में बैच लेबल की अनावश्यक टार्च.टेंसर री-रैपिंग को हटाएं</li>
+<li>GRPO और RLOO में पुनरावर्तनीय डेटासेट के लिए दस्तावेज़ max_steps आवश्यकता @albertvillanova द्वारा https://github.com/huggingface/trl/pull/6432 में</li>
+<li>https://github.com/huggingface/trl/pull/6434 में @albertvillanova द्वारा मूल्यांकन() के लिए पारित DPO/KTO डबल-प्रीप्रोसेसिंग eval_dataset निर्देश को ठीक करें</li>
+<li>https://github.com/huggingface/trl/pull/6442 में @dependabot[bot] द्वारा 10 अपडेट के साथ कार्रवाई समूह को 1 निर्देशिका में बढ़ाएं</li>
+<li>https://github.com/huggingface/trl/pull/6439 में @Functionhx द्वारा GRPO ट्रंकेटेड-कम्प्लीशन हानि सामान्यीकरण को ठीक करें</li>
+<li>पर्यावरण-स्वामित्व वाला डेटासेट: https://github.com/huggingface/trl/pull/6349 में @qgallouedec द्वारा <code>train_dataset</code> को वैकल्पिक बनाएं</li>
+<li>https://github.com/huggingface/trl/pull/6377 में @qgallouedec द्वारा स्थिर प्रशिक्षकों के साथ <code>AsyncGRPOTrainer</code> आर्ग हैंडलिंग को संरेखित करें</li>
+<li>https://github.com/huggingface/trl/pull/6380 में @qgallouedec द्वारा टोकन-वेटेड मेट्रिक्स (GRPO, RLOO) के पक्षपाती क्रॉस-रैंक एकत्रीकरण को ठीक करें</li>
+<li>https://github.com/huggingface/trl/pull/6445 में @albertvillanova द्वारा GRPPO परीक्षणों में प्रयोगात्मक पर्यावरण_फ़ैक्टरी चेतावनी को शांत करें</li>
+<li>https://github.com/huggingface/trl/pull/6448 में @albertvillanova द्वारा CI में सौम्य बिट्सैंडबाइट्स _check_is_size FutureWarning को अनदेखा करें</li>
+<li>https://github.com/huggingface/trl/pull/6446 में @albertvillanova द्वारा GRPPO परीक्षणों में नए PEFT पर चेतावनी को शांत करें</li>
+<li>BEMACallback Bias_power डॉकस्ट्रिंग को ठीक करें, जिसने https://github.com/huggingface/trl/pull/6390 में @DaoyuanLi2816 द्वारा वास्तविक व्यवहार के विपरीत का वर्णन किया है</li>
+<li>https://github.com/huggingface/trl/pull/6385 में @AminDiro द्वारा AsyncGRPO फोर्क-स्वतंत्र युग गणना</li>
+<li>https://github.com/huggingface/trl/pull/6406 में @qgallouedec द्वारा vLLM 0.25.0 और 0.25.1 के लिए समर्थन जोड़ें</li>
+<li>https://github.com/huggingface/trl/pull/6404 में @qgallouedec द्वारा vLLM 0.16 समर्थन ड्रॉप करें</li>
+<li>https://github.com/huggingface/trl/pull/6402 में @qgallouedec द्वारा प्रयोगात्मक DPPO ट्रेनर निकालें</li>
+<li>https://github.com/huggingface/trl/pull/6411 में @qgallouedec द्वारा GRPPO और RLOO में <code>auto_find_batch_size</code> को अस्वीकार करें</li>
+<li>https://github.com/huggingface/trl/pull/6403 में @qgallouedec द्वारा DPO और KTO में डीपस्पीड के साथ <code>precompute_ref_log_probs=True</code> को ठीक करें</li>
+<li>[डिस्टिलेशनट्रेनर रिफैक्टर] https://github.com/huggingface/trl/pull/6450 में @qgallouedec द्वारा रिफैक्टरिंग से पहले आसवन उद्देश्य को पिन करें</li>
+<li>[डिस्टिलेशनट्रेनर रिफैक्टर] https://github.com/huggingface/trl/pull/6451 में @qgallouedec द्वारा ऑन-पॉलिसी और ऑफ-पॉलिसी ट्रेनिंग को शुरू से अंत तक पिन करें</li>
+<li>[डिस्टिलेशनट्रेनर रिफैक्टर] https://github.com/huggingface/trl/pull/6452 में @qgallouedec द्वारा num_items_in_batch डिनोमिनेटर बग का दस्तावेज़ीकरण करें</li>
+<li>https://github.com/huggingface/trl/pull/6433 में @sohumt123 द्वारा <code>rejected</code> के विरुद्ध प्रॉम्प्ट सामान्य उपसर्ग सिकुड़ने पर <code>chosen</code> से अग्रणी टोकन छोड़ने वाले <code>apply_chat_template</code> को ठीक करें</li>
+<li>[डिस्टिलेशनट्रेनर रिफैक्टर] IW-OPD को https://github.com/huggingface/trl/pull/6453 में @qgallouedec द्वारा एक समर्पित प्रयोगात्मक ट्रेनर में ले जाएं</li>
+<li>[डिस्टिलेशनट्रेनर रिफैक्टर] https://github.com/huggingface/trl/pull/6454 में @qgallouedec द्वारा शिक्षक-सर्वर पथ को सर्वरडिस्टिलेशनट्रेनर में निकालें</li>
+<li>[डिस्टिलेशनट्रेनर रिफैक्टर] https://github.com/huggingface/trl/pull/6455 में @qgallouedec द्वारा बेस ट्रेनर से स्थानीय विरल शीर्ष -1 हानि पथ को हटा दें</li>
+<li>[डिस्टिलेशनट्रेनर रिफैक्टर] https://github.com/huggingface/trl/pull/6456 में @qgallouedec द्वारा बेस सामान्यीकृत जेएसडी हानि से टॉप-के समर्थन हटाएं</li>
+<li>[डिस्टिलेशनट्रेनर रिफैक्टर] https://github.com/huggingface/trl/pull/6457 में @qgallouedec द्वारा टोकननाइज़र पहचान के बजाय शब्दावली आकार द्वारा शिक्षक को मान्य करें</li>
+<li>[डिस्टिलेशनट्रेनर रिफैक्टर] https://github.com/huggingface/trl/pull/6458 में @qgallouedec द्वारा <code>lmbda</code> ऑन/ऑफ-पॉलिसी मिश्रण को अस्वीकार करें</li>
+<li>[डिस्टिलेशनट्रेनर रिफैक्टर] https://github.com/huggingface/trl/pull/6459 में @qgallouedec द्वारा GKD पेपर रिप्रोडक्शन को <code>GKDTrainer</code> पर इंगित करें</li>
+<li>[डिस्टिलेशनट्रेनर रिफैक्टर] https://github.com/huggingface/trl/pull/6460 में @qgallouedec द्वारा <code>lmbda</code> और ऑफ-पॉलिसी प्रशिक्षण शाखा को हटा दें</li>
+<li>जब DPO/KTO https://github.com/huggingface/trl/pull/6443 में @albertvillanova द्वारा eval समय पर सही संदर्भ लॉग-प्रोब की पूर्व-गणना नहीं कर सके, तो बढ़ाएँ</li>
+<li>https://github.com/huggingface/trl/pull/6463 में @albertvillanova द्वारा डीपीओ और केटीओ लाइगर परीक्षणों में साइलेंस पीईएफटी सुनिश्चित_वेट_टाईंग चेतावनी</li>
+<li>https://github.com/huggingface/trl/pull/6464 में @albertvillanova द्वारा BEMACallback Bias_power=0.0 परीक्षण का भ्रामक नाम ठीक करें</li>
+<li>https://github.com/huggingface/trl/pull/6465 में @albertvillanova द्वारा Python 3.14 पर दोबारा लिखी गई torch.git.script_method चेतावनी को फ़िल्टर करें</li>
+<li>https://github.com/huggingface/trl/pull/6467 में @albertvillanova द्वारा Python 3.14 पर फ़िल्टर ट्राइटन ऐनअसाइन डिप्रेशनवॉर्निंग</li>
+<li>[डिस्टिलेशनट्रेनर रिफैक्टर] https://github.com/huggingface/trl/pull/6461 में @qgallouedec द्वारा <code>messages</code> के साथ एक <code>prompt</code> कॉलम स्वीकार करें</li>
+<li>[डिस्टिलेशनट्रेनर रिफैक्टर] https://github.com/huggingface/trl/pull/6474 में @qgallouedec द्वारा <code>messages</code>-प्रारूप डेटासेट को अस्वीकृत करें</li>
+<li>[डिस्टिलेशनट्रेनर रिफैक्टर] उत्पन्न पूर्णता टोकन की गणना करने के लिए <code>num_items_in_batch</code> को ठीक करें ⚠️ https://github.com/huggingface/trl/pull/6478 में @qgallouedec द्वारा हानि मान बदलता है</li>
+<li>रिलीज़: https://github.com/huggingface/trl/pull/6495 में @qgalloouedec द्वारा v1.9
+<strong>पूर्ण Changelog</strong>: https://github.com/huggingface/trl/compare/v1.8.0...v1.9.0</li>
+</ul>
+<hr />
+<blockquote>
+<p><strong>स्रोत</strong> <a href="https://github.com/huggingface/trl">हगिंगफेस/टीआरएल</a> · <code>v1.9.0</code> · 2026-07-21 · <a href="https://github.com/huggingface/trl/releases/tag/v1.9.0">अपस्ट्रीम रिलीज</a>
+<em>अनुक्रमण के लिए शब्दशः प्रतिबिंबित। सभी अधिकार अपस्ट्रीम प्रोजेक्ट के हैं।</em></p>
+</blockquote></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release note अपस्ट्रीम प्रोजेक्ट से आते हैं और नीचे पूरी तरह रखे जाते हैं। इस पृष्ठ पर अपग्रेड निर्णय, आरेख और विश्लेषण STAGS द्वारा लिखे गए हैं। कॉपीराइट अपस्ट्रीम लेखकों के पास रहता है। </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/trl/1.9.1"> <span class="k">← अगला</span> <span class="t">v1.9.1</span> </a> <a href="/releases/trl/1.8.0"> <span class="k">पहले का →</span> <span class="t">v1.8.0</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/huggingface/trl/releases/tag/v1.9.0" target="_blank" rel="noopener"> <span>GitHub पर मूल</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/huggingface/trl" target="_blank" rel="noopener"> <span>huggingface/trl</span> <span class="d">↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">इस पेज पर</summary> <nav> <a href="#" class>विशेषताएँ</a><a href="#" class="lv3">GRPPO और RLOO में पुनरावर्तनीय/स्ट्रीमिंग डेटासेट</a><a href="#" class="lv3">पर्यावरण के स्वामित्व वाले डेटासेट</a><a href="#" class="lv3">AsyncGRPO में संदेश-स्तरीय रोलआउट</a><a href="#" class="lv3">AsyncGRPO: VLLMClient और डिकौपल्ड वेट सिंक</a><a href="#" class="lv3">DistillationTrainer रिफैक्टर</a><a href="#" class="lv3">नया IW-OPD आसवन उद्देश्य</a><a href="#" class="lv3">GRPO/RLOO के लिए logmultimodal</a><a href="#" class="lv3">वीएलएलएम संस्करण स्वीप</a><a href="#" class="lv3">अन्य</a><a href="#" class>निंदा और निष्कासन</a><a href="#" class>ठीक करता है</a><a href="#" class>दस्तावेज़ीकरण और उदाहरण</a><a href="#" class>सीआई</a><a href="#" class>नए योगदानकर्ता</a><a href="#" class>क्या बदला है</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">संस्करण इतिहास</summary> <ul class="rail-list"> <li> <a href="/releases/trl/1.18.2"> <span class="v">v1.18.2</span> <span class="d">26-11-19</span> </a> </li><li> <a href="/releases/trl/1.18.1"> <span class="v">v1.18.1</span> <span class="d">26-11-17</span> </a> </li><li> <a href="/releases/trl/1.18.0"> <span class="v">v1.18.0</span> <span class="d">26-11-13</span> </a> </li><li> <a href="/releases/trl/1.17.1"> <span class="v">v1.17.1</span> <span class="d">26-10-30</span> </a> </li><li> <a href="/releases/trl/1.17.0"> <span class="v">v1.17.0</span> <span class="d">26-10-29</span> </a> </li><li> <a href="/releases/trl/1.16.0"> <span class="v">v1.16.0</span> <span class="d">26-10-15</span> </a> </li><li> <a href="/releases/trl/1.15.0"> <span class="v">v1.15.0</span> <span class="d">26-10-08</span> </a> </li><li> <a href="/releases/trl/1.14.2"> <span class="v">v1.14.2</span> <span class="d">26-10-06</span> </a> </li> </ul> <a href="/hi/releases/trl" class="mono rail-all"> सभी 20 देखें →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/hi/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>ओपन-सोर्स रिलीज़ इंटेलिजेंस, दैनिक प्रकाशित।</p> </div> <div class="footer-col"> <h3>रास्ता</h3> <ul> <li><a href="/hi/releases">विज्ञप्ति</a></li> <li><a href="/hi/projects">परियोजनाओं</a></li> <li><a href="/hi/releases.xml">आरएसएस फीड</a></li> </ul> </div> <div class="footer-col"> <h3>पुरालेख</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">चीनी पुरालेख</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">तकनीकी नोट्स</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>मेटा</h3> <ul> <li><a href="/privacy">गोपनीयता नीति</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release notes उनकी अपस्ट्रीम परियोजनाओं से संबंधित हैं।</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="खोज विज्ञप्ति"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="रिलीज़, प्रोजेक्ट, संस्करण खोजें..." autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

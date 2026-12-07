@@ -1,0 +1,334 @@
+<!DOCTYPE html><html lang="hi" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>pulsar v2.10.0 — STAGS NextStack</title><meta name="description" content="Remove -XX:-ResizePLAB JVM option which degrades performance on JDK11 #12940 · Enable TCP keepAlive flag on the sockets #12982 · Reduce the time it takes for namespace bundle unloading to time out #12995"><meta name="keywords" content="ओपन सोर्स release notes, रिलीज ट्रैकर, changelog एग्रीगेटर, ब्रेकिंग चेंजेस, डेप्रिकेशन ट्रैकर, काफ्का रिलीज, Spring Boot रिलीज, Kubernetes रिलीज"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/hi/releases/pulsar/2.10.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/hi/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="pulsar v2.10.0 — STAGS NextStack"><meta property="og:description" content="Remove -XX:-ResizePLAB JVM option which degrades performance on JDK11 #12940 · Enable TCP keepAlive flag on the sockets #12982 · Reduce the time it takes for namespace bundle unloading to time out #12995"><meta property="og:url" content="https://www.stags.cn/hi/releases/pulsar/2.10.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="hi"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"hi","description":"STAGS बुनियादी ढांचे और AI परियोजनाओं से release note को अनुक्रमित करता है - परिवर्तन, बहिष्करण और माइग्रेशन को तोड़कर - एक अंग्रेजी-प्रथम फ़ीड में।","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/hi/releases/pulsar/2.10.0/#article","headline":"pulsar v2.10.0 release notes","datePublished":"2022-04-18","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/apache/pulsar"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">सामग्री पर जाएं</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/hi/" class="brand" aria-label="STAGS NextStack — ओपन-सोर्स रिलीज़ इंटेलिजेंस"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/hi/releases">विज्ञप्ति</a><a href="/hi/projects">परियोजनाओं</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/hi/releases" class="navmenu-item">विज्ञप्ति</a><a href="/hi/projects" class="navmenu-item">परियोजनाओं</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="खोज विज्ञप्ति"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Search</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="भाषा"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">HI</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="भाषा"> <p class="langmenu-head">भाषा</p> <a class="langmenu-item" href="/releases/pulsar/2.10.0/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/pulsar/pulsar_v2.10.0" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/pulsar/2.10.0/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/pulsar/2.10.0/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/pulsar/2.10.0/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/pulsar/2.10.0/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/pulsar/2.10.0/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/pulsar/2.10.0/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/pulsar/2.10.0/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/pulsar/2.10.0/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/pulsar/2.10.0/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/pulsar/2.10.0/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/pulsar/2.10.0/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/pulsar/2.10.0/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/pulsar/2.10.0/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/pulsar/2.10.0/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/pulsar/2.10.0/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/pulsar/2.10.0/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/pulsar/2.10.0/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/pulsar/2.10.0/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/pulsar/2.10.0/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/pulsar/2.10.0/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/pulsar/2.10.0/" hreflang="hi" lang="hi" aria-current="true" data-on="true"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/pulsar/2.10.0/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/pulsar/2.10.0/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/pulsar/2.10.0/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/pulsar/2.10.0/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/pulsar/2.10.0/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/pulsar/2.10.0/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/pulsar/2.10.0/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/pulsar/2.10.0/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/pulsar/2.10.0/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/pulsar/2.10.0/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/pulsar/2.10.0/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/pulsar/2.10.0/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/hi/">घर</a> <span class="sep">/</span> <a href="/hi/releases">विज्ञप्ति</a> <span class="sep">/</span> <a href="/hi/releases/pulsar">pulsar</a> </nav> <h1 class="detail-title"> <span class="p">pulsar</span> v2.10.0 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">संपादकीय</span>  <span class="sep" aria-hidden="true"></span> <span>2924 शब्द · 14 मिनट पढ़ा</span>  <span class="by-mode mode-mirror">शब्दशः दर्पण</span> </div> <div class="detail-meta"> <span class="chip chip--minor">नाबालिग</span> <span><span class="k">प्रकाशित</span>Apr 18, 2022</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/apache/pulsar" target="_blank" rel="noopener"> <span class="k">स्रोत</span>apache/pulsar </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/pulsar/2.10.0/"> अंग्रेजी मूल </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/hi/releases/pulsar/2.10.0/">लिंक की प्रतिलिपि करें</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">यह पृष्ठ मशीनी अनुवादित है। अंग्रेज़ी मूल पाठ ही प्रामाणिक है।</p>      <section data-strength="weak" class="prose analysis-body"><h1>पल्सर v2.10.0</h1>
+<h3>महत्वपूर्ण सूचना</h3>
+<ul>
+<li>-XX:-ResizePLAB JVM विकल्प हटाएं जो JDK11 पर प्रदर्शन को ख़राब करता है <a href="https://github.com/apache/pulsar/pull/12940">#12940</a></li>
+<li>सॉकेट पर टीसीपी कीपअलाइव फ़्लैग सक्षम करें <a href="https://github.com/apache/pulsar/pull/12982">#12982</a></li>
+<li>नेमस्पेस बंडल अनलोडिंग में लगने वाले समय को टाइम आउट तक कम करें <a href="https://github.com/apache/pulsar/pull/12995">#12995</a></li>
+<li>डिफ़ॉल्ट फ़ाइल और जावा ऑब्जेक्ट (ब्रोकर.कॉन्फ़, प्रॉक्सी.कॉन्फ़, वेबसॉकेट.कॉन्फ़) के बीच कॉन्फ़िगरेशन डिफॉल्ट को संरेखित करें <a href="https://github.com/apache/pulsar/pull/13272">#13272</a></li>
+<li>[पीआईपी 118] जब ZooKeeper सत्र डिफ़ॉल्ट रूप से समाप्त हो जाए तो ब्रोकरों को पुनः आरंभ न करें <a href="https://github.com/apache/pulsar/pull/13341">#13341</a></li>
+<li>[पीआईपी 119] कीशेयर्ड सब्सक्रिप्शन डिस्पैचर पर डिफ़ॉल्ट रूप से लगातार हैशिंग सक्षम करें <a href="https://github.com/apache/pulsar/pull/13352">#13352</a></li>
+<li>[पीआईपी 120] डिफ़ॉल्ट रूप से client मेमोरी सीमा नियंत्रक सक्षम करें <a href="https://github.com/apache/pulsar/pull/13344">#13344</a></li>
+<li>Docker छवियों को डिफ़ॉल्ट रूप से गैर-रूट और ओपनशिफ्ट के अनुरूप बनाएं <a href="https://github.com/apache/pulsar/pull/13376">#13376</a></li>
+<li>[पीआईपी 122] लोडबैलेंसर डिफ़ॉल्ट लोडशेडिंगस्ट्रैटेजी को थ्रेशोल्डशेडर में बदलें <a href="https://github.com/apache/pulsar/pull/13733">#13733</a></li>
+<li>जांच के लिए जल्दी लौटने वाले नेटकैट को ठीक करें <a href="https://github.com/apache/pulsar/pull/14088">#14088</a></li>
+</ul>
+<h3>पीआईपी</h3>
+<ul>
+<li>[पीआईपी 79] पार्टिशनडप्रोड्यूसर में आलसी-लोडिंग सुविधा जोड़ें <a href="https://github.com/apache/pulsar/pull/10279">#10279</a></li>
+<li>[पीआईपी 84] पल्सर client: रीडिलीवर कमांड युग जोड़ें <a href="https://github.com/apache/pulsar/pull/10478">#10478</a></li>
+<li>[पीआईपी 86] पल्सर फ़ंक्शंस: बाहरी संसाधनों को प्रीलोड और रिलीज़ करें <a href="https://github.com/apache/pulsar/pull/13205">#13205</a></li>
+<li>[पीआईपी 92] अनेक समूहों में विषय नीति <a href="https://github.com/apache/pulsar/pull/12517">#12517</a></li>
+<li>[पीआईपी 104] नया उपभोक्ता प्रकार जोड़ें: टेबल व्यू <a href="https://github.com/apache/pulsar/pull/12838">#12838</a></li>
+<li>[पीआईपी-105] डिस्पैचर में प्लग करने योग्य एंट्री फ़िल्टर का समर्थन करें <a href="https://github.com/apache/pulsar/pull/12869">#12869</a> <a href="https://github.com/apache/pulsar/pull/12970">#12970</a> <a href="https://github.com/apache/pulsar/pull/12979">#12979</a></li>
+<li>[पीआईपी 106] एंटरप्राइज़-व्यापी क्लस्टर के ऑपरेटरों को बेहतर नियंत्रण और लचीलापन प्रदान करने के लिए ब्रोकर एक्सटेंशन <a href="https://github.com/apache/pulsar/pull/12536">#12536</a></li>
+<li>[पीआईपी 107] खंड संदेश आईडी का परिचय दें <a href="https://github.com/apache/pulsar/pull/12403">#12403</a></li>
+<li>[पीआईपी 110] समर्थन विषय मेटाडेटा - भाग-1 गुणों के साथ विषय बनाएं <a href="https://github.com/apache/pulsar/pull/12818">#12818</a></li>
+<li>[पीआईपी 121] client साइड पर पल्सर क्लस्टर लेवल ऑटो फेलओवर <a href="https://github.com/apache/pulsar/pull/13316">#13316</a></li>
+<li>[पीआईपी-124] DLQ को संदेश भेजने से पहले init सदस्यता बनाएं <a href="https://github.com/apache/pulsar/pull/13355">#13355</a></li>
+<li>[पीआईपी-130] ऐक टाइमआउट के लिए रिडिलीवरी बैकऑफ़ नीति लागू करें <a href="https://github.com/apache/pulsar/pull/13707">#13707</a></li>
+<li>[पीआईपी 131] विषय स्तर maxMessageSize सेट होने पर खंड संदेशों का समाधान विफल हो गया <a href="https://github.com/apache/pulsar/pull/13599">#13599</a></li>
+<li>[पीआईपी 135] Etcd के लिए मेटाडेटास्टोर बैकएंड शामिल करें <a href="https://github.com/apache/pulsar/pull/13225">#13225</a></li>
+</ul>
+<h3>दलाल</h3>
+<ul>
+<li>[पीआईपी 45] प्लग करने योग्य मेटाडेटा इंटरफ़ेस
+<ul>
+<li>मेटाडेटास्टोर पर आधारित बुककीपर मेटाडेटा एडाप्टर जोड़ें <a href="https://github.com/apache/pulsar/pull/12770">#12770</a></li>
+<li>Rocksdb मेटाडेटा स्टोर जोड़ें <a href="https://github.com/apache/pulsar/pull/12776">#12776</a></li>
+<li>मेटाडेटास्टोर का उपयोग करने के लिए BookieRackAffinityMapping को कनवर्ट करें <a href="https://github.com/apache/pulsar/pull/12841">#12841</a></li>
+<li>ब्रोकर.conf में मेटाडेटा स्टोर URL को कॉन्फ़िगर करने की अनुमति दें <a href="https://github.com/apache/pulsar/pull/13077">#13077</a></li>
+<li>पुराने ZK कैश कार्यान्वयन को हटाएं <a href="https://github.com/apache/pulsar/pull/13075">#13075</a></li>
+<li>पल्सर मेटाडेटा स्टोर बैकएंड के साथ बुकी शुरू करने की अनुमति दें <a href="https://github.com/apache/pulsar/pull/13296">#13296</a></li>
+<li>ZooKeeperClientFactory हटाएं <a href="https://github.com/apache/pulsar/pull/13303">#13303</a></li>
+<li>RocksDB मेटाडेटा स्टोर में संदर्भ गणना का उपयोग करें <a href="https://github.com/apache/pulsar/pull/13309">#13309</a></li>
+<li>proxy.conf में मेटाडेटा स्टोर URL को कॉन्फ़िगर करने की अनुमति दें <a href="https://github.com/apache/pulsar/pull/13777">#13777</a></li>
+<li>function_worker.yml में मेटाडेटा स्टोर URL को कॉन्फ़िगर करने की अनुमति दें <a href="https://github.com/apache/pulsar/pull/13782">#13782</a></li>
+<li>वेबसॉकेट में कॉन्फ़िगरेशन मेटाडेटा स्टोर यूआरएल सेटिंग जोड़ें <a href="https://github.com/apache/pulsar/pull/13786">#13786</a></li>
+<li>क्लस्टर मेटाडेटा प्रारंभ करते समय कॉन्फ़िगरेशनमेटाडेटास्टोर को कॉन्फ़िगर करने की अनुमति दें <a href="https://github.com/apache/pulsar/pull/13889">#13889</a></li>
+<li>सुसंगत मेटाडेटा स्टोर योजना नाम का उपयोग करना <a href="https://github.com/apache/pulsar/pull/13937">#13937</a></li>
+<li><code>pulsar-perf managed-ledger</code> में <code>metadataStoreUrl</code> को कॉन्फ़िगर करने की अनुमति दें <a href="https://github.com/apache/pulsar/pull/14145">#14145</a></li>
+<li>zookeeper सेटिंग्स को अस्वीकार करें <a href="https://github.com/apache/pulsar/pull/14147">#14147</a></li>
+<li>रीफ्रेश करने पर मेटाडेटा कैश असंगतता को ठीक करें <a href="https://github.com/apache/pulsar/pull/14283">#14283</a></li>
+</ul>
+</li>
+<li>समर्थन ब्रोकर स्तर प्रेषण दर सीमक <a href="https://github.com/apache/pulsar/pull/11325">#11325</a></li>
+<li>विषय स्तर पर भू-प्रतिकृति क्लस्टर स्थापित करने में सहायता <a href="https://github.com/apache/pulsar/pull/12136">#12136</a></li>
+<li>broker.conf में मल्टी-टियर स्टोरेज कुंजी जोड़ें <a href="https://github.com/apache/pulsar/pull/12173">#12173</a></li>
+<li>बैच संदेश पर दर-सीमा प्रेषण के लिए समर्थन कॉन्फ़िगरेशन <a href="https://github.com/apache/pulsar/pull/12294">#12294</a></li>
+<li>नेमस्पेस के सबसे बड़े बंडल को विभाजित करने में सहायता करें <a href="https://github.com/apache/pulsar/pull/12361">#12361</a></li>
+<li>प्रारंभिक या नवीनतम स्थिति निर्दिष्ट करके सदस्यता बनाने में सहायता करें <a href="https://github.com/apache/pulsar/pull/12872">#12872</a></li>
+<li>निष्क्रिय विषयों के लिए रोल-ओवर लेजर का समर्थन करें <a href="https://github.com/apache/pulsar/pull/13073">#13073</a></li>
+<li>ब्रोकर के लिए ग्रेसफुल शटडाउन का समर्थन करें <a href="https://github.com/apache/pulsar/pull/14114">#14114</a></li>
+<li>ZK संचालन की पारदर्शी बैचिंग <a href="https://github.com/apache/pulsar/pull/13043">#13043</a></li>
+<li>दलालों के बीच यातायात को समान रूप से वितरित करने के लिए एकसमान लोड शेडर रणनीति जोड़ें <a href="https://github.com/apache/pulsar/pull/12902">#12902</a></li>
+<li>लोड के आधार पर बंडल को विभाजित करने का विकल्प प्रदान करें <a href="https://github.com/apache/pulsar/pull/12378">#12378</a></li>
+<li>विषय की अनुमति देने के लिए AuthorizationService#grantPermissionAsync का उपयोग करें <a href="https://github.com/apache/pulsar/pull/12515">#12515</a></li>
+<li>प्रमाणीकरण पूरा होने के बाद ही प्रमाणीकरण डेटा संग्रहीत करें <a href="https://github.com/apache/pulsar/pull/12077">#12077</a></li>
+<li>LocalMemoryMetadataStore के अलग-अलग उदाहरणों की अनुमति दें जो समान स्थिति साझा करते हैं <a href="https://github.com/apache/pulsar/pull/12390">#12390</a></li>
+<li><code>consume</code> अनुमति के साथ <code>GetTopicsOfNamespace</code> ऑप को अनुमति दें <a href="https://github.com/apache/pulsar/pull/12600">#12600</a></li>
+<li>पैकेज प्रबंधक के लिए स्थानीय फ़ाइल सिस्टम बैकएंड जोड़ें <a href="https://github.com/apache/pulsar/pull/12708">#12708</a></li>
+<li>स्टार्ट रेप्लिकेटर क्लस्टर विफल होने पर स्टॉप रेप्लिकेटर निर्माता तर्क जोड़ें <a href="https://github.com/apache/pulsar/pull/12724">#12724</a></li>
+<li>निष्क्रिय विषय नीतियों पर पॉलिसी पदानुक्रम मान लागू करें <a href="https://github.com/apache/pulsar/pull/12687">#12687</a></li>
+<li>फिक्स को फॉलोअर ब्रोकरों में लीडर ब्रोकर नहीं मिल सकता है <a href="https://github.com/apache/pulsar/pull/11353">#11353</a></li>
+<li>ब्रोकर जीसी लॉग विकल्प ठीक करें <a href="https://github.com/apache/pulsar/pull/11285">#11285</a></li>
+<li>ZkBookieRackAffinityMapping का NPE ठीक करें <a href="https://github.com/apache/pulsar/pull/11947">#11947</a></li>
+<li>JWT प्रमाणीकरण में उपसर्ग सेटिंग ठीक करें और getProperty के लिए मल्टी कॉल से बचें <a href="https://github.com/apache/pulsar/pull/12132">#12132</a></li>
+<li>कॉल शुरू करने से पहले स्टॉप के मिस्ड चेक एग्जिट कोड को ठीक करें <a href="https://github.com/apache/pulsar/pull/12368">#12368</a></li>
+<li>LocalMemoryMetadataStore में पैरेंट नोड्स के बच्चों को प्राप्त करना ठीक करें <a href="https://github.com/apache/pulsar/pull/12491">#12491</a></li>
+<li>रिसोर्सग्रुपसर्विस में संग्रह प्राप्त बग को ठीक करें <a href="https://github.com/apache/pulsar/pull/12499">#12499</a></li>
+<li>मेटाडेटा-स्टोर कॉलबैक थ्रेड में गतिरोध ठीक करें <a href="https://github.com/apache/pulsar/pull/12753">#12753</a></li>
+<li>स्कीमा संसाधन को संभालते समय उत्पन्न अपवादों में सुधार करें <a href="https://github.com/apache/pulsar/pull/12155">#12155</a></li>
+<li>विषय का नाम ट्रिम करें <a href="https://github.com/apache/pulsar/pull/12453">#12453</a></li>
+<li>AbstractTopic में maxSubscriptionsPerTopic की अनावश्यक पुनर्गणना से बचें <a href="https://github.com/apache/pulsar/pull/12658">#12658</a></li>
+<li>मेटाडेटास्टोर में isValidPath चेक को ऑप्टिमाइज़ करें <a href="https://github.com/apache/pulsar/pull/12663">#12663</a></li>
+<li>अप्रत्याशित सेंडकमांड प्राप्त होने के बाद कनेक्शन बंद करें <a href="https://github.com/apache/pulsar/pull/12780">#12780</a></li>
+<li>सुनिश्चित करें कि स्टोर लिखने के बाद कैश ताज़ा हो (और केवल अमान्य नहीं) <a href="https://github.com/apache/pulsar/pull/12788">#12788</a></li>
+<li>विषय स्थानीय कैश के साथ TopicMaxMessageSize को अनुकूलित करें। <a href="https://github.com/apache/pulsar/pull/12830">#12830</a></li>
+<li>ServerCnx#handleProducer <a href="https://github.com/apache/pulsar/pull/12874">#12874</a> में ब्लॉकिंग बैकलॉगक्वाटाचेक को नॉन-ब्लॉकिंग के लिए अनुकूलित करें</li>
+<li>केवल मेटाडेटा को ताज़ा करें यदि लिखने के बाद पथ पहले से ही कैश में है। <a href="https://github.com/apache/pulsar/pull/12896">#12896</a></li>
+<li>AbstractMetadataStore में पुट और गेट मेथड को ऑप्टिमाइज़ करें <a href="https://github.com/apache/pulsar/pull/12916">#12916</a></li>
+<li>व्यवस्थापक पथ के zk-नोड रिसाव को ठीक करें <a href="https://github.com/apache/pulsar/pull/12972">#12972</a></li>
+<li>TopicPolicy#deduplication को अनुकूलित करें, HierarchyTopicPolicies के साथ सक्षम करें <a href="https://github.com/apache/pulsar/pull/13000">#13000</a></li>
+<li>FaultInjectionMetadataStore#programmedFairure <a href="https://github.com/apache/pulsar/pull/13007">#13007</a> में दौड़ की स्थिति ठीक करें</li>
+<li>स्टार्टअप स्क्रिप्ट में PULSAR_EXTRA_OPTS/BOOKIE_EXTRA_OPTS का उपयोग ठीक करें <a href="https://github.com/apache/pulsar/pull/13025">#13025</a></li>
+<li>पल्सर/सिस्टम नेमस्पेस में विषयों को सिस्टम विषय के रूप में मानें <a href="https://github.com/apache/pulsar/pull/13050">#13050</a></li>
+<li>शेष api <a href="https://github.com/apache/pulsar/pull/13055">#13055</a> द्वारा किसी गैर-मौजूद विषय को देखने के लिए गलत परिणाम को ठीक करें</li>
+<li>यदि key_shared डिस्पैचर में कोई कनेक्टेड उपभोक्ता नहीं है, तो उसे दोबारा बनाया जाना चाहिए, यदिAllowOutOfOrderDelivery में परिवर्तन होता है <a href="https://github.com/apache/pulsar/pull/13063">#13063</a></li>
+<li>रनटाइम ट्यूनिंग के लिए लोड-बैलेंसर कॉन्फ़िगरेशन को गतिशील बनाएं <a href="https://github.com/apache/pulsar/pull/13074">#13074</a></li>
+<li>HierarchyTopicPolicies के साथ TopicPolicy#maxProducersPerTopic को अनुकूलित करें <a href="https://github.com/apache/pulsar/pull/13082">#13082</a></li>
+<li>लोड बैलेंसर बंडल विभाजन के लिए अधिकतम-सत्र को अक्षम करने का समर्थन करता है <a href="https://github.com/apache/pulsar/pull/13108">#13108</a></li>
+<li>HierarchyTopicPolicies के साथ TopicPolicies#subscriptionTypesEnabled को अनुकूलित करें <a href="https://github.com/apache/pulsar/pull/13121">#13121</a></li>
+<li>संभावित गतिरोधों का पता लगाने में मदद के लिए Zookeeper सत्र समाप्त होने पर थ्रेड डंप लॉग करें <a href="https://github.com/apache/pulsar/pull/13124">#13124</a></li>
+<li>v1 नेमस्पेस के लिए रिमूवमैक्सकंस्यूमर्सपरसब्सक्रिप्शन विधि जोड़ें <a href="https://github.com/apache/pulsar/pull/13192">#13192</a></li>
+<li>मेट्रिक्स में 1एमबी के लिए त्रुटि मान ठीक करें <a href="https://github.com/apache/pulsar/pull/13213">#13213</a></li>
+<li>HierarchyTopicPolicies के साथ TopicPolicies#messageTTLInSeconds को अनुकूलित करें <a href="https://github.com/apache/pulsar/pull/13241">#13241</a></li>
+<li>विषय स्तर पर स्कीमा संगतता रणनीति जोड़ें <a href="https://github.com/apache/pulsar/pull/13297">#13297</a></li>
+<li>HierarchyTopicPolicies के साथ TopicPolicies#maxConsumerPerTopic को अनुकूलित करें <a href="https://github.com/apache/pulsar/pull/13361">#13361</a></li>
+<li>पदानुक्रम टॉपिक पॉलिसियों के साथ टॉपिक पॉलिसियों#प्रतिकृति समूहों को अनुकूलित करें <a href="https://github.com/apache/pulsar/pull/13495">#13495</a></li>
+<li>संसाधनों में अन्य मेटाडेटा स्टोर कार्यान्वयन के साथ संगतता समस्या को ठीक करें <a href="https://github.com/apache/pulsar/pull/13394">#13394</a></li>
+<li>रेप्लिकेटर के प्रारंभ होने पर उसे रोकने में दौड़ की स्थिति को ठीक करें <a href="https://github.com/apache/pulsar/pull/13412">#13412</a></li>
+<li>कई समूहों में बैकलॉग कोटा का समर्थन करें <a href="https://github.com/apache/pulsar/pull/13445">#13445</a></li>
+<li>बुकीएफ़िनिटीग्रुप प्राप्त करते समय रेस्टएक्सेप्शन के बजाय शून्य लौटें <a href="https://github.com/apache/pulsar/pull/13462">#13462</a></li>
+<li>स्वास्थ्य जांच के लिए विभाजित मेटाडेटा प्राप्त करने में विफल फिक्स <a href="https://github.com/apache/pulsar/pull/13525">#13525</a></li>
+<li>HierarchyTopicPolicies के साथ TopicPolicies#maxConsumersPerSubscription को अनुकूलित करें <a href="https://github.com/apache/pulsar/pull/13548">#13548</a></li>
+<li>ओनरशिप कैश में सामान्य प्रकारों के कच्चे उपयोग को ठीक करें <a href="https://github.com/apache/pulsar/pull/13592">#13592</a></li>
+<li>HierarchyTopicPolicies के साथ TopicPolicies#maxUnackedMessagesOnConsumer को अनुकूलित करें <a href="https://github.com/apache/pulsar/pull/13618">#13618</a></li>
+<li>पदानुक्रम टॉपिक पॉलिसियों के साथ टॉपिक पॉलिसियों#विलंबितडिलीवरी सक्षम और टिकटाइममिलिस को अनुकूलित करें <a href="https://github.com/apache/pulsar/pull/13649">#13649</a></li>
+<li>HierarchyTopicPolicies के साथ TopicPolicies#compactionThreshold को अनुकूलित करें <a href="https://github.com/apache/pulsar/pull/13710">#13710</a></li>
+<li>v1 नेमस्पेस के लिए deleteSubscriptionDispatchRate विधि जोड़ें <a href="https://github.com/apache/pulsar/pull/13711">#13711</a></li>
+<li>चेकरेप्लिकेशन का एनपीई ठीक करें <a href="https://github.com/apache/pulsar/pull/13720">#13720</a></li>
+<li>पदानुक्रम विषय नीतियों के साथ डिडुप्लीकेशन स्नैपशॉट इंटरवल सेकेंड को अनुकूलित करें <a href="https://github.com/apache/pulsar/pull/13769">#13769</a></li>
+<li>ब्रोकर और भू-प्रतिकृति clients के लिए साझा निष्पादकों का उपयोग करें <a href="https://github.com/apache/pulsar/pull/13839">#13839</a></li>
+<li>async रेस्ट api में कॉल सिंक विधि को ठीक करें
+<ul>
+<li>आंतरिक DeletePartitionedTopic के लिए <a href="https://github.com/apache/pulsar/pull/13805">#13805</a></li>
+<li>आंतरिकCreateSubscription के लिए। <a href="https://github.com/apache/pulsar/pull/13873">#13873</a>
+-internalGetBacklogSizeByMessageId के लिए <a href="https://github.com/apache/pulsar/pull/13871">#13871</a></li>
+<li>इंटरनलट्रिगरकॉम्पेक्शन के लिए <a href="https://github.com/apache/pulsar/pull/13853">#13853</a></li>
+<li>इंटरनलगेटमैनेज्डलेजरइन्फो के लिए <a href="https://github.com/apache/pulsar/pull/13847">#13847</a></li>
+<li>इंटरनलगेटसब्सक्रिप्शन के लिए <a href="https://github.com/apache/pulsar/pull/13846">#13846</a></li>
+<li>इंटरनलअनलोडटॉपिक के लिए <a href="https://github.com/apache/pulsar/pull/13845">#13845</a></li>
+<li>इंटरनलगेटलास्टमैसेजआईडी के लिए <a href="https://github.com/apache/pulsar/pull/13882">#13882</a>
+-internalExpireMessagesByTimestamp के लिए <a href="https://github.com/apache/pulsar/pull/13880">#13880</a>
+-internalResetCursorOnPosition के लिए <a href="https://github.com/apache/pulsar/pull/13879">#13879</a>
+-internalExpireMessagesByPosition के लिए <a href="https://github.com/apache/pulsar/pull/13878">#13878</a>
+-internalGetMessageById के लिए। <a href="https://github.com/apache/pulsar/pull/13876">#13876</a></li>
+<li>इंटरनलसेटरेप्लिकेटेडसब्सक्रिप्शनस्टैटस के लिए <a href="https://github.com/apache/pulsar/pull/13887">#13887</a>
+-internalGetPartitionedStats के लिए <a href="https://github.com/apache/pulsar/pull/13886">#13886</a></li>
+<li>onPoliciesUpdate विधि के लिए <a href="https://github.com/apache/pulsar/pull/13885">#13885</a>
+-internalGetPartitionedStatsInternal के लिए <a href="https://github.com/apache/pulsar/pull/13884">#13884</a></li>
+<li>इंटरनलटर्मिनेटपार्टीशन टॉपिक के लिए <a href="https://github.com/apache/pulsar/pull/13890">#13890</a></li>
+<li>इंटरनलस्किपऑलमैसेज के लिए <a href="https://github.com/apache/pulsar/pull/13901">#13901</a></li>
+<li>प्रीवैलिडेशन के लिए <a href="https://github.com/apache/pulsar/pull/13962">#13962</a></li>
+<li>आंतरिकSetReplicationClusters और आंतरिकRemoveReplicationClusters के लिए <a href="https://github.com/apache/pulsar/pull/13961">#13961</a></li>
+</ul>
+</li>
+<li>पल्सरऑथराइजेशनप्रोवाइडर#grantPermissionAsync को वास्तव में एसिंक बनाएं <a href="https://github.com/apache/pulsar/pull/13897">#13897</a></li>
+<li>प्रेषण दर को अद्यतन करते समय मौजूद कोई मान ठीक न करें <a href="https://github.com/apache/pulsar/pull/13900">#13900</a></li>
+<li>HierarchyTopicPolicies के साथ अवधारण नीतियों को अनुकूलित करें <a href="https://github.com/apache/pulsar/pull/13909">#13909</a></li>
+<li>नेमस्पेस पर उपभोग की अनुमति के साथ 403 प्रतिक्रिया संदेश में सुधार करें <a href="https://github.com/apache/pulsar/pull/13912">#13912</a></li>
+<li>समान लोड शेडर के लिए अंकगणितीय अपवाद को ठीक करें <a href="https://github.com/apache/pulsar/pull/13914">#13914</a></li>
+<li>समान लोड शेडर के लिए प्रत्येक अनलोड राउंड के लिए सीमा जोड़ें <a href="https://github.com/apache/pulsar/pull/13915">#13915</a></li>
+<li>इंटरनलडिलीटसब्सक्रिप्शन #13884 के लिए एसिंक रेस्ट api में कॉल सिंक विधि को ठीक करें <a href="https://github.com/apache/pulsar/pull/13917">#13917</a></li>
+<li><code>BrokersBase</code> api <code>getActiveBrokers</code> and <code>getLeaderBroker</code> को शुद्ध async में बदलें। <a href="https://github.com/apache/pulsar/pull/13935">#13935</a></li>
+<li>नेमस्पेस लोड करते समय लुप्त विषय न बनाएं <a href="https://github.com/apache/pulsar/pull/13948">#13948</a></li>
+<li>client को केवल तभी उत्तर दें जब कोड प्रोड्यूसरफ्यूचर पूरा कर ले <a href="https://github.com/apache/pulsar/pull/13949">#13949</a></li>
+<li>नहीं मिले विषय के लिए त्रुटि लॉगिंग में सुधार करें <a href="https://github.com/apache/pulsar/pull/13950">#13950</a></li>
+<li>पल्सरवेबरिसोर्स में वैलिडेटटेनेंटऑपरेशन विधि को एसिंक बनाएं <a href="https://github.com/apache/pulsar/pull/14008">#14008</a></li>
+<li>HierarchyTopicPolicies के साथ maxUnackedMessagesOnSubscription को अनुकूलित करें <a href="https://github.com/apache/pulsar/pull/14011">#14011</a></li>
+<li>getSchemaCompatibilityStrategy में लागू का डिफ़ॉल्ट मान गलत पर सेट करें <a href="https://github.com/apache/pulsar/pull/14012">#14012</a></li>
+<li>पल्सरवेबरिसोर्स में वैलिडेटटॉपिकपॉलिसीऑपरेशन विधि को एसिंक बनाएं <a href="https://github.com/apache/pulsar/pull/14024">#14024</a></li>
+<li>productfuture.complete को ठीक करें। सेंडएरररिस्पॉन्स से पहले असाधारण रूप से कॉल नहीं किया गया <a href="https://github.com/apache/pulsar/pull/14025">#14025</a></li>
+<li>ट्रिगरऑफलोड विधि को एसिंक बनाएं <a href="https://github.com/apache/pulsar/pull/14027">#14027</a></li>
+<li>ऑफलोडस्टैटस विधि को एसिंक बनाएं <a href="https://github.com/apache/pulsar/pull/14029">#14029</a></li>
+<li>पल्सरवेबरिसोर्स में वैलिडेटनेमस्पेसपॉलिसीऑपरेशन विधि को एसिंक बनाएं <a href="https://github.com/apache/pulsar/pull/14033">#14033</a></li>
+<li>इंटरनलस्किपमैसेज विधि को एसिंक बनाएं <a href="https://github.com/apache/pulsar/pull/14045">#14045</a></li>
+<li>PersistentTopicsBase#internalSetBacklogQuota को async बनाएं <a href="https://github.com/apache/pulsar/pull/14051">#14051</a></li>
+<li>नीति स्कीम अनुकूलता रणनीति के लिए सत्यापन समायोजित करें <a href="https://github.com/apache/pulsar/pull/14061">#14061</a></li>
+<li>लगातार विषय हटाएं v3 API - इसके बजाय कस्टम मीडिया प्रकार का उपयोग करें <a href="https://github.com/apache/pulsar/pull/14117">#14117</a></li>
+<li>पल्सरलेजरआईडीजेनरेटर#जेनरेटशॉर्टलेजरआईडी <a href="https://github.com/apache/pulsar/pull/14118">#14118</a> में दौड़ की स्थिति ठीक करें</li>
+<li>SubscriptionDispatchRate के बारे में HierarchyTopicPolicies के साथ विषय नीति को अनुकूलित करें <a href="https://github.com/apache/pulsar/pull/14151">#14151</a></li>
+<li><code>BrokerBase#deleteDynamicConfiguration</code> को शुद्ध एसिंक विधि में बनाएं <a href="https://github.com/apache/pulsar/pull/14163">#14163</a></li>
+<li>विषय पर गलत नीति पर लागू का डिफ़ॉल्ट मान सेट करें <a href="https://github.com/apache/pulsar/pull/14181">#14181</a></li>
+<li>दलाल निर्माता बाड़ लॉग स्तर बदलें <a href="https://github.com/apache/pulsar/pull/14196">#14196</a></li>
+<li>UniformLoadShedder#findBundlesForUnloading के लिए डुप्लिकेट फ़िल्टर हटाएं <a href="https://github.com/apache/pulsar/pull/14198">#14198</a></li>
+<li>विषय समायोजित करें http लुकअप प्रक्रिया में तर्क जांचें मौजूद है <a href="https://github.com/apache/pulsar/pull/14199">#14199</a>
+-internalExpireMessagesByTimestamp का NPE ठीक करें <a href="https://github.com/apache/pulsar/pull/14243">#14243</a></li>
+<li>रैक कॉन्फ़िगरेशन हटाने के बाद फिक्स रैकवेयर प्लेसमेंट नीति प्रभावी नहीं होती है <a href="https://github.com/apache/pulsar/pull/14248">#14248</a></li>
+<li>सर्वर रीडायरेक्ट लौटने पर प्रिंट त्रुटि लॉग को ठीक करें (http कोड 307) <a href="https://github.com/apache/pulsar/pull/14259">#14259</a></li>
+<li>प्रकाशन दर के बारे में HierarchyTopicPolicies के साथ विषय नीति को अनुकूलित करें <a href="https://github.com/apache/pulsar/pull/14267">#14267</a></li>
+<li>परसिस्टेंट-रेप्लिकेटर के लिए एक-होल और बैकलॉग को ठीक करें <a href="https://github.com/apache/pulsar/pull/14282">#14282</a></li>
+<li>इंटरनलस्किपमैसेज में एनपीई को ठीक करें <a href="https://github.com/apache/pulsar/pull/14297">#14297</a></li>
+<li>रिक्त विज्ञापित श्रोता का नाम मान्य करें <a href="https://github.com/apache/pulsar/pull/14306">#14306</a></li>
+<li>प्रविष्टियों को मेटाडेटा कैश में समाप्त होने दें <a href="https://github.com/apache/pulsar/pull/14154">#14154</a></li>
+<li>लेनदेन प्रणाली विषय लूप निर्माण को ठीक करें <a href="https://github.com/apache/pulsar/pull/12749">#12749</a></li>
+<li>विषय लेनदेन बफ़र हैंडल नल स्नैपशॉट को ठीक करें <a href="https://github.com/apache/pulsar/pull/12758">#12758</a></li>
+<li>ChangeToCloseState पद्धति को अनुकूलित करें <a href="https://github.com/apache/pulsar/pull/14277">#14277</a></li>
+</ul>
+<h3>Clients</h3>
+<ul>
+<li>[जावा] रुकी हुई स्थिति में उपभोक्ता बनाने में सहायता <a href="https://github.com/apache/pulsar/pull/11974">#11974</a></li>
+<li>[जावा] मौजूदा निष्पादक प्रदाताओं को client तक पहुंचाने में सहायता <a href="https://github.com/apache/pulsar/pull/12037">#12037</a></li>
+<li>[जावा] यदि बैच कंटेनर में संदेश जोड़ते समय कोई अपवाद मिलता है तो निर्माता OOM को ठीक करें <a href="https://github.com/apache/pulsar/pull/12170">#12170</a></li>
+<li>[जावा] client एलोकेटर को मेमोरी पॉलिसी से बाहर कॉन्फ़िगर करने की अनुमति दें <a href="https://github.com/apache/pulsar/pull/12200">#12200</a></li>
+<li>[जावा] नेगेटिव एके रिडिलीवरी बैकऑफ़ का समर्थन करें <a href="https://github.com/apache/pulsar/pull/12566">#12566</a></li>
+<li>[जावा] UnAckedMessageTracker में भ्रमित करने वाले लॉग को ठीक करें <a href="https://github.com/apache/pulsar/pull/13017">#13017</a></li>
+<li>[जावा] फिक्स पार्सप्रोटोबफस्कीमा विधि को दो बार कॉल किया जाएगा <a href="https://github.com/apache/pulsar/pull/13163">#13163</a></li>
+<li>[जावा] पार्टिशन्डप्रोड्यूसरइम्पल में getNumPartitions विधि जोड़ें <a href="https://github.com/apache/pulsar/pull/13239">#13239</a></li>
+<li>[जावा] कॉन्फ़िगरेशन client डीएनएस बाइंड एडीआर और पोर्ट की अनुमति दें <a href="https://github.com/apache/pulsar/pull/13390">#13390</a></li>
+<li>[जावा] reconsumeLater इंटरफ़ेस के लिए कस्टम गुण जोड़ने का समर्थन <a href="https://github.com/apache/pulsar/pull/13461">#13461</a></li>
+<li>[जावा] Client बिल्डर को Dnslookup पैरामीटर सेट करने की अनुमति दें <a href="https://github.com/apache/pulsar/pull/13503">#13503</a></li>
+<li>[जावा] कंज्यूमरइम्प्ल के लिए बार-बार स्टार्टमेसेजआईडीडेटा को शून्य पर सेट करने से बचें <a href="https://github.com/apache/pulsar/pull/13606">#13606</a></li>
+<li>[जावा] कंज्यूमरबिल्डर और प्रोड्यूसरबिल्डर के लिए 'गुण' को खाली रहने दें <a href="https://github.com/apache/pulsar/pull/14074">#14074</a></li>
+<li>[जावा] लॉग निर्माता बैच आकार और संदेश आकार प्रतिशतक <a href="https://github.com/apache/pulsar/pull/14229">#14229</a></li>
+<li>[सी++] वायरशार्क सेमेक जोड़ें और नवीनतम वायरशार्क के साथ बिल्ड को ठीक करें <a href="https://github.com/apache/pulsar/pull/13236">#13236</a></li>
+<li>[सी++] वायरशार्क पल्सर डिसेक्टर नामकरण याहू को अपाचे से प्रतिस्थापित करता है <a href="https://github.com/apache/pulsar/pull/13251">#13251</a></li>
+<li>[सी++] समर्थन आर्म64 अनुकूलित सीआरसी32सी हार्डवेयर-निर्देश <a href="https://github.com/apache/pulsar/pull/13246">#13246</a></li>
+<li>[सी++] वायरशार्क डिसेक्टर में अधिक पल्सर कमांड नामों और संस्करणों का समर्थन करें <a href="https://github.com/apache/pulsar/pull/13286">#13286</a></li>
+<li>[C++] अनावश्यक मेमोरी कॉपी से बचने के लिए MessageBuilder और SharedBuffer को ऑप्टिमाइज़ करें <a href="https://github.com/apache/pulsar/pull/13293">#13293</a></li>
+<li>[सी++] ऐप्पल सिलिकॉन मैकओएस में क्लैंग-फॉर्मेट को ठीक करें जो नहीं मिल रहा है <a href="https://github.com/apache/pulsar/pull/13333">#13333</a></li>
+<li>[सी++] पल्सर वायरशार्क डिसेक्टर के लिए क्लैंग-प्रारूप जांच जोड़ें <a href="https://github.com/apache/pulsar/pull/13349">#13349</a></li>
+<li>[सी++] क्लैंग-प्रारूप खोज नाम समायोजित करें <a href="https://github.com/apache/pulsar/pull/13369">#13369</a></li>
+<li>[सी++] वायरशार्क डिसेक्टर डिकोड को ठीक करें, कमांड मेटाडेटा व्यवहार भेजें <a href="https://github.com/apache/pulsar/pull/13471">#13471</a></li>
+<li>[सी++] पीआईपी 37: बड़े संदेश आकार का समर्थन करें <a href="https://github.com/apache/pulsar/pull/13627">#13627</a></li>
+<li>[C++] Java client के साथ उपभोक्ता कॉन्फ़िगरेशन असंगतता को ठीक करें <a href="https://github.com/apache/pulsar/pull/14070">#14070</a></li>
+<li>[Python] बाइट्सस्कीमा के लिए <strong>str</strong> ऑपरेटर प्रदान करें <a href="https://github.com/apache/pulsar/pull/12593">#12593</a></li>
+<li>[Python] समर्थन Python Client में जुड़ा हुआ है <a href="https://github.com/apache/pulsar/pull/13662">#13662</a></li>
+<li>[सी] रीडर_कॉन्फिगरेशन.एच में लापता शामिल जोड़ें <a href="https://github.com/apache/pulsar/pull/12966">#12966</a></li>
+<li>[सी] पल्सर_client_subscribe_multi_topics और पल्सर_client_subscribe_पैटर्न जोड़ें <a href="https://github.com/apache/pulsar/pull/12965">#12965</a></li>
+</ul>
+<h3>पल्सर आईओ और पल्सर फ़ंक्शन</h3>
+<ul>
+<li>[फ़ंक्शंस] बिना चालू हुए पल्सर लॉगएपेंडर को रोकते समय एनपीई को रोकें <a href="https://github.com/apache/pulsar/pull/12643">#12643</a></li>
+<li>[फ़ंक्शन] पल्सर फ़ंक्शंस स्टेट स्टोर के लिए अलग-अलग कार्यान्वयन को कॉन्फ़िगर करने की अनुमति दें [#12646] (https://github.com/apache/pulsar/pull/12646)</li>
+<li>[फ़ंक्शन] स्टेटसफ़्यूचर असाधारण रूप से पूर्ण होने पर भी ओएस साफ़ करें <a href="https://github.com/apache/pulsar/pull/12767">#12767</a></li>
+<li>[फ़ंक्शन] पल्सर फ़ंक्शंस नेमस्पेस निर्माण में inactive_topic_policies को ओवरराइड करें <a href="https://github.com/apache/pulsar/pull/13048">#13048</a></li>
+<li>[फ़ंक्शन] फ़ंक्शन JVM (अतिरिक्तJavaRuntimeArguments) में अतिरिक्त JVM तर्क पारित करने की संभावना जोड़ें <a href="https://github.com/apache/pulsar/pull/13282">#13282</a></li>
+<li>[फ़ंक्शन] फिक्स <code>getTlsTrustChainBytes</code> तब काम नहीं करता जब फ़ंक्शन वर्कर ब्रोकर के साथ नहीं चलता है <a href="https://github.com/apache/pulsar/pull/13875">#13875</a></li>
+<li>[फ़ंक्शन] वितरित लॉग मेटाडेटा को सही ढंग से प्रारंभ न करने को ठीक करें <a href="https://github.com/apache/pulsar/pull/13891">#13891</a></li>
+<li>[कार्य] लॉग से संवेदनशील जानकारी हटाएं <a href="https://github.com/apache/pulsar/pull/14159">#14159</a></li>
+<li>[आईओ कनेक्टर] यदि डिबेज़ियम कनेक्टर को कोई सेवा यूआरएल प्रदान नहीं किया गया है तो client बिल्डर को पास करें <a href="https://github.com/apache/pulsar/pull/12145">#12145</a></li>
+<li>[आईओ कनेक्टर] फिक्स: &quot;Sqlcmd: त्रुटि: SQL सर्वर के लिए Microsoft ODBC ड्राइवर 17: उपयोगकर्ता 'sa' के लिए लॉगिन विफल रहा..&quot; MS SQL एकीकरण परीक्षण में <a href="https://github.com/apache/pulsar/pull/12374">12374</a></li>
+<li>[आईओ कनेक्टर] मार्शल को ठीक करें और सिंक कॉन्फिगरेशन को अनमर्शल करें <a href="https://github.com/apache/pulsar/pull/12625">#12625</a></li>
+<li>[आईओ कनेक्टर] संसाधित की गई फ़ाइल का नाम बदलने का समर्थन <a href="https://github.com/apache/pulsar/pull/13373">#13373</a></li>
+<li>[आईओ कनेक्टर] ElasticSearch सिंक के लिए फिक्स्ड और ENUM डेटाटाइप का समर्थन करें <a href="https://github.com/apache/pulsar/pull/13800">#13800</a></li>
+<li>[आईओ कनेक्टर] सिंक के लिए --रिटेन-की-ऑर्डरिंग (KEY_SHARED सदस्यता) लागू करें <a href="https://github.com/apache/pulsar/pull/14083">#14083</a></li>
+</ul>
+<h3>अवलोकनशीलता</h3>
+<ul>
+<li>[ब्रोकर] एक्सपोज़ ब्रोकर बंडल मेट्रिक्स को prometheus <a href="https://github.com/apache/pulsar/pull/12366">#12366</a></li>
+<li>[ब्रोकर] विषय मेट्रिक्स में पब्लिशरेटलिमिटेडटाइम्स जोड़ें <a href="https://github.com/apache/pulsar/pull/13538">#13538</a></li>
+<li>[ब्रोकर] फिक्स बंडल मेट्रिक्स लोडबैलेंस मेट्रिक्स को ओवरराइट कर देगा <a href="https://github.com/apache/pulsar/pull/13641">#13641</a></li>
+<li>[ब्रोकर] प्रबंधित कर्सर पावती स्थिति मीट्रिक नाम ठीक करें <a href="https://github.com/apache/pulsar/pull/13844">#13844</a></li>
+<li>[जावा Client] निर्माता आंकड़ों में लंबित-कतार आकार मेट्रिक्स जोड़ें <a href="https://github.com/apache/pulsar/pull/12674">#12674</a></li>
+</ul>
+<h3>CLI</h3>
+<ul>
+<li>[पल्सर एडमिन] ब्रोकरों से विभाजित विषयों तक मैपिंग का समर्थन करें जो प्रत्येक ब्रोकर परोसता है <a href="https://github.com/apache/pulsar/pull/11763">#11763</a></li>
+<li>[पल्सर एडमिन] एक विभाजित विषय को समाप्त करने का समर्थन करें <a href="https://github.com/apache/pulsar/pull/11893">#11893</a></li>
+<li>[पल्सर एडमिन] कमांड विवरण को पुराने 'प्रॉपर्टी/क्लस्टर/नेमस्पेस' फॉर्मेट से वर्तमान 'टेनेंट/नेमस्पेस' फॉर्मेट में अपडेट करें <a href="https://github.com/apache/pulsar/pull/10485">#10485</a></li>
+<li>[पल्सर एडमिन] नेमस्पेस के लिए रिमूव-सब्सक्रिप्शन-टाइप्स-इनेबल्ड कमांड जोड़ें <a href="https://github.com/apache/pulsar/pull/12392">#12392</a></li>
+<li>[पल्सर एडमिन] पल्सर-एडमिन कमांड द्वारा स्ट्रिंग के आउटपुट फॉर्मेट को ठीक करें <a href="https://github.com/apache/pulsar/pull/11878">#11878</a></li>
+<li>[पल्सर एडमिन] बैकलॉग में जल्द से जल्द समय पाने के लिए एक मीट्रिक जोड़ें <a href="https://github.com/apache/pulsar/pull/12523">#12523</a></li>
+<li>[पल्सर एडमिन] KeyManagerProxy में लॉग &quot;रिफ्रेशिंग की मैनेजर&quot; की गंभीरता कम करें <a href="https://github.com/apache/pulsar/pull/12594">#12594</a></li>
+<li>[पल्सर एडमिन] नेमस्पेस बंडल के अंतर्गत विषयों की सूची प्राप्त करने में सहायता <a href="https://github.com/apache/pulsar/pull/12632">#12632</a></li>
+<li>[पल्सर एडमिन] विषय के लिए गेट-रेप्लिकेटेड-सब्सक्रिप्शन-स्टेटस कमांड जोड़ें <a href="https://github.com/apache/pulsar/pull/12891">#12891</a></li>
+<li>[पल्सर एडमिन] विषय के लिए रिमूव-सदस्यता-प्रकार-सक्षम कमांड जोड़ें <a href="https://github.com/apache/pulsar/pull/12983">#12983</a></li>
+<li>[पल्सर एडमिन] विषय और नामस्थान के लिए सीएमडी में आकार विकल्पों को मान्य करें <a href="https://github.com/apache/pulsar/pull/13002">#13002</a></li>
+<li>[पल्सर एडमिन] कई समूहों में समर्थन सदस्यता <a href="https://github.com/apache/pulsar/pull/13482">#13482</a></li>
+<li>[पल्सर एडमिन] कई समूहों में डिडुप्लीकेशन का समर्थन करें <a href="https://github.com/apache/pulsar/pull/13487">#13487</a></li>
+<li>[पल्सर एडमिन] कई समूहों में संदेश टीटीएल का समर्थन करें <a href="https://github.com/apache/pulsar/pull/13484">#13484</a></li>
+<li>[पल्सर एडमिन] कई समूहों में दृढ़ता नीतियों का समर्थन करें <a href="https://github.com/apache/pulsar/pull/13483">#13483</a></li>
+<li>[पल्सर एडमिन] कई समूहों में प्रकाशन दर का समर्थन करें <a href="https://github.com/apache/pulsar/pull/13496">#13496</a></li>
+<li>[पल्सर एडमिन] कई समूहों में अधिकतम उपभोक्ताओं का समर्थन करें <a href="https://github.com/apache/pulsar/pull/13521">#13521</a></li>
+<li>[पल्सर एडमिन] कई समूहों में अधिकतम उत्पादक का समर्थन करें <a href="https://github.com/apache/pulsar/pull/13519">#13519</a></li>
+<li>[पल्सर एडमिन] कई समूहों में संघनन सीमा का समर्थन करता है <a href="https://github.com/apache/pulsar/pull/13513">#13513</a></li>
+<li>[पल्सर एडमिन] कई समूहों में ऑफलोड नीतियों का समर्थन करें <a href="https://github.com/apache/pulsar/pull/13534">#13534</a></li>
+<li>[पल्सर एडमिन] कई समूहों में प्रति उपभोक्ता अधिकतम अनएके संदेशों का समर्थन करें <a href="https://github.com/apache/pulsar/pull/13547">#13547</a></li>
+<li>[पल्सर एडमिन] एकाधिक समूहों में अधिकतम संदेश आकार समर्थन का समर्थन करें <a href="https://github.com/apache/pulsar/pull/13579">#13579</a></li>
+<li>[पल्सर एडमिन] कई समूहों में डिडुप्लीकेशन स्नैपशॉट अंतराल का समर्थन करें <a href="https://github.com/apache/pulsar/pull/13578">#13578</a></li>
+<li>[पल्सर एडमिन] कई समूहों में विलंबित डिलीवरी नीति का समर्थन करें <a href="https://github.com/apache/pulsar/pull/13550">#13550</a></li>
+<li>[पल्सर एडमिन] एकाधिक समूहों में सदस्यता पर अधिकतम अनैक किए गए संदेशों का समर्थन करें <a href="https://github.com/apache/pulsar/pull/13549">#13549</a></li>
+<li>[पल्सर एडमिन] कई समूहों में प्रतिकृति प्रेषण दर का समर्थन करें [#13624] (https://github.com/apache/pulsar/pull/13624)</li>
+<li>[पल्सर एडमिन] कई समूहों में प्रति विषय अधिकतम सदस्यता का समर्थन करें <a href="https://github.com/apache/pulsar/pull/13623">#13623</a></li>
+<li>[पल्सर एडमिन] स्कीमा संगतता रणनीति सीएमडी को विषयों से विषय नीतियों पर ले जाएं <a href="https://github.com/apache/pulsar/pull/14225">#14225</a></li>
+<li>[पल्सर CLI] पल्सर-डेमॉन में रीस्टार्ट कमांड जोड़ें <a href="https://github.com/apache/pulsar/pull/12279">#12279</a></li>
+<li>[पल्सर CLI] कॉन्फ़िगरेशन लोड होने में विफल होने पर स्टैंडअलोन के लिए प्रिंट लॉग <a href="https://github.com/apache/pulsar/pull/12280">#12280</a></li>
+<li>[Client टूल] प्रतिकृति को अक्षम करने का समर्थन <a href="https://github.com/apache/pulsar/pull/13659">#13659</a></li>
+<li>[परफ टूल] लेनदेन परफ के लिए प्रमाणीकरण जोड़ें <a href="https://github.com/apache/pulsar/pull/14271">#14271</a></li>
+</ul>
+<h3>अन्य</h3>
+<ul>
+<li>[प्रॉक्सी] प्रमाणीकरण उदाहरण का पुन: उपयोग करने के लिए पल्सर प्रॉक्सी को ठीक करें <a href="https://github.com/apache/pulsar/pull/12245">#12245</a></li>
+<li>[प्रॉक्सी] जब प्रॉक्सी ब्रोकर से कनेक्ट हो तो ऑटो-सर्टिफिकेट रिफ्रेश को ठीक करें <a href="https://github.com/apache/pulsar/pull/14130">#14130</a></li>
+<li>[वेबसॉकेट] बैच संदेश को ठीक करें <a href="https://github.com/apache/pulsar/pull/12530">#12530</a></li>
+<li>[पैकेज प्रबंधन] कमांड चलाने से पहले सेवा की स्थिति जांचें <a href="https://github.com/apache/pulsar/pull/12847">#12847</a></li>
+<li>[पैकेज प्रबंधन] वितरण lib में पैकेज प्रबंधन फ़ाइल सिस्टम स्टोरेज जोड़ें <a href="https://github.com/apache/pulsar/pull/13202">#13202</a></li>
+<li>[पैकेज प्रबंधन] फ़ाइल सिस्टम भंडारण विफलता को ठीक करें <a href="https://github.com/apache/pulsar/pull/13218">#13218</a></li>
+<li>[स्कीमा] पल्सर उपयोग json या एवरो प्रिमिटिव स्कीमा को ठीक करें <a href="https://github.com/apache/pulsar/pull/12886">#12886</a></li>
+<li>[स्तरीय भंडारण] फ़ाइलसिस्टम प्रबंधितलेजरऑफ़लोडर को ठीक करें जो पुराने बहीखाते को साफ़ नहीं कर सकता है <a href="https://github.com/apache/pulsar/pull/12309">#12309</a></li>
+<li>[टियर्ड स्टोरेज] NoClassDefFoundError को ठीक करें: पल्सर-io/बैच-डेटा-जनरेटर और Jcloud ऑफलोडर में com/google/inject/AbstractModule <a href="https://github.com/apache/pulsar/pull/14150">#14150</a></li>
+<li>पल्सर के लिए लुआ वायरशार्क जोड़ें <a href="https://github.com/apache/pulsar/pull/13564">#13564</a></li>
+<li>proxy.conf के अंत में गायब नई लाइन को ठीक करें <a href="https://github.com/apache/pulsar/pull/14359">#14359</a></li>
+</ul>
+<h3>लाइब्रेरी अपडेट</h3>
+<ul>
+<li>फ़ंक्शन के Go client संस्करण को v0.7.0 में अपग्रेड करें <a href="https://github.com/apache/pulsar/pull/12839">#12839</a></li>
+<li>अमरूद से संबंधित CVE-2018-10237 और CVE-2020-8908 से छुटकारा पाने के लिए निर्भरता (अमरूद और पुराने अमरूद में क्या लाया गया) को अपग्रेड करें <a href="https://github.com/apache/pulsar/pull/13716">#13716</a></li>
+<li>साँपyaml संस्करण को 1.30 पर लागू करने के लिए निर्भरता प्रबंधन का उपयोग करें <a href="https://github.com/apache/pulsar/pull/13722">#13722</a></li>
+<li>पल्सर-आईओ/जेडीबीसी से संबंधित सीवीई-2020-13692 से छुटकारा पाने के लिए निर्भरता को अपग्रेड करें <a href="https://github.com/apache/pulsar/pull/13753">#13753</a></li>
+<li>Google Guice से उत्पन्न अवैध-एक्सेस त्रुटियों को हटाएं (5.0.1 और JClouds को 2.4.0 में अपग्रेड करें) <a href="https://github.com/apache/pulsar/pull/13810">#13810</a></li>
+<li>CVE-2021-28170 से छुटकारा पाने के लिए jakarta.el को 3.0.4 पर अपग्रेड करें <a href="https://github.com/apache/pulsar/pull/13943">#13943</a></li>
+<li>Netty को 4.1.73.Final में अपग्रेड करें <a href="https://github.com/apache/pulsar/pull/13981">#13981</a></li>
+<li>नेट.जोदाह.फेलसेफ निर्भरता हटाएं (जेडीके17 बिल्ड को ठीक करें) <a href="%E0%A4%9C%E0%A5%87%E0%A4%A1%E0%A4%9C%E0%A5%87%E0%A4%A1%E0%A4%AA%E0%A5%80%E0%A4%8F%E0%A4%9A281%E0%A4%9C%E0%A5%87%E0%A4%A1%E0%A4%9C%E0%A5%87%E0%A4%A1">#14124</a></li>
+<li>netty संस्करण को 4.1.74.Final में अपग्रेड करें <a href="https://github.com/apache/pulsar/pull/14257">#14257</a></li>
+</ul>
+<hr />
+<blockquote>
+<p><strong>स्रोत</strong> <a href="https://github.com/apache/pulsar">अपाचे/पल्सर</a> · <code>v2.10.0</code> · 2022-04-18 · <a href="https://github.com/apache/pulsar/releases/tag/v2.10.0">अपस्ट्रीम रिलीज</a>
+<em>अनुक्रमण के लिए शब्दशः प्रतिबिंबित। सभी अधिकार अपस्ट्रीम प्रोजेक्ट के हैं।</em></p>
+</blockquote></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release note अपस्ट्रीम प्रोजेक्ट से आते हैं और नीचे पूरी तरह रखे जाते हैं। इस पृष्ठ पर अपग्रेड निर्णय, आरेख और विश्लेषण STAGS द्वारा लिखे गए हैं। कॉपीराइट अपस्ट्रीम लेखकों के पास रहता है। </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/pulsar/2.10.1"> <span class="k">← अगला</span> <span class="t">v2.10.1</span> </a> <a href="/releases/pulsar/2.9.2"> <span class="k">पहले का →</span> <span class="t">v2.9.2</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/apache/pulsar/releases/tag/v2.10.0" target="_blank" rel="noopener"> <span>GitHub पर मूल</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/apache/pulsar" target="_blank" rel="noopener"> <span>apache/pulsar</span> <span class="d">↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">इस पेज पर</summary> <nav> <a href="#" class="lv3">महत्वपूर्ण सूचना</a><a href="#" class="lv3">पीआईपी</a><a href="#" class="lv3">दलाल</a><a href="#" class="lv3">Clients</a><a href="#" class="lv3">पल्सर आईओ और पल्सर फ़ंक्शन</a><a href="#" class="lv3">अवलोकनशीलता</a><a href="#" class="lv3">CLI</a><a href="#" class="lv3">अन्य</a><a href="#" class="lv3">लाइब्रेरी अपडेट</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">संस्करण इतिहास</summary> <ul class="rail-list"> <li> <a href="/releases/pulsar/5.0.1"> <span class="v">v5.0.1</span> <span class="d">26-10-26</span> </a> </li><li> <a href="/releases/pulsar/5.0.0"> <span class="v">v5.0.0</span> <span class="d">26-10-05</span> </a> </li><li> <a href="/releases/pulsar/4.2.5"> <span class="v">v4.2.5</span> <span class="d">26-10-05</span> </a> </li><li> <a href="/releases/pulsar/4.0.14"> <span class="v">v4.0.14</span> <span class="d">26-10-05</span> </a> </li><li> <a href="/releases/pulsar/5.0.0-m2"> <span class="v">v5.0.0-M2</span> <span class="d">26-09-16</span> </a> </li><li> <a href="/releases/pulsar/4.2.4"> <span class="v">v4.2.4</span> <span class="d">26-08-03</span> </a> </li><li> <a href="/releases/pulsar/4.0.13"> <span class="v">v4.0.13</span> <span class="d">26-08-03</span> </a> </li><li> <a href="/releases/pulsar/4.2.3"> <span class="v">v4.2.3</span> <span class="d">26-07-06</span> </a> </li> </ul> <a href="/hi/releases/pulsar" class="mono rail-all"> सभी 100 देखें →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/hi/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>ओपन-सोर्स रिलीज़ इंटेलिजेंस, दैनिक प्रकाशित।</p> </div> <div class="footer-col"> <h3>रास्ता</h3> <ul> <li><a href="/hi/releases">विज्ञप्ति</a></li> <li><a href="/hi/projects">परियोजनाओं</a></li> <li><a href="/hi/releases.xml">आरएसएस फीड</a></li> </ul> </div> <div class="footer-col"> <h3>पुरालेख</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">चीनी पुरालेख</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">तकनीकी नोट्स</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>मेटा</h3> <ul> <li><a href="/privacy">गोपनीयता नीति</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release notes उनकी अपस्ट्रीम परियोजनाओं से संबंधित हैं।</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="खोज विज्ञप्ति"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="रिलीज़, प्रोजेक्ट, संस्करण खोजें..." autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

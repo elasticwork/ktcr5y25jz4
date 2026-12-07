@@ -1,0 +1,661 @@
+<!DOCTYPE html><html lang="hi" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>tokenspeed v0.1.0 — STAGS NextStack</title><meta name="description" content="Use CUDA routing gemm for LongCat · Update README · Add PyTorch index-url for rocm.txt requirements · [AMD]Avoid Exceeding LDS Limit"><meta name="keywords" content="ओपन सोर्स release notes, रिलीज ट्रैकर, changelog एग्रीगेटर, ब्रेकिंग चेंजेस, डेप्रिकेशन ट्रैकर, काफ्का रिलीज, Spring Boot रिलीज, Kubernetes रिलीज"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/hi/releases/tokenspeed/0.1.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/hi/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="tokenspeed v0.1.0 — STAGS NextStack"><meta property="og:description" content="Use CUDA routing gemm for LongCat · Update README · Add PyTorch index-url for rocm.txt requirements · [AMD]Avoid Exceeding LDS Limit"><meta property="og:url" content="https://www.stags.cn/hi/releases/tokenspeed/0.1.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="hi"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"hi","description":"STAGS बुनियादी ढांचे और AI परियोजनाओं से release note को अनुक्रमित करता है - परिवर्तन, बहिष्करण और माइग्रेशन को तोड़कर - एक अंग्रेजी-प्रथम फ़ीड में।","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/hi/releases/tokenspeed/0.1.0/#article","headline":"tokenspeed v0.1.0 release notes","datePublished":"2026-07-24","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/lightseekorg/tokenspeed"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">सामग्री पर जाएं</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/hi/" class="brand" aria-label="STAGS NextStack — ओपन-सोर्स रिलीज़ इंटेलिजेंस"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/hi/releases">विज्ञप्ति</a><a href="/hi/projects">परियोजनाओं</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/hi/releases" class="navmenu-item">विज्ञप्ति</a><a href="/hi/projects" class="navmenu-item">परियोजनाओं</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="खोज विज्ञप्ति"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Search</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="भाषा"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">HI</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="भाषा"> <p class="langmenu-head">भाषा</p> <a class="langmenu-item" href="/releases/tokenspeed/0.1.0/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/tokenspeed/tokenspeed_v0.1.0" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/tokenspeed/0.1.0/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/tokenspeed/0.1.0/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/tokenspeed/0.1.0/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/tokenspeed/0.1.0/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/tokenspeed/0.1.0/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/tokenspeed/0.1.0/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/tokenspeed/0.1.0/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/tokenspeed/0.1.0/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/tokenspeed/0.1.0/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/tokenspeed/0.1.0/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/tokenspeed/0.1.0/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/tokenspeed/0.1.0/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/tokenspeed/0.1.0/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/tokenspeed/0.1.0/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/tokenspeed/0.1.0/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/tokenspeed/0.1.0/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/tokenspeed/0.1.0/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/tokenspeed/0.1.0/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/tokenspeed/0.1.0/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/tokenspeed/0.1.0/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/tokenspeed/0.1.0/" hreflang="hi" lang="hi" aria-current="true" data-on="true"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/tokenspeed/0.1.0/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/tokenspeed/0.1.0/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/tokenspeed/0.1.0/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/tokenspeed/0.1.0/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/tokenspeed/0.1.0/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/tokenspeed/0.1.0/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/tokenspeed/0.1.0/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/tokenspeed/0.1.0/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/tokenspeed/0.1.0/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/tokenspeed/0.1.0/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/tokenspeed/0.1.0/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/tokenspeed/0.1.0/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/hi/">घर</a> <span class="sep">/</span> <a href="/hi/releases">विज्ञप्ति</a> <span class="sep">/</span> <a href="/hi/releases/tokenspeed">tokenspeed</a> </nav> <h1 class="detail-title"> <span class="p">tokenspeed</span> v0.1.0 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">संपादकीय</span>  <span class="sep" aria-hidden="true"></span> <span>7668 शब्द · 35 मिनट पढ़ा</span>  <span class="by-mode mode-mirror">शब्दशः दर्पण</span> </div> <div class="detail-meta"> <span class="chip chip--minor">नाबालिग</span> <span><span class="k">प्रकाशित</span>Jul 24, 2026</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/lightseekorg/tokenspeed" target="_blank" rel="noopener"> <span class="k">स्रोत</span>lightseekorg/tokenspeed </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/tokenspeed/0.1.0/"> अंग्रेजी मूल </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/hi/releases/tokenspeed/0.1.0/">लिंक की प्रतिलिपि करें</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">यह पृष्ठ मशीनी अनुवादित है। अंग्रेज़ी मूल पाठ ही प्रामाणिक है।</p>      <section data-strength="weak" class="prose analysis-body"><h1>टोकनस्पीड v0.1.0</h1>
+<h2>क्या बदला है</h2>
+<ul>
+<li>https://github.com/lightseekorg/tokenspeed/pull/1 में @zhyncs द्वारा LongCat के लिए CUDA रूटिंग रत्न का उपयोग करें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/2 में @lightseek-bot द्वारा README को अपडेट करें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/3 में @antiagainst द्वारा rocm.txt आवश्यकताओं के लिए PyTorch इंडेक्स-यूआरएल जोड़ें</li>
+<li>[AMD]https://github.com/lightseekorg/tokenspeed/pull/4 में @knwng द्वारा LDS सीमा से अधिक होने से बचें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/5 में @antiagainst द्वारा B300 (SM 10.3) पर FA4 पंजीकरण छोड़ें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/9 में @yubofredwang द्वारा नए परिचय और प्रदर्शन आरेख के साथ README को अपडेट करें</li>
+<li>फिक्स: https://github.com/lightseekorg/tokenspeed/pull/17 में @syuoni द्वारा एजेंटिक_बेंच.श में पीआईडी द्वारा सर्वर को खत्म करें</li>
+<li>फिक्स: https://github.com/lightseekorg/tokenspeed/pull/12 में @huangzhilin-hzl द्वारा छोड़े गए एमएलए रेफरी चेक के लिए बड़े FP32 init से बचें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/19 में @zhyncs द्वारा इवलस्कोप बॉक्स टेबल स्कोर पार्सिंग का समर्थन करें</li>
+<li>डिकोडर_लेयर: Python 3.10 कंपैट (PEP 695 जेनरिक को टाइपवार/जेनेरिक से बदलें) https://github.com/lightseekorg/tokenspeed/pull/23 में @andyluo7 द्वारा</li>
+<li>करतब (पीडी): https://github.com/lightseekorg/tokenspeed/pull/14 में @XucSh द्वारा मांबा कैश का समर्थन करें</li>
+<li>प्लेटफ़ॉर्म: हार्डकोड MI300/MI350 LDS आकार; https://github.com/lightseekorg/tokenspeed/pull/25 में @andyluo7 द्वारा xGMI टोपोलॉजी के लिए जांच /sys/class/kfd</li>
+<li>पर्फ़ (K2.5): धीमी टोकननाइज़ को ठीक करें और https://github.com/lightseekorg/tokenspeed/pull/31 में @syuoni द्वारा एजेंटिक बेंच के लिए वार्मअप जोड़ें</li>
+<li>पूर्ण(K2.5): https://github.com/lightseekorg/tokenspeed/pull/33 में @syuoni द्वारा राउटर_जेम और फ़्यूज्ड_ए_जेम के लिए num_tokens ट्यून करें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/29 में @zhyncs द्वारा किमी K2.5 एजेंटिक पूर्ण CI कार्य जोड़ें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/34 में @zhyncs द्वारा एजेंटिक पर्फ सीआई ट्रिगर्स को ठीक करें</li>
+<li>[एएमडी] https://github.com/lightseekorg/tokenspeed/pull/36 में @borontion द्वारा eval ci जोड़ें और mi355 पर kv स्टोर पता ठीक करें</li>
+<li>[AMD]https://github.com/lightseekorg/tokenspeed/pull/38 में @knwng द्वारा डिफ़ॉल्ट रूप से आइरिस कम्युनिकेशन ऑप्स का उपयोग करें</li>
+<li>पूर्ण: https://github.com/lightseekorg/tokenspeed/pull/35 में @LorrinWWW द्वारा FP32 cuBLAS (राउटर GEMMs) के लिए डिफ़ॉल्ट TF32 चालू</li>
+<li>ठीक करें: https://github.com/lightseekorg/tokenspeed/pull/15 में @tuanzhangCS द्वारा मांबा उपसर्ग कैश</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/40 में @zhyncs द्वारा सट्टा डिकोडिंग डिफ़ॉल्ट को ट्यून करें</li>
+<li>करतब (डीपसीक-v4): https://github.com/lightseekorg/tokenspeed/pull/30 में @dongjiyingdjy द्वारा मेगा_मो और संपीड़ित KV पूर्ण पथ जोड़ें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/42 में @zhyncs द्वारा GPT-OSS MXFP4 स्केल dtype को ठीक करें</li>
+<li>पूर्ण: https://github.com/lightseekorg/tokenspeed/pull/32 में @minedec द्वारा qwen3.5 रनटाइम तैयार लागत को अनुकूलित करें</li>
+<li>[AMD]https://github.com/lightseekorg/tokenspeed/pull/37 में @knwng द्वारा ट्राइटन_कर्नेल पैकेज को अपग्रेड करें</li>
+<li>फिक्स (शेड्यूलर): https://github.com/lightseekorg/tokenspeed/pull/41 में @roycho96 द्वारा आगे के FSM राज्यों में होस्ट_नोड_रेफ को जीवित रखें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/10 में @FlamingoPg द्वारा MiniMax-M2 H100 FP8 अनुकूलन</li>
+<li>पूर्ण (निष्कासन): https://github.com/lightseekorg/tokenspeed/pull/18 में @qywu द्वारा निर्धारित लगातार एलआरयू के माध्यम से ओ (के लॉग एन) निष्कासन</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/44 में @zhyncs द्वारा रनटाइम परीक्षणों के तहत बेंचमार्क स्क्रिप्ट को स्थानांतरित करें</li>
+<li>पूर्ण: https://github.com/lightseekorg/tokenspeed/pull/45 में @LorrinWWW द्वारा trtllm mha के लिए ओवरलैप पुनर्स्थापित करने के लिए विस्तारित मेटाडेटा में GPU सिंक से बचें</li>
+<li>[मेट्रिक्स] 1/एन: कलेक्टरों का नाम बदलें और https://github.com/lightseekorg/tokenspeed/pull/7 में @yubofredwang द्वारा मृत कोड को साफ़ करें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/46 में @zhyncs द्वारा टोकनस्पीड-कर्नेल फ्लैशइन्फर को अपडेट करने के लिए वर्कफ़्लो जोड़ें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/48 में @zhyncs द्वारा फ़्लैशइन्फर अपडेट वर्कफ़्लो शाखा पुश को ठीक करें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/49 में @lightseek-bot द्वारा टोकनस्पीड-कर्नेल फ्लैशइन्फर को 0.6.11 में अपडेट करें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/50 में @zhyncs द्वारा फ्लैशअटेंशन JIT कैश डिबग लॉग को दबाएं</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/52 में @zhyncs द्वारा निर्धारित डिफ़ॉल्ट सट्टा ड्राफ्ट परिमाणीकरण</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/53 में @zhyncs द्वारा डिफ़ॉल्ट प्रीफ़िल टोकन बजट 8k</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/54 में @zhyncs द्वारा सट्टा कॉन्फिग टोकन चरणों को संरेखित करें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/55 में @zhyncs द्वारा JIT कैश के लिए फ़्लैशइन्फर व्हील इंडेक्स का उपयोग करें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/56 में @zhyncs द्वारा टोकनस्पीड-एफए4 निर्भरता को अपडेट करें</li>
+<li>eval: https://github.com/lightseekorg/tokenspeed/pull/43 में @minedec द्वारा qwen3.5 Aime25 eval जोड़ें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/59 में @zhyncs द्वारा रनटाइम कटलैस DSL निर्भरता हटाएं</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/60 में @zhyncs द्वारा nvtx निर्भरता को टोकनस्पीड-कर्नेल पर ले जाएं</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/61 में @zhyncs द्वारा एजेंट निर्भरता मार्गदर्शन अपडेट करें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/62 में @zhyncs द्वारा शोर वाले CUTLASS DSL चेतावनियों को दबाएं</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/63 में @zhyncs द्वारा TensorRT-LLM INFO स्टार्टअप लॉग को दबाएं</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/64 में @zhyncs द्वारा MTP सट्टा कॉन्फ़िगरेशन CLI समता का परीक्षण करें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/65 में @zhyncs द्वारा डिफॉल्ट इवल प्रीफिल आर्ग्स को हटाएं</li>
+<li>परीक्षण: https://github.com/lightseekorg/tokenspeed/pull/66 में @zhyncs द्वारा टेंसर समानांतर उपनामों को कवर करें</li>
+<li>सीआई: https://github.com/lightseekorg/tokenspeed/pull/67 में @zhyncs द्वारा eval कॉन्फ़िगरेशन में tp उपनाम का उपयोग करें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/68 में @zhyncs द्वारा पैकेज्ड टोकनस्पीड-ट्राइटन-कर्नेल निर्भरता का उपयोग करें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/70 में @zhyncs द्वारा पैकेज्ड टोकनस्पीड-आईरिस निर्भरता का उपयोग करें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/71 में @zhyncs द्वारा फ़्लैशइन्फर JIT कैश आवश्यकता को हटाएं</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/73 में @zhyncs द्वारा FA4 प्रीफिल हेड डिम 256 सक्षम करें</li>
+<li>eval: https://github.com/lightseekorg/tokenspeed/pull/75 में @minedec द्वारा अस्थायी रूप से Aime25 थ्रेशोल्ड को 0.86 पर सेट किया गया</li>
+<li>परफेक्ट (K2.5): https://github.com/lightseekorg/tokenspeed/pull/78 में @syuoni द्वारा MLA ईगल3 में फ्यूज एम्बेड और छिपा हुआ मानदंड</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/79 में @borontion द्वारा टोकनस्पीड प्रोटॉन आयात को ठीक करें</li>
+<li>करतब (डीपसीक-v4): https://github.com/lightseekorg/tokenspeed/pull/51 में @SimonCqk द्वारा शेड्यूलर-प्रबंधित स्लाइडिंग-विंडो कैश समूह जोड़ें</li>
+<li>फिक्स(qwen3): https://github.com/lightseekorg/tokenspeed/pull/80 में @qywu द्वारा एमएलपी परतों के माध्यम से साहुल टेंसर-समानांतर जानकारी</li>
+<li>ठीक करें: runtime_stats.py -&gt; https://github.com/lightseekorg/tokenspeed/pull/82 में @raayaandhar द्वारा runtime_states.py</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/84 में @lightseek-bot द्वारा तृतीय-पक्ष एट्रिब्यूशन नोटिस को परिष्कृत करें</li>
+<li>उपलब्धि: https://github.com/lightseekorg/tokenspeed/pull/85 में @dishengbin द्वारा टोकनस्पीड एमएलए डिकोड के लिए num_heads = 64 का समर्थन करें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/8 में @Aphoh द्वारा शेड्यूलर में KV कैश इवेंट जोड़ें</li>
+<li>Python को ताज़ा करें https://github.com/lightseekorg/tokenspeed/pull/91 में @borontion द्वारा सबप्रोसेस पाइप से पैकेजों को उजागर करने के लिए पथ स्थापित करें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/90 में @borontion द्वारा attn कर्नेल चयन के साथ attn बैकएंड को एकीकृत करें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/92 में @zhyncs द्वारा --model के लिए --model-path उपनाम जोड़ें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/87 में @Aphoh द्वारा KV कैश इवेंट पैरेंट हैश प्रदर्शन को ठीक करें</li>
+<li>पूर्ण(K2.5): एम्बेडिंग टीपी को अक्षम करें और https://github.com/lightseekorg/tokenspeed/pull/94 में @syuoni द्वारा EAGEL3 ड्राफ्टर लूप के लिए कॉनकैट छोड़ें</li>
+<li>करतब(डीपसीक-v4): https://github.com/lightseekorg/tokenspeed/pull/93 में @dongjiyingdjy द्वारा हार्डन अटेंशन फास्ट पाथ्स</li>
+<li>पूर्ण: https://github.com/lightseekorg/tokenspeed/pull/77 में @minedec द्वारा मांबा उपसर्ग कैश प्रदर्शन को अनुकूलित करें</li>
+<li>करतब(cli): ts सर्व - smg गेटवे + https://github.com/lightseekorg/tokenspeed/pull/97 में @lite-keke द्वारा gRPC इंजन</li>
+<li>सीआई: https://github.com/lightseekorg/tokenspeed/pull/99 में @zhyncs द्वारा whl इंडेक्स से smg डिप्स स्थापित करें</li>
+<li>सीआई: https://github.com/lightseekorg/tokenspeed/pull/100 में @zhyncs द्वारा पिन एसएमजी इंस्टॉल डिप्स</li>
+<li>काम: https://github.com/lightseekorg/tokenspeed/pull/98 में @LorrinWWW द्वारा पुराने सर्वर और पार्सर्स को हटा दें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/101 में @zhyncs द्वारा SMG पैकेज पिन अपडेट करें</li>
+<li>फिक्स (सीआई): https://github.com/lightseekorg/tokenspeed/pull/102 में @LorrinWWW द्वारा सीआई के लिए रीजनिंग पार्सर को ठीक करें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/104 में @zhyncs द्वारा पैकेज टोकनस्पीड-एमएलए बाइनरी ऑब्जेक्ट</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/106 में @zhyncs द्वारा प्लेटफ़ॉर्म-विशिष्ट MLA बाइनरी ऑब्जेक्ट का समाधान करें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/107 में @zhyncs द्वारा टोकनस्पीड-एमएलए संस्करण अपडेट वर्कफ़्लो जोड़ें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/108 में @lightseek-bot द्वारा टोकनस्पीड-एमएलए को 0.1.2 पर अपडेट करें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/109 में @zhyncs द्वारा टोकनस्पीड-कर्नेल एमएलए अपडेट वर्कफ़्लो जोड़ें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/110 में @lightseek-bot द्वारा टोकनस्पीड-कर्नेल MLA को 0.1.2 में अपडेट करें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/111 में @zhyncs द्वारा टोकनस्पीड-एमएलए बाइनरी प्रीफ़िल का परीक्षण करें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/112 में @zhyncs द्वारा टोकनस्पीड-एमएलए छवियों के लिए कच्चे लिंक का उपयोग करें</li>
+<li>डिफ़ॉल्ट SMG https://github.com/lightseekorg/tokenspeed/pull/114 में @zhyncs द्वारा 8000 पर पोर्ट सर्व करता है</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/115 में @zhyncs द्वारा डिफ़ॉल्ट SMG रीज़निंग पार्सर को कोई नहीं</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/116 में @zhyncs द्वारा अनावश्यक ईवल रीजनिंग पार्सर नन को हटाएं</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/117 में @zhyncs द्वारा पुराने सर्वर स्टार्टअप संदर्भों को साफ़ करें</li>
+<li>परीक्षण: https://github.com/lightseekorg/tokenspeed/pull/118 में @dishengbin द्वारा टोकनस्पीड एमएलए परीक्षण जोड़ें</li>
+<li>[ठीक करें] https://github.com/lightseekorg/tokenspeed/pull/119 में @बेनेंझू द्वारा gfx950 LDS आकार को 160 KB तक सही करें</li>
+<li>फिक्स: https://github.com/lightseekorg/tokenspeed/pull/76 में @tuanzhangCS द्वारा माम्बा स्टेट कैश को कार्यात्मक रखते हुए KV उपसर्ग कैश को अक्षम करने का समर्थन</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/125 में @roycho96 द्वारा स्पेक-डीकोड टॉपके पेज_टेबल बफ़र्स के लिए max_num_pages का उपयोग करने को ठीक करें</li>
+<li>पूर्ण(K2.5): https://github.com/lightseekorg/tokenspeed/pull/124 में @syuoni द्वारा MLA ईगल3 के लिए AR-नॉर्म फ़्यूज़न और फ़्यूज़्ड FP8 डिकोड सक्षम करें</li>
+<li>परफेक्ट: https://github.com/lightseekorg/tokenspeed/pull/105 में @syuoni द्वारा फ्लैशइनफर सैंपलिंग बैकएंड को ऑप्टिमाइज़ करें</li>
+<li>पूर्ण(K2.5): https://github.com/lightseekorg/tokenspeed/pull/126 में @yweng0828 द्वारा lm_head को अनुकूलित करें</li>
+<li>करतब(cli): <code>ts serve</code> स्टार्टअप पर @zhyncs द्वारा https://github.com/lightseekorg/tokenspeed/pull/127 में टोकनस्पीड बैनर प्रिंट करें</li>
+<li>ci(cli): <code>ut-runtime-1gpu</code> में @zhyncs द्वारा <code>ut-runtime-1gpu</code> में CLI यूनिट परीक्षण चलाएं</li>
+<li>करतब(cli): https://github.com/lightseekorg/tokenspeed/pull/128 में @zhyncs द्वारा <code>ts serve</code> में स्थितीय मॉडल तर्क स्वीकार करें</li>
+<li>करतब(cli): SMG सर्किट ब्रेकर को अक्षम करें और https://github.com/lightseekorg/tokenspeed/pull/130 में @zhyncs द्वारा डिफ़ॉल्ट रूप से पुनः प्रयास करें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/131 में @zhyncs द्वारा तृतीय-पक्ष एट्रिब्यूशन नोटिस को परिष्कृत करें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/135 में @zhyncs द्वारा गैर-NVIDIA प्लेटफॉर्म पर सैंपलिंग बैकएंड डिफॉल्ट को ठीक करें</li>
+<li>करतब(cli): https://github.com/lightseekorg/tokenspeed/pull/136 में @zhyncs द्वारा चेतावनी देने के लिए डिफ़ॉल्ट smg गेटवे लॉग स्तर</li>
+<li>घर का काम: https://github.com/lightseekorg/tokenspeed/pull/137 में @zhyncs द्वारा लीगेसी एजेंटिक_बेंचमार्क ट्री को गिराएं</li>
+<li>कोर (सीआई): https://github.com/lightseekorg/tokenspeed/pull/139 में @zhyncs द्वारा gpt-oss gpqa eval से <code>--stream</code> और जेनरेशन-कॉन्फ़िगरेशन को ड्रॉप करें</li>
+<li>ठीक करें: https://github.com/lightseekorg/tokenspeed/pull/141 में @LorrinWWW द्वारा डिफ़ॉल्ट अधिकतम नए टोकन को अनसेट करें</li>
+<li>[एएमडी] https://github.com/lightseekorg/tokenspeed/pull/143 में @borontion द्वारा smg से सैंपलिंग बैकएंड को ठीक करें</li>
+<li>विभाग: https://github.com/lightseekorg/tokenspeed/pull/144 में @zhyncs द्वारा SMG गेटवे पैकेज को <code>tokenspeed-smg</code> पर स्विच करें</li>
+<li>करतब (xgrammar): https://github.com/lightseekorg/tokenspeed/pull/138 में @LorrinWWW के तर्क के साथ json का समर्थन करने के लिए xgrammar के संरचनात्मक टैग वापस लाएं</li>
+<li>करतब (डीपसीक-v4): https://github.com/lightseekorg/tokenspeed/pull/122 में @dongjiyingdjy द्वारा मिश्रित प्रीफिल/डीकोड बैचों का समर्थन करें</li>
+<li>घर का काम: https://github.com/lightseekorg/tokenspeed/pull/147 में @zhyncs द्वारा क्लीनअप noqa</li>
+<li>फिक्स (cli): https://github.com/lightseekorg/tokenspeed/pull/148 में @zhyncs द्वारा smg गेटवे लॉन्च करने से पहले प्रीवार्म HF टोकननाइज़र कैश</li>
+<li>पूर्ण(K2.5): https://github.com/lightseekorg/tokenspeed/pull/142 में @syuoni द्वारा EAGEL3 ड्राफ्टर लूप में छोटे कर्नेल को अनुकूलित करें</li>
+<li>फिक्स (बेंच): https://github.com/lightseekorg/tokenspeed/pull/134 में @jasl द्वारा अनब्लॉक इकट्ठा करने के लिए स्ट्रीम सॉक_रीड + प्रति-अनुरोध टाइमआउट जोड़ें</li>
+<li>करतब (मॉडल): https://github.com/lightseekorg/tokenspeed/pull/39 में @qywu द्वारा Qwen2 / Qwen2.5 सघन LM समर्थन जोड़ें</li>
+<li>पूर्ण: https://github.com/lightseekorg/tokenspeed/pull/150 में @LorrinWWW द्वारा प्रति-लेयर h2d कॉपी के लिए सीमा ग्रिड</li>
+<li>फिक्स (cli): https://github.com/lightseekorg/tokenspeed/pull/151 में @zhyncs द्वारा डिफ़ॉल्ट रूप से smg prometheus पोर्ट को 8413 पर पिन करें</li>
+<li>सीआई (पाइपलाइन): https://github.com/lightseekorg/tokenspeed/pull/152 में @zhyncs द्वारा पुरानी-प्रक्रिया सफाई में pkill <code>smg::router</code></li>
+<li>फिक्स (स्पेक-डिकोड): https://github.com/lightseekorg/tokenspeed/pull/155 में @elwhyjay द्वारा स्टार्टअप पर speculative_eagle_topk &gt; 1 को अस्वीकार करें</li>
+<li>घर का काम: https://github.com/lightseekorg/tokenspeed/pull/157 में @syuoni द्वारा DSv4 में StreamFork का उपयोग करें</li>
+<li>फिक्स (सर्वर-आर्ग): https://github.com/lightseekorg/tokenspeed/pull/158 में @zhyncs द्वारा --speculative-eagle-topk को 1 तक सीमित करें</li>
+<li>पूर्ण: टोकननाइज़र कैश को डिफ़ॉल्ट रूप से चालू करें। https://github.com/lightseekorg/tokenspeed/pull/160 में @LorrinWWW द्वारा</li>
+<li>दस्तावेज़: https://github.com/lightseekorg/tokenspeed/pull/163 में @mmangkad द्वारा अद्यतन पार्सर लॉन्च उदाहरण</li>
+<li>फिक्स (रनटाइम): https://github.com/lightseekorg/tokenspeed/pull/161 में @FlamingoPg द्वारा BF16 CUTLASS MoE ऑटोट्यून रेंज को चौड़ा करें</li>
+<li>[AMD]https://github.com/lightseekorg/tokenspeed/pull/154 में @knwng द्वारा a-fp8-w-mxfp4 gpt-oss-120b मॉडल का समर्थन करें</li>
+<li>रिफैक्टर: https://github.com/lightseekorg/tokenspeed/pull/164 में @syuoni द्वारा फॉरवर्ड मोड समेकन</li>
+<li>फिक्स (कैश): केवल रीसेट पर AllBlocksCleared उत्सर्जित करें, https://github.com/lightseekorg/tokenspeed/pull/166 में @roycho96 द्वारा प्रत्येक मैच_प्रीफ़िक्स नहीं</li>
+<li>पूर्ण (कैश): https://github.com/lightseekorg/tokenspeed/pull/167 में @roycho96 द्वारा free_group_end के माध्यम से GPU पर पेज-आईडी टेंसर रखें</li>
+<li>पूर्ण (नमूना): https://github.com/lightseekorg/tokenspeed/pull/156 में @elwhyjay द्वारा फ्लैशइनफर पूर्ण बैकएंड में फ्यूज मिन-पी रेनोर्म</li>
+<li>करतब (डीपसीक-v4): https://github.com/lightseekorg/tokenspeed/pull/172 में @dongjiyingdjy द्वारा लगातार टॉपके पथ जोड़ें</li>
+<li>पूर्ण: https://github.com/lightseekorg/tokenspeed/pull/165 में @borontion द्वारा ग्लूऑन fp16 प्रीफ़िल कर्नेल जोड़ें</li>
+<li>फिक्स (डीपसीक-वी4): कैश क्षमता का अनुमान लगाने के लिए सही प्रोफाइलिंग।  https://github.com/lightseekorg/tokenspeed/pull/173 में @SimonCqk द्वारा</li>
+<li>परीक्षण: https://github.com/lightseekorg/tokenspeed/pull/175 में @antiagainst द्वारा mi350x/mi355x दोनों का मतलब निकालने के लिए mi350 प्लेटफ़ॉर्म का उपयोग करें</li>
+<li>फिक्स (सर्वर-आर्ग): https://github.com/lightseekorg/tokenspeed/pull/177 में @zhyncs द्वारा tp4 gpu_memory_utilization को 0.95 तक बढ़ाएं</li>
+<li>perf(qwen3): https://github.com/lightseekorg/tokenspeed/pull/81 में @qywu द्वारा फ़्यूज्ड स्ट्राइड-अवेयर कर्नेल के साथ H100 डिकोड कर्नेल समय -8% में कटौती करें</li>
+<li>Perf[Qwen3.5]: MTP लक्ष्य में माम्बा इंटरमीडिएट स्टेट मेम्सीपी को खत्म करें-https://github.com/lightseekorg/tokenspeed/pull/159 में @tuanzhangCS द्वारा सत्यापित करें</li>
+<li>करतब (एमएलए): बाइनरी के लिए डिफ़ॉल्ट प्रीफ़िल बैकएंड, https://github.com/lightseekorg/tokenspeed/pull/180 में @zhyncs द्वारा 0.1.3 पर बम्प करें</li>
+<li>मुख्य कार्य: https://github.com/lightseekorg/tokenspeed/pull/185 में @wtsung द्वारा डुप्लिकेट LayerDoneCounte को हटा दें</li>
+<li>करतब(qwen3): https://github.com/lightseekorg/tokenspeed/pull/181 में @qywu द्वारा Qwen3 MoE कारण LM समर्थन जोड़ें</li>
+<li>सीआई: https://github.com/lightseekorg/tokenspeed/pull/186 में @zhyncs द्वारा बम्प टोकनस्पीड-smg* पाइप्रोजेक्ट पिन में वर्कफ़्लो जोड़ें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/187 में @lightseek-bot द्वारा टोकनस्पीड-smg* पिन को 1.4.1.post20260519 / 0.4.7.post20260519 / 0.5.3.post20260519 पर अपडेट करें</li>
+<li>कोर(cli): https://github.com/lightseekorg/tokenspeed/pull/188 में @zhyncs द्वारा _overwrite_sampling_backend smg वर्कअराउंड ड्रॉप करें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/182 में @curious-whq द्वारा शेड्यूलर रेक पूल मूव असाइनमेंट लीक को ठीक करें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/189 में @qywu द्वारा Qwen3 FP8 MoE सक्रियण स्केल लेआउट को ठीक करें</li>
+<li>परीक्षण (इनलाइन-डिटोकेनाइज़र): https://github.com/lightseekorg/tokenspeed/pull/190 में @qywu द्वारा मल्टी-रेफ रूज-एल के माध्यम से हार्डवेयर-वेरिएंट संदर्भ आउटपुट स्वीकार करें</li>
+<li>करतब: https://github.com/lightseekorg/tokenspeed/pull/178 में @borontion द्वारा mha बैकएंड में प्रीफ़िक्स कैश के लिए स्प्लिट प्रीफ़िल का उपयोग करें</li>
+<li>करतब (डीपसीक-v4): https://github.com/lightseekorg/tokenspeed/pull/192 में @dongjiyingdjy द्वारा ओवरलैप रूट और साझा किए गए MoE विशेषज्ञ</li>
+<li>उपलब्धि: https://github.com/lightseekorg/tokenspeed/pull/193 में @dongjiyingdjy द्वारा DeepSeek V4 पार्सर समर्थन जोड़ें</li>
+<li>पूर्ण(K2.5): https://github.com/lightseekorg/tokenspeed/pull/184 में @yweng0828 द्वारा TOP_k_renorm_prob + Top_p_renorm_prob को अनुकूलित करें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/197 में @dishengbin द्वारा टोकनस्पीड एमएलए प्रीफिल कर्नेल पूर्ण अनुकूलन</li>
+<li>कोर (एमएलए): डिफ़ॉल्ट प्रीफ़िल बैकएंड https://github.com/lightseekorg/tokenspeed/pull/201 में @zhyncs द्वारा Cutedsl पर वापस जाता है</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/202 में @lightseek-bot द्वारा टोकनस्पीड-कर्नेल MLA को 0.1.3 पर अपडेट करें</li>
+<li>करतब (डीपसीक-वी4): डिवाइस-साइड वी4 हाइब्रिड कैश के लिए प्रीफ़िक्स कैशिंग लागू करता है। https://github.com/lightseekorg/tokenspeed/pull/146 में @SimonCqk द्वारा</li>
+<li>रिफैक्टर (डीपसीक-v4): https://github.com/lightseekorg/tokenspeed/pull/203 में @dongjiyingdjy द्वारा हेल्पर और कर्नेल पथ साफ़ करें</li>
+<li>पूर्ण: https://github.com/lightseekorg/tokenspeed/pull/191 में @borontion द्वारा ग्लूऑन fp16 डिकोड कर्नेल जोड़ें</li>
+<li>ठीक करें: उस बग को ठीक करें कि केवी कैश पूल का आकार बहुत छोटा है। https://github.com/lightseekorg/tokenspeed/pull/194 में @tuanzhangCS द्वारा</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/209 में @zhyncs द्वारा PR CI में फ़्लैशइन्फर कैश साफ़ करने से बचें</li>
+<li>perf(qwen3.5): https://github.com/lightseekorg/tokenspeed/pull/196 में @elwhyjay द्वारा एक ट्राइटन लॉन्च में फ्यूज q/k GemmaRMSNorm</li>
+<li>कोर(सीआई): https://github.com/lightseekorg/tokenspeed/pull/211 में @zhyncs द्वारा एजेंटिक पर्फ को b300-4gpu पर रूट करें</li>
+<li>करतब (कर्नेल): https://github.com/lightseekorg/tokenspeed/pull/208 में @borontion द्वारा रस्सी कर्नेल api जोड़ें</li>
+<li>फिक्स (डीपसीक-v4): कैश साइज को परिष्कृत करें और https://github.com/lightseekorg/tokenspeed/pull/213 में @dongjiyingdjy द्वारा साझा विशेषज्ञ कॉम</li>
+<li>पूर्ण: https://github.com/lightseekorg/tokenspeed/pull/212 में @dishengbin द्वारा num_heads=16 के लिए टोकनस्पीड एमएलए डिकोड कर्नेल अनुकूलन</li>
+<li>perf(K2.5): https://github.com/lightseekorg/tokenspeed/pull/210 में @yweng0828 द्वारा Cutedsl argmax को एकीकृत करें</li>
+<li>perf(K2.5): नियतात्मक टॉपके का समर्थन करें और https://github.com/lightseekorg/tokenspeed/pull/206 में @yweng0828 द्वारा may_broadcast को हटा दें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/214 में @lightseek-bot द्वारा टोकनस्पीड-एमएलए को 0.1.4 पर अपडेट करें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/215 में @lightseek-bot द्वारा टोकनस्पीड-कर्नेल MLA को 0.1.4 में अपडेट करें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/218 में @zhyncs द्वारा &quot;अपडेट टोकनस्पीड-कर्नेल एमएलए को 0.1.4 (#215)&quot; पर वापस लाएं</li>
+<li>एनएफसी: https://github.com/lightseekorg/tokenspeed/pull/219 में @antiagainst द्वारा MoE संदर्भ कर्नेल को संख्यात्मक में ले जाएं</li>
+<li>एनएफसी: https://github.com/lightseekorg/tokenspeed/pull/220 में @antiagainst द्वारा NVFP4 स्विग्लू GEMM रैपर को क्यूट_डीएसएल पर ले जाएं</li>
+<li>करतब (कर्नेल): https://github.com/lightseekorg/tokenspeed/pull/216 में @borontion द्वारा परिमाणीकरण कर्नेल api जोड़ें</li>
+<li>परीक्षण (कर्नेल): https://github.com/lightseekorg/tokenspeed/pull/221 में @antiagainst द्वारा सार्वजनिक API कर्नेल चयन को लॉक करें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/222 में @zhyncs द्वारा &quot;perf: num_heads=16 (#212) के लिए टोकनस्पीड MLA डिकोड कर्नेल ऑप्टिमाइज़ेशन&quot; को वापस लाएं</li>
+<li>सीआई: इन-ट्री टोकनस्पीड-एमएलए का परीक्षण करें जब इसके स्रोत https://github.com/lightseekorg/tokenspeed/pull/223 में @zhyncs द्वारा बदलते हैं</li>
+<li>करतब: https://github.com/lightseekorg/tokenspeed/pull/205 में @syuoni द्वारा मिश्रित प्रीफिल-डिकोड बैचिंग (भाग 3: एमएलए मॉडल के लिए सट्टा डिकोडिंग के साथ संगतता)</li>
+<li>पर्फ़(qwen3.5): फ़्यूज़ attn_output_gate sigmoid+mul + ड्रॉप गेट रीशेप कॉपी @elwhyjay द्वारा https://github.com/lightseekorg/tokenspeed/pull/198 में</li>
+<li>फिक्स (डीपसीक-वी4): https://github.com/lightseekorg/tokenspeed/pull/224 में @syuoni द्वारा सीआई पर डीपसीक-वी4 यूनिट परीक्षण सक्षम करें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/225 में @lightseek-bot द्वारा टोकनस्पीड-एमएलए को 0.1.5 पर अपडेट करें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/226 में @lightseek-bot द्वारा टोकनस्पीड-कर्नेल MLA को 0.1.5 पर अपडेट करें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/195 में @minedec द्वारा qwen3.5-397b-a17b nvfp4 perf CI कार्य जोड़ें</li>
+<li>पूर्ण[Qwen3.5]: कुछ कर्नेल फ़्यूज़ अनुकूलन। https://github.com/lightseekorg/tokenspeed/pull/228 में @tuanzhangCS द्वारा</li>
+<li>फिक्स(hf_transformers_utils): आर्किटेक्चर रिज़ॉल्यूशन को केंद्रीकृत करें; https://github.com/lightseekorg/tokenspeed/pull/231 में @zhyncs द्वारा कोई भी सुरक्षित नहीं</li>
+<li>सीआई(पीआर-टेस्ट): https://github.com/lightseekorg/tokenspeed/pull/233 में @zhyncs द्वारा यूनिट-टेस्ट नौकरियों के लिए HF_TOKEN पास करें</li>
+<li>करतब(ci): https://github.com/lightseekorg/tokenspeed/pull/234 में @zhyncs द्वारा कार्य yaml में वैकल्पिक प्राथमिकता फ़ील्ड जोड़ें</li>
+<li>perf[Qwen3.5]: MoE ब्लॉक में छोटी गुठली को फ्यूज करें। https://github.com/lightseekorg/tokenspeed/pull/235 में @tuanzhangCS द्वारा</li>
+<li>perf(qwen3.5): https://github.com/lightseekorg/tokenspeed/pull/229 में @minedec द्वारा प्रीफिल मेमसीपीई सिंक और मांबा अपडेट ओवरहेड को कम करें</li>
+<li>करतब (सीआई): https://github.com/lightseekorg/tokenspeed/pull/237 में @zhyncs द्वारा % के साथ पूर्ण-संदर्भ तुलना तालिका प्रिंट करें</li>
+<li>करतब (kvstore): https://github.com/lightseekorg/tokenspeed/pull/162 में @XucSh द्वारा मांबा L2 कैश ट्रांसफर का समर्थन करें</li>
+<li>फिक्स(env): https://github.com/lightseekorg/tokenspeed/pull/240 में @yurekami द्वारा गुम रनटाइम पैकेज को PACKAGE_LIST में जोड़ें</li>
+<li>रिफैक्टर (डीपसीक-v4): https://github.com/lightseekorg/tokenspeed/pull/242 में @dongjiyingdjy द्वारा ध्यान मेटाडेटा और कैश हेल्पर्स को साफ़ करें</li>
+<li>कोर (qwen3.5): https://github.com/lightseekorg/tokenspeed/pull/241 में @minedec द्वारा qwen perf tps थ्रेशोल्ड समायोजित करें</li>
+<li>करतब (रनटाइम): https://github.com/lightseekorg/tokenspeed/pull/236 में @chenht2022 द्वारा मल्टीमॉडल वीएलएम का समर्थन करें</li>
+<li>ci(perf-qwen3.5-agentic): https://github.com/lightseekorg/tokenspeed/pull/245 में @zhyncs द्वारा gb200-4gpu-perf रनर का रूट</li>
+<li>फिक्स (कर्नेल): ड्रॉप ट्राइटन वेंडरेड CUDA में https://github.com/lightseekorg/tokenspeed/pull/247 में @zhyncs द्वारा nvcc -I से पथ शामिल है</li>
+<li>ci(perf): https://github.com/lightseekorg/tokenspeed/pull/250 में @zhyncs द्वारा b200-8gpu पर Qwen3.5-NVFP4 एजेंटिक परफ जोड़ें</li>
+<li>फिक्स (लॉगिट): https://github.com/lightseekorg/tokenspeed/pull/183 में @elwhyjay द्वारा फ़्यूज्ड सॉफ्टकैप में नैन से बचें</li>
+<li>कोर (एसएमजी): पोस्ट20260525 पर बम्प डिप्स + https://github.com/lightseekorg/tokenspeed/pull/252 में @zhyncs द्वारा पासथ्रू पार्सर का उपयोग करें</li>
+<li>करतब(moe): https://github.com/lightseekorg/tokenspeed/pull/244 में @qywu द्वारा स्पष्ट रूप से मजबूर किए जाने पर ep_size=1 पर Fp8FlashinferCutlassBackend की अनुमति दें</li>
+<li>फिक्स: टीपी सर्वर में हैंग बग को ठीक करें। https://github.com/lightseekorg/tokenspeed/pull/248 में @tuanzhangCS द्वारा</li>
+<li>फिक्स (डीपसीक-v4): https://github.com/lightseekorg/tokenspeed/pull/254 में @dongjiyingdjy द्वारा टेंसर-पैरेलल &gt; 1 के लिए शार्ड एटन_सिंक</li>
+<li>फिक्स (डीपसीक-v4): https://github.com/lightseekorg/tokenspeed/pull/249 में @dongjiyingdjy द्वारा राज्य-परिवार पेजेड-कैश समूहों के लिए सही प्रवेश ओवर-क्रेडिट</li>
+<li>रिफैक्टर: https://github.com/lightseekorg/tokenspeed/pull/267 में @borontion द्वारा ट्राइटन कर्नेल मो बैकएंड को साफ़ करें</li>
+<li>ci(eval): https://github.com/lightseekorg/tokenspeed/pull/278 में @qywu द्वारा शोर को दबाने के लिए gpt-oss-120b gpqa-diamond पर --repeats 3 का उपयोग करें</li>
+<li>ठीक करें: https://github.com/lightseekorg/tokenspeed/pull/271 में @borontion द्वारा कर्नेल का विस्तार करने के लिए अनुपलब्ध कारण मास्क</li>
+<li>फिक्स (kvstore): https://github.com/lightseekorg/tokenspeed/pull/279 में @XucSh द्वारा स्ट्रीम को अलग-अलग लिखें और निष्पादित करें</li>
+<li>परफेक्ट (सैंपलिंग): फ्यूज लॉग्स fp32 को https://github.com/lightseekorg/tokenspeed/pull/262 में @syuoni द्वारा argmax या Softmax में डाला गया</li>
+<li>फिक्स (वीएलएम): https://github.com/lightseekorg/tokenspeed/pull/265 में @chenht2022 द्वारा ड्राफ्ट एंबेड_टोकन से पहले ड्राफ्टर में एमएम पैड आईडी को प्रतिस्थापित करें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/283 में @lightseek-bot द्वारा टोकनस्पीड-smg* पिन को 1.4.1.post20260527 / 0.4.8.post20260527 / 0.5.3.post20260527 पर अपडेट करें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/230 में @antiagainst द्वारा कर्नेल चयन के लिए ऑपरेंड प्रारूप हस्ताक्षर का उपयोग करें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/289 में @antiagainst द्वारा dtype-role फ़िल्टरिंग को स्पष्ट बनाएं</li>
+<li>पूर्ण: फ्यूज केवी https://github.com/lightseekorg/tokenspeed/pull/281 में केवल @borontion द्वारा डिकोड के लिए लिखें</li>
+<li>दस्तावेज़: https://github.com/lightseekorg/tokenspeed/pull/292 में @tuanzhangCS द्वारा README.md पर समाचार जोड़ें</li>
+<li>फिक्स (वीएलएम): सशर्त रूप से gpu_memory_utilization को क्लैंप करें और https://github.com/lightseekorg/tokenspeed/pull/266 में @chenht2022 द्वारा केवल-भाषा-मॉडल जोड़ें</li>
+<li>ci(eval): https://github.com/lightseekorg/tokenspeed/pull/253 में @zhyncs द्वारा किमी-K2.5-NVFP4 ocr_bench कार्य जोड़ें</li>
+<li>रिफैक्टर (डीपसीक-वी4): देशी डीप_जेम एफपी8 जीईएमएम + https://github.com/lightseekorg/tokenspeed/pull/288 में @dongjiyingdjy द्वारा स्नैपशॉट फिक्स</li>
+<li>ci(perf): https://github.com/lightseekorg/tokenspeed/pull/264 में @minedec द्वारा qwen3.5 के लिए 1m perf बेंच जोड़ें</li>
+<li>परफेक्ट (स्पेक डिकोड): https://github.com/lightseekorg/tokenspeed/pull/217 में @rjzhb द्वारा ड्राफ्ट कैच-अप स्टेप (डिकोड) में डेड-पोजीशन गणना छोड़ें</li>
+<li>ci(eval): https://github.com/lightseekorg/tokenspeed/pull/299 में @chenht2022 द्वारा किमी-k2.5 ओसीआर-बेंच स्कोर_थ्रेसहोल्ड को 0.9 पर सेट करें</li>
+<li>ci(perf): https://github.com/lightseekorg/tokenspeed/pull/257 में @minedec द्वारा qwen3.5 एजेंटिक perf ci bs16 केस जोड़ें</li>
+<li>रिफैक्टर: https://github.com/lightseekorg/tokenspeed/pull/307 में @borontion द्वारा ड्रॉप लिगेसी एटीएन बैकएंड</li>
+<li>रिफैक्टर: https://github.com/lightseekorg/tokenspeed/pull/303 में @borontion द्वारा एमएचए बैकएंड में फॉरवर्ड मेटाडेटा अपडेट करें</li>
+<li>पूर्ण: https://github.com/lightseekorg/tokenspeed/pull/295 में @syuoni द्वारा सभी लॉग को अनुकूलित करें और ईगल 3 इनपुट प्रक्षेपण को समानांतर करें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/316 में @zhyncs द्वारा पुराने GPU CI प्रक्रिया समूहों को साफ़ करें</li>
+<li>कौशल: https://github.com/lightseekorg/tokenspeed/pull/322 में @antiagainst द्वारा प्रतिगमन के लिए ट्राइटन रिलीज को द्विभाजित करने के लिए एक कौशल जोड़ें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/323 में @zhyncs द्वारा दस्तावेज़ टोकनस्पीड-कर्नेल बैकएंड मार्गदर्शन</li>
+<li>डिप्स (कर्नेल): https://github.com/lightseekorg/tokenspeed/pull/320 में @antiagainst द्वारा ट्राइटन को 3.7.10.post20260505 पर पिन करें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/324 में @zhyncs द्वारा दस्तावेज़ निर्भरता वैकल्पिकता मार्गदर्शन</li>
+<li>डिप्स (कर्नेल): https://github.com/lightseekorg/tokenspeed/pull/325 में @antiagainst द्वारा ट्राइटन को 3.7.10.post20260531 में अपडेट करें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/327 में @wangbo981016 द्वारा ग्रिडडेपसिंक के बाद ही अपस्ट्रीम-निर्मित इनपुट लोड करें</li>
+<li>परीक्षण: https://github.com/lightseekorg/tokenspeed/pull/312 में @syuoni द्वारा एजेंटिक बेंच का विस्तार करें</li>
+<li>फिक्स: https://github.com/lightseekorg/tokenspeed/pull/334 में @borontion द्वारा फॉरवर्ड मोड के आधार पर एमएचए बैकएंड में मिश्रित बैच की जांच करें</li>
+<li>करतब (प्रवेश बिंदु): https://github.com/lightseekorg/tokenspeed/pull/308 में @qywu द्वारा smg गेटवे के साथ HTTP सर्वर साइडकार जोड़ें</li>
+<li>फिक्स (डीपसीक-v4): https://github.com/lightseekorg/tokenspeed/pull/207 में @Xiangyi1996 द्वारा एमटीपी स्वीकृति अंतर को बंद करें</li>
+<li>फिक्स (डीपी): क्वेन 3.5 डेटा पैरेलल बग को ठीक करें। https://github.com/lightseekorg/tokenspeed/pull/309 में @tuanzhangCS द्वारा</li>
+<li>पूर्ण: https://github.com/lightseekorg/tokenspeed/pull/291 में @yweng0828 द्वारा अंतर-पुनरावृत्ति छोटे ऑप को अनुकूलित करें</li>
+<li>घर का काम: https://github.com/lightseekorg/tokenspeed/pull/285 में @syuoni द्वारा टोकनस्पीड_कर्नेल संकलन के लिए -O3 -use_fast_math का उपयोग करें</li>
+<li>फिक्स (पीडी): https://github.com/lightseekorg/tokenspeed/pull/286 में @XucSh द्वारा पीडी सट्टा बूटस्ट्रैप इनपुट सीडिंग को ठीक करें</li>
+<li>फिक्स (स्पेक डिकोड): https://github.com/lightseekorg/tokenspeed/pull/335 में @rjzhb द्वारा ट्रिम बग को पकड़ें</li>
+<li>पर्फ़ (कर्नेल): https://github.com/lightseekorg/tokenspeed/pull/336 में @borontion द्वारा स्लाइडिंग विंडो केस के लिए एमएचए कर्नेल को अनुकूलित करें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/340 में @zhyncs द्वारा पूर्ण संदर्भ विफलता रिपोर्टिंग को स्थगित करें</li>
+<li>पूर्ण(डीपसीक-v4): https://github.com/lightseekorg/tokenspeed/pull/339 में @dongjiyingdjy द्वारा डिकोड ध्यान अनुकूलन</li>
+<li>पूर्ण: https://github.com/lightseekorg/tokenspeed/pull/314 में @knwng द्वारा GPT-OSS के लिए ग्लूऑन MoE कर्नेल जोड़ें</li>
+<li>उपलब्धि: https://github.com/lightseekorg/tokenspeed/pull/329 में @SimonCqk द्वारा पुन: उपयोग के साथ डीपसीक V4 उपसर्ग स्थिति स्नैपशॉट को कम करें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/347 में @lightseek-bot द्वारा टोकनस्पीड-कर्नेल फ्लैशइन्फर को 0.6.11.post3 में अपडेट करें</li>
+<li>[Perf] https://github.com/lightseekorg/tokenspeed/pull/313 में @Yu-Zhewen द्वारा gfx950 fp16 डिकोड कर्नेल में लोड को अनुकूलित करता है</li>
+<li>ठीक करें: https://github.com/lightseekorg/tokenspeed/pull/341 में @tuanzhangCS द्वारा डमी इनपुट/डेटा के कारण डीपी केस में NAN त्रुटि</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/350 में @lightseek-bot द्वारा स्थापित टोकनस्पीड से अस्तित्वहीन cuda_${SM} अतिरिक्त ड्रॉप करें</li>
+<li>फिक्स (डीपसीक-v4): मेगा-एमओई वार्मअप को स्थगित करें और https://github.com/lightseekorg/tokenspeed/pull/356 में @dongjiyingdjy द्वारा MoE TP वेट लोडिंग को ठीक करें</li>
+<li>perf(gdn): https://github.com/lightseekorg/tokenspeed/pull/331 में @elwhyjay द्वारा Qwen3.5 GDN के लिए फ्लैशइनफर sm100 प्रीफिल कर्नेल का उपयोग करें</li>
+<li>[परफ] https://github.com/lightseekorg/tokenspeed/pull/353 में @Yu-Zhewen द्वारा mha_decode_fp16_gfx950 कर्नेल में समानांतर स्प्लिट-के कम करें</li>
+<li>कोर (लॉगिट्स): https://github.com/lightseekorg/tokenspeed/pull/352 में @rjzhb द्वारा लॉजिट्सप्रोसेसर में प्रीफिल गैदर_आईडी फ़ॉलबैक ड्रॉप करें</li>
+<li>फिक्स (क्यूट_डीएसएल): https://github.com/lightseekorg/tokenspeed/pull/311 में @botieking98 द्वारा H20 GPU पर CuTe DSL argmax कर्नेल को छोड़ें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/371 में @lightseek-bot द्वारा टोकनस्पीड-smg* पिन को 1.4.1.post20260607 / 0.4.8.post20260607 / 0.5.3.post20260607 पर अपडेट करें</li>
+<li>करतब (इंजन): https://github.com/lightseekorg/tokenspeed/pull/346 में @HJSang द्वारा शेड्यूलर नियंत्रण API को रोकें/फिर से शुरू करें</li>
+<li>पर्फ़(डीपसीक-v4): https://github.com/lightseekorg/tokenspeed/pull/375 में @dongjiyingdjy द्वारा कर्नेल फ़्यूज़न और रूटिंग ऑप्टिमाइज़ेशन को डिकोड करें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/367 में @antiagainst द्वारा विक्रेता कर्नेल पैकेज को विभाजित करें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/378 में @antiagainst द्वारा &quot;स्प्लिट वेंडर कर्नेल पैकेज&quot; को वापस लाएं</li>
+<li>फिक्स (क्यूडाग्राफ): https://github.com/lightseekorg/tokenspeed/pull/369 में @tuanzhangCS द्वारा ड्राफ्ट MoE के लिए कैप्चर पर ctx.global_bs सेट करें</li>
+<li>करतब (डीपसीक-v4): https://github.com/lightseekorg/tokenspeed/pull/361 में @SimonCqk द्वारा एमटीपी उपसर्ग कैश पुन: उपयोग का समर्थन करें</li>
+<li>ci(eval): https://github.com/lightseekorg/tokenspeed/pull/344 में @dongjiyingdjy द्वारा DeepSeek V4-Flash eval CI कार्य जोड़ें</li>
+<li>[एएमडी] मो: https://github.com/lightseekorg/tokenspeed/pull/363 में @panditsa द्वारा छोटे-एम डिकोड (gfx950) के लिए फ्यूज्ड सिंगल-कर्नेल ग्लूऑन रूटिंग फास्ट पाथ</li>
+<li>ठीक करें: सैंपलिंग के लिए सीपीयू बफर रेसिंग। https://github.com/lightseekorg/tokenspeed/pull/376 में @LorrinWWW द्वारा</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/384 में @lightseek-bot द्वारा मिनी लोड बैलेंसर निकालें</li>
+<li>पूर्ण: https://github.com/lightseekorg/tokenspeed/pull/255 में @dishengbin द्वारा num_heads=16 के लिए टोकनस्पीड एमएलए डिकोड कर्नेल अनुकूलन</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/385 में @lightseek-bot द्वारा टोकनस्पीड-एमएलए को 0.1.6 पर अपडेट करें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/386 में @lightseek-bot द्वारा टोकनस्पीड-कर्नेल MLA को 0.1.6 पर अपडेट करें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/387 में @lightseek-bot द्वारा टाइलैंग को 0.1.11 पर अपडेट करें</li>
+<li>फिक्स (सीआई): https://github.com/lightseekorg/tokenspeed/pull/388 में @LorrinWWW द्वारा -use_fast_math को निकट-टाई में सहन करने के लिए mm25 नियतिवाद गार्ड को आराम दें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/389 में @lightseek-bot द्वारा PD Qwen3.5 HTTP वर्कर जोड़ें</li>
+<li>फिक्स (शेड्यूलर): प्रून द्वारा इसे https://github.com/lightseekorg/tokenspeed/pull/357 में @tuanzhangCS द्वारा मुक्त करने से पहले mamba_leaves_ से TreeNode को अनट्रैक करें</li>
+<li>करतब (जीडीएन): https://github.com/lightseekorg/tokenspeed/pull/377 में @minedec द्वारा gdn को फ़्लैशइन्फर प्रीफिल gdn के साथ h_track पथ का उपयोग करके बदलें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/391 में @lightseek-bot द्वारा टोकनस्पीड मूनकेक निर्भरता जोड़ें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/379 में @antiagainst द्वारा AMD ग्लूऑन सैंपलिंग argmax जोड़ें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/232 में @yubofredwang द्वारा स्पेक डिकोड के लिए DP सैंपलिंग का समर्थन करें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/396 में @lightseek-bot द्वारा ROCm पाइप इंस्टाल का पुनः प्रयास करें</li>
+<li>फिक्स (माम्बा): https://github.com/lightseekorg/tokenspeed/pull/397 में @rucnyz द्वारा सट्टा_एल्गोरिदम पर गेट प्रति-ड्राफ्ट-टोकन पूल बजट</li>
+<li>करतब(पीडी): https://github.com/lightseekorg/tokenspeed/pull/345 में @XucSh द्वारा विषम टीपी समर्थन</li>
+<li>ci(qwen3.5): https://github.com/lightseekorg/tokenspeed/pull/400 में @minedec द्वारा qwen3.5 397b pd ci (1p1d) जोड़ें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/401 में @lightseek-bot द्वारा apache-tvm-ffi को 0.1.11 तक सीमित करें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/402 में @lightseek-bot द्वारा CUDA आवश्यकताओं में कैप अपाचे-tvm-ffi</li>
+<li>सीआई: https://github.com/lightseekorg/tokenspeed/pull/394 में @borontion द्वारा mi350 पर gpt-oss perf ci जोड़ें</li>
+<li>करतब: https://github.com/lightseekorg/tokenspeed/pull/373 में @borontion द्वारा एमएलए बैकएंड और कर्नेल जोड़ें</li>
+<li>पर्फ़ (जीडीएन): https://github.com/lightseekorg/tokenspeed/pull/380 में @elwhyjay द्वारा GDN प्रीफ़िल के लिए फ़्यूज्ड QKV स्प्लिट ट्राइटन कर्नेल</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/410 में @lightseek-bot द्वारा टोकनस्पीड-डीपगेम को 2.5.0.post20260604 पर अपडेट करें</li>
+<li>[सीआई] https://github.com/lightseekorg/tokenspeed/pull/408 में @antiagainst द्वारा gfx950 बेंचमार्क नौकरियों के लिए नए लेबल का उपयोग करें</li>
+<li>सीआई: https://github.com/lightseekorg/tokenspeed/pull/414 में @antiagainst द्वारा AMD 2GPU रनर लेबल स्विच करें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/403 में @panditsa द्वारा GPT-OSS के लिए स्मॉल-एम ग्लूऑन वार्प-डिकोड MoE पथ जोड़ें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/404 में @antiagainst द्वारा AMD ग्लूऑन कर्नेल पैकेज को विभाजित करें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/417 में @antiagainst द्वारा स्थापित ROCm CI AMD कर्नेल को ठीक करें</li>
+<li>रिफैक्टर (स्पेक-डिकोड): https://github.com/lightseekorg/tokenspeed/pull/390 में @rjzhb द्वारा #217 (1/3) के लिए लामा ईगल3 ध्यान पथ को सरल बनाएं</li>
+<li>फिक्स (मो): डिवाइड जीरो बग को ठीक करें और https://github.com/lightseekorg/tokenspeed/pull/415 में @rjzhb द्वारा खाली इनपुट पर nvfp4 फ्लैशइनफर को गार्ड करें।</li>
+<li>perf(gdn): https://github.com/lightseekorg/tokenspeed/pull/409 में @minedec द्वारा gdn प्रीफ़िल अनावश्यक h_state प्रतिलिपि हटाएं</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/420 में @lightseek-bot द्वारा डिफ़ॉल्ट CUDA आर्क में sm103a जोड़ें</li>
+<li>फिक्स (कर्नेल): https://github.com/lightseekorg/tokenspeed/pull/421 में @Max191 द्वारा ग्लूऑन MoE GEMM संख्यात्मक बग को ठीक करें</li>
+<li>पर्फ़(डीपसीक-v4): https://github.com/lightseekorg/tokenspeed/pull/398 में @dongjiyingdjy द्वारा स्टार्टअप पर डीप_जेम जेआईटी कर्नेल को प्री-कंपाइल करें</li>
+<li>ci(gpt-oss): https://github.com/lightseekorg/tokenspeed/pull/422 में थ्रूपुट को @borontion द्वारा आउटपुट थ्रूपुट में बदलें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/424 में @lightseek-bot द्वारा README स्टेटस अपडेट करें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/425 में @lightseek-bot द्वारा निर्भरता के साथ env पैकेज सूची को सिंक करें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/426 में @lightseek-bot द्वारा Qwen3.5 PD AIME25 eval CI जोड़ें</li>
+<li>करतब (कर्नेल): https://github.com/lightseekorg/tokenspeed/pull/374 में @borontion द्वारा एकीकृत मो कर्नेल api पेश करें</li>
+<li>पर्फ़(डीपसीक-v4): https://github.com/lightseekorg/tokenspeed/pull/427 में @dongjiyingdjy द्वारा सघन डीप_जेम वार्मअप एम-स्वीप + fp8_einsum कवरेज</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/428 में @lightseek-bot द्वारा टोकनस्पीड-smg निर्भरता पिन अपडेट करें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/430 में @lightseek-bot द्वारा गुम टोकनस्पीड कॉपीराइट हेडर जोड़ें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/431 में @lightseek-bot द्वारा अप्रयुक्त Python रनटाइम हेल्पर्स को हटाएं</li>
+<li>पूर्ण (कर्नेल): https://github.com/lightseekorg/tokenspeed/pull/432 में @borontion द्वारा एमएचए स्लाइडिंग विंडो प्रीफ़िल कर्नेल को अनुकूलित करें</li>
+<li>[AMD] https://github.com/lightseekorg/tokenspeed/pull/423 में @panditsa द्वारा warp_decode सुधार</li>
+<li>सीआई: https://github.com/lightseekorg/tokenspeed/pull/435 में @antiagainst द्वारा AMD GPU जानकारी दिखाएं</li>
+<li>ठीक करें: https://github.com/lightseekorg/tokenspeed/pull/436 में @borontion द्वारा moe योजना के लिए आंतरिक सक्रियण dtype विशेषता को सीमित करें</li>
+<li>सीआई: https://github.com/lightseekorg/tokenspeed/pull/438 में @antiagainst द्वारा AMD GPU रनर लेबल अपडेट करें</li>
+<li>फिक्स (रनटाइम बग): https://github.com/lightseekorg/tokenspeed/pull/419 में @rjzhb द्वारा विषम टीपी के तहत MoE सामूहिक आकार और ऑक्स छिपा हुआ कैप्चर</li>
+<li>perf(qwen3.5): https://github.com/lightseekorg/tokenspeed/pull/433 में @minedec द्वारा साझा विशेषज्ञों में nvfp4_gemm_swiglu_nvfp4_quant का उपयोग करें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/440 में @lightseek-bot द्वारा ट्रांसफार्मर को 5.12.0 में अपग्रेड करें</li>
+<li>पर्फ़ (कर्नेल): https://github.com/lightseekorg/tokenspeed/pull/439 में @LorrinWWW द्वारा भूखे समवर्ती गणना से बचने के लिए ऑल-लेयर KV राइटबैक ग्रिड को कैप करें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/441 में @lightseek-bot द्वारा xgrammar को 0.2.2 में अपग्रेड करें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/442 में @lightseek-bot द्वारा निचली सीमा पर ओपनाई निर्भरता को आराम दें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/443 में @lightseek-bot द्वारा अप्रयुक्त टाइलैंग निर्भरता को हटाएं</li>
+<li>करतब(moe): https://github.com/lightseekorg/tokenspeed/pull/444 में @chenht2022 द्वारा किमी-K2.x के लिए trtllm mxint4 (INT4 W4A16 ग्रुप-32) MoE पथ जोड़ें</li>
+<li>फिक्स (क्यूडाग्राफ): https://github.com/lightseekorg/tokenspeed/pull/446 में @rjzhb द्वारा NAN से बचने के लिए सीड वार्मअप seq_lens से q_len तक</li>
+<li>करतब (इंजन): https://github.com/lightseekorg/tokenspeed/pull/393 में @HJSang द्वारा स्लीप/वेक अप API (रिलीज/रिज्यूम_मेमोरी_ऑक्यूपेशन)</li>
+<li>कोर (लाइसेंस): https://github.com/lightseekorg/tokenspeed/pull/449 में @HJSang द्वारा स्लीप/वेक फ़ाइलों पर लाइटसीक हेडर का उपयोग करें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/448 में @tuanzhangCS द्वारा पीडी डिकोड TP4-&gt;DP4EP4 बग को ठीक करें</li>
+<li>करतब (एमएलए): https://github.com/lightseekorg/tokenspeed/pull/364 में @RomaA2000 द्वारा एमएलए डिकोड कर्नेल में डिकोड-संदर्भ-समानांतर (डीसीपी) समर्थन</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/451 में @lightseek-bot द्वारा टोकनस्पीड-एमएलए को 0.1.7 पर अपडेट करें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/452 में @lightseek-bot द्वारा टोकनस्पीड-कर्नेल MLA को 0.1.7 पर अपडेट करें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/418 में @gongwei-130 द्वारा इंस्टेंटटेन्सर वेट लोडर (--लोड-फॉर्मेट इंस्टेंटेंसर) जोड़ें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/458 में @lightseek-bot द्वारा टोकनस्पीड-फ्लैशएमएलए को 1.0.0.post20260615 पर अपडेट करें</li>
+<li>दस्तावेज़: https://github.com/lightseekorg/tokenspeed/pull/463 में @dongjiyingdjy द्वारा डीपसीक V4 को मॉडल रेसिपी (फ्लैश + प्रो, एमटीपी) में ले जाएं</li>
+<li>रिवर्ट: https://github.com/lightseekorg/tokenspeed/pull/462 में @lightseek-bot द्वारा इंस्टेंटटेन्सर लोडर को हटा दें</li>
+<li>[एएमडी] https://github.com/lightseekorg/tokenspeed/pull/454 में @qedawkins द्वारा सेवारत किमी K2.5 MXFP4 का समर्थन करें</li>
+<li>उपलब्धि: https://github.com/lightseekorg/tokenspeed/pull/445 में @borontion द्वारा एमएचए बैकएंड में trtllm बैकएंड सुविधाओं का समर्थन करें</li>
+<li>सफ़ाई: https://github.com/lightseekorg/tokenspeed/pull/467 में @lightseek-bot द्वारा अप्रयुक्त रैखिक ध्यान सहायकों को हटा दें</li>
+<li>रिफैक्टर (स्पेक-डिकोड): https://github.com/lightseekorg/tokenspeed/pull/429 में @rjzhb द्वारा #217 (2/3) के लिए Qwen3.5 NextN ध्यान पथ को सरल बनाएं</li>
+<li>करतब (रनटाइम): https://github.com/lightseekorg/tokenspeed/pull/434 में @LorrinWWW द्वारा प्रति-अनुरोध NaN का पता लगाना, साफ करना और संख्यात्मक रूप से दूषित अनुरोधों को अलग करना।</li>
+<li>कोर (डिप्स): https://github.com/lightseekorg/tokenspeed/pull/471 में @lightseek-bot द्वारा smg पैकेज अपडेट करें</li>
+<li>कोर (डिप्स): https://github.com/lightseekorg/tokenspeed/pull/475 में @lightseek-bot द्वारा smg पैकेज अपडेट करें</li>
+<li>करतब: https://github.com/lightseekorg/tokenspeed/pull/465 में @borontion द्वारा mha बैकएंड में trtllm-स्टाइल स्पेक डिकोड api को अपनाएं</li>
+<li>कोर(डिप्स): https://github.com/lightseekorg/tokenspeed/pull/481 में @lightseek-bot द्वारा टोकनस्पीड-fa4 अपडेट करें</li>
+<li>करतब (कर्नेल): https://github.com/lightseekorg/tokenspeed/pull/474 में @lightseek-bot द्वारा SM 103 के लिए FA4 पंजीकृत करें</li>
+<li>सीआई: https://github.com/lightseekorg/tokenspeed/pull/479 में @borontion द्वारा gpt-oss ci के लिए डिफ़ॉल्ट एमएचए और एमओई बैकएंड का उपयोग करें</li>
+<li>पूर्ण (स्कैटर कम करें): https://github.com/lightseekorg/tokenspeed/pull/457 में @rjzhb द्वारा गतिशील रूप से स्केल कम-स्कैटर CTA गिनती</li>
+<li>सीआई: https://github.com/lightseekorg/tokenspeed/pull/482 में @lightseek-bot द्वारा किमी OCR eval के लिए FA4 मिमी ध्यान का उपयोग करें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/483 में @zhyncs द्वारा जबरन NCCL रिकॉर्ड स्ट्रीम ओवरराइड को हटाएं</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/484 में @zhyncs द्वारा ट्रांसफॉर्मर dtype कॉन्फिग फ़ील्ड का उपयोग करें</li>
+<li>फिक्स (डीपसीक-v4): https://github.com/lightseekorg/tokenspeed/pull/460 में @dongjiyingdjy द्वारा प्रतिस्थापित आंतरिक निरंतरता-स्थिति स्नैपशॉट जारी करें</li>
+<li>पर्फ़ (कर्नेल): https://github.com/lightseekorg/tokenspeed/pull/477 में @qimsis द्वारा किमी विज़न FA4 QKV + RoPE को ऑप्टिमाइज़ करें</li>
+<li>पूर्ण (कर्नेल): https://github.com/lightseekorg/tokenspeed/pull/464 में @Max191 द्वारा gfx950 के लिए MoE प्रीफिल GEMM को अनुकूलित करें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/485 में @zhyncs द्वारा Qwen3.5 रस्सी मापदंडों को स्वच्छ करें</li>
+<li>फिक्स (लॉग): https://github.com/lightseekorg/tokenspeed/pull/486 में @LorrinWWW द्वारा उच्च अनुरोध-लॉग वॉल्यूम के तहत लॉग-पाइप बैकप्रेशर से टीपी गतिरोध को रोकें</li>
+<li>सीआई: https://github.com/lightseekorg/tokenspeed/pull/487 में @antiagainst द्वारा mi350 1gpu gpt-oss परफेक्ट बेंच जोड़ें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/488 में @lightseek-bot द्वारा टोकनस्पीड-smg पिन को 20260620 पर अपडेट करें</li>
+<li>सीआई: https://github.com/lightseekorg/tokenspeed/pull/489 में @antiagainst द्वारा mi350/mi355 gpt-oss बेंच yaml को डीडुप्लिकेट करें</li>
+<li>फिक्स (वीएलएम): https://github.com/lightseekorg/tokenspeed/pull/490 में @chenht2022 द्वारा compute_mrope_positions में प्रति-आइटम ग्रिड को संयोजित करें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/492 में @lightseek-bot द्वारा टोकनस्पीड-smg पिन को 20260621 पर अपडेट करें</li>
+<li>करतब (सेवा): डिफ़ॉल्ट टीएस https://github.com/lightseekorg/tokenspeed/pull/491 में @slin1237 द्वारा एसएमजी पासथ्रू रूटिंग नीति की सेवा करता है</li>
+<li>फिक्स (क्यूडाग्राफ): https://github.com/lightseekorg/tokenspeed/pull/493 में @chenht2022 द्वारा max_num_seqs=1 पर bs=0 कैप्चर ड्रॉप करें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/495 में @antiagainst द्वारा gfx950 ग्लूऑन MoE प्रीशफ़ल्ड W2 OOB एक्सेस को ठीक करें</li>
+<li>करतब (लॉगप्रोब्स): https://github.com/lightseekorg/tokenspeed/pull/337 में @HJSang द्वारा vLLM और SGLang प्रारूपों में आउटपुट टोकन लॉगप्रोब्स</li>
+<li>पूर्ण (कर्नेल): https://github.com/lightseekorg/tokenspeed/pull/470 में @panditsa द्वारा मध्यम बैच आकार में डिकोड</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/496 में @lightseek-bot द्वारा बासी अपडेट करें</li>
+<li>[मॉडल] GLM-5 समर्थन: DSA विरल ध्यान, MTP सट्टा डिकोडिंग, https://github.com/lightseekorg/tokenspeed/pull/348 में @FlamingoPg द्वारा CUDA ग्राफ़ डिकोड</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/497 में @lightseek-bot द्वारा smg निर्भरताएँ अपडेट करें</li>
+<li>घर का काम: https://github.com/lightseekorg/tokenspeed/pull/498 में @LorrinWWW द्वारा क्यूडा आर्क को कॉन्फ़िगर करने योग्य बनाएं</li>
+<li>करतब (वीडियो) मल्टीमॉडल रनटाइम समर्थन को सामान्यीकृत करें और https://github.com/lightseekorg/tokenspeed/pull/354 में @yechank-nvidia द्वारा Qwen3.5 वीडियो जोड़ें</li>
+<li>फिक्स (एमएलए): https://github.com/lightseekorg/tokenspeed/pull/469 में @zcnrex द्वारा BF16/FP16 डिकोड कर्नेल में MTP कारण मास्क लागू करें</li>
+<li>फिक्स (एमएलए): जब BF16 में return_lse=False को https://github.com/lightseekorg/tokenspeed/pull/468 में @zcnrex द्वारा डिकोड किया जाता है तो गार्ड LSE लिखता है</li>
+<li>फिक्स (कैश): https://github.com/lightseekorg/tokenspeed/pull/501 में @LorrinWWW द्वारा int32 एड्रेस ओवरफ्लो को रोकने के लिए MLA KV-बफर ट्राइटन कर्नेल में लोक को int64 तक चौड़ा करें।</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/504 में @lightseek-bot द्वारा टोकनस्पीड-एमएलए को 0.1.8 पर अपडेट करें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/505 में @lightseek-bot द्वारा टोकनस्पीड-कर्नेल MLA को 0.1.8 पर अपडेट करें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/507 में @lightseek-bot द्वारा टोकनस्पीड-कर्नेल-एएमडी रिलीज़ वर्कफ़्लो जोड़ें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/508 में @lightseek-bot द्वारा टोकनस्पीड-कर्नेल-एएमडी प्रकाशन लक्ष्य ठीक करें</li>
+<li>फिक्स (स्पेक): https://github.com/lightseekorg/tokenspeed/pull/503 में @Xiangyi1996 द्वारा V4 MTP विशेष फॉरवर्ड मोड हटाएं</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/511 में @zhyncs द्वारा लेबल ओवरराइड के साथ b200 रनर env लुकअप को ठीक करें</li>
+<li>करतब (कर्नेल): https://github.com/lightseekorg/tokenspeed/pull/480 में @Max191 द्वारा वेट प्रीप्रोसेसर को कर्नेल से बांधें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/514 में @lightseek-bot द्वारा कम GPQA डायमंड इवल थ्रेशोल्ड</li>
+<li>ठीक करें: https://github.com/lightseekorg/tokenspeed/pull/509 में @FlamingoPg द्वारा GLM5 DSA MTP TP4 IMA त्रुटि</li>
+<li>ठीक करें: https://github.com/lightseekorg/tokenspeed/pull/515 में @syuoni द्वारा लॉग-ऑल-इकट्ठा कार्यक्षेत्र का पुन: उपयोग करें</li>
+<li>करतब(dflash): https://github.com/lightseekorg/tokenspeed/pull/472 में @yweng0828 द्वारा DFlash समर्थन जोड़ें</li>
+<li>फिक्स(पीडी): https://github.com/lightseekorg/tokenspeed/pull/516 में @XucSh द्वारा माम्बा चेकपॉइंट हैंडऑफ़ को ठीक करें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/517 में @lightseek-bot द्वारा Code_OF_CONDUCT बनाएं</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/518 में @torchspec-bot द्वारा सुरक्षा बनाएं</li>
+<li>पर्फ़ (कर्नेल): https://github.com/lightseekorg/tokenspeed/pull/456 में @qimci द्वारा क्वेन विज़न QKV रोटरी लेआउट को अनुकूलित करें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/523 में @lightseek-bot द्वारा README समाचार अपडेट करें</li>
+<li>फिक्स (कर्नेल): https://github.com/lightseekorg/tokenspeed/pull/522 में @borontion द्वारा kv कैश के लिए सीमा से बाहर ऑफसेट</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/524 में @lightseek-bot द्वारा बासी एक्शन कैश क्लीनअप को ठीक करें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/525 में @lightseek-bot द्वारा टोकनस्पीड-कर्नेल-amd को 0.1.1 पर बढ़ाएं</li>
+<li>पर्फ़(डीपसीक-v4): https://github.com/lightseekorg/tokenspeed/pull/529 में @dongjiyingdjy द्वारा क्रॉस-लेयर फ़्यूज़न के लिए स्थगित-स्टेट एमएचसी फॉरवर्ड</li>
+<li>फिक्स (ध्यान दें): https://github.com/lightseekorg/tokenspeed/pull/530 में @raikonenfnu द्वारा MHA ट्राइटन कर्नेल में int64 पृष्ठांकित-KV एड्रेसिंग का उपयोग करें</li>
+<li>करतब: https://github.com/lightseekorg/tokenspeed/pull/519 में @syuoni द्वारा EAGLE लालची नमूने के लिए वितरित argmax</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/476 में @qedawkins द्वारा AMD किमी MXFP4 CI जॉब जोड़ें</li>
+<li>फिक्स (glm5.2): https://github.com/lightseekorg/tokenspeed/pull/533 में @syuoni द्वारा बैच किए गए लंबे प्रीफिल IMA के लिए Indexer_topk_prefil पैरामीटर्स को ठीक करें</li>
+<li>ठीक करें: https://github.com/lightseekorg/tokenspeed/pull/535 में @borontion द्वारा टोकनस्पीड-कर्नेल-एएमडी ग्लूऑन मो से प्रिसिजन कॉन्फिग को विघटित करें</li>
+<li>फिक्स (मात्रा): https://github.com/lightseekorg/tokenspeed/pull/527 में @jaywme द्वारा MoE विशेषज्ञों के लिए परत-वार परिमाणीकरण बहिष्करण का सम्मान करें</li>
+<li>फिक्स (dflash): dflash के लिए सर्वरएल हैंग समस्या को ठीक करें और https://github.com/lightseekorg/tokenspeed/pull/531 में @yweng0828 द्वारा ci eval जोड़ें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/537 में @lightseek-bot द्वारा AMD और NVIDIA PR CI को विभाजित करें</li>
+<li>फिक्स (स्पेक): https://github.com/lightseekorg/tokenspeed/pull/526 में @jaywme द्वारा ड्राफ्ट कॉन्फिगरेशन से EAGLE3 ऑक्स कैप्चर लेयर्स को ड्राइव करें</li>
+<li>फिक्स (नमूना): फ़्यूज्ड_टॉपक_टॉप पीडीएल रेस के कारण https://github.com/lightseekorg/tokenspeed/pull/536 में @jaywme द्वारा IMA</li>
+<li>सीआई: https://github.com/lightseekorg/tokenspeed/pull/538 में @antiagainst द्वारा 1gpu ci के लिए अस्थायी रूप से mi355-1gpu-बेंच का उपयोग करने के लिए स्विच करें</li>
+<li>सीआई: https://github.com/lightseekorg/tokenspeed/pull/540 में @antiagainst द्वारा MI35x को वापस मानक 1GPU CI पर स्विच करें</li>
+<li>दस्तावेज़: https://github.com/lightseekorg/tokenspeed/pull/541 में @lightseek-bot द्वारा ब्लॉग जोड़ें और README लिंक पर बात करें</li>
+<li>करतब (लॉग): https://github.com/lightseekorg/tokenspeed/pull/512 में @LorrinWWW द्वारा प्रति-अनुरोध आँकड़े लॉगिंग-लॉग-अनुरोध-आँकड़े जोड़ें</li>
+<li>फिक्स (nvfp4): https://github.com/lightseekorg/tokenspeed/pull/543 में @jaywme द्वारा trtllm फ़्यूज्ड MoE के लिए प्रति-आधा गेट/अप वैश्विक स्केल का उपयोग करें</li>
+<li>ठीक करें: NaN इनपुट के लिए Cutedsl argmax को ठीक करें और https://github.com/lightseekorg/tokenspeed/pull/552 में @syuoni द्वारा अब-अनावश्यक गार्ड को हटा दें</li>
+<li>फिक्स(glm-5.2): https://github.com/lightseekorg/tokenspeed/pull/554 में @syuoni द्वारा अनावश्यक DSA KV-कैश और flashmla DSA पथ को हटा दें</li>
+<li>फिक्स (रनटाइम): https://github.com/lightseekorg/tokenspeed/pull/506 में @tuanzhangCS द्वारा NaN, ओवरफ्लो और राज्य भ्रष्टाचार के खिलाफ MTP डिकोड पथ को सख्त करें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/559 में @torchspec-bot द्वारा CONTRIBUTING बनाएं</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/561 में @lightseek-bot द्वारा टोकनस्पीड-smg निर्भरता पिन अपडेट करें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/564 में @lightseek-bot द्वारा गवर्नेंस बनाएं</li>
+<li>फिक्स (अनुसूचक): https://github.com/lightseekorg/tokenspeed/pull/562 में @dongjiyingdjy द्वारा प्रवेश में टर्मिनल राज्य चौकियों के लिए खाता</li>
+<li>कोर (कर्नेल): 0.6.13 पर बम्प फ़्लैशइन्फ़र, https://github.com/lightseekorg/tokenspeed/pull/539 में @jaywme द्वारा &lt;cfloat&gt; शामिल करें जोड़ें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/566 में @lightseek-bot द्वारा समानांतर शेड्यूलर C++ लिंट</li>
+<li>फिक्स (शेड्यूलर): https://github.com/lightseekorg/tokenspeed/pull/565 में @khushgx द्वारा OwnedP को रोकने के लिए क्लैंप हाइब्रिड टेकफर्स्ट पेज-एलाइन किया गया</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/534 में @qedawkins द्वारा ग्लूऑन MoE में एकत्रित MXFP4 सक्रियण स्केल को ठीक करें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/567 में @lightseek-bot द्वारा GB200 फ़्लैशइन्फर JIT कैश सिंक को ठीक करें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/569 में @lightseek-bot द्वारा GLM NVFP4 AIME26 CI जोड़ें</li>
+<li>फिक्स (सीआई): https://github.com/lightseekorg/tokenspeed/pull/570 में @minedec द्वारा GB200 CI फ्लैशइन्फर JIT कैश त्रुटि को हल करें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/528 में @borontion द्वारा amd पर आरंभिक glm 5.2 समर्थन</li>
+<li>करतब(glm-5.2): https://github.com/lightseekorg/tokenspeed/pull/572 में @syuoni द्वारा DSA के लिए पदानुक्रमित (होस्ट/L2) KV कैश का समर्थन करें</li>
+<li>फिक्स (सैंपलिंग): क्यूटडीएसएल आर्गमैक्स https://github.com/lightseekorg/tokenspeed/pull/545 में @rjzhb द्वारा खाली-पंक्ति इनपुट पर सर्वर को क्रैश कर देता है</li>
+<li>ठीक करें (ध्यान दें): https://github.com/lightseekorg/tokenspeed/pull/571 में @Yu-Zhewen द्वारा ग्लूऑन एमएचए प्रीफिल से प्राकृतिक-लॉग एलएसई उत्सर्जित करें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/576 में @lightseek-bot द्वारा शेड्यूलर बिल्ड के लिए टोकनस्पीड-spdlog का उपयोग करें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/577 में @lightseek-bot द्वारा LSE परीक्षण गणित आयात पर ध्यान केंद्रित करें</li>
+<li>[जीएलएम] परफेक्ट: https://github.com/lightseekorg/tokenspeed/pull/573 में @FlamingoPg द्वारा ऑप्टिमाइज़ GLM DSA डिकोड टॉप-के</li>
+<li>ठीक करें (ध्यान दें): https://github.com/lightseekorg/tokenspeed/pull/578 में @Yu-Zhewen द्वारा window_left को विशेष मानें</li>
+<li>परीक्षण: https://github.com/lightseekorg/tokenspeed/pull/532 में @syuoni द्वारा glm-5.2 एजेंटिक बेंच</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/574 में @tuanzhangCS द्वारा डीपी कैश साइजिंग ठीक करें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/280 में @FlamingoPg द्वारा फ़्लैशइन्फर के साथ ट्राइटन सैंपलिंग बैकएंड जोड़ें</li>
+<li>परीक्षण: https://github.com/lightseekorg/tokenspeed/pull/453 में @tuanzhangCS द्वारा CI में dp4ep4 केस जोड़ें</li>
+<li>परीक्षण: https://github.com/lightseekorg/tokenspeed/pull/581 में @syuoni द्वारा glm-5.2 एजेंटिक बेंच को ठीक करें</li>
+<li>सीआई: https://github.com/lightseekorg/tokenspeed/pull/582 में @lightseek-bot द्वारा qwen3.5 MTP ड्राफ्टर पर डिस्ट्रीब्यूटेड_argmax को अक्षम करें</li>
+<li>perf(glm-5.2): फुल-टॉपक पथ और हैडमार्ड ट्रांसफॉर्म को छोड़ें, https://github.com/lightseekorg/tokenspeed/pull/586 में @syuoni द्वारा DSA डिकोड पथ के लिए फ्लैशइनफर लेयरनॉर्म का उपयोग करें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/588 में @lightseek-bot द्वारा स्प्लिट NVIDIA ARM PR परीक्षण</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/591 में @lightseek-bot द्वारा SPDX स्रोत एट्रिब्यूशन जोड़ें</li>
+<li>कोर(glm-5.2): https://github.com/lightseekorg/tokenspeed/pull/590 में @syuoni द्वारा DSA के लिए क्लीनअप bf16 इंडेक्स_k कैश</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/593 में @lightseek-bot द्वारा रफ चेक को ठीक करें</li>
+<li>पूर्ण(डीपसीक-v4): https://github.com/lightseekorg/tokenspeed/pull/583 में @dongjiyingdjy द्वारा पृष्ठांकित कैश के साथ एमटीपी ओवरलैप शेड्यूलिंग सक्षम करें</li>
+<li>फिक्स (परफ): https://github.com/lightseekorg/tokenspeed/pull/594 में @minedec द्वारा qwen3.5 tp8 एजेंटिक ci परफ रिग्रेशन को ठीक करें</li>
+<li>फिक्स (स्पेक): https://github.com/lightseekorg/tokenspeed/pull/596 में @chenht2022 द्वारा किमी DP EAGLE3 मिश्रित-चरण हैंग को ठीक करें</li>
+<li>करतब (ध्यान दें): https://github.com/lightseekorg/tokenspeed/pull/587 में @Yu-Zhewen द्वारा gfx950 के लिए ग्लूऑन MHA विस्तारित कर्नेल जोड़ें</li>
+<li>करतब: https://github.com/lightseekorg/tokenspeed/pull/597 में @nperrin-fr द्वारा प्रीफिल फॉरवर्ड के लिए टूटने योग्य CUDA ग्राफ़</li>
+<li>फिक्स (डीपसीक-v3): https://github.com/lightseekorg/tokenspeed/pull/602 में @Max191 द्वारा एकीकृत बैकएंड के माध्यम से डीपसीक मर्ज स्थिति को रूट करें</li>
+<li>perf(glm-5.2): https://github.com/lightseekorg/tokenspeed/pull/599 में @syuoni द्वारा DSA डिकोड पथ के लिए seq_lens और ब्लॉक_टेबल के प्रति-टोकन विस्तार को हटा दें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/606 में @lightseek-bot द्वारा smg निर्भरता पिन अपडेट करें</li>
+<li>फिक्स (कर्नेल): https://github.com/lightseekorg/tokenspeed/pull/605 में @Max191 द्वारा ग्लूऑन MoE टॉपके कार्यान्वयन में सीमा से बाहर पहुंच को ठीक करें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/607 में @lightseek-bot द्वारा कोडओनर्स को अपडेट करें</li>
+<li>करतब (जीडीएन): https://github.com/lightseekorg/tokenspeed/pull/595 में @raikonenfnu द्वारा कर्नेल रजिस्ट्री के माध्यम से रूटिंग चंक प्रीफिल के लिए प्रारंभिक समर्थन</li>
+<li>फिक्स (डीपसीक-वी4): आकार सीयूडीए ग्राफ स्लाइडिंग-विंडो कैप्चर को पूर्ण विंडो पर। https://github.com/lightseekorg/tokenspeed/pull/613 में @SimonCqk द्वारा</li>
+<li>करतब (अलगीकरण): https://github.com/lightseekorg/tokenspeed/pull/548 में @chenht2022 द्वारा EPD एनकोड पाइपलाइन जोड़ें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/603 में @qedawkins द्वारा गतिशील MXFP4 सक्रियणों के लिए ग्लूऑन फ़्यूज्ड MoE समर्थन जोड़ें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/615 में @lightseek-bot द्वारा smg निर्भरताएँ अपडेट करें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/598 में @antiagainst द्वारा gfx950 ग्लूऑन डेंस 16 GEMM जोड़ें</li>
+<li>पूर्ण(डीपसीक-v4): https://github.com/lightseekorg/tokenspeed/pull/614 में @Xiangyi1996 द्वारा प्रति चरण एक बार SWA स्लॉट मैपिंग को सैनिटाइज़ करें</li>
+<li>फिक्स (शेड्यूलर): https://github.com/lightseekorg/tokenspeed/pull/612 में @lightseek-bot द्वारा डिवाइस पथ पर हाइब्रिड माम्बा मैच रखें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/619 में @lightseek-bot द्वारा smg निर्भरता पिन अपडेट करें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/623 में @lightseek-bot द्वारा शेड्यूलर PyPI प्रकाशन जोड़ें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/624 में @lightseek-bot द्वारा शेड्यूलर PyPI व्हील प्रकाशन को ठीक करें</li>
+<li>रिफैक्टर (स्पेक-डिकोड): https://github.com/lightseekorg/tokenspeed/pull/544 में @rjzhb द्वारा #217 (3/3) के लिए डीपसीकवी3/जीएलएम ध्यान पथ को सरल बनाएं</li>
+<li>सीआई: https://github.com/lightseekorg/tokenspeed/pull/629 में @antiagainst द्वारा mi350-1gpu-बेंच ड्रॉप करें</li>
+<li>सीआई: https://github.com/lightseekorg/tokenspeed/pull/628 में @lightseek-bot द्वारा गेट टोकनस्पीड-कर्नेल प्रकाशन</li>
+<li>उपलब्धि (ध्यान दें): https://github.com/lightseekorg/tokenspeed/pull/625 में @Yu-Zhewen द्वारा gfx950 ग्लूऑन MHA कर्नेल में fp8 समर्थन जोड़ें</li>
+<li>(कर्नेल): https://github.com/lightseekorg/tokenspeed/pull/626 में @panditsa द्वारा GFX950 पर BF16 MoE के लिए ग्लूऑन कर्नेल</li>
+<li>सीआई: https://github.com/lightseekorg/tokenspeed/pull/633 में @lightseek-bot द्वारा नवीनतम मुख्य नौकरियों का पुनः प्रयास विफल रहा</li>
+<li>सीआई: पुनः सक्षम mi350-1gpu-बेंच और https://github.com/lightseekorg/tokenspeed/pull/632 में @antiagainst द्वारा वैकल्पिक नौकरियों का समर्थन करें</li>
+<li>रिफैक्टर (ध्यान दें): https://github.com/lightseekorg/tokenspeed/pull/635 में @Yu-Zhewen द्वारा साझा सहायक में gfx950 ग्लूऑन MHA लेआउट को समेकित करें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/636 में @antiagainst द्वारा ट्राइटन को &gt;= 3.8.10.post20260709 पर अपडेट करें</li>
+<li>सीआई: https://github.com/lightseekorg/tokenspeed/pull/637 में @lightseek-bot द्वारा स्वीकृत पीआर नौकरियों का पुनः प्रयास विफल रहा</li>
+<li>सीआई: https://github.com/lightseekorg/tokenspeed/pull/638 में @lightseek-bot द्वारा अनुमोदित पीआर पुनः चलाने के लिए ऑर्ग-सदस्यता गेट ड्रॉप करें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/639 में @lightseek-bot द्वारा पुनः प्रयास करें वर्कफ़्लो सारांश जोड़ें</li>
+<li>KV-कैश रिफैक्टर भाग 1: https://github.com/lightseekorg/tokenspeed/pull/447 में @wangbo981016 द्वारा एकीकृत ब्लॉक पूल का परिचय</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/641 में @lightseek-bot द्वारा टोकनस्पीड-एमएलए 0.1.9 जारी करें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/647 में @wangbo981016 द्वारा विषम ब्लॉक_आकार का समर्थन करें</li>
+<li>करतब (ध्यान दें): trtllm बैकएंड https://github.com/lightseekorg/tokenspeed/pull/642 में @nperrin-fr द्वारा फ्लैट प्रति-समूह KV-कैश तालिकाओं का उपभोग करता है</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/640 में @lightseek-bot द्वारा CuTeDSL को 4.6.0 में अपग्रेड करें</li>
+<li>फिक्स (कर्नेल): https://github.com/lightseekorg/tokenspeed/pull/644 में @lucifer1004 द्वारा CUDA टूलकिट हेडर को मिलाने से बचें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/650 में @lightseek-bot द्वारा फ्लैट KV-कैश परीक्षण साफ़ करें</li>
+<li>करतब (कल्पना): https://github.com/lightseekorg/tokenspeed/pull/649 में @nperrin-fr द्वारा फ्लैट KV-कैश पथ पर EAGLE3/MTP सट्टा डिकोडिंग</li>
+<li>फिक्स (कर्नेल): https://github.com/lightseekorg/tokenspeed/pull/646 में @lucifer1004 द्वारा SM120 पर ट्राइटन FP8 परिमाणीकरण का उपयोग करें</li>
+<li>बिल्ड(डिप्स): https://github.com/lightseekorg/tokenspeed/pull/653 में @lightseek-bot द्वारा टोकनस्पीड-डीपगेम को 2.5.0.post20260629 तक बढ़ाएं</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/656 में @lightseek-bot द्वारा ब्रांड बैनर को उच्च-रिज़ॉल्यूशन वाली पारदर्शी संपत्ति में ताज़ा करें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/657 में @lightseek-bot द्वारा README को अपडेट करें</li>
+<li>करतब (मल्टीमॉडल): https://github.com/lightseekorg/tokenspeed/pull/654 में @chenht2022 द्वारा ASR और ओमनी विचारक का समर्थन करें</li>
+<li>उपलब्धि: https://github.com/lightseekorg/tokenspeed/pull/611 में @nperrin-fr द्वारा डिफ़ॉल्ट रूप से प्रीफ़िल CUDA ग्राफ़ सक्षम करें</li>
+<li>[एएमडी] फिक्स (ग्लूऑन): https://github.com/lightseekorg/tokenspeed/pull/658 में @raikonenfnu द्वारा डायनेमिक MXFP4 कंबाइन K=256 का समर्थन करें</li>
+<li>[जीएलएम] पूर्ण: https://github.com/lightseekorg/tokenspeed/pull/634 में @yweng0828 द्वारा TRT-LLM Cutedsl टॉपक को एकीकृत करें</li>
+<li>सीआई: https://github.com/lightseekorg/tokenspeed/pull/663 में @lightseek-bot द्वारा अनुपलब्ध रनर लेबल को बाहर करने की अनुमति दें</li>
+<li>फिक्स (कर्नेल): https://github.com/lightseekorg/tokenspeed/pull/666 में @Max191 द्वारा मास्क ग्लूऑन MoE टेल-के प्रीलोड</li>
+<li>करतब (आरएल): https://github.com/lightseekorg/tokenspeed/pull/546 में @qywu द्वारा आरएल ऑनलाइन वजन सिंक के लिए वजन-स्थानांतरण नियंत्रण विमान</li>
+<li>करतब (प्रोफ़ाइल): https://github.com/lightseekorg/tokenspeed/pull/655 में @antiagainst द्वारा /start_profile नियंत्रण विमान के माध्यम से प्रोटॉन को ड्राइव करें</li>
+<li>फिक्स (शेड्यूलर): https://github.com/lightseekorg/tokenspeed/pull/669 में @lightseek-bot द्वारा समूहों में सक्रिय पृष्ठों की गणना करें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/673 में @lightseek-bot द्वारा शेड्यूलर रिलीज वर्कफ़्लो में फ्लैट KV-कैश टॉगल जोड़ें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/674 में @lightseek-bot द्वारा टोकनस्पीड-शेड्यूलर को 0.1.1 पर बम्प करें</li>
+<li>फिक्स (प्रीफिल-ग्राफ): https://github.com/lightseekorg/tokenspeed/pull/667 में @nperrin-fr द्वारा फ्लैट केवी-कैश पथ पर अवैध मेमोरी एक्सेस</li>
+<li>करतब (कर्नेल): https://github.com/lightseekorg/tokenspeed/pull/671 में @borontion द्वारा पूर्व-गणना किए गए टॉप-के के लिए a4w4 ग्लूऑन मो जोड़ें</li>
+<li>रूट एमएलए रोपे केवी https://github.com/lightseekorg/tokenspeed/pull/643 में @qedawkins द्वारा एम्बेडिंग API के माध्यम से लिखता है</li>
+<li>रिफैक्टर (कर्नेल): https://github.com/lightseekorg/tokenspeed/pull/675 में @lightseek-bot द्वारा रनटाइम राउटर विशेषज्ञ गणना का उपयोग करें</li>
+<li>रिफैक्टर: https://github.com/lightseekorg/tokenspeed/pull/676 में @borontion द्वारा हिप के तदर्थ उपयोग को छोड़ें</li>
+<li>सीआई: कॉन्फ़िगर रिपॉजिटरी को https://github.com/lightseekorg/tokenspeed/pull/677 में @lightseek-bot द्वारा GPU वर्कफ़्लो चलाने की अनुमति दें</li>
+<li>[AMD] https://github.com/lightseekorg/tokenspeed/pull/592 में @raikonenfnu द्वारा AMD हार्डवेयर पर qwen3.5-397b-a17b-mxfp4 के लिए प्रारंभिक समर्थन</li>
+<li>बिल्ड(डिप्स): https://github.com/lightseekorg/tokenspeed/pull/679 में @lightseek-bot द्वारा पोस्ट20260714 पर बम्प टोकनस्पीड-smg पैकेज</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/680 में @lightseek-bot द्वारा CUDA तृतीय-पक्ष आवश्यकताओं में क्वैक-कर्नेल जोड़ें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/682 में @lightseek-bot द्वारा MHA बैकएंड स्केल तर्क जोड़ें</li>
+<li>ठीक करें (नमूना): https://github.com/lightseekorg/tokenspeed/pull/683 में @nperrin-fr द्वारा फ्लोट4 थ्रूपुट खोए बिना फ़्यूज्ड_टॉपक_टॉप गलत संरेखित-एड्रेस क्रैश को ठीक करें</li>
+<li>पूर्ण: https://github.com/lightseekorg/tokenspeed/pull/681 में @nperrin-fr द्वारा फ्लैट पेजटेबल निर्यात</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/684 में @lightseek-bot द्वारा टोकनस्पीड-शेड्यूलर को 0.1.2 पर बम्प करें</li>
+<li>करतब (कर्नेल): https://github.com/lightseekorg/tokenspeed/pull/670 में @panditsa द्वारा gfx950 ग्लूऑन mxfp4 MoE डिकोड और प्रीफिल कर्नेल जोड़ें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/685 में @lightseek-bot द्वारा NVIDIA और AMD रनर Docker फ़ाइलें जोड़ें</li>
+<li>सीआई: https://github.com/lightseekorg/tokenspeed/pull/686 में @lightseek-bot द्वारा AMD इमेज नेमस्पेस को ठीक करें</li>
+<li>उपलब्धि: https://github.com/lightseekorg/tokenspeed/pull/510 में @minedec द्वारा Qwen3.5 DFlash और इसके अनुकूलन का समर्थन करें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/687 में @lightseek-bot द्वारा गुम कॉपीराइट हेडर जोड़ें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/690 में @lightseek-bot द्वारा इंकलिंग रेसिपी जोड़ें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/691 में @lightseek-bot द्वारा इंकलिंग लिंक अपडेट करें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/692 में @lightseek-bot द्वारा इंकलिंग दिवस 0 समर्थन समाचार जोड़ें</li>
+<li>करतब (कर्नेल): https://github.com/lightseekorg/tokenspeed/pull/627 में @Max191 द्वारा DSA के लिए ग्लूऑन कर्नेल जोड़ें</li>
+<li>परफेक्ट (कर्नेल): https://github.com/lightseekorg/tokenspeed/pull/698 में @panditsa द्वारा किमी-K2.5 (डिकोड कैप + प्रीफिल टाइल) के लिए gfx950 A4W4 MXFP4 MoE को ट्यून करें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/689 में @lightseek-bot द्वारा TML इंकलिंग समर्थन जोड़ें</li>
+<li>सीआई: https://github.com/lightseekorg/tokenspeed/pull/704 में @borontion द्वारा m2 ui हटाएं</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/705 में @lightseek-bot द्वारा SMG पैकेज पिन अपडेट करें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/707 में @lightseek-bot द्वारा टोकनस्पीड-एमएलए को 0.2.0 पर अपडेट करें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/708 में @lightseek-bot द्वारा टोकनस्पीड-कर्नेल MLA को 0.2.0 पर अपडेट करें</li>
+<li>करतब (कर्नेल): https://github.com/lightseekorg/tokenspeed/pull/668 में @qedawkins द्वारा बैच matmul API जोड़ें</li>
+<li>सीआई: https://github.com/lightseekorg/tokenspeed/pull/703 में @borontion द्वारा इंकलिंग इवल सीआई जोड़ें</li>
+<li>सीआई: https://github.com/lightseekorg/tokenspeed/pull/713 में @lightseek-bot द्वारा फ़्लैशइन्फर को 0.6.15 में अपडेट करें</li>
+<li>फिक्स (संकेत): https://github.com/lightseekorg/tokenspeed/pull/712 में @chenht2022 द्वारा स्टार्टअप पर SMG पार्सर की आवश्यकता है</li>
+<li>फिक्स (kvcache): https://github.com/lightseekorg/tokenspeed/pull/709 में @nperrin-fr द्वारा नकारात्मक पेजों को फ़्लैट_डीकोड_लोक्स में डमी पेज पर रूट करें</li>
+<li>ठीक करें: https://github.com/lightseekorg/tokenspeed/pull/716 में @lightseek-bot द्वारा NVFP4 स्थगित मार्ग भार को bf16 पर डालें</li>
+<li>करतब (कर्नेल): https://github.com/lightseekorg/tokenspeed/pull/710 में @knwng द्वारा gfx1250 पर mxfp MoE ग्लूऑन कर्नेल जोड़ें</li>
+<li>करतब (कर्नेल): https://github.com/lightseekorg/tokenspeed/pull/664 में @Yu-Zhewen द्वारा gfx950 ग्लूऑन bf16 MLA डिकोड और प्रीफिल कर्नेल जोड़ें</li>
+<li>[एएमडी] https://github.com/lightseekorg/tokenspeed/pull/719 में @lightseek-bot द्वारा पाइपलाइनयुक्त GFX1250 ग्लूऑन MHA प्रीफिल के लिए प्रारंभिक समर्थन जोड़ें</li>
+<li>फिक्स (रनटाइम): https://github.com/lightseekorg/tokenspeed/pull/715 में @chenht2022 द्वारा CI को अनब्लॉक करने के लिए Qwen3.5 OCRBench सटीकता को पुनर्स्थापित करें</li>
+<li>ci(eval): https://github.com/lightseekorg/tokenspeed/pull/549 में @chenht2022 द्वारा Qwen3.5 एग्रीगेट और EPD OCRBench कवरेज जोड़ें</li>
+<li>पूर्ण (कर्नेल): https://github.com/lightseekorg/tokenspeed/pull/717 में @Yu-Zhewen द्वारा gfx950 ग्लूऑन MHA को अनुकूलित करें कर्नेल का विस्तार करें</li>
+<li>फिक्स (प्रोफाइल): https://github.com/lightseekorg/tokenspeed/pull/722 में @antiagainst द्वारा प्रोटॉन / स्टॉप_प्रोफाइल का जवाब देने से पहले टीपी साथियों को रोकें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/725 में @lightseek-bot द्वारा B200 एजेंटिक निष्पादन को स्थिर करें</li>
+<li>करतब (प्रोफ़ाइल): https://github.com/lightseekorg/tokenspeed/pull/662 में @antiagainst द्वारा प्रोटॉन और विज़ट्रैसर ट्रेस को एक टाइमलाइन पर मर्ज करें</li>
+<li>बिल्ड: https://github.com/lightseekorg/tokenspeed/pull/726 में @lightseek-bot द्वारा डुप्लिकेट क्वैक-कर्नेल आवश्यकता को हटा दें</li>
+<li>काम: https://github.com/lightseekorg/tokenspeed/pull/727 में @lightseek-bot द्वारा टोकनस्पीड-कर्नेल-एएमडी कॉपीराइट हेडर जोड़ें</li>
+<li>बिल्ड: https://github.com/lightseekorg/tokenspeed/pull/728 में @lightseek-bot द्वारा 0.1.2 पर टोकनस्पीड कर्नेल पैकेज को बम्प करें</li>
+<li>निर्माण: https://github.com/lightseekorg/tokenspeed/pull/729 में @lightseek-bot द्वारा पिन टोकनस्पीड-कर्नेल-amd 0.1.2</li>
+<li>सीआई: https://github.com/lightseekorg/tokenspeed/pull/732 में @antiagainst द्वारा पुनः सक्षम mi355x और ड्रॉप mi350x 1gpu बेंच</li>
+<li>रिफैक्टर (स्पेक): https://github.com/lightseekorg/tokenspeed/pull/730 में @syuoni द्वारा ईगल से अलग मल्टी-लेयर एमटीपी</li>
+<li>करतब (मल्टीमॉडल): https://github.com/lightseekorg/tokenspeed/pull/731 में @chenht2022 द्वारा आइटम-स्तरीय एनकोडर डेटा समानता जोड़ें</li>
+<li>परीक्षण (कर्नेल): कर्नेल चयन क्रॉस-प्लेटफ़ॉर्म सत्यापित करें और https://github.com/lightseekorg/tokenspeed/pull/659 में @antiagainst द्वारा अपेक्षित_कर्नेल_नाम ड्रॉप करें</li>
+<li>करतब (प्रोफ़ाइल): https://github.com/lightseekorg/tokenspeed/pull/734 में @antiagainst द्वारा मल्टी-रैंक ट्रेस मर्ज समर्थन जोड़ें</li>
+<li>काम: https://github.com/lightseekorg/tokenspeed/pull/739 में @syuoni द्वारा लीगेसी spec_decode पैकेज और मृत शेड्यूलबैच पथ को हटा दें</li>
+<li>रिफैक्टर (ईपीडी): https://github.com/lightseekorg/tokenspeed/pull/743 में @FC-Li द्वारा ईपीडी पैकेज और स्प्लिट मूनकेक ट्रांसफर मॉड्यूल को बढ़ावा दें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/744 में @lightseek-bot द्वारा टोकनस्पीड-smg* पिन को 1.8.0.post20260720 / 0.4.14.post20260720 / 0.7.0.post20260720 पर अपडेट करें</li>
+<li>[जीएलएम] पूर्ण: https://github.com/lightseekorg/tokenspeed/pull/742 में @yweng0828 द्वारा इंडेक्सर छोटे कर्नेल को अनुकूलित करें</li>
+<li>perf(gdn): https://github.com/lightseekorg/tokenspeed/pull/700 में @tuanzhangCS द्वारा फ्लैशइनफर डिकोड जीडीएन कर्नेल का उपयोग करें</li>
+<li>उपलब्धि: https://github.com/lightseekorg/tokenspeed/pull/733 में @FlamingoPg द्वारा बुनियादी MiniMax M3 समर्थन जोड़ें</li>
+<li>करतब(एम3): https://github.com/lightseekorg/tokenspeed/pull/751 में @FlamingoPg द्वारा ईगल3.1 ड्राफ्ट चेकप्वाइंट का समर्थन करें</li>
+<li>करतब(एम3): https://github.com/lightseekorg/tokenspeed/pull/749 में @syuoni द्वारा NVFP4 मिश्रित-सटीक चेकपॉइंट समर्थन</li>
+<li>फिक्स (कर्नेल): https://github.com/lightseekorg/tokenspeed/pull/748 में @Max191 द्वारा फ़्यूज्ड RoPE KV ट्राइटन कर्नेल कैश ऑफ़सेट को i64 तक चौड़ा करें</li>
+<li>ठीक करें: https://github.com/lightseekorg/tokenspeed/pull/741 में @FlamingoPg द्वारा स्पष्ट गद्देदार टूटने योग्य ग्राफ़ हैंडऑफ़</li>
+<li>डिपो: https://github.com/lightseekorg/tokenspeed/pull/753 में @antiagainst द्वारा टोकनस्पीड ट्राइटन निर्भरता को अपडेट करें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/755 में @lightseek-bot द्वारा टोकनस्पीड-एमएलए को 0.2.1 में अपडेट करें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/754 में @lightseek-bot द्वारा टोकनस्पीड-कर्नेल MLA को 0.2.1 में अपडेट करें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/757 में @lightseek-bot द्वारा फ़्लैशइन्फर को 0.6.15.post1 पर अपडेट करें</li>
+<li>सीआई: https://github.com/lightseekorg/tokenspeed/pull/756 में @lightseek-bot द्वारा टोकनस्पीड-कर्नेल-एएमडी रिलीज़ जीवनचक्र वर्कफ़्लो जोड़ें</li>
+<li>बिल्ड: https://github.com/lightseekorg/tokenspeed/pull/760 में @lightseek-bot द्वारा टोकनस्पीड-कर्नेल-amd को 0.1.3 में अपडेट करें</li>
+<li>बिल्ड: https://github.com/lightseekorg/tokenspeed/pull/761 में @lightseek-bot द्वारा AMD 0.1.3 के साथ टोकनस्पीड-कर्नेल को सिंक करें</li>
+<li>करतब(एम3): https://github.com/lightseekorg/tokenspeed/pull/759 में @syuoni द्वारा FP8 KV कैश का समर्थन करें</li>
+<li>रिफैक्टर (कैश): https://github.com/lightseekorg/tokenspeed/pull/762 में @wangbo981016 द्वारा BlockRef को एक साझा हैंडल बनाएं</li>
+<li>फिक्स (qwen3.5): https://github.com/lightseekorg/tokenspeed/pull/766 में @minedec द्वारा Qwen3.5 FP8 वजन लोडिंग को ठीक करें</li>
+<li>करतब(एम3): https://github.com/lightseekorg/tokenspeed/pull/764 में @syuoni द्वारा SM100 पर MiniMax MSA CuTe-DSL विरल प्रीफिल अटेंड को अपनाएं</li>
+<li>फिक्स (इंकलिंग): फ्यूज dMel लुकअप + https://github.com/lightseekorg/tokenspeed/pull/771 में @nperrin-fr द्वारा बाउंड ऑडियो एनकोड मेमोरी का योग</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/772 में @lightseek-bot द्वारा टोकनस्पीड-शेड्यूलर को 0.1.3 पर बम्प करें</li>
+<li>सीआई: https://github.com/lightseekorg/tokenspeed/pull/773 में @lightseek-bot द्वारा विरासत Docker रिलीज़ फ़ाइलों को हटा दें</li>
+<li>सीआई: https://github.com/lightseekorg/tokenspeed/pull/774 में @lightseek-bot द्वारा दिनांकित टोकनस्पीड-कर्नेल रिलीज़ का समर्थन करें</li>
+<li>पर्फ़(एम3): https://github.com/lightseekorg/tokenspeed/pull/765 में @syuoni द्वारा MXFP8 (1,32) डेंस GEMM के लिए फ्लैशइन्फर क्यूट-डीएसएल बैकएंड</li>
+<li>perf(m3): https://github.com/lightseekorg/tokenspeed/pull/775 में @syuoni द्वारा CuTeDSL MSA ब्लॉक-स्कोर कर्नेल को एकीकृत करें</li>
+<li>सीआई: सोच को अक्षम करें और https://github.com/lightseekorg/tokenspeed/pull/776 में @minedec द्वारा qwen3.5 eval/pd मामलों के लिए लंबे संदर्भ की अनुमति दें</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/778 में @lightseek-bot द्वारा टोकनस्पीड-कर्नेल रनटाइम निर्भरता मेटाडेटा को ठीक करें</li>
+<li>perf(m3): https://github.com/lightseekorg/tokenspeed/pull/779 में @syuoni द्वारा MiniMax M3 MoE और MSA को अनुकूलित करें</li>
+<li>perf(m3): https://github.com/lightseekorg/tokenspeed/pull/781 में @syuoni द्वारा MiniMax M3 ध्यान मॉड्यूल को अनुकूलित करें</li>
+<li>बिल्ड: https://github.com/lightseekorg/tokenspeed/pull/783 में @lightseek-bot द्वारा टोकनस्पीड रनटाइम निर्भरता घोषित करें</li>
+<li>सीआई: https://github.com/lightseekorg/tokenspeed/pull/784 में @lightseek-bot द्वारा PyPI के लिए trusted प्रकाशन का उपयोग करें</li>
+<li>परीक्षण (एम3): मिनीमैक्स-एम3 सीआई सक्षम करें (एम2.7 की जगह) और https://github.com/lightseekorg/tokenspeed/pull/785 में @syuoni द्वारा एजेंटिक बेंचमार्क जोड़ें</li>
+<li>सीआई: https://github.com/lightseekorg/tokenspeed/pull/788 में @lightseek-bot द्वारा प्रकाशित रिलीज Docker जोड़ें</li>
+<li>सीआई: https://github.com/lightseekorg/tokenspeed/pull/787 में @borontion द्वारा ROCm 7.2 टोकनस्पीड-कर्नेल रिलीज़ वर्कफ़्लो जोड़ें</li>
+<li>सीआई: https://github.com/lightseekorg/tokenspeed/pull/792 में @lightseek-bot द्वारा टोकनस्पीड रिलीज़ वर्कफ़्लो जोड़ें</li>
+</ul>
+<h2>नए योगदानकर्ता</h2>
+<ul>
+<li>@zhyncs ने https://github.com/lightseekorg/tokenspeed/pull/1 में अपना पहला योगदान दिया</li>
+<li>@antiagainst ने https://github.com/lightseekorg/tokenspeed/pull/3 में अपना पहला योगदान दिया</li>
+<li>@knwng ने https://github.com/lightseekorg/tokenspeed/pull/4 में अपना पहला योगदान दिया</li>
+<li>@yubofredwang ने https://github.com/lightseekorg/tokenspeed/pull/9 में अपना पहला योगदान दिया</li>
+<li>@syuoni ने https://github.com/lightseekorg/tokenspeed/pull/17 में अपना पहला योगदान दिया</li>
+<li>@huangzhilin-hzl ने https://github.com/lightseekorg/tokenspeed/pull/12 में अपना पहला योगदान दिया</li>
+<li>@andyluo7 ने https://github.com/lightseekorg/tokenspeed/pull/23 में अपना पहला योगदान दिया</li>
+<li>@XucSh ने https://github.com/lightseekorg/tokenspeed/pull/14 में अपना पहला योगदान दिया</li>
+<li>@LorrinWWW ने https://github.com/lightseekorg/tokenspeed/pull/35 में अपना पहला योगदान दिया</li>
+<li>@tuanzhangCS ने https://github.com/lightseekorg/tokenspeed/pull/15 में अपना पहला योगदान दिया</li>
+<li>@dongjiyingdjy ने https://github.com/lightseekorg/tokenspeed/pull/30 में अपना पहला योगदान दिया</li>
+<li>@minedec ने https://github.com/lightseekorg/tokenspeed/pull/32 में अपना पहला योगदान दिया</li>
+<li>@roycho96 ने https://github.com/lightseekorg/tokenspeed/pull/41 में अपना पहला योगदान दिया</li>
+<li>@FlamingoPg ने https://github.com/lightseekorg/tokenspeed/pull/10 में अपना पहला योगदान दिया</li>
+<li>@SimonCqk ने https://github.com/lightseekorg/tokenspeed/pull/51 में अपना पहला योगदान दिया</li>
+<li>@raayaandhar ने https://github.com/lightseekorg/tokenspeed/pull/82 में अपना पहला योगदान दिया</li>
+<li>@Aphoh ने https://github.com/lightseekorg/tokenspeed/pull/8 में अपना पहला योगदान दिया</li>
+<li>@lite-keke ने https://github.com/lightseekorg/tokenspeed/pull/97 में अपना पहला योगदान दिया</li>
+<li>@बेनेंझू ने https://github.com/lightseekorg/tokenspeed/pull/119 में अपना पहला योगदान दिया</li>
+<li>@yweng0828 ने https://github.com/lightseekorg/tokenspeed/pull/126 में अपना पहला योगदान दिया</li>
+<li>@jasl ने https://github.com/lightseekorg/tokenspeed/pull/134 में अपना पहला योगदान दिया</li>
+<li>@elwhyjay ने https://github.com/lightseekorg/tokenspeed/pull/155 में अपना पहला योगदान दिया</li>
+<li>@mmangkad ने https://github.com/lightseekorg/tokenspeed/pull/163 में अपना पहला योगदान दिया</li>
+<li>@wtsung ने https://github.com/lightseekorg/tokenspeed/pull/185 में अपना पहला योगदान दिया</li>
+<li>@curious-whq ने https://github.com/lightseekorg/tokenspeed/pull/182 में अपना पहला योगदान दिया</li>
+<li>@yurekami ने https://github.com/lightseekorg/tokenspeed/pull/240 में अपना पहला योगदान दिया</li>
+<li>@rjzhb ने https://github.com/lightseekorg/tokenspeed/pull/217 में अपना पहला योगदान दिया</li>
+<li>@wangbo981016 ने https://github.com/lightseekorg/tokenspeed/pull/327 में अपना पहला योगदान दिया</li>
+<li>@Xiangyi1996 ने https://github.com/lightseekorg/tokenspeed/pull/207 में अपना पहला योगदान दिया</li>
+<li>@यू-ज़ेवेन ने https://github.com/lightseekorg/tokenspeed/pull/313 में अपना पहला योगदान दिया</li>
+<li>@botieking98 ने https://github.com/lightseekorg/tokenspeed/pull/311 में अपना पहला योगदान दिया</li>
+<li>@HJSang ने https://github.com/lightseekorg/tokenspeed/pull/346 में अपना पहला योगदान दिया</li>
+<li>@panditsa ने https://github.com/lightseekorg/tokenspeed/pull/363 में अपना पहला योगदान दिया</li>
+<li>@rucnyz ने https://github.com/lightseekorg/tokenspeed/pull/397 में अपना पहला योगदान दिया</li>
+<li>@Max191 ने https://github.com/lightseekorg/tokenspeed/pull/421 में अपना पहला योगदान दिया</li>
+<li>@RomaA2000 ने https://github.com/lightseekorg/tokenspeed/pull/364 में अपना पहला योगदान दिया</li>
+<li>@gongwei-130 ने https://github.com/lightseekorg/tokenspeed/pull/418 में अपना पहला योगदान दिया</li>
+<li>@qedawkins ने https://github.com/lightseekorg/tokenspeed/pull/454 में अपना पहला योगदान दिया</li>
+<li>@slin1237 ने https://github.com/lightseekorg/tokenspeed/pull/491 में अपना पहला योगदान दिया</li>
+<li>@yechank-nvidia ने https://github.com/lightseekorg/tokenspeed/pull/354 में अपना पहला योगदान दिया</li>
+<li>@zcnrex ने https://github.com/lightseekorg/tokenspeed/pull/469 में अपना पहला योगदान दिया</li>
+<li>@torchspec-bot ने https://github.com/lightseekorg/tokenspeed/pull/518 में अपना पहला योगदान दिया</li>
+<li>@jaywme ने https://github.com/lightseekorg/tokenspeed/pull/527 में अपना पहला योगदान दिया</li>
+<li>@khushgx ने https://github.com/lightseekorg/tokenspeed/pull/565 में अपना पहला योगदान दिया</li>
+<li>@nperrin-fr ने https://github.com/lightseekorg/tokenspeed/pull/597 में अपना पहला योगदान दिया</li>
+<li>@lucifer1004 ने https://github.com/lightseekorg/tokenspeed/pull/644 में अपना पहला योगदान दिया</li>
+<li>@FC-Li ने https://github.com/lightseekorg/tokenspeed/pull/743 में अपना पहला योगदान दिया
+<strong>पूर्ण Changelog</strong>: https://github.com/lightseekorg/tokenspeed/commits/v0.1.0</li>
+</ul>
+<hr />
+<blockquote>
+<p><strong>स्रोत</strong> <a href="https://github.com/lightseekorg/tokenspeed">lightseekorg/tokenspeed</a> · <code>v0.1.0</code> · 2026-07-24 · <a href="https://github.com/lightseekorg/tokenspeed/releases/tag/v0.1.0">अपस्ट्रीम रिलीज</a>
+<em>अनुक्रमण के लिए शब्दशः प्रतिबिंबित। सभी अधिकार अपस्ट्रीम प्रोजेक्ट के हैं।</em></p>
+</blockquote></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release note अपस्ट्रीम प्रोजेक्ट से आते हैं और नीचे पूरी तरह रखे जाते हैं। इस पृष्ठ पर अपग्रेड निर्णय, आरेख और विश्लेषण STAGS द्वारा लिखे गए हैं। कॉपीराइट अपस्ट्रीम लेखकों के पास रहता है। </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/tokenspeed/0.1.1"> <span class="k">← अगला</span> <span class="t">v0.1.1</span> </a> <span></span> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/lightseekorg/tokenspeed/releases/tag/v0.1.0" target="_blank" rel="noopener"> <span>GitHub पर मूल</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/lightseekorg/tokenspeed" target="_blank" rel="noopener"> <span>lightseekorg/tokenspeed</span> <span class="d">↗</span> </a> </li> </ul> </div>  <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">संस्करण इतिहास</summary> <ul class="rail-list"> <li> <a href="/releases/tokenspeed/0.1.1"> <span class="v">v0.1.1</span> <span class="d">26-10-06</span> </a> </li><li> <a href="/releases/tokenspeed/0.1.0" aria-current="true"> <span class="v">v0.1.0</span> <span class="d">26-07-24</span> </a> </li> </ul> <a href="/hi/releases/tokenspeed" class="mono rail-all"> सभी 2 देखें →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/hi/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>ओपन-सोर्स रिलीज़ इंटेलिजेंस, दैनिक प्रकाशित।</p> </div> <div class="footer-col"> <h3>रास्ता</h3> <ul> <li><a href="/hi/releases">विज्ञप्ति</a></li> <li><a href="/hi/projects">परियोजनाओं</a></li> <li><a href="/hi/releases.xml">आरएसएस फीड</a></li> </ul> </div> <div class="footer-col"> <h3>पुरालेख</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">चीनी पुरालेख</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">तकनीकी नोट्स</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>मेटा</h3> <ul> <li><a href="/privacy">गोपनीयता नीति</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release notes उनकी अपस्ट्रीम परियोजनाओं से संबंधित हैं।</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="खोज विज्ञप्ति"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="रिलीज़, प्रोजेक्ट, संस्करण खोजें..." autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

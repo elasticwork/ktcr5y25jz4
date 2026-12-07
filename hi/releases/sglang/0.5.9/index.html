@@ -1,0 +1,1006 @@
+<!DOCTYPE html><html lang="hi" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>sglang v0.5.9 — STAGS NextStack</title><meta name="description" content="LoRA Weight Loading Overlap with Computation: Overlap LoRA weight loading with computation during inference, reducing TTFT by 78% and TPOT by 34.88% on large adaptors: #15512"><meta name="keywords" content="ओपन सोर्स release notes, रिलीज ट्रैकर, changelog एग्रीगेटर, ब्रेकिंग चेंजेस, डेप्रिकेशन ट्रैकर, काफ्का रिलीज, Spring Boot रिलीज, Kubernetes रिलीज"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/hi/releases/sglang/0.5.9/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/hi/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="sglang v0.5.9 — STAGS NextStack"><meta property="og:description" content="LoRA Weight Loading Overlap with Computation: Overlap LoRA weight loading with computation during inference, reducing TTFT by 78% and TPOT by 34.88% on large adaptors: #15512"><meta property="og:url" content="https://www.stags.cn/hi/releases/sglang/0.5.9/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="hi"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"hi","description":"STAGS बुनियादी ढांचे और AI परियोजनाओं से release note को अनुक्रमित करता है - परिवर्तन, बहिष्करण और माइग्रेशन को तोड़कर - एक अंग्रेजी-प्रथम फ़ीड में।","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/hi/releases/sglang/0.5.9/#article","headline":"sglang v0.5.9 release notes","datePublished":"2026-02-24","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/sgl-project/sglang"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">सामग्री पर जाएं</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/hi/" class="brand" aria-label="STAGS NextStack — ओपन-सोर्स रिलीज़ इंटेलिजेंस"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/hi/releases">विज्ञप्ति</a><a href="/hi/projects">परियोजनाओं</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/hi/releases" class="navmenu-item">विज्ञप्ति</a><a href="/hi/projects" class="navmenu-item">परियोजनाओं</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="खोज विज्ञप्ति"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Search</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="भाषा"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">HI</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="भाषा"> <p class="langmenu-head">भाषा</p> <a class="langmenu-item" href="/releases/sglang/0.5.9/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/sglang/sglang_v0.5.9" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/sglang/0.5.9/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/sglang/0.5.9/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/sglang/0.5.9/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/sglang/0.5.9/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/sglang/0.5.9/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/sglang/0.5.9/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/sglang/0.5.9/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/sglang/0.5.9/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/sglang/0.5.9/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/sglang/0.5.9/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/sglang/0.5.9/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/sglang/0.5.9/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/sglang/0.5.9/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/sglang/0.5.9/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/sglang/0.5.9/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/sglang/0.5.9/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/sglang/0.5.9/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/sglang/0.5.9/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/sglang/0.5.9/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/sglang/0.5.9/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/sglang/0.5.9/" hreflang="hi" lang="hi" aria-current="true" data-on="true"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/sglang/0.5.9/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/sglang/0.5.9/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/sglang/0.5.9/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/sglang/0.5.9/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/sglang/0.5.9/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/sglang/0.5.9/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/sglang/0.5.9/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/sglang/0.5.9/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/sglang/0.5.9/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/sglang/0.5.9/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/sglang/0.5.9/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/sglang/0.5.9/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/hi/">घर</a> <span class="sep">/</span> <a href="/hi/releases">विज्ञप्ति</a> <span class="sep">/</span> <a href="/hi/releases/sglang">sglang</a> </nav> <h1 class="detail-title"> <span class="p">sglang</span> v0.5.9 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">संपादकीय</span>  <span class="sep" aria-hidden="true"></span> <span>11492 शब्द · 53 मिनट पढ़ा</span>  <span class="by-mode mode-mirror">शब्दशः दर्पण</span> </div> <div class="detail-meta"> <span class="chip chip--patch">पैबंद</span> <span><span class="k">प्रकाशित</span>Feb 24, 2026</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/sgl-project/sglang" target="_blank" rel="noopener"> <span class="k">स्रोत</span>sgl-project/sglang </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/sglang/0.5.9/"> अंग्रेजी मूल </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/hi/releases/sglang/0.5.9/">लिंक की प्रतिलिपि करें</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">यह पृष्ठ मशीनी अनुवादित है। अंग्रेज़ी मूल पाठ ही प्रामाणिक है।</p>      <section data-strength="weak" class="prose analysis-body"><h1>sglang v0.5.9</h1>
+<h1>हाइलाइट्स</h1>
+<ul>
+<li><strong>लोरा वेट लोडिंग को गणना के साथ ओवरलैप करें</strong>: अनुमान के दौरान गणना के साथ लोरा वेट लोडिंग को ओवरलैप करें, बड़े एडेप्टर पर टीटीएफटी को ~78% और टीपीओटी को ~34.88% कम करें: #15512</li>
+<li><strong>डीपसीक वी3.2 के लिए टीआरटी-एलएलएम एनएसए कर्नेल एकीकरण</strong>: नेटिव स्पार्स अटेंशन के लिए टीआरटी-एलएलएम डीएसए कर्नेल को एकीकृत करें, --एनएसए-प्रीफिल-बैकएंड और --एनएसए-डीकोड-बैकएंड दोनों के लिए टीआरटीएलएम के साथ ब्लैकवेल प्लेटफॉर्म पर डीपसीक वी3.2 के प्रदर्शन को 3x-5x तक बढ़ाएं।
+(सटीकता में मामूली गिरावट के साथ): #16758, #17662, #18389</li>
+<li><strong>फ्लैशइनफर ऑल-टू-ऑल एमओई डिस्पैचर</strong>: कुशल विशेषज्ञ समानता संचार के लिए फ्लैशइनफर ऑल-टू-ऑल एमओई डिस्पैचर जोड़ें, जिससे एमओई मॉडल में अनुकूलित रूटिंग सक्षम हो सके: #14668</li>
+<li><strong>एफए4 (एफपी4 अटेंशन) मल्टीमॉडल एनकोडर के लिए समर्थन</strong>: मल्टीमॉडल एनकोडर के लिए एफपी4 अटेंशन बैकएंड और वेरिएबल-लेंथ अटेंशन फ़ंक्शन का परिचय दें, जो दृष्टि-भाषा मॉडल के लिए कम-सटीक अनुमान को सक्षम करता है: #13539</li>
+<li><strong>एंथ्रोपिक संगत API एंडपॉइंट</strong>: SGLang में मूल एंथ्रोपिक API संगतता जोड़ें, एंथ्रोपिक API प्रारूप के लिए निर्मित टूल और clients के साथ सीधे एकीकरण की अनुमति: #18630</li>
+<li><strong>एसजीलैंग-डिफ्यूजन एडवांस्ड ऑप्टिमाइजेशन</strong>: टोकन-लेवल सीक्वेंस शार्डिंग, समानांतर वीएई डिकोडिंग, फ्यूज्ड कर्नेल, ननचक्कू और एफपी8 सपोर्ट और कॉम्फीयूआई प्लगइन में कई नए मॉडल सहित उत्पादन-तैयार सुधार: [ब्लॉग] (https://lmsys.org/blog/)</li>
+<li><strong>स्पेक वी2 क्रिटिकल बग फिक्स</strong>: सट्टा डिकोडिंग वी2 में टॉर्च कचरा संग्रहण के कारण होने वाले आउट-ऑफ-इंडेक्स बग को ठीक करें, जिससे सट्टा सत्यापन की विश्वसनीयता में सुधार होगा: #18958</li>
+<li><strong>GB300 NVL72 पर डीपसीक की तैनाती</strong>: NVIDIA के नवीनतम GB300 प्लेटफॉर्म पर प्रीफिल-डिकोड डिसएग्रीगेशन और अन्य SGLang सुविधाओं का उपयोग करके लंबे-संदर्भ अनुमान के लिए अनुकूलन कार्य: <a href="https://lmsys.org/blog/">ब्लॉग</a></li>
+<li><strong>AITER संस्करण को 0.1.10.post3 पर बढ़ाएं</strong>: FP8 प्रीफ़िल/डीकोड/KV कैश का समर्थन करें</li>
+<li><strong>docs.sglang.io में कमिट-टू-वर्जन लुकअप</strong>: आसानी से सबसे पुराना आधिकारिक संस्करण ढूंढें जिसमें किसी दिए गए पीआर या कमिट, उपयोगकर्ताओं और डेवलपर्स के लिए रिलीज ट्रैकिंग को सुव्यवस्थित करना शामिल है: #18450, <a href="https://docs.sglang.io/references/release_lookup.html">लिंक</a></li>
+</ul>
+<h2>नए मॉडल का समर्थन</h2>
+<ul>
+<li>किमी-K2.5: #17789, <a href="https://cookbook.sglang.io/autoregressive/Moonshotai/Kimi-K2.5">कुकबुक</a></li>
+<li>GLM-5: [कुकबुक] (https://cookbook.sglang.io/autoregressive/GLM/GLM-5) (ट्रांसफार्मर अपग्रेड के लिए अभी भी एक कस्टम docker की आवश्यकता है, ट्रांसफार्मर अपग्रेड जोखिम भरा होने के कारण आरसी रिलीज के साथ पालन किया जाएगा)</li>
+<li>क्वेन 3.5: #18489, #18926, #18937, <a href="https://cookbook.sglang.io/autoregressive/Qwen/Qwen3.5">कुकबुक</a></li>
+<li>मिनीमैक्स 2.5: <a href="https://cookbook.sglang.io/autoregressive/MiniMax/MiniMax-M2.5">कुकबुक</a></li>
+<li>एर्नी4.5-वीएल: #15679</li>
+<li>चरण3-वीएल: #17513</li>
+<li>चरण-3.5-Flash: #18084, <a href="https://cookbook.sglang.io/autoregressive/StepFun/Step3.5">कुकबुक</a></li>
+<li>LLaDA 2.1: <a href="https://cookbook.sglang.io/autoregressive/LLaDA/LLaDA-2.1">रसोई की किताब</a></li>
+<li>रिंग 2.5 1T / लिंग 2.5 1T: #18598, <a href="https://cookbook.sglang.io/autoregressive/InclusionAI/Ring-2.5-1T">कुकबुक</a>, <a href="https://cookbook.sglang.io/autoregressive/InclusionAI/Ling-2.5-1T">कुकबुक</a></li>
+<li>MOVA (प्रसार): #17704</li>
+<li>GLM-OCR: #17582, <a href="https://cookbook.sglang.io/autoregressive/GLM/GLM-OCR">कुकबुक</a></li>
+<li>डीपसीक-ओसीआर-2: #17897</li>
+</ul>
+<h2>एसजीलैंग-डिफ्यूजन</h2>
+<ul>
+<li>ComfyUI प्लगइन में कई नए मॉडलों का समर्थन करें</li>
+<li>तेज छवि/वीडियो निर्माण के लिए समानांतर फोल्डिंग और समानांतर वीएई डिकोडिंग</li>
+<li>प्रसार मॉडल के लिए ननचाकू और एफपी8 समर्थन</li>
+<li>बेहतर दक्षता के लिए फ़्रेम शेयरिंग की जगह सीक्वेंस शेयरिंग (टोकन-स्तर)।</li>
+<li>LTX-2 समर्थन: #17495, #17496</li>
+<li>MOVA मॉडल समर्थन: #17704</li>
+<li>कैश-डीआईटी अनुकूलन और फ़्यूज्ड कर्नेल सुधार</li>
+<li>प्रसार पाइपलाइन में कई बग फिक्स और रिफैक्टर</li>
+</ul>
+<h2>प्रदर्शन</h2>
+<ul>
+<li>ब्लैकवेल पर 3-5x स्पीडअप के साथ टीआरटी-एलएलएम एनएसए कर्नेल को एकीकृत करें: #16758, #17662, #18389</li>
+<li>लोरा वेट लोडिंग ओवरलैप टीटीएफटी को ~78% कम करता है: #15512</li>
+<li>फ्लैशइनफर ऑल-टू-ऑल एमओई डिस्पैचर: #14668</li>
+<li>मल्टीमॉडल एनकोडर के लिए FA4: #13539</li>
+<li>Qwen3 के लिए GDN डिकोड को अनुकूलित करें अगला: #17094</li>
+<li>लामा-4-स्काउट, मिनीमैक्स एम2 के लिए फ्यूज्ड एमओई कर्नेल को ट्यून करें: #17891, #18851, #18833</li>
+<li>विखंडन से बचने के लिए सममित स्मृति पूर्व-आवंटन: #17089</li>
+<li>फ़्यूज्ड_मो ट्राइटन कर्नेल टीएमए को अनुकूलित करें: #18782</li>
+<li>एर्नी4.5-वीएल रोटरी एम्बेडिंग के लिए फ़्यूज्ड ट्राइटन कर्नेल: #18856</li>
+<li>समर्थन MxINT4 फ़्लैशइन्फर TRT-LLM MoE GEMM: #16892</li>
+<li>GPT-OSS MxFP4 के लिए AITER पूर्वाग्रह MoE समर्थन: #17735</li>
+</ul>
+<h2>प्रीफ़िल-डिकोड पृथक्करण</h2>
+<ul>
+<li>MORI-IO के साथ KV स्थानांतरण का समर्थन करें: #14626</li>
+<li>मूनकेक इंट्रा-नोड एनवीलिंक केवी ट्रांसफर: #17866</li>
+<li>विभिन्न टीपी आकार के साथ एमएचए मॉडल के लिए केवी ऑफसेट गणना में सुधार करें: #18163</li>
+<li>दस्तावेज़ SGLANG_MOONCAKE_CUSTOM_MEM_POOL: #18259</li>
+</ul>
+<h2>डिफ्यूजन एलएलएम (डीएलएलएम)</h2>
+<ul>
+<li>क्यूडा ग्राफ बैच आकार सीमा हटाएं: #17458</li>
+<li>संयुक्त एम2टी और टी2टी डिकोडिंग के लिए जॉइंटथ्रेशोल्ड एल्गोरिदम: #18171</li>
+<li>बुनियादी डीएलएलएम शेड्यूलिंग रणनीति और कार्यान्वयन: #17484</li>
+</ul>
+<h2>सट्टा डिकोडिंग</h2>
+<ul>
+<li>Spec V2: #18958 में टॉर्च कचरा संग्रहण के कारण होने वाले आउट-ऑफ़-इंडेक्स बग को ठीक करें</li>
+<li>ईगल v1 फ़िल्टर बेमेल को ठीक करने के लिए सत्यापित करने से पहले टाइमआउट को आगे बढ़ाएं: #18760</li>
+</ul>
+<h2>निर्भरता</h2>
+<ul>
+<li>फ्लैशइनफर को 0.6.3 में अपडेट किया गया: #17700</li>
+<li>AITER को 0.1.10.post3 में अपडेट किया गया: #18741</li>
+<li>मूनकेक ट्रांसफर इंजन को 0.3.9 में अपडेट किया गया: #18316</li>
+</ul>
+<h2>एएमडी हार्डवेयर</h2>
+<ul>
+<li>AITER को FP8 प्रीफिल, FP8 डिकोड, FP8 KV कैश सपोर्ट के साथ v0.1.10.post3 में अपडेट किया गया</li>
+<li>ROCm 7 मानकीकरण और ROCm 6.3 बहिष्करण: #17785</li>
+<li>किमी K2.5 दिन 0 आरओसीएम समर्थन: #17863</li>
+<li>एफपी8 प्रीफ़िल ध्यान कर्नेल एकीकरण: #18528</li>
+<li>मोरी ईपी के लिए दो-बैच ओवरलैपिंग: #17953</li>
+<li>डीपसीक वी3.2 और किमी-के2 रात्रिकालीन सीआई परीक्षण: #17523</li>
+</ul>
+<h2>एनपीयू/आरोही</h2>
+<ul>
+<li>MiniCPM3-4B के लिए समर्थन: #16866</li>
+<li>एसेंड पर क्वेन 3.5 समर्थन: #18544</li>
+<li>StableLM-2 के लिए सटीकता में सुधार: #17470</li>
+<li>डीपसीक वी3.2 और डीपसीक-वीएल2 के लिए बग समाधान: #17007</li>
+</ul>
+<h2>सीपीयू बैकएंड</h2>
+<ul>
+<li>सीपीयू पर Qwen3-नेक्स्ट मॉडल को ऑप्टिमाइज़ करें: #12525</li>
+<li>flash_attn_varlen_func अनुकूलित करें: #15708</li>
+<li>सीपीयू के लिए INT4 कर्नेल जोड़ें: #8226</li>
+</ul>
+<h2>कर्नेल स्लिमिंग</h2>
+<ul>
+<li>GPTQ-Marlin रीपैक कर्नेल को JIT में माइग्रेट करें: #18543</li>
+<li>AWQ मार्लिन रीपैक कर्नेल को JIT में माइग्रेट करें: #18949</li>
+</ul>
+<h2>दस्तावेज़ीकरण</h2>
+<ul>
+<li>आरएल दस्तावेज़ जोड़ें: #17663</li>
+<li>अपडेट टॉर्च संकलन विवरण: #17819</li>
+<li>SpecV2/STANDALONE/NGRAM के लिए स्पेक डिकोड दस्तावेज़ों को परिष्कृत करें: #18321</li>
+<li>समेकित प्रसार दस्तावेज़ीकरण: #18095</li>
+</ul>
+<h1>क्या बदला है</h1>
+<ul>
+<li>https://github.com/sgl-project/sglang/pull/17368 में @alisonshao द्वारा CI रजिस्ट्री दस्तावेज़ और 5090/H100 मार्गदर्शन के साथ परीक्षण README को अपडेट करें</li>
+<li>https://github.com/sgl-project/sglang/pull/17573 में @amote-i द्वारा npu के निर्भरता दस्तावेज़ अपडेट करें</li>
+<li>[एएमडी] सीआई - परफेक्ट टेस्ट को माइग्रेट करें और https://github.com/sgl-project/sglang/pull/17340 में @yctseng0211 द्वारा स्टेज-बी-टेस्ट-1-जीपीयू-एएमडी को ठीक करें</li>
+<li>https://github.com/sgl-project/sglang/pull/16388 में @liusy58 द्वारा EPD OOM से बचने के लिए मिमी फीचर पूल इनिट को छोड़ें</li>
+<li>https://github.com/sgl-project/sglang/pull/17566 में @ispobock द्वारा मांबा एनवी सेटिंग अपडेट करें</li>
+<li>[एनपीयू] बगफिक्स: https://github.com/sgl-project/sglang/pull/17007 में @JiaruiChang5268 द्वारा dsv3.2 और dsvl2 को ठीक करें</li>
+<li>[एएमडी सीआई] https://github.com/sgl-project/sglang/pull/17555 में @bingxche द्वारा 2-जीपीयू एसजीएल-कर्नेल टेस्ट जोड़ें</li>
+<li>https://github.com/sgl-project/sglang/pull/17626 में @merrymercy द्वारा आलसी आयात टॉर्चाओ</li>
+<li>https://github.com/sgl-project/sglang/pull/17438 में @alisonshao द्वारा यूनिट-टेस्ट-डीपप-8-जीपीयू और यूनिट-टेस्ट-बैकएंड-4-जीपीयू-जीबी200 को पुनः सक्षम करें</li>
+<li>https://github.com/sgl-project/sglang/pull/17532 में @zminglei द्वारा टुकड़े-टुकड़े क्यूडा ग्राफ के साथ gpt-oss लॉन्च विफलता को ठीक करें</li>
+<li>[एनपीयू] [सीआई] https://github.com/sgl-project/sglang/pull/17614 में @iforgetmyname द्वारा अस्थायी रूप से एमटीपी परीक्षण अक्षम करें</li>
+<li>[एनपीयू] https://github.com/sgl-project/sglang/pull/17621 में @Hexq0210 द्वारा एसेंड एनपीयू के लिए दस्तावेज़ अपडेट करें</li>
+<li>https://github.com/sgl-project/sglang/pull/17569 में @zyzshishui द्वारा rocm पर wan के लिए dit_layerways_offload बंद करें</li>
+<li>https://github.com/sgl-project/sglang/pull/17637 में @liusy58 द्वारा liusy58 के लिए colddown_interval_मिनट को 0 पर सेट करें</li>
+<li>https://github.com/sgl-project/sglang/pull/17089 में @nvcastet द्वारा विखंडन से बचने के लिए सममित मेमोरी पूर्व-आवंटन का समर्थन करें</li>
+<li>[डीपसीक वी3.2] https://github.com/sgl-project/sglang/pull/16758 में @akhilg-nv द्वारा bf16 kvcache के साथ trtllm NSA सक्षम करें</li>
+<li>https://github.com/sgl-project/sglang/pull/13539 में @vincentzed द्वारा fa4 मिमी बैकएंड और वर्लेन फंक जोड़ें</li>
+<li>[रिफैक्टर] नेक्स्टएन कॉन्फिगरेशन के लिए बीजगणितीय डेटा प्रकार + https://github.com/sgl-project/sglang/pull/17347 में @xyjixyjixyji द्वारा कुछ बुनियादी रिफैक्टर</li>
+<li>[डीएलएलएम] https://github.com/sgl-project/sglang/pull/17458 में @btw616 द्वारा क्यूडा ग्राफ बैच आकार सीमा हटाएं</li>
+<li>https://github.com/sgl-project/sglang/pull/17434 में @mansoor-s द्वारा पूर्णताओं और चैट/समापन समापन बिंदुओं पर रिटर्न रूटेड विशेषज्ञों को जोड़ें</li>
+<li>[MUSA][1/N] sglang.check_env @yeahdongcn द्वारा https://github.com/sgl-project/sglang/pull/16959 में</li>
+<li>[MUSA][2/एन] https://github.com/sgl-project/sglang/pull/17053 में @yeahdongcn द्वारा एसजीएल-कर्नेल का निर्माण</li>
+<li>https://github.com/sgl-project/sglang/pull/17286 में @nanjiangwill द्वारा पोस्ट_रेसिडुअल_एडिशन को अधिक सामान्यतः ठीक करें</li>
+<li>सुविधा: https://github.com/sgl-project/sglang/pull/17219 में @dougyster द्वारा बेंच_सर्विंग के लिए ओपनई संगत API अनुरोध जोड़ना</li>
+<li>[एनपीयू] https://github.com/sgl-project/sglang/pull/16866 में @McZyWu द्वारा npu के लिए समर्थन मॉडल MiniCPM3-4B</li>
+<li>[एनपीयू] https://github.com/sgl-project/sglang/pull/17470 में @McZyWu द्वारा npu के लिए स्टेबलएलएम-2-1-6बी के लिए सटीकता समस्या का समाधान करें</li>
+<li>[Docker] https://github.com/sgl-project/sglang/pull/17668 में @Fridge003 द्वारा चेक त्रुटि से बचने के लिए cuda 13 छवि के लिए cudnn==9.16 स्थापित करें</li>
+<li>रिफैक्टर: https://github.com/sgl-project/sglang/pull/16969 में @DotSlash-A द्वारा साझा मॉड्यूल में डीपसीक सामान्य उपयोगिताओं को निकालें</li>
+<li>[डिफ्यूजन] https://github.com/sgl-project/sglang/pull/17495 में @gmixiaojin द्वारा LTX-2 सपोर्ट PR1</li>
+<li>[डिफ्यूजन] https://github.com/sgl-project/sglang/pull/17496 में @gmixiaojin द्वारा LTX-2 सपोर्ट PR2</li>
+<li>ठीक करें: https://github.com/sgl-project/sglang/pull/17538 में @dougyster द्वारा गैर-पोस्ट संस्करणों के लिए रात्रिकालीन व्हील नामकरण</li>
+<li>[JIT कर्नेल]https://github.com/sgl-project/sglang/pull/17588 में @HydraQYH द्वारा JIT कर्नेल हैडर के लिए कुछ CUDA रनटाइम API रैपर जोड़ें</li>
+<li>ठीक करें: https://github.com/sgl-project/sglang/pull/17508 में @strgrb द्वारा केडीए में गलती सिग्मॉइड</li>
+<li>https://github.com/sgl-project/sglang/pull/17570 में @ispobock द्वारा अधिक मॉडलों के लिए एम्बेडिंग में attn tp समूह का उपयोग करें</li>
+<li>[डिफ्यूजन] https://github.com/sgl-project/sglang/pull/17658 में @BBuf द्वारा जिट कर्नेल में डिफ्यूजन टाइम एम्बेडिंग जोड़ें</li>
+<li>https://github.com/sgl-project/sglang/pull/17353 में @BBuf द्वारा fa4 को sgl-कर्नेल से जिट कर्नेल में ले जाएं</li>
+<li>https://github.com/sgl-project/sglang/pull/17464 में @glenliu21 द्वारा LoRA ओवरलैप लोडिंग और अप्रयुक्त फ़ंक्शन को साफ़ करने के लिए दस्तावेज़ उदाहरण जोड़ें</li>
+<li>[बगफिक्स] https://github.com/sgl-project/sglang/pull/17129 में @yunkchen द्वारा प्रीफिल नोड वार्मअप में लॉग-रिक्वेस्ट-लेवल &gt;=2 होने पर टाइप एरर को ठीक करें</li>
+<li>[किमी-लीनियर] रिफैक्टर किमी-लीनियर https://github.com/sgl-project/sglang/pull/17506 में @yuan-luo द्वारा RadixLinearAttention का समर्थन करने के लिए</li>
+<li>[एनपीयू] टॉर्च_एनपीयू प्रोफाइलर टेंसरबोर्ड पथ प्रकार को https://github.com/sgl-project/sglang/pull/17545 में @mengchengTang द्वारा ठीक किया गया</li>
+<li>[NVIDIA] https://github.com/sgl-project/sglang/pull/14668 में @trevor-m द्वारा फ्लैशइनफर ऑल-टू-ऑल MOE डिस्पैचर जोड़ें</li>
+<li>https://github.com/sgl-project/sglang/pull/17681 में @Kangyan-Zhou द्वारा पीआर-टेस्ट में टेस्ट टाइमआउट समस्या को ठीक करें</li>
+<li>एनएसए इंडेक्सर टेस्ट को ठीक करें और इसे https://github.com/sgl-project/sglang/pull/17682 में @Kangyan-Zhou द्वारा प्री कमिट टेस्ट में ले जाएं</li>
+<li>https://github.com/sgl-project/sglang/pull/17683 में @कंगयान-झोउ द्वारा परतदारपन के कारण लोरा ओवरलैप लोडिंग परीक्षण को अस्थायी रूप से अक्षम करें</li>
+<li>ठीक करें: https://github.com/sgl-project/sglang/pull/17685 में @JustinTong0323 द्वारा स्थितीय तर्क के बजाय kwarg का उपयोग करने के लिए रिफैक्टर रजिस्टर_इमेज_प्रोसेसर</li>
+<li>[प्रसार]: https://github.com/sgl-project/sglang/pull/17301 में @dutsc द्वारा कैप्शन और अव्यक्त के लिए ZImage SP शार्डिंग को ठीक करें</li>
+<li>https://github.com/sgl-project/sglang/pull/17691 में @Kangyan-Zhou की टिप्पणियों को ट्रिम करके स्लैश कमांड हैंडलर ट्रिगर स्थिति को ठीक करें</li>
+<li>https://github.com/sgl-project/sglang/pull/17533 में @alisonshao द्वारा CI वजन सत्यापन में PyTorch .bin फ़ाइल सत्यापन जोड़ें</li>
+<li>[डीपसीक-वी3.2] https://github.com/sgl-project/sglang/pull/17662 में @mmangkad द्वारा target_verify/draft_extend में TRT-LLM NSA को ठीक करें</li>
+<li>https://github.com/sgl-project/sglang/pull/17630 में @ispobock द्वारा निर्दिष्ट स्व मेमोरी पूल आकार को ठीक करें</li>
+<li>[रिफैक्टर] [सीआई] https://github.com/sgl-project/sglang/pull/17584 में @Makcum888e द्वारा अनावश्यक सीआई टेस्ट रन चरण 2 को हटा दें</li>
+<li>https://github.com/sgl-project/sglang/pull/17701 में @Makcum888e द्वारा https://github.com/sgl-project/sglang/pull/17584/ से पंक्ति वापस लाएं</li>
+<li>[रिफैक्टर] https://github.com/sgl-project/sglang/pull/17118 में @luke396 द्वारा JIT कर्नेल बेंचमार्क में is_in_ci() उपयोगिता का उपयोग करें</li>
+<li>https://github.com/sgl-project/sglang/pull/17709 में @slin1237 द्वारा प्रकाशित रीजनिंग पार्सर क्रेट का उपयोग करें</li>
+<li>https://github.com/sgl-project/sglang/pull/17710 में @slin1237 द्वारा आधिकारिक ओपनई प्रोटोकॉल क्रेट का उपयोग करने के लिए अपडेट करें</li>
+<li>स्व-प्रबंधित प्रोटोकॉल हटा दें क्योंकि इसे https://github.com/sgl-project/sglang/pull/17711 में @slin1237 द्वारा आधिकारिक ओएआई स्पेक से बदल दिया गया है</li>
+<li>[प्रसार] रिफैक्टर: https://github.com/sgl-project/sglang/pull/17659 में @mickqian द्वारा बेकार आलसी-आयात कैश-डिट कोड हटाएं</li>
+<li>https://github.com/sgl-project/sglang/pull/16892 में @HandH1998 द्वारा mxint4 flashinfer_trtllm मो रत्न का समर्थन करें
+*https://github.com/sgl-project/sglang/pull/17694 में @कंगयान-झोउ द्वारा रात्रि परीक्षणों के लिए कुछ अपडेट</li>
+<li>https://github.com/sgl-project/sglang/pull/17697 में @Kangyan-Zhou द्वारा प्रसार समर्थन को शामिल करने के लिए pyproject.tml में सभी प्रकार जोड़ें</li>
+<li>https://github.com/sgl-project/sglang/pull/17718 में @Kangyan-Zhou द्वारा CPU अंतर के लिए b200 कर्नेल परीक्षण टाइमआउट बढ़ाएं</li>
+<li>[विविध] टूल पार्सर और ट्री बेंचमार्क को हटा दें क्योंकि वे https://github.com/sgl-project/sglang/pull/17719 में @slin1237 द्वारा सार्थक एटीएम नहीं हैं</li>
+<li>[विविध] https://github.com/sgl-project/sglang/pull/17720 में @slin1237 द्वारा मौजूदा टूल कॉल कोड को नए क्रेट पैकेज से बदलें</li>
+<li>https://github.com/sgl-project/sglang/pull/17696 में @कंगयान-झोउ द्वारा जीएच कलाकृतियों पर रात्रिकालीन परीक्षण मेट्रिक्स अपलोड करें</li>
+<li>https://github.com/sgl-project/sglang/pull/17687 में @कंगयान-झोउ द्वारा डिटोकनाइज़र टेक्स्ट बफरिंग को संभालकर परतदार स्ट्रीमिंग लॉगप्रोब्स परीक्षण को ठीक करें</li>
+<li>[बगफिक्स] https://github.com/sgl-project/sglang/pull/17511 में @chenxu214 द्वारा NPU पर &quot;सक्षम-टुकड़ा-क्यूडा-ग्राफ&quot; के साथ बार-बार मॉडलस्लिम क्वांट_कॉन्फिग और बगफिक्स जोड़ें</li>
+<li>https://github.com/sgl-project/sglang/pull/17728 में @alisonshao द्वारा कलाकृतियाँ गायब होने पर PyPI फ़ॉलबैक के बजाय sgl-कर्नेल इंस्टाल: विफल को ठीक करें</li>
+<li>https://github.com/sgl-project/sglang/pull/17738 में @कंगयान-झोउ द्वारा qwen235b रात्रिकालीन परीक्षणों में EP=2 जोड़ें</li>
+<li>https://github.com/sgl-project/sglang/pull/17625 में @Kangyan-Zhou द्वारा पुश ट्रिगर को हटाने के लिए रात्रि-परीक्षण-nvidia.yml अपडेट करें</li>
+<li>स्वयं प्रबंधित एमसीपी को हटा दें क्योंकि इसे https://github.com/sgl-project/sglang/pull/17740 में @slin1237 द्वारा आधिकारिक आरएमसीपी क्रेट से बदल दिया गया है।</li>
+<li>[किमी-लीनियर] https://github.com/sgl-project/sglang/pull/17731 में @yuan-luo द्वारा किमी-लीनियर में डुप्लिकेट कोड हटाएं</li>
+<li>[NIXL] https://github.com/sgl-project/sglang/pull/17146 में @zackyoray द्वारा KVManager के लिए कस्टम NIXL बैकएंड चयन जोड़ें</li>
+<li>https://github.com/sgl-project/sglang/pull/17609 में @alisonshao द्वारा प्रदर्शन/सटीकता परीक्षण सुइट्स को नियमित स्टेज-बी सुइट्स में मर्ज करें</li>
+<li>स्वयं प्रबंधित वास्म को हटा दें क्योंकि इसे https://github.com/sgl-project/sglang/pull/17746 में @slin1237 द्वारा आधिकारिक smg वा... से बदल दिया गया है</li>
+<li>docker में ARM के लिए कुछ प्रसार पैकेज को https://github.com/sgl-project/sglang/pull/17745 में @Kangyan-Zhou द्वारा जारी किया गया है।</li>
+<li>https://github.com/sgl-project/sglang/pull/17748 में @slin1237 द्वारा wasm एंडपॉइंट अपडेट करें</li>
+<li>[ठीक करें] https://github.com/sgl-project/sglang/pull/17343 में @Prozac614 द्वारा पाइपलाइन_कोर आरंभीकरण में लापता बैकएंड तर्क पास करें</li>
+<li>मल्टीमॉडल हटाएं क्योंकि यह https://github.com/sgl-project/sglang/pull/17750 में @slin1237 द्वारा पूरी तरह से मृत कोड है</li>
+<li>https://github.com/sgl-project/sglang/pull/16868 में @McZyWu द्वारा npu के लिए baishuan2-13B के लिए सटीकता वृद्धि
+*https://github.com/sgl-project/sglang/pull/17700 में @shaharmor98 द्वारा बम्प FI संस्करण</li>
+<li>https://github.com/sgl-project/sglang/pull/17645 में @yizhang2077 द्वारा सर्वर_आर्ग्स में रिफैक्टर माम्बा रेडिक्स कैश लॉजिक</li>
+<li>[एएमडी सीआई] https://github.com/sgl-project/sglang/pull/17656 में @sogalin द्वारा मूनशॉटाई/किमी-K2-इंस्ट्रक्ट-0905 टेस्टकेस जोड़ें</li>
+<li>[एनपीयू] डीपसीक-वी3.2 https://github.com/sgl-project/sglang/pull/15381 में @lawtherWu द्वारा एनपीयू एमएलएप्रोलॉग का समर्थन करता है</li>
+<li>https://github.com/sgl-project/sglang/pull/17743 में @alisonshao द्वारा B200 टेस्ट सूट में test_gpt_oss_4gpu.py जोड़ें</li>
+<li>ठीक करें: https://github.com/sgl-project/sglang/pull/17762 में @dougyster द्वारा रात्रिकालीन whl को क्यूडा संस्करण फ़ोल्डर में ले जाएं</li>
+<li>[एनपीयू] https://github.com/sgl-project/sglang/pull/17641 में @Makcum888e द्वारा पायप्रोजेक्ट एनपीयू को पायप्रोजेक्ट से विभाजित करें
+*https://github.com/sgl-project/sglang/pull/17734 में @whybeyoung द्वारा स्वास्थ्य जांच के लिए विशेष तर्क</li>
+<li>[दस्तावेज़] https://github.com/sgl-project/sglang/pull/17663 में @zijiexia द्वारा RL दस्तावेज़ जोड़ें</li>
+<li>फिक्स (प्रोसेसर): https://github.com/sgl-project/sglang/pull/17040 में @ महदी-सीवी द्वारा इंटर्नवीएल प्रोसेसर में इंटर्नएस1 टेक्स्ट_कॉन्फिग का समर्थन करें</li>
+<li>[बगफिक्स] https://github.com/sgl-project/sglang/pull/16938 में @leihuang-sketch द्वारा hf3fs क्रैश # 16614 की आंतरिक प्रोसेसिंग</li>
+<li>[प्रसार] https://github.com/sgl-project/sglang/pull/17678 में @niehen6174 द्वारा क्वेन-इमेज, मल्टी-जीपीयू जेड-इमेज और उन्नत कॉम्फीयूआई एकीकरण का समर्थन करें</li>
+<li>https://github.com/sgl-project/sglang/pull/17789 में @yhyang201 द्वारा किमी-K2.5 मॉडल का समर्थन करें</li>
+<li>[HiCache][HA 1/N] https://github.com/sgl-project/sglang/pull/15892 में @alphabetc1 द्वारा HiCache स्टोरेज रनटाइम अटैच/डिटैच का समर्थन करें</li>
+<li>ठीक करें: https://github.com/sgl-project/sglang/pull/17253 में @alphabetc1 द्वारा api कुंजी मिडलवेयर में डिस्कनेक्ट इवेंट को संरक्षित करें</li>
+<li>[एएमडी] डीएसवी3.2 एएमडी जीपीयू डॉक्स को अपडेट करें और https://github.com/sgl-project/sglang/pull/17783 में @hubertlu-tw द्वारा ROCm टाइललैंग बिल्ड को एकीकृत करें</li>
+<li>[बग फिक्स] https://github.com/sgl-project/sglang/pull/17065 में @laxinn द्वारा जारी_अंतिम_संदेश = सत्य होने पर तर्क पार्सर को ठीक करें</li>
+<li>[जीएलएम-ओसीआर] https://github.com/sgl-project/sglang/pull/17582 में @zRzRzRzRzRzRzR द्वारा GLM-OCR मॉडल का समर्थन करें</li>
+<li>फिक्स (क्वांटिज़ेशन): https://github.com/sgl-project/sglang/pull/17816 में @MikkoParkkola द्वारा ब्लैकवेल GPU पर FP4 क्वांटाइज़ के लिए sgl_kernel फ़ॉलबैक जोड़ें</li>
+<li>[डॉक्टर] https://github.com/sgl-project/sglang/pull/17819 में @Fridge003 द्वारा टॉर्च कंपाइल पर विवरण अपडेट करें</li>
+<li>[एनपीयू] एडाप्ट कैन 8.5: कैन से एसएफए और लाइटनिंग इंडेक्सर ऑप का उपयोग करें और https://github.com/sgl-project/sglang/pull/17615 में @monkeyLoveding द्वारा सीआई अपडेट करें</li>
+<li>[डीपसीक] https://github.com/sgl-project/sglang/pull/17657 में @Fridge003 द्वारा डीपसीक V3.2 NVFP4 चेकपॉइंट के लिए परीक्षण और दस्तावेज़ अपडेट करें</li>
+<li>[डिफ्यूजन] https://github.com/sgl-project/sglang/pull/17751 में @fsygd द्वारा डीआईटी-प्रिसिजन रिफैक्टर</li>
+<li>फ़्लैशएमएलए को इस पर काम करें: Cu13, B300 @vincentzed द्वारा https://github.com/sgl-project/sglang/pull/17600 में</li>
+<li>[हाइब्रिड-मॉडल] https://github.com/sgl-project/sglang/pull/17660 में @zminglei द्वारा RadixLinearAttention में अनावश्यक फ़ील्ड को साफ़ और समेकित करें</li>
+<li>स्क्रिप्ट में निर्दिष्ट डिवाइस को ख़त्म करने के लिए GPU आईडी पास करें। https://github.com/sgl-project/sglang/pull/17840 में @hnyls2002 द्वारा</li>
+<li>[एएमडी] ROCm 6.3 कलाकृतियों को हटाएं और https://github.com/sgl-project/sglang/pull/17785 में @hubertlu-tw द्वारा ROCm 7 पर gfx942 को मानकीकृत करें।</li>
+<li>[डिफ्यूजन] जीएलएम-इमेज https://github.com/sgl-project/sglang/pull/17689 में @BBuf द्वारा फ्लैशइनफर रस्सी लागू करें</li>
+<li>[प्रसार] ठीक करें: https://github.com/sgl-project/sglang/pull/17712 में @mickqian द्वारा गैर-मुख्य रैंकों पर त्रुटि लॉग को दबाने को ठीक करें</li>
+<li>[प्रसार] उपलब्धि: https://github.com/sgl-project/sglang/pull/17693 में @mickqian द्वारा लेयरवाइज-ऑफलोड में प्रीफ़ेच की गई परतों की संख्या को नियंत्रित करने के लिए एक तर्क जोड़ें</li>
+<li>[प्रसार] https://github.com/sgl-project/sglang/pull/17611 में @yashikaganthi-google द्वारा उत्पन्न वर्टेक्स को ठीक करें</li>
+<li>ठीक करें: https://github.com/sgl-project/sglang/pull/17690 में @gongyisheng द्वारा मिमी फ़ॉलबैक वैरिएंट सक्षम करते समय पूर्वाग्रह जोड़ें</li>
+<li>[AMD] CI - MI325-8gpu पर Deepseekv3.2 सक्षम करें और https://github.com/sgl-project/sglang/pull/17633 में @yctseng0211 द्वारा परफ/सटीकता परीक्षण सुइट्स को स्टेज-बी सुइट्स में मर्ज करें</li>
+<li>[DSv32] https://github.com/sgl-project/sglang/pull/17688 में @zianglih द्वारा ओवरलैप इंडेक्सर qk प्रक्षेपण और सक्रियण मात्रा</li>
+<li>[प्रसार] https://github.com/sgl-project/sglang/pull/17278 में @BBuf द्वारा sgl-कर्नेल पुराने टाइम_एम्बेडिंग कर्नेल को हटाएं</li>
+<li>https://github.com/sgl-project/sglang/pull/17725 में @कंगयान-झोउ द्वारा रात्रिकालीन CUDA परीक्षणों के लिए एक प्रदर्शन डैशबोर्ड सर्वर और फ्रंटएंड जोड़ें</li>
+<li>[प्रसार] दस्तावेज़: गलत docker को ठीक करें, https://github.com/sgl-project/sglang/pull/17856 में @mickqian द्वारा कमांड चलाएं</li>
+<li>[JIT कर्नेल] जिट_कर्नेल कैश को अपडेट करें और https://github.com/sgl-project/sglang/pull/17842 में @BBuf द्वारा दस्तावेज़ विकसित करें</li>
+<li>[एएमडी] https://github.com/sgl-project/sglang/pull/17523 में @michaelzhang-ai द्वारा रात्रिकालीन CI में किमी-K2, डीपसीक-V3.2 परीक्षण जोड़ें</li>
+<li>[प्रसार] comfyui: https://github.com/sgl-project/sglang/pull/17834 में @triple-mu द्वारा आयात टाइपो को ठीक करें</li>
+<li>[AMD] [किमी K2.5 दिन 0] ROCm: W4A16 MoE को ट्राइटन तक रूट करें और https://github.com/sgl-project/sglang/pull/17863 में @jhinpan द्वारा पैक-वेट लोडिंग को ठीक करें</li>
+<li>[MUSA][7/एन] https://github.com/sgl-project/sglang/pull/17499 में @gingerXue द्वारा MTLink कनेक्टिविटी डिटेक्शन का समर्थन करने के लिए CUDA / PyNccl रैपर को बढ़ाएं</li>
+<li>[परफ] https://github.com/sgl-project/sglang/pull/17891 में @zhendonghua द्वारा ट्यून Llama-4-स्काउट-17B-16E-इंस्ट्रक्ट फ़्यूज्ड मो कर्नेल</li>
+<li>https://github.com/sgl-project/sglang/pull/17885 में @merrymercy द्वारा logits_processor.py और sealer.py में फ़ंक्शन को अधिक मॉड्यूलर बनाएं</li>
+<li>[डिफ्यूजन] https://github.com/sgl-project/sglang/pull/17704 में @CloudRipple द्वारा MOVA मॉडल का समर्थन करें</li>
+<li>[JIT कर्नेल]https://github.com/sgl-project/sglang/pull/17677 में @HydraQYH द्वारा JIT कर्नेल में फ़्यूज्ड_एड_rmsnorm का समर्थन करें</li>
+<li>[फिक्स] [trtllm-mha] https://github.com/sgl-project/sglang/pull/17732 में @xyjixyjixyji द्वारा num_head = 1 होने पर स्ट्राइड्स को कैनोनिकलाइज़ करें</li>
+<li>https://github.com/sgl-project/sglang/pull/17012 में @kkHuang-amd द्वारा EP a2a डेटा संचार के लिए एकीकरण मोरी बैकएंड</li>
+<li>उपलब्धि: https://github.com/sgl-project/sglang/pull/17786 में @joearedmond द्वारा कस्टम अनुरोध हेडर लॉगिंग जोड़ें</li>
+<li>https://github.com/sgl-project/sglang/pull/17741 में @amote-i द्वारा आरोही दस्तावेज़ अपडेट करें</li>
+<li>[FIX] https://github.com/sgl-project/sglang/pull/17901 में @JustinTong0323 द्वारा kimi_k2 रीज़निंग पार्सर</li>
+<li>https://github.com/sgl-project/sglang/pull/17914 में @JustinTong0323 द्वारा किमी K2.5 मॉडल में परतदार टूल कॉल को ठीक करें</li>
+<li>[MUSA][4/एन] https://github.com/sgl-project/sglang/pull/17246 में @yeahdongcn द्वारा सामान्य डिवाइस उपयोगिताएँ, वितरित बैकएंड और कस्टम ऑप वायरिंग जोड़ें</li>
+<li>[पीडी] https://github.com/sgl-project/sglang/pull/14626 में @maning00 द्वारा MORI-IO के साथ KV स्थानांतरण का समर्थन करें</li>
+<li>[डिफ्यूजन] [MOVA] फिक्स: शेड्यूलर में लाइब्रेरी बेमेल को हल करें और https://github.com/sgl-project/sglang/pull/17916 में @CloudRipple द्वारा डीआईटी ऑफलोड विधि का नाम अपडेट करें।</li>
+<li>[प्रसार] मॉडल: https://github.com/sgl-project/sglang/pull/17792 में @triple-mu द्वारा tp_rmsnorm चेक को WanTransformerBlock पर ले जाएं</li>
+<li>https://github.com/sgl-project/sglang/pull/17735 में @kkHuang-amd द्वारा gpt-oss mxfp4 मॉडल में एटर बायस मो सपोर्ट जोड़ें</li>
+<li>[प्रसार]: https://github.com/sgl-project/sglang/pull/16225 में @ZiguanWang द्वारा pyproject.toml के साथ sglang प्रसार AMD pyproject_other.toml प्रसार निर्भरता को संरेखित करें</li>
+<li>[wip] https://github.com/sgl-project/sglang/pull/17822 में @yhyang201 द्वारा अपस्ट्रीम zImage के साथ सिंक करें</li>
+<li>https://github.com/sgl-project/sglang/pull/17449 में @zianglih द्वारा ऑनलाइन परिमाणीकरण, ट्राइटन सघन रैखिक और CUTLASS MoE के लिए mxfp8 समर्थन जोड़ें</li>
+<li>https://github.com/sgl-project/sglang/pull/17806 में @shvmjndl द्वारा LightOnOCR-2-1B का समर्थन करें</li>
+<li>[प्रसार]: https://github.com/sgl-project/sglang/pull/17949 में @Ratish1 द्वारा विशेषता त्रुटि को ठीक करने के लिए डमी डिवाइस विशेषता जोड़ें</li>
+<li>https://github.com/sgl-project/sglang/pull/17951 में @harvenstar द्वारा रात्रिकालीन CI में DeepSeek V3.2 के लिए टूल कॉल परीक्षण जोड़ें</li>
+<li>[MUSA] https://github.com/sgl-project/sglang/pull/17923 में @yeahdongcn द्वारा लेबलर कॉन्फ़िगरेशन जोड़ें</li>
+<li>https://github.com/sgl-project/sglang/pull/15682 में @EduardDurech द्वारा PEP440 के लिए <code>torch.__version__</code> को ठीक करें</li>
+<li>https://github.com/sgl-project/sglang/pull/17956 में @ch-wan द्वारा पीसीजी के लिए कैप्चर_साइज रेंज को ठीक करें</li>
+<li>https://github.com/sgl-project/sglang/pull/17395 में @ch-wan द्वारा प्रीफ़िल-केवल अनुरोधों के लिए logprob_start_len हैंडलिंग को ठीक करें</li>
+<li>करतब: https://github.com/sgl-project/sglang/pull/17831 में @zhooooong द्वारा फॉरवर्ड टाइमआउट जोड़ें</li>
+<li>[एएमडी] https://github.com/sgl-project/sglang/pull/17950 में @yctseng0211 द्वारा पिप sglang संस्करण को ठीक करें</li>
+<li>https://github.com/sgl-project/sglang/pull/17963 में @कंगयान-झोउ द्वारा धावक उपयोग रिपोर्ट में समवर्ती ट्रैकिंग जोड़ें</li>
+<li>SGLang में DeepSeek-OCR-2 का समर्थन करें (OCR2 विज़न पाइपलाइन, टोकनाइजेशन एलाइनमेंट और वेट लोडिंग फिक्स) #17833 @baonudesifeizhai द्वारा https://github.com/sgl-project/sglang/pull/17897 में</li>
+<li>https://github.com/sgl-project/sglang/pull/12813 में @b8zhong द्वारा लामा 4 के लिए RMSNorm इंटरफ़ेस में भारहीन qk मानदंड जोड़ें</li>
+<li>https://github.com/sgl-project/sglang/pull/7839 में @wenchen76 द्वारा GPTJForCausalLM समर्थन</li>
+<li>[ठीक करें] https://github.com/sgl-project/sglang/pull/17975 में @Kangyan-Zhou द्वारा gpt_j.py में अप्रयुक्त प्रकार के आयात को हटा दें</li>
+<li>उस परिदृश्य को ठीक करें जहां https://github.com/sgl-project/sglang/pull/17808 में @LHXuuu द्वारा eh_proj को बेलिंग मो नेक्स्ट वेट में परिमाणित किया गया है</li>
+<li>[इंटेल जीपीयू] https://github.com/sgl-project/sglang/pull/10021 में @polisettyvarma द्वारा XPU पर DeepSeek-V2-Lite BF16 चलाने के लिए DeepseekScalingRotaryEmbedding में डिवाइस को ठीक करें</li>
+<li>https://github.com/sgl-project/sglang/pull/14592 में @gaopengff द्वारा बेंच सर्विंग की प्रीफ़िल विलंबता प्रदर्शन ड्रॉप को ठीक करें</li>
+<li>[इंटेल जीपीयू] https://github.com/sgl-project/sglang/pull/10858 में @polisettyvarma द्वारा XPU पर BF16 के साथ DeepSeek-V2-लाइट मॉडल चलाने के लिए आयात त्रुटि को ठीक करें</li>
+<li>[सीपीयू] https://github.com/sgl-project/sglang/pull/12525 में @jianan-gu द्वारा सीपीयू पर Qwen3-अगले मॉडल को अनुकूलित करें</li>
+<li>[सीपीयू] https://github.com/sgl-project/sglang/pull/15708 में @mingfeima द्वारा flash_attn_varlen_func को अनुकूलित करें</li>
+<li>[CPU][INT4] https://github.com/sgl-project/sglang/pull/8226 में @jianan-gu द्वारा CPU के लिए INT4 कर्नेल जोड़ें</li>
+<li>फिक्स (बेंचमार्क): https://github.com/sgl-project/sglang/pull/17974 में @cswuyg द्वारा सट्टा डिकोडिंग बेंचमार्क के लिए लापता तर्क जोड़ें</li>
+<li>[एनपीयू] https://github.com/sgl-project/sglang/pull/17480 में @McZyWu द्वारा मॉडल किमी-वीएल-ए3बी-इंस्ट्रक्शन के लिए सटीकता बढ़ाएं</li>
+<li>https://github.com/sgl-project/sglang/pull/17922 में @Hide-on-bushsh द्वारा मॉडलस्कोप डाउनलोड को अनुकूलित करें</li>
+<li>https://github.com/sgl-project/sglang/pull/17977 में @Kangyan-Zhou द्वारा gb200 के लिए इंस्टॉल निर्भरता टाइमआउट बढ़ाएं</li>
+<li>SGLang ट्रेसिंग: https://github.com/sgl-project/sglang/pull/17008 में @zhanghaotong द्वारा रूट स्पैन विशेषताओं में सुधार करें</li>
+<li>https://github.com/sgl-project/sglang/pull/17836 में @ispobock द्वारा प्रीफ़िल लॉग में क्यूडा ग्राफ़ स्थिति जोड़ें</li>
+<li>डीपी अटेंशन में एसएचएम पॉइंटर पुनः क्रमांकन को ठीक करें। https://github.com/sgl-project/sglang/pull/17930 में @FlamingoPg द्वारा</li>
+<li>https://github.com/sgl-project/sglang/pull/17987 में @amote-i द्वारा npu डॉक्स अपडेट करें</li>
+<li>[मॉडल] https://github.com/sgl-project/sglang/pull/16294 में @xvyaward द्वारा K-EXAONE मॉडल समर्थन जोड़ें</li>
+<li>[बगफिक्स] https://github.com/sgl-project/sglang/pull/17624 में @zju-stu-lizheng द्वारा qwen3 vl मॉडल के लिए डीपी आकार &gt; 1 ठीक करें</li>
+<li>[डिफ्यूजन] https://github.com/sgl-project/sglang/pull/17982 में @BBuf द्वारा लोरा डिफॉल्ट लोरा_स्केल बग को ठीक करें</li>
+<li>https://github.com/sgl-project/sglang/pull/17094 में @samuellees द्वारा Qwen3 Next के लिए GDN डिकोड को अनुकूलित करें</li>
+<li>[बगफिक्स] जब https://github.com/sgl-project/sglang/pull/17585 में @SYChen123 द्वारा req.grammar और ngram spec को सक्षम किया जाता है तो सर्वर क्रैश को ठीक करें</li>
+<li>[एनपीयू] https://github.com/sgl-project/sglang/pull/17492 में @JiaruiChang5268 द्वारा NPU के लिए llama-3.2-11B-vision-instruct मोड का समर्थन करता है</li>
+<li>[sglang] https://github.com/sgl-project/sglang/pull/17781 में @bixue2010 द्वारा टेक्स्ट टोकन आईडी के साथ मिमी टोकन पैडेड वैल्यू ओवरलैप को ठीक करें</li>
+<li>https://github.com/sgl-project/sglang/pull/18014 में @wangtiance द्वारा CANN संस्करण के लिए दस्तावेज़ अद्यतन</li>
+<li>[एनपीयू] npu.Dockerफ़ाइल में sgl-कर्नेल-एनपीयू पैकेज यूआरएल त्रुटि को https://github.com/sgl-project/sglang/pull/18017 में @22dimensions द्वारा ठीक करें</li>
+<li>https://github.com/sgl-project/sglang/pull/18018 में @kkHuang-amd द्वारा rocm.Dockerफ़ाइल में ROCm + मोरी docker बिल्ड निर्देश जोड़ें</li>
+<li>[प्रसार] https://github.com/sgl-project/sglang/pull/17988 में @BBuf द्वारा FLUX.1-schnell समय एम्बेडिंग तर्क बेमेल को ठीक करें</li>
+<li>https://github.com/sgl-project/sglang/pull/17766 में @mmangkad द्वारा cu12/cu13 पैकेज नामकरण के लिए cuBLAS &gt;=12.9 पहचान को ठीक करें</li>
+<li>फिक्स .gitignore https://github.com/sgl-project/sglang/pull/18021 में @yeahdongcn द्वारा core_attention.py जैसी फ़ाइलों को अनदेखा कर सकता है</li>
+<li>【दस्तावेज़】【एनपीयू】https://github.com/sgl-project/sglang/pull/17940 में @husf1130 द्वारा आरोही एनपीयू के लिए विशेषज्ञ समानांतरवाद दस्तावेज़ अपडेट करें</li>
+<li>https://github.com/sgl-project/sglang/pull/18022 में @harvenstar द्वारा टूल कॉल के लिए रीज़निंग_टोकन उपयोग परीक्षण जोड़ें</li>
+<li>https://github.com/sgl-project/sglang/pull/17747 में @hammersam द्वारा बेहतर अधिभोग के लिए टॉपके कर्नेल साझा मेमोरी को 128KB से घटाकर 32KB करें</li>
+<li>https://github.com/sgl-project/sglang/pull/17744 में @hsuchifeng द्वारा निर्देश (वजन) को स्थगित करके डीपसीक वेट लोडिंग में OOM को ठीक करें</li>
+<li>[EPD][Perf] https://github.com/sgl-project/sglang/pull/16487 में @ZhengWG द्वारा एनकोड सर्वर के लिए समानांतर ZMQ भेजें</li>
+<li>[ठीक करें] https://github.com/sgl-project/sglang/pull/17965 में @b8zhong द्वारा स्वैपएबी के साथ ट्राइटन टीपी MoE Dpsk V3/Qwen3 कोडर</li>
+<li>https://github.com/sgl-project/sglang/pull/17967 में @merrymercy द्वारा क्रैश डंप में लॉन्च_कमांड असाइनमेंट जोड़ें</li>
+<li>[प्रसार] रिफैक्टर: https://github.com/sgl-project/sglang/pull/17820 में @mickqian द्वारा घटक_लोडर को घटक-वार फ़ाइलों में विभाजित करें</li>
+<li>[ठीक करें] https://github.com/sgl-project/sglang/pull/17369 में @b8zhong द्वारा CUTLASS <code>mm_fp4</code> बैकएंड का उपयोग करने पर वापस लौटें</li>
+<li>[MUSA] https://github.com/sgl-project/sglang/pull/18035 में @yeahdongcn द्वारा बिल्ड/_deps के लिए तृतीय पक्ष dir को अपडेट करें</li>
+<li>https://github.com/sgl-project/sglang/pull/17861 में @ZailiWang द्वारा [सीपीयू] टॉमल फ़ाइल अपडेट</li>
+<li>https://github.com/sgl-project/sglang/pull/18045 में @haojin2 द्वारा python/sglang/README.md अपडेट करें</li>
+<li>[प्रदर्शन] Mllama LayerNorm को ऑप्टिमाइज़ करें -&gt; https://github.com/sgl-project/sglang/pull/9725 में @vincentzed द्वारा अपडेट किया गया</li>
+<li>फिक्स: https://github.com/sgl-project/sglang/pull/17858 में @tianchongchong द्वारा उपयोग_w4afp8 के लिए डुप्लिकेट असाइनमेंट हटाएं</li>
+<li>[परफ] https://github.com/sgl-project/sglang/pull/15514 में @b8zhong द्वारा स्वैपएबी ऑप्टिमाइज़ेशन के लिए फ़्लैशइनफ़र डीपजीईएमएम SM90 जोड़ें</li>
+<li>करतब: https://github.com/sgl-project/sglang/pull/17598 में @acelyc111 द्वारा सर्वर आर्ग में आईबी डिवाइस को मान्य करें</li>
+<li>https://github.com/sgl-project/sglang/pull/18053 में @Kangyan-Zhou द्वारा रात्रिकालीन टेट्स में त्रुटि आउटपुट में सुधार करें</li>
+<li>https://github.com/sgl-project/sglang/pull/18000 में @mattteochen द्वारा sm100 पर चेतावनी छोड़ दी गई</li>
+<li>https://github.com/sgl-project/sglang/pull/17960 में @Kangyan-Zhou द्वारा मर्ज किए गए कमिट इतिहास के साथ पुन: चलाएँ चरण कमांड को ठीक करें</li>
+<li>[बगफिक्स] https://github.com/sgl-project/sglang/pull/17815 में @khalil2ji3mp6 द्वारा ड्राफ्ट मॉडल निर्दिष्ट कॉन्फ़िगरेशन फ़ाइल को ठीक करें</li>
+<li>https://github.com/sgl-project/sglang/pull/16802 में @Fridge003 द्वारा pyproject.toml में टॉर्च यूआरएल इंडेक्स सेट करें</li>
+<li>[मीट्रिक] https://github.com/sgl-project/sglang/pull/18049 में @yinghai द्वारा वैकल्पिक अतिरिक्त मीट्रिक लेबल</li>
+<li>[बगफिक्स] https://github.com/sgl-project/sglang/pull/18013 में @zminglei द्वारा टुकड़े-टुकड़े क्यूडा ग्राफ को सक्षम करते समय जीपीटी-ओएसएस सटीकता समस्या को ठीक करें</li>
+<li>https://github.com/sgl-project/sglang/pull/18039 में @ispobock द्वारा swa kv कैश मेमोरी आवंटन को ठीक करें</li>
+<li>https://github.com/sgl-project/sglang/pull/18057 में @alisonshao द्वारा test_mla_int8_depseek_v3.py को अस्थायी रूप से अक्षम करें</li>
+<li>4-GPU/8-GPU वर्कफ़्लो जॉब को स्टेज-सी पर माइग्रेट करें और https://github.com/sgl-project/sglang/pull/17299 में @alisonshao द्वारा CI रजिस्ट्री डेकोरेटर जोड़ें</li>
+<li>https://github.com/sgl-project/sglang/pull/18050 में @Kangyan-Zhou द्वारा H200 धावकों के लिए इंस्टॉलेशन स्क्रिप्ट को ठीक करें</li>
+<li>[बगफिक्स] https://github.com/sgl-project/sglang/pull/17699 में @lingebeng द्वारा डिस्प्ले त्रुटि (असंगत संदर्भ) को ठीक करें</li>
+<li>[मॉडल] https://github.com/sgl-project/sglang/pull/9610 में @tc-mb द्वारा MiniCPM-V 4.5 का समर्थन करें</li>
+<li>यदि इनपुट में केवल https://github.com/sgl-project/sglang/pull/16610 में @Kangyan-Zhou द्वारा टेक्स्ट शामिल है, तो लापता इनपुट कलाकृतियों को अनुमति देने के लिए डिफ्यूजन रिक्वेस्ट वैलिडेशन को ठीक करें</li>
+<li>https://github.com/sgl-project/sglang/pull/16483 में @rogeryoungh द्वारा मिनीमैक्स_m2 में RMSNormTP में all_reduce को अनुकूलित करना</li>
+<li>https://github.com/sgl-project/sglang/pull/17540 में @ZhenshengWu द्वारा आधिकारिक CUDA 13.x छवि में मूनकेक आयात करते समय CUDA 12 निर्भरता को ठीक करें</li>
+<li>[फ़ीचर] समर्थन फ़ाइल: // https://github.com/sgl-project/sglang/pull/14490 में @ppraneth द्वारा मल्टीमॉडल इनपुट के लिए URL प्रारूप</li>
+<li>https://github.com/sgl-project/sglang/pull/14607 में @sleepcoo द्वारा qwen3-next ईगल3 का समर्थन करें</li>
+<li>करतब: https://github.com/sgl-project/sglang/pull/15119 में @yefei12 द्वारा ईगल3 के लिए लिंग फ्लैश v2.0 समर्थन जोड़ें</li>
+<li>हटाए गए 8-जीपीयू परीक्षणों को https://github.com/sgl-project/sglang/pull/18060 में @alisonshao द्वारा परीक्षण/मैनुअल/ में ले जाएं</li>
+<li>https://github.com/sgl-project/sglang/pull/18059 में @ispobock द्वारा वापस लेने पर बेदखल स्व स्थिति को रीसेट करें</li>
+<li>[एनपीयू] https://github.com/sgl-project/sglang/pull/17811 में @Estrella-xx द्वारा disaggregation_decode_enable_fake_auto पैरामीटर अनुकूलन</li>
+<li>[एनपीयू] https://github.com/sgl-project/sglang/pull/17025 में @jiasaokun-1 द्वारा सक्षम रिटर्न रूटेड विशेषज्ञों का समर्थन करता है</li>
+<li>[वीएलएम] https://github.com/sgl-project/sglang/pull/17420 में @yuan-luo द्वारा GLM4v के लिए get_rope_index को ऑप्टिमाइज़ करें</li>
+<li>https://github.com/sgl-project/sglang/pull/17674 में @yuan-luo द्वारा कस्टम-ऑल-रिड्यूस को अनुकूलित करें</li>
+<li>[बगफिक्स]: केवल भाषा का उपयोग करने से https://github.com/sgl-project/sglang/pull/18011 में @koush द्वारा विज़न एनकोडर के लिए स्थान आरक्षित नहीं किया जाना चाहिए</li>
+<li>[टेस्टफिक्स] https://github.com/sgl-project/sglang/pull/18047 में @glenliu21 द्वारा LoRA ओवरलैप लोडिंग परीक्षणों को फिर से लिखें</li>
+<li>[ठीक करें] https://github.com/sgl-project/sglang/pull/18051 में @yuan-luo द्वारा MiMo-V2-Flash में नो यूज़ कोड हटाएं</li>
+<li>फिक्स: https://github.com/sgl-project/sglang/pull/17991 में @yhyang201 द्वारा वीएलएम डीपी में डबल कमी से बचें।</li>
+<li>[प्रसार] cli: https://github.com/sgl-project/sglang/pull/18036 में @mickqian द्वारा ServerArgs में सामान्य ध्यान बैकएंड कॉन्फ़िगरेशन पेश करें</li>
+<li>[प्रसार] ठीक करें: https://github.com/sgl-project/sglang/pull/18069 में @mickqian द्वारा VAELoader के लिए गुम घटक नामों को ठीक करें</li>
+<li>https://github.com/sgl-project/sglang/pull/17430 में @साइमन-ली द्वारा पीडी पृथक्करण में मेटाडेटा भ्रष्टाचार का पता लगाने के लिए बूटस्ट्रैप_रूम सत्यापन जोड़ें</li>
+<li>[एएमडी] https://github.com/sgl-project/sglang/pull/18076 में @yctseng0211 द्वारा rocm छवि में एइटर संस्करण को ठीक करें</li>
+<li>https://github.com/sgl-project/sglang/pull/17986 में @ch-wan द्वारा अनुरोध प्रबंधन के लिए लॉगप्रोब तर्क को परिष्कृत करें</li>
+<li>[ईपीडी][रिफैक्टर]: https://github.com/sgl-project/sglang/pull/17921 में @liusy58 द्वारा gRPC परिवहन एकीकरण के लिए BaseMMReceiver पेश करें</li>
+<li>https://github.com/sgl-project/sglang/pull/18054 में @Kangyan-Zhou द्वारा sglang-कर्नेल के लिए प्रति कमिट टेस्ट जॉब फ़िल्टरिंग में सुधार करें</li>
+<li>ठीक करें: जब होस्ट https://github.com/sgl-project/sglang/pull/17929 में @RangerCD द्वारा 0.0.0.0 सुनता है तो zmq_to_tokenizer एनकोडर ट्रांसफर</li>
+<li>ठीक करें: https://github.com/sgl-project/sglang/pull/18024 में @Lollipop द्वारा Qwen3-VL के लिए सही वजन लोडिंग उपसर्ग मैपिंग</li>
+<li>[प्रसार] सीआई: https://github.com/sgl-project/sglang/pull/18038 में @yingluosanqian द्वारा CI में WarmupRunner को अस्वीकृत करें</li>
+<li>[AMD] MoRI को https://github.com/sgl-project/sglang/pull/18101 में @HaiShaw द्वारा रात्रिकालीन निर्माण जारी करने में सक्षम बनाता है</li>
+<li>[डिफ्यूजन] https://github.com/sgl-project/sglang/pull/18062 में @BBuf द्वारा FA4 के साथ रिंग पैरेलल बग को ठीक करें</li>
+<li>https://github.com/sgl-project/sglang/pull/16725 में @zhangxin81 द्वारा per_token_quant_fp8 कर्नेल में smem का समर्थन करें</li>
+<li>[डिफ्यूजन] https://github.com/sgl-project/sglang/pull/18026 में @RubiaCx द्वारा डिवाइस मैपिंग के लिए त्वरित निर्भरता को हटा दें</li>
+<li>[एनपीयू] https://github.com/sgl-project/sglang/pull/15363 में @zzzzzzzxh द्वारा माइंडस्पोर मॉडल समर्थन मो</li>
+<li>डॉक्स: Deepseek_ocr को लोकप्रिय मॉडल उपयोग में ले जाएं और https://github.com/sgl-project/sglang/pull/18120 में @sglang-bot द्वारा कुकबुक संदर्भ जोड़ें</li>
+<li>[एनपीयू] https://github.com/sgl-project/sglang/pull/17952 में @Sugar920 द्वारा रात्रिकालीन परीक्षण अपडेट करें</li>
+<li>https://github.com/sgl-project/sglang/pull/18084 में @yhyang201 द्वारा चरण-3.5-Flash मॉडल समर्थन जोड़ें</li>
+<li>[डीपसीक वी3.2] [बगफिक्स] स्लाइस इंडेक्सर और पैडिंग एफए3 जब https://github.com/sgl-project/sglang/pull/17076 में @xu-yfei द्वारा क्यूडा ग्राफ नहीं चला सकते</li>
+<li>[एनपीयू] https://github.com/sgl-project/sglang/pull/17964 में @khalil2ji3mp6 द्वारा आरोहण पर dsv32 रेडिक्सकैश का समर्थन करें</li>
+<li>[MiMoV2Flash] [फीचर]: https://github.com/sgl-project/sglang/pull/17634 में @TZHelloWorld द्वारा दो बैच ओवरलैप का समर्थन करें</li>
+<li>[ठीक करें] https://github.com/sgl-project/sglang/pull/17850 में @cctry द्वारा req_to_token पूल में डेटा रेस</li>
+<li>https://github.com/sgl-project/sglang/pull/18123 में @alisonshao द्वारा HF टोकन फिक्स के बाद test_mla_int8_depseek_v3.py को पुनः सक्षम करें</li>
+<li>सुविधा: https://github.com/sgl-project/sglang/pull/18134 में @dougyster द्वारा gpt-oss 120b रात्रिकालीन परीक्षण जोड़ना</li>
+<li>[प्रदर्शन] https://github.com/sgl-project/sglang/pull/14339 में @YiXR द्वारा रेडिक्स कैश निष्कासन प्रदर्शन को अनुकूलित करें</li>
+<li>[Diffsuion &amp; JIT_kernel] https://github.com/sgl-project/sglang/pull/18073 में @BBuf द्वारा QKNorm क्रॉस हेड्स कर्नेल</li>
+<li>[HiCache]: https://github.com/sgl-project/sglang/pull/17415 में @hzh0425 द्वारा डीपसीक v32 सीपीयू ऑफलोडिंग का समर्थन करें</li>
+<li>[प्रसार] यूएक्स: https://github.com/sgl-project/sglang/pull/18122 में @mickqian द्वारा लॉगिंग में सुधार करें</li>
+<li>[sgl-कर्नेल कर्नेल को JIT में ले जाएं] https://github.com/sgl-project/sglang/pull/17889 में @celve द्वारा JIT कॉन्सैट एमएलए कर्नेल जोड़ें</li>
+<li>https://github.com/sgl-project/sglang/pull/18091 में @HanHan009527 द्वारा GLM-4.7-FP8 tp8 H20 H20-3e के लिए ट्राइटन_फ्यूज्ड_मो कॉन्फ़िगरेशन जोड़ें</li>
+<li>[डिफ्यूजन] इमेज_एडिट की सेवा को ठीक करें, https://github.com/sgl-project/sglang/pull/18109 में @BBuf द्वारा इनपुट इमेज बग प्राप्त करें</li>
+<li>MoE रिफैक्टर: रिफैक्टर <code>modelopt_quant.py</code> -&gt; <code>flashinfer_trllm.py</code> @b8zhong द्वारा https://github.com/sgl-project/sglang/pull/16685 में</li>
+<li>https://github.com/sgl-project/sglang/pull/18131 में @klhhhh द्वारा डाउनस्ट्रीम एकीकरण के लिए मार्कडाउन/नोटबुक-अनुकूल दस्तावेज़ीकरण निर्यात का समर्थन करें</li>
+<li>[टेस्टफिक्स] https://github.com/sgl-project/sglang/pull/18140 में @glenliu21 द्वारा LoRA ओवरलैप लोडिंग परीक्षणों के लिए यूनिट परीक्षणों का उपयोग करें</li>
+<li>[NVIDIA] https://github.com/sgl-project/sglang/pull/18025 में @kaixih द्वारा run_eval.py में --top-k तर्क जोड़ें</li>
+<li>https://github.com/sgl-project/sglang/pull/14765 में @ajpqs द्वारा गीगाचैट 3 टूल पार्सर और परीक्षण</li>
+<li>[HiCache] फिक्स: https://github.com/sgl-project/sglang/pull/17265 में @00fish0 द्वारा मूनकेक बैच_एक्सिस्ट्स में एक्स्ट्रा_बैकएंड_टैग लागू करें</li>
+<li>[Perf] https://github.com/sgl-project/sglang/pull/18124 में @mmangkad द्वारा मल्टीथ्रेड लोडर में सेफटेंसर <code>load_file</code> का उपयोग करें</li>
+<li>[Docker] हार्डकोडेड <code>America/Los_Angeles</code> टाइमज़ोन को हटाएं, https://github.com/sgl-project/sglang/pull/18121 में @mmangkad द्वारा UTC के लिए डिफ़ॉल्ट</li>
+<li>https://github.com/sgl-project/sglang/pull/17183 में @Lzy17 द्वारा AMD PD/D PR ci</li>
+<li>https://github.com/sgl-project/sglang/pull/17198 में @xiaoweiw-nv द्वारा डायनामिक चंक साइजिंग के लिए प्रीफिल विलंबता प्रोफाइलिंग से पहले वार्मअप</li>
+<li>[पीडी] उपलब्धि: https://github.com/sgl-project/sglang/pull/17866 में @TTThanos द्वारा मूनकेक इंट्रा-नोड एनवीलिंक केवी ट्रांसफर का समर्थन करें</li>
+<li>[बगफिक्स] https://github.com/sgl-project/sglang/pull/18065 में @elvischenv द्वारा मिस्ट्रल लार्ज 3 NVFP4 TRTLLM MoE को ठीक करें</li>
+<li>फिक्स: https://github.com/sgl-project/sglang/pull/18192 में @ishandhanani द्वारा हमारी रिलीज़ में cu13 डेव कंटेनर जोड़ें</li>
+<li>https://github.com/sgl-project/sglang/pull/18193 में @Kangyan-Zhou द्वारा पथ-फ़िल्टर में टूटे हुए sgl_kernel बहिष्करण पैटर्न को वापस लाएं</li>
+<li>https://github.com/sgl-project/sglang/pull/11712 में @DiweiSun द्वारा xpu उपकरणों के लिए परीक्षण सक्षम करें</li>
+<li>[HiCache] उपलब्धि: https://github.com/sgl-project/sglang/pull/17648 में @vladnosiv द्वारा <code>sglext</code> और Prometheus मेट्रिक्स में HiCache के लिए विस्तृत कैश हिट ब्रेकडाउन जोड़ें</li>
+<li>[प्रसार] केवल https://github.com/sgl-project/sglang/pull/15592 में @yeahdongcn द्वारा कस्टम ऑप क्यूडा पथ (SiluAndMul और RMSNorm) में sgl_kernel आयात करें</li>
+<li>[प्रसार] हार्डवेयर: https://github.com/sgl-project/sglang/pull/17318 में @yeahdongcn द्वारा MTGPU (मल्टी-GPU, 5/N) पर प्रसार मॉडल का समर्थन करें</li>
+<li>[प्रसार] हार्डवेयर: https://github.com/sgl-project/sglang/pull/17346 में @yeahdongcn द्वारा MTGPU (doc, 6/N) पर प्रसार मॉडल का समर्थन करें</li>
+<li>https://github.com/sgl-project/sglang/pull/18097 में @harvenstar द्वारा स्ट्रीमिंग पैरेलल टूल कॉल टेस्ट केस जोड़ें</li>
+<li>https://github.com/sgl-project/sglang/pull/17535 में @satyamk7054 द्वारा Qwen3 एंबेडिंग के लिए वज़न नाम बदलें चेक अपडेट करें</li>
+<li>ठीक करें: यह सुनिश्चित करना कि रात्रिकालीन WHL को https://github.com/sgl-project/sglang/pull/18204 में @dougyster द्वारा नवीनतम प्रतिबद्धता के साथ टैग किया गया है</li>
+<li>[प्रसार] https://github.com/sgl-project/sglang/pull/17140 में @nono-Sang द्वारा निरंतर गतिशील अनुरोधों के तहत सर्वर कैश-डिट बग को ठीक करें</li>
+<li>[दस्तावेज़] https://github.com/sgl-project/sglang/pull/18207 में @kuafou द्वारा रीडमी टाइपो को ठीक करें</li>
+<li>मल्टीमॉडल के लिए सत्र ठीक करें और इसे https://github.com/sgl-project/sglang/pull/18152 में @aurickq द्वारा इंजन के माध्यम से उजागर करें</li>
+<li>qkvbfg रैखिक को एक रत्न में और f_b g_b को बैच वाले रत्न में फ्यूज करें। https://github.com/sgl-project/sglang/pull/17801 में @strgrb द्वारा</li>
+<li>ठीक करें: https://github.com/sgl-project/sglang/pull/18212 में @dougyster द्वारा बंपिंग नाइटली WHL संस्करण</li>
+<li>डाउनस्ट्रीम एकीकरण के लिए मार्कडाउन/नोटबुक-अनुकूल दस्तावेज़ीकरण निर्यात का समर्थन करें (सभी मार्कडाउन और आरएसटी फ़ाइलों की प्रतिलिपि बनाएँ) https://github.com/sgl-project/sglang/pull/18223 में @klhhhh द्वारा</li>
+<li>[प्रसार] कर्नेल फ़्यूज़न: https://github.com/sgl-project/sglang/pull/14717 में @jianyingzhu द्वारा क्वेन-इमेज, WAN और हुनयुआनवीडियो के लिए गेटेड अवशिष्ट लेयरनॉर्म स्केल शिफ्ट और लेयरनॉर्म स्केल शिफ्ट कर्नेल फ़्यूज़न</li>
+<li>[डीपजेम] https://github.com/sgl-project/sglang/pull/18111 में @Fridge003 द्वारा तेज वार्मअप के लिए एक ध्वज जोड़ें</li>
+<li>[रेडिक्सट्री][5/एन रिफैक्टर]: https://github.com/sgl-project/sglang/pull/18147 में @hzh0425 द्वारा कुंजी मिलान के लिए पूर्व और बाद की प्रसंस्करण विधियों का परिचय दें</li>
+<li>https://github.com/sgl-project/sglang/pull/18200 में @ch-wan द्वारा _alloc_extend_naive को npu एलोकेटर से बाहर ले जाना</li>
+<li>[डिफ्यूजन] https://github.com/sgl-project/sglang/pull/18247 में @BBuf द्वारा कोड स्वामी को अपडेट करें</li>
+<li>[प्रसार] प्रॉम्प्ट लॉग को जानकारी से डीबग में डाउनग्रेड करें। https://github.com/sgl-project/sglang/pull/17813 में @Evrard-Nil द्वारा</li>
+<li>सुनिश्चित करें कि हम https://github.com/sgl-project/sglang/pull/18129 में @nvcastet द्वारा डीपी पैडिंग के बिना सिम मेमोरी को हमेशा अक्षम करते हैं</li>
+<li>https://github.com/sgl-project/sglang/pull/16043 में @BJWang-ant द्वारा get k और k_scale ट्राइटन कर्नेल को फ़्यूज़ करके get_topk_ragged को अनुकूलित करें</li>
+<li>[प्रसार] [मोवा] https://github.com/sgl-project/sglang/pull/18107 में @CloudRipple द्वारा स्वच्छ कोड</li>
+<li>[प्रसार] https://github.com/sgl-project/sglang/pull/18221 में @nono-Sang द्वारा GPU-0 पर अनावश्यक मेमोरी उपयोग की बग को ठीक करें</li>
+<li>https://github.com/sgl-project/sglang/pull/17939 में @RunningLeon द्वारा अनुरोध के अनुसार space_between_special_tokens पास करने में सहायता करें</li>
+<li>https://github.com/sgl-project/sglang/pull/18145 में @RunningLeon द्वारा इंटर्न1-प्रो का समर्थन करें</li>
+<li>[प्रसार] रिफैक्टर: https://github.com/sgl-project/sglang/pull/18248 में @mickqian द्वारा मॉडल_स्टेज को स्टेज फ़ोल्डर में ले जाएं</li>
+<li>[एएमडी] https://github.com/sgl-project/sglang/pull/17895 में @michaelzhang-ai द्वारा किमी mi35x रात्रि परीक्षण, फ़ोल्डर संगठन और कई स्थिरता सुधार जोड़ें</li>
+<li>ठीक करें: https://github.com/sgl-project/sglang/pull/18240 में @zack041 द्वारा ध्यान परीक्षणों में MockModelRunner को ठीक करें</li>
+<li>https://github.com/sgl-project/sglang/pull/18195 में @mmangkad द्वारा H100 TP=2 पर Qwen3-Coder-Next-FP8 के लिए MoE फ़्यूज्ड कॉन्फ़िगरेशन जोड़ें</li>
+<li>[बगफिक्स] https://github.com/sgl-project/sglang/pull/18254 में @lingebeng द्वारा एक स्पष्ट तर्क त्रुटि को ठीक करें</li>
+<li>ठीक करें: https://github.com/sgl-project/sglang/pull/18225 में @zwang86 द्वारा रिलीज़-डॉक्स वर्कफ़्लो में SGLANG_IS_IN_CI env var जोड़ें</li>
+<li>https://github.com/sgl-project/sglang/pull/18064 में @cicirori द्वारा किमी k2.5 के मो जेम कॉन्फिग इनिट को ठीक करें</li>
+<li>[प्रसार] घर का काम: https://github.com/sgl-project/sglang/pull/18249 में @mickqian द्वारा चीनी अक्षरों को निषिद्ध करें</li>
+<li>[पीडी] https://github.com/sgl-project/sglang/pull/18163 में @Ch3ngY1 द्वारा विभिन्न टीपी आकार के साथ एमएचए मॉडल के लिए केवी ऑफसेट गणना में सुधार करें</li>
+<li>[पीडी] दस्तावेज़: दस्तावेज़ SGLANG_MOONCAKE_CUSTOM_MEM_POOL और https://github.com/sgl-project/sglang/pull/18259 में @stmatengss द्वारा समर्थित मान</li>
+<li>[दस्तावेज़] https://github.com/sgl-project/sglang/pull/18276 में @app/ द्वारा गलत वर्तनी और टाइपो को ठीक करें</li>
+<li>डाउनस्ट्रीम इंटीग्रेशन के लिए मार्कडाउन/नोटबुक-फ्रेंडली डॉक्यूमेंटेशन एक्सपोर्ट का समर्थन करें (चूहे की फाइलों को एमडी फाइलों में बदलें और सेव करें) https://github.com/sgl-project/sglang/pull/18278 में @klhhhh द्वारा</li>
+<li>https://github.com/sgl-project/sglang/pull/18274 में @alisonshao द्वारा प्रतिक्रिया-स्तर sglext का उपयोग करने के लिए test_return_routed_experts को ठीक करें</li>
+<li>[डिफ्यूजन] https://github.com/sgl-project/sglang/pull/18272 में @BBuf द्वारा मोवा के लिए लेयरवाइज ऑफलोड का समर्थन करें</li>
+<li>[XPU] https://github.com/sgl-project/sglang/pull/13561 में @airMeng द्वारा MoE को एकीकृत करें और XPU ध्यान बैकएंड में मामूली सुधार करें</li>
+<li>[ठीक करें] https://github.com/sgl-project/sglang/pull/17300 में @danielafrimi द्वारा FP4 Gemm के लिए हमेशा TP &gt; 4 का समर्थन करें</li>
+<li>[टुकड़े-टुकड़े ग्राफ़]: https://github.com/sgl-project/sglang/pull/18217 में @hzh0425 द्वारा MiniMax-M2 का समर्थन करें</li>
+<li>[पीडी] https://github.com/sgl-project/sglang/pull/18279 में @SangmingCai द्वारा मूनकेक बैकएंड के लिए मामूली कोड क्लीनअप</li>
+<li>docker: https://github.com/sgl-project/sglang/pull/18298 में @ishandhanani द्वारा GPU डीपप टाइमआउट बढ़ाने के लिए पैच जोड़ें</li>
+<li>[प्रसार] [हॉट फिक्स] https://github.com/sgl-project/sglang/pull/18296 में @yingluosanqian द्वारा PR 14717 के कारण होने वाली सटीकता बग को ठीक करें</li>
+<li>[कर्नेल] https://github.com/sgl-project/sglang/pull/18155 में @pansicheng द्वारा JIT apply_rope_with_cos_sin_cache_inplace जोड़ें</li>
+<li>यदि https://github.com/sgl-project/sglang/pull/18046 में @glenliu21 द्वारा add_tokens के साथ एडॉप्टर मिला तो त्रुटि हुई</li>
+<li>[प्रसार] उपलब्धि: T5 के TP समूह को https://github.com/sgl-project/sglang/pull/17818 में @nono-Sang द्वारा ट्रांसफार्मर के SP समूह को पुन: उपयोग करने की अनुमति दें</li>
+<li>https://github.com/sgl-project/sglang/pull/17654 में @ovidiusm द्वारा NixlKVManager अनुकूलन</li>
+<li>https://github.com/sgl-project/sglang/pull/18285 में @alisonshao द्वारा निर्धारित नियतात्मक बीजों का उपयोग करके परतदार परीक्षण_आवृत्ति_दंड_कम_शब्द_दोहराव को ठीक करें</li>
+<li>रिफैक्टर (qwen3-vl) https://github.com/sgl-project/sglang/pull/16781 में @aanandychen द्वारा स्थिति एन्कोडिंग इंटरपोलेशन को अनुकूलित करता है</li>
+<li>[डॉक्टर] https://github.com/sgl-project/sglang/pull/18321 में @alphabetc1 द्वारा SpecV2/STANDALONE/NGRAM के लिए स्पेक डिकोड डॉक्स को परिष्कृत करें</li>
+<li>[डॉक्टर] https://github.com/sgl-project/sglang/pull/18323 में @alphabetc1 द्वारा विशिष्ट डिकोड दस्तावेज़ के लिए एक सारांश अनुभाग जोड़ें</li>
+<li>[कर्नेल] https://github.com/sgl-project/sglang/pull/18067 में @celve द्वारा GPTQ-Marlin GEMM कर्नेल को JIT में माइग्रेट करें</li>
+<li>https://github.com/sgl-project/sglang/pull/18330 में @amote-i द्वारा एनपीयू के सर्वोत्तम अभ्यास को ठीक करें</li>
+<li>[प्रसार] [हॉट फिक्स] https://github.com/sgl-project/sglang/pull/18336 में @yingluosanqian द्वारा torch._dynamo.disable के कारण होने वाले torch.compile ग्राफ़ ब्रेक को ठीक करें</li>
+<li>https://github.com/sgl-project/sglang/pull/17847 में @XucSh द्वारा hicache जिट टेस्ट जोड़ें</li>
+<li>[प्रसार] फिक्स: https://github.com/sgl-project/sglang/pull/18317 में @xiaoyewww द्वारा छवि एन्कोडिंग चरण में टेक्स्ट एनकोडर मॉडल को ऑफलोड करें</li>
+<li>https://github.com/sgl-project/sglang/pull/18119 में @shaharmor98 द्वारा नेमोट्रॉन 3 नैनो परीक्षण जोड़ें</li>
+<li>https://github.com/sgl-project/sglang/pull/18377 में @Fridge003 द्वारा शुंकांगज़, डोंगजीयिंगडीजे, सैमुएलीज़ के लिए सीआई अनुमति जोड़ें</li>
+<li>[दस्तावेज़] फाल्कन एच1, हुनयुआन-लार्ज, क्वेन3-ओमनी समर्थन जोड़ें और https://github.com/sgl-project/sglang/pull/17888 में @pokymono द्वारा डिफ्यूजन उपयोग को अपडेट करें</li>
+<li>https://github.com/sgl-project/sglang/pull/16229 में @nealvaidya द्वारा NIXL कनेक्टर में हाइब्रिड मॉडल PD जोड़ें</li>
+<li>https://github.com/sgl-project/sglang/pull/18325 में @alisonshao द्वारा स्टेज-सी-टेस्ट-लार्ज-4-जीपीयू सुइट्स को विभाजित सुइट्स में मर्ज करें</li>
+<li>https://github.com/sgl-project/sglang/pull/18385 में @Fridge003 द्वारा &quot;[बिल्ड] aarch64 व्हील में पूर्ण कर्नेल सक्षम करें&quot; को वापस लाएं</li>
+<li>[Qwen3Next] https://github.com/sgl-project/sglang/pull/18271 में @hlu1 द्वारा फ़्यूज्ड_सिग्मॉइड_गेटिंग_डेल्टा_रूल_अपडेट_कर्नेल को ऑप्टिमाइज़ करें</li>
+<li>https://github.com/sgl-project/sglang/pull/18390 में @zhaochenyang20 द्वारा env var समर्थन के लिएexecute_shell_command का समर्थन करें</li>
+<li>[एनपीयू] https://github.com/sgl-project/sglang/pull/18344 में @Hexq0210 द्वारा एनपीयू दस्तावेज़ को अपडेट करें</li>
+<li>[डिफ्यूजन] https://github.com/sgl-project/sglang/pull/18257 में @BBuf द्वारा MOVA में फ़्यूज्ड_नॉर्म_स्केल_शिफ्ट लागू करें</li>
+<li>[डॉक्टर] https://github.com/sgl-project/sglang/pull/18404 में @mmangkad द्वारा सबसे पहले टॉर्च इंस्टॉल करने के लिए CUDA 13 इंस्टॉल गाइड अपडेट करें</li>
+<li>https://github.com/sgl-project/sglang/pull/18382 में @haojin2 द्वारा GLM-इमेज डिट्स से अनावश्यक मानदंड प्रकार तर्क हटाएं</li>
+<li>[डॉक्टर] https://github.com/sgl-project/sglang/pull/18350 में @mmangkad द्वारा पुराने <code>--fp4-gemm-backend</code> दस्तावेज़ को ठीक करें</li>
+<li>[प्रसार] फिक्स: https://github.com/sgl-project/sglang/pull/18386 में @mickqian द्वारा dist_timeout विकल्प का सम्मान करें</li>
+<li>[प्रसार] उपलब्धि: https://github.com/sgl-project/sglang/pull/18253 में @nono-Sang द्वारा टेंसर ट्रांसफर के ओवरहेड से बचने के लिए सीधे सर्वर पर वीडियो सहेजने का समर्थन करें</li>
+<li>[किमी-के2.5] एनवीएफपी4 किमी-के2.5 वेट मैपिंग को ठीक करें और https://github.com/sgl-project/sglang/pull/18370 में @mmangkad द्वारा सूची को बाहर करें</li>
+<li>[एनपीयू] [प्रसार] मॉडल: https://github.com/sgl-project/sglang/pull/13662 में @Makcum888e द्वारा Ascend पर WAN/FLUX/Qwen-Image/Qwen-Image-edit का समर्थन करें</li>
+<li>[ठीक करें] https://github.com/sgl-project/sglang/pull/18364 में @DarkSharpness द्वारा फ्लैशइनफर संस्करण अपडेट के बाद बैकएंड चयन को ठीक करें</li>
+<li>ठीक करें: https://github.com/sgl-project/sglang/pull/18394 में @zack041 द्वारा FP8 KV कैश का पता लगाने पर सर्वर_args.kv_cache_dtype को सिंक करें</li>
+<li>[प्रसार] उपलब्धि: https://github.com/sgl-project/sglang/pull/18161 में @nono-Sang द्वारा कुशल अनुक्रम शार्ड का समर्थन करें</li>
+<li>[मॉडलऑप्ट] https://github.com/sgl-project/sglang/pull/18189 में @vincentzed द्वारा टूटे हुए Qwen3-235B-A22B-Instruct-2507-NVFP4 लॉन्च को ठीक करें</li>
+<li>[प्रसार] रिफैक्टर: https://github.com/sgl-project/sglang/pull/18438 में @mickqian द्वारा कंपोनेंट_लोडर्स/ डायरेक्टरी के तहत ग्रुप कंपोनेंट लोडर</li>
+<li>https://github.com/sgl-project/sglang/pull/18396 में @debo3 द्वारा BMM1 में BF16 KV कैश में k_scale लागू करके TRT-LLM MLA बैकएंड को ठीक करें</li>
+<li>[प्रसार] कार्य: https://github.com/sgl-project/sglang/pull/18446 में @mickqian द्वारा प्रक्रिया शीर्षक को संशोधित करें</li>
+<li>https://github.com/sgl-project/sglang/pull/17777 में @tugot17 द्वारा LFM2 शॉर्टकॉन्व परतों में टेंसर समांतरता समर्थन जोड़ें</li>
+<li>[किमी-K2.5] https://github.com/sgl-project/sglang/pull/18440 में @mmangkad द्वारा <code>KimiK25</code> में गुम <code>quant_config</code> को ठीक करें</li>
+<li>https://github.com/sgl-project/sglang/pull/18453 में @merrymercy द्वारा pyproject.toml में लेखक की जानकारी अपडेट करें</li>
+<li>[मॉडलऑप्ट] https://github.com/sgl-project/sglang/pull/18224 में @vincentzed द्वारा क्वेन 3 नेक्स्ट कोडर NVFP4 का समर्थन करें</li>
+<li>https://github.com/sgl-project/sglang/pull/17810 में @SangmingCai द्वारा साझा वितरित घटक के रूप में मूनकेक TE को रिफैक्टर करना</li>
+<li>[बगफिक्स][पीडी]https://github.com/sgl-project/sglang/pull/17483 में @ZhengWG द्वारा पीडी में निरस्त होने पर मेटाडेटा_बफर_इंडेक्स रिसाव को ठीक करें</li>
+<li>ठीक करें: https://github.com/sgl-project/sglang/pull/18105 में @acelyc111 द्वारा ड्राफ्ट मॉडल रनर के गलत रिटर्न वैल्यू प्रकार को ठीक करें</li>
+<li>फिक्स: https://github.com/sgl-project/sglang/pull/18455 में @harvenstar द्वारा ह्यूमन-इवल इंस्टॉल के लिए --नो-बिल्ड-आइसोलेशन का उपयोग करें</li>
+<li>[एएमडी] https://github.com/sgl-project/sglang/pull/18423 में @bingxche द्वारा aiter को v0.1.10.post2 पर अपडेट करें</li>
+<li>[एएमडी] सीआई - एएमडी दैनिक छवि रिलीज को ठीक करें और https://github.com/sgl-project/sglang/pull/18452 में @yctseng0211 द्वारा निर्भरता स्थापित करें</li>
+<li>[डीएलएलएम] https://github.com/sgl-project/sglang/pull/18171 में @edwardzjl द्वारा संयुक्त M2T और T2T डिकोडिंग के लिए JointThreshold एल्गोरिथ्म जोड़ें</li>
+<li>https://github.com/sgl-project/sglang/pull/17828 में @LHXuuu द्वारा संपीड़ित-टेंसर MoEs को उपेक्षित परतों का समर्थन करें</li>
+<li>https://github.com/sgl-project/sglang/pull/18471 में @Fridge003 द्वारा &quot;गेट k और k_scale ट्राइटन कर्नेल को फ़्यूज़ करके get_topk_ragged को अनुकूलित करें&quot; को वापस लाएं</li>
+<li>करतब: https://github.com/sgl-project/sglang/pull/17924 में @yrk111222 द्वारा मल्टीमॉडल_जेन मॉडल के लिए मॉडलस्कोप समर्थन जोड़ें</li>
+<li>[प्रसार] कार्य: https://github.com/sgl-project/sglang/pull/18477 में @mickqian द्वारा अशुद्ध शटडाउन और संसाधन लीक को ठीक करें</li>
+<li>[फ़ीचर] https://github.com/sgl-project/sglang/pull/10707 में @zzhbrr द्वारा जेम्मा-3 के लिए द्विदिशीय ध्यान का समर्थन करें</li>
+<li>https://github.com/sgl-project/sglang/pull/18273 में @klshuster द्वारा <code>quantize_config</code> से <code>_initialize_model</code> पास करें</li>
+<li>डेटा को ऑटो-डाउनलोड करने के लिए एमएमएलयू बेंचमार्क को ठीक करें और https://github.com/sgl-project/sglang/pull/18486 में @JustinTong0323 द्वारा पथ समस्या का समाधान करें</li>
+<li>[मॉडल] https://github.com/sgl-project/sglang/pull/18489 में @zju-stu-lizheng द्वारा Qwen3.5 मॉडल के लिए समर्थन जोड़ना</li>
+<li>[AMD] https://github.com/sgl-project/sglang/pull/17476 में @bingxche द्वारा amd ci मॉनिटर जोड़ें</li>
+<li>करतब (केवी-इवेंट): https://github.com/sgl-project/sglang/pull/18205 में @ishandhanani द्वारा स्टोरेज टियर ट्रैकिंग के लिए केवी इवेंट प्रकारों में मध्यम फ़ील्ड जोड़ें</li>
+<li>दस्तावेज़: https://github.com/sgl-project/sglang/pull/18479 में @zack041 द्वारा मॉडलॉप्ट दस्तावेज़ का विस्तार और अद्यतन करें</li>
+<li>कैश_कॉन्फिग_इन्फो मीट्रिक जोड़ें। https://github.com/sgl-project/sglang/pull/17273 में @kartikx द्वारा</li>
+<li>[HiCache][PP] https://github.com/sgl-project/sglang/pull/16395 में @stmatengss द्वारा अनुकूलता के लिए टेस्ट केस जोड़ें</li>
+<li>https://github.com/sgl-project/sglang/pull/18379 में @Qiaolin-Yu द्वारा spec v2 में निष्क्रिय बैच पूर्वानुमान dtype को ठीक करें</li>
+<li>https://github.com/sgl-project/sglang/pull/18512 में @maocheng23 द्वारा अधिक बैकएंड के लिए बेंच_वन_बैच_सर्वर को संगत बनाएं</li>
+<li>[ईपीडी] सर्वर हैंग को ठीक करने के लिए अधिसूचना तंत्र जोड़ें और https://github.com/sgl-project/sglang/pull/18229 में @liusy58 द्वारा टाइमआउट env var जोड़ें</li>
+<li>https://github.com/sgl-project/sglang/pull/18297 में @JustinTong0323 द्वारा ट्रांसफार्मर v5 के साथ Deepseekv32 संगतता</li>
+<li>https://github.com/sgl-project/sglang/pull/18521 में @JustinTong0323 द्वारा GlmMoeDsaForCausalLM का समर्थन करें</li>
+<li>[एएमडी] https://github.com/sgl-project/sglang/pull/18425 में @yctseng0211 द्वारा एइटर-प्रीबिल्ड चालू करें</li>
+<li>[HiCache] फिक्स: स्टोरेजमेट्रिक्सकलेक्टर को https://github.com/sgl-project/sglang/pull/18354 में @alphabetc1 द्वारा दो बार प्रारंभ किया गया था</li>
+<li>[डीएलएलएम] https://github.com/sgl-project/sglang/pull/17484 में @ClawSeven द्वारा बुनियादी डीएलएलएम शेड्यूलिंग रणनीति और कार्यान्वयन</li>
+<li>[प्रसार] उपलब्धि: https://github.com/sgl-project/sglang/pull/18179 में @nono-Sang द्वारा समानांतर वान-वे डिकोड का समर्थन करें</li>
+<li>[एनपीयू] [सीआई] https://github.com/sgl-project/sglang/pull/18523 में @Makcum888e द्वारा केवल मल्टीमॉडल_जेन में परिवर्तन होने पर मल्टीमॉडल एनपीयू सीआई चलाने में सक्षम करें</li>
+<li>[प्रसार] फिक्स: https://github.com/sgl-project/sglang/pull/18187 में @mickqian द्वारा fsdp को ठीक करें</li>
+<li>[sgl-kernel] https://github.com/sgl-project/sglang/pull/18362 में @BBuf द्वारा डीपगेम को अपग्रेड करें</li>
+<li>[एनपीयू][दस्तावेज़] https://github.com/sgl-project/sglang/pull/18360 में @husf1130 द्वारा आरोही एनपीयू पर सर्वोत्तम अभ्यास के लिए दस्तावेज़ों में सुधार करें</li>
+<li>[एनपीयू] https://github.com/sgl-project/sglang/pull/18474 में @Hexq0210 द्वारा एनपीयू दस्तावेज़ को अपडेट करें</li>
+<li>फिक्स (कॉन्फिग): https://github.com/sgl-project/sglang/pull/18532 में @zju-stu-lizheng द्वारा कॉन्फिग फ़ाइल के माध्यम से माम्बा स्टेट डीटाइप को सेट करने में सहायता करें</li>
+<li>[एनपीयू] [दस्तावेज़] https://github.com/sgl-project/sglang/pull/18561 में @husf1130 द्वारा आरोही एनपीयू के सर्वोत्तम अभ्यास के लिए हाइपरलिंक के बारे में बग को ठीक करें</li>
+<li>https://github.com/sgl-project/sglang/pull/18562 में @Fridge003 द्वारा &quot;[sgl-kernel] अपग्रेड डीपगेम&quot; को वापस लाएं</li>
+<li>https://github.com/sgl-project/sglang/pull/18488 में @1am9trash द्वारा dsv32 mi355 के लिए टाइललैंग स्पार्स डिकोड एफडब्ल्यूडी</li>
+<li>https://github.com/sgl-project/sglang/pull/16521 में @ycchen-tw द्वारा मल्टी-टर्न (रिग्रेशन) में जेनरेट किए गए टोकन को शामिल करने के लिए रेडिक्स कैश कुंजी को ठीक करें</li>
+<li>ग़लत प्रीफ़िल लॉग ठीक करें। https://github.com/sgl-project/sglang/pull/18570 में @hnyls2002 द्वारा</li>
+<li>[डॉक्टर] व्यापक गाइड: https://github.com/sgl-project/sglang/pull/18096 में @zhaohaidao द्वारा डीपी, डीपीए और एसएमजी सर्वोत्तम प्रथाओं को नेविगेट करना</li>
+<li>https://github.com/sgl-project/sglang/pull/18588 में @zhaochenyang20 द्वारा आरएल रोलआउट सिस्टम लाभों के साथ एसएमजी गाइड को बढ़ाएं</li>
+<li>https://github.com/sgl-project/sglang/pull/18566 में @hnyls2002 द्वारा कैश हिट दर UT जोड़ें</li>
+<li>[एएमडी] जानूस-प्रो क्रैश को ठीक करें और https://github.com/sgl-project/sglang/pull/18269 में @michaelzhang-ai द्वारा किमी-K2.5 रात्रिकालीन परीक्षण जोड़ें</li>
+<li>https://github.com/sgl-project/sglang/pull/18553 में @BourneSun0527 द्वारा dsv3.2 पर बग ठीक करें</li>
+<li>https://github.com/sgl-project/sglang/pull/18528 में @1am9trash द्वारा Fp8 प्रीफ़िल एटीएन कर्नेल एकीकरण</li>
+<li>https://github.com/sgl-project/sglang/pull/17756 में @wangfakang द्वारा सिम्म मेमोरी के साथ cp-atten-allgather बफ़र्स पंजीकृत करें</li>
+<li>[एनपीयू] समर्थन मॉडल स्काईवर्क-रिवार्ड-जेम्मा2-2-27बी-जेडजेडपीएच923जेडजेड @McZyWu द्वारा https://github.com/sgl-project/sglang/pull/16947 में</li>
+<li>[V3.2] https://github.com/sgl-project/sglang/pull/18613 में @Fridge003 द्वारा डिफ़ॉल्ट CP टोकन विभाजन विधि को <code>--round-robin-split</code> में बदलें</li>
+<li>https://github.com/sgl-project/sglang/pull/17780 में @venantjh2 द्वारा एम्बेडिंग मॉडल के साथ लोरा को सक्षम करने के लिए समर्थन जोड़ें</li>
+<li>https://github.com/sgl-project/sglang/pull/18632 में @ispobock द्वारा dllm के लिए प्रीफ़िल आँकड़े ठीक करें</li>
+<li>https://github.com/sgl-project/sglang/pull/17997 में @tugot17 द्वारा LMF2 MoE मॉडल आर्किटेक्चर जोड़ें</li>
+<li>https://github.com/sgl-project/sglang/pull/18531 में @merrymercy द्वारा शोर वाले स्टार्टअप लॉग संदेशों और रिफैक्टर लोडर.py को साफ़ करें</li>
+<li>[प्रसार] दस्तावेज़: https://github.com/sgl-project/sglang/pull/18095 में @qianyue76 द्वारा दस्तावेज़ों में प्रसार दस्तावेज़ को समेकित करें</li>
+<li>[पीसीजी] https://github.com/sgl-project/sglang/pull/18405 में @Oasis-Git द्वारा GPT OSS ट्राइटन कर्नेल समर्थन</li>
+<li>[बगफिक्स] https://github.com/sgl-project/sglang/pull/18535 में @1195343015 द्वारा PR #18273 के कारण उत्पन्न कॉन्फिग बग को ठीक करें</li>
+<li>https://github.com/sgl-project/sglang/pull/16186 में @vincentzed द्वारा किमी लीनियर स्ट्रीम सिंक से बचें</li>
+<li>https://github.com/sgl-project/sglang/pull/18494 में @Chen-0210 द्वारा चेन-0210 के लिए CI अनुमति जोड़ें</li>
+<li>https://github.com/sgl-project/sglang/pull/18655 में @liupeng374 द्वारा glm5 md</li>
+<li>[प्रसार] फिक्स: वेबयूआई https://github.com/sgl-project/sglang/pull/18473 में @yeahdongcn द्वारा wan2.2 का उपयोग करके उत्पन्न वीडियो को सही ढंग से प्रदर्शित नहीं कर सकता है</li>
+<li>https://github.com/sgl-project/sglang/pull/18650 में @hnyls2002 द्वारा <code>pr-test</code> के लिए और अधिक CI रन की सूची बनाएं</li>
+<li>https://github.com/sgl-project/sglang/pull/18657 में @xiaobaicxy द्वारा npu पर glm5 readme को अपडेट करें</li>
+<li>https://github.com/sgl-project/sglang/pull/18658 में @hnyls2002 द्वारा <code>/rerun-stage</code> के लिए अधिकतम-समानांतर को ठीक करें</li>
+<li>https://github.com/sgl-project/sglang/pull/13919 में @Edwardf0t1 द्वारा मॉडलऑप्ट क्वांटाइजेशन कॉन्फिग पार्सिंग को अपडेट करें</li>
+<li>[माम्बा] https://github.com/sgl-project/sglang/pull/18444 में @danielafrimi द्वारा SSM कैश dtype के लिए फ्लोट16 समर्थन जोड़ें</li>
+<li>मौन रूप से ट्रिगर किए गए परीक्षण के लिए अधिकतम-समानांतर को फिर से ठीक करने का प्रयास करें। https://github.com/sgl-project/sglang/pull/18686 में @hnyls2002 द्वारा</li>
+<li>https://github.com/sgl-project/sglang/pull/18693 में @ispobock द्वारा सीआई अनुमति अपडेट करें</li>
+<li>[एएमडी] rocm 7.2 छवि रिलीज, पीआर परीक्षण, https://github.com/sgl-project/sglang/pull/17799 में @yctseng0211 द्वारा रात्रि परीक्षण</li>
+<li>[फ्लैशइनफर ऑटोट्यून] https://github.com/sgl-project/sglang/pull/18500 में @YAMY1234 द्वाराhidden_states_scale पर गलत फ़्लैटन को हटाकर फ़्लैशइन्फर FP4 MoE ऑटोट्यूनिंग क्रैश को ठीक करें</li>
+<li>[Qwen3_5] https://github.com/sgl-project/sglang/pull/18538 में @zju-stu-lizheng द्वारा रिफैक्टर <code>Qwen3_5ForCausalLMMTP</code> वर्ग कार्यान्वयन</li>
+<li>https://github.com/sgl-project/sglang/pull/18557 में @wplf द्वारा मॉडल-पथ विकल्प शामिल करने के लिए README कमांड को अपडेट करें</li>
+<li>ठीक करें: /मेट्रिक्स एंडपॉइंट हमेशा https://github.com/sgl-project/sglang/pull/18552 में @2JooYeon द्वारा पीडी डिसएग्रीगेशन मोड में इंजन_टाइप = &quot;एकीकृत&quot; रिपोर्ट करता है</li>
+<li>[Z-इमेज] https://github.com/sgl-project/sglang/pull/18560 में @rootonchair द्वारा TextEncoderConfig को Qwen3TextConfig से बदलें</li>
+<li>[AMD] https://github.com/sgl-project/sglang/pull/18698 में @akao-amd द्वारा ROCm 7.2.0 के लिए रिलीज़ इमेज बिल्ड सक्षम करें</li>
+<li>[चढ़ना]https://github.com/sgl-project/sglang/pull/18544 में @chenxu214 द्वारा qwen3.5 का समर्थन करें</li>
+<li>[एएमडी] एएमडी छवि रिलीज समय को रीसेट करें और https://github.com/sgl-project/sglang/pull/18707 में सीआई कतार समय को @yctseng0211 तक कम करें</li>
+<li>[एएमडी] https://github.com/sgl-project/sglang/pull/18607 में @1am9trash द्वारा mtp के साथ TP4 dsv3 मॉडल चलाते समय सटीकता की समस्या को ठीक करें</li>
+<li>https://github.com/sgl-project/sglang/pull/18302 में @harvenstar द्वारा टूल_चॉइस = ऑटो नाइटली टेस्ट केस जोड़ें</li>
+<li>https://github.com/sgl-project/sglang/pull/18720 में @कंगयान-झोउ द्वारा फोर्कड पीआर के लिए पीआर आधारित docker और पीपीआई वर्कफ़्लो कार्य बनाएं</li>
+<li>https://github.com/sgl-project/sglang/pull/18380 में @alisonshao द्वारा प्रभाव तुलना के लिए उच्च तापमान का उपयोग करके परतदार दंड परीक्षणों को ठीक करें</li>
+<li>https://github.com/sgl-project/sglang/pull/18332 में @scottjlee द्वारा <code>spec_accept_histogram</code> अनुरोध आँकड़ा जोड़ें</li>
+<li>रिफैक्टर: https://github.com/sgl-project/sglang/pull/18682 में @slin1237 द्वारा स्थानीय प्रोटो संकलन को smg-grpc-प्रोटो पैकेज से बदलें।</li>
+<li>[बगफिक्स] https://github.com/sgl-project/sglang/pull/18723 में @yizheng2077 द्वारा सर्वर_आर्ग्स में हैंडल मांबा रेडिक्स कैश में बग को ठीक करें</li>
+<li>https://github.com/sgl-project/sglang/pull/18725 में @Kangyan-Zhou द्वारा B200 इंस्टॉलेशन समस्या को ठीक करें</li>
+<li>रिफैक्टर: gRPC cliZent को https://github.com/sgl-project/sglang/pull/18730 में @slin1237 द्वारा साझा टोकरा निर्भरता में समेकित करें</li>
+<li>https://github.com/sgl-project/sglang/pull/18586 में @BBuf द्वारा sgl-कर्नेल निर्माण को गति दें</li>
+<li>ठीक करें: https://github.com/sgl-project/sglang/pull/18735 में @dougyster द्वारा pypi pr वर्कफ़्लो में छवि संस्करण</li>
+<li>रिफैक्टर: https://github.com/sgl-project/sglang/pull/18737 में @slin1237 द्वारा lib.rs से क्रेट री-एक्सपोर्ट उपनाम हटाएं</li>
+<li>https://github.com/sgl-project/sglang/pull/18460 में @SangmingCai द्वारा मूनकेक स्टोर में आरंभीकृत ट्रांसफर इंजन का पुन: उपयोग करें</li>
+<li>https://github.com/sgl-project/sglang/pull/18741 में @HaiShaw द्वारा नवीनतम AITER v0.1.10.post3 के साथ ROCm7.2 छवि बनाएं</li>
+<li>[डिफ्यूजन] [बग] https://github.com/sgl-project/sglang/pull/18704 में @haojin2 द्वारा GLM-इमेज टेक्स्ट एनकोडर कॉन्फिगरेशन के लापता इनिशियलाइज़ेशन को ठीक करें</li>
+<li>https://github.com/sgl-project/sglang/pull/18757 में @alisonshao द्वारा glm_image.py में अमान्य आयात पथ ठीक करें</li>
+<li>https://github.com/sgl-project/sglang/pull/18759 में @merrymercy द्वारा वज़न_utils.py में परिवर्तन वापस लाएं</li>
+<li>उपलब्धि: https://github.com/sgl-project/sglang/pull/18450 में @alphabetc1 द्वारा रिलीज़ लुकअप का समर्थन करें</li>
+<li>https://github.com/sgl-project/sglang/pull/18768 में @BourneSun0527 द्वारा npu पर glm5 रीडमी को संशोधित करें</li>
+<li>[एएमडी] https://github.com/sgl-project/sglang/pull/18716 में @bingxche द्वारा मल्टीमॉडल टेस्ट 1 जीपीयू को ठीक करें</li>
+<li>[प्रसार] अनुरोधों के माध्यम से उत्पन्न छवियों/वीडियो की गुणवत्ता समायोजन की अनुमति देता है। https://github.com/sgl-project/sglang/pull/17937 में @IPostYellow द्वारा</li>
+<li>[बग] ने https://github.com/sgl-project/sglang/pull/18687 में @blazingbhaneek द्वारा मल्टीमॉडल जेनरेशन टेस्ट में स्थानीय मॉडल लोडिंग समस्या को ठीक किया</li>
+<li>[कर्नेल] https://github.com/sgl-project/sglang/pull/17934 में @pansicheng द्वारा JIT रोटरी_एम्बेडिंग_कर्नेल जोड़ें</li>
+<li>[विशेषता] https://github.com/sgl-project/sglang/pull/18760 में @hnyls2002 द्वारा ईगल v1 फ़िल्टर बेमेल को ठीक करने के लिए सत्यापन से पहले टाइमआउट को आगे बढ़ाएं</li>
+<li>[प्रसार] उपलब्धि: https://github.com/sgl-project/sglang/pull/18619 में @xiaoyewww द्वारा qwen-image-edit-2511 के लिए समर्थन टीपी</li>
+<li>https://github.com/sgl-project/sglang/pull/18766 में @hnyls2002 द्वारा प्रतीक्षा/चलने के चरणों के लिए अनुरोध टाइमआउट env var का नाम बदलें</li>
+<li>[बगफिक्स] https://github.com/sgl-project/sglang/pull/18727 में @SangmingCai द्वारा पीडी मॉड्यूल में एनएसए इंडेक्सर कैश इंडेक्स बेमेल होने पर चेतावनियां जोड़ें</li>
+<li>https://github.com/sgl-project/sglang/pull/18598 में @ant-yy द्वारा LingV2_5 मॉडल का समर्थन करें</li>
+<li>[प्रसार] उपलब्धि: https://github.com/sgl-project/sglang/pull/17507 में @tie-pilot-qxw द्वारा SparseVideoGen2 ध्यान बैकएंड का समर्थन करें</li>
+<li>[शेड्यूल] https://github.com/sgl-project/sglang/pull/18654 में @yinghai द्वारा अनुकूलित_इन्फो की स्ट्रीमिंग रिटर्न को ठीक करें</li>
+<li>https://github.com/sgl-project/sglang/pull/18788 में @ispobock द्वारा अप्रयुक्त पुन: संचालन चरणों को साफ़ करें</li>
+<li>https://github.com/sgl-project/sglang/pull/18786 में @ispobock द्वारा मांबा कैश आवंटन समायोजित करें</li>
+<li>https://github.com/sgl-project/sglang/pull/18791 में @ispobock द्वारा gsm8k परीक्षण बढ़ाएं</li>
+<li>https://github.com/sgl-project/sglang/pull/18793 में @ispobock द्वारा रिंग मॉडल के लिए क्लीनअप डिबग लॉग</li>
+<li>https://github.com/sgl-project/sglang/pull/18480 में @mattteochen द्वारा क्यूडा उपलब्धता गार्ड जोड़ा गया</li>
+<li>[प्रसार] रिफैक्टर: https://github.com/sgl-project/sglang/pull/18789 में @mickqian द्वारा FSDP लोडर में अनावश्यक default_dtype और पैरामीटर_dtype पैरामीटर को मर्ज करें</li>
+<li>[प्रसार] फिक्स: https://github.com/sgl-project/sglang/pull/18462 में @yeahdongcn द्वारा वेबुई टास्क_टाइप चेक</li>
+<li>[प्रसार] https://github.com/sgl-project/sglang/pull/18790 में @triple-mu द्वारा टाइपो को ठीक करें</li>
+<li>[प्रसार] कार्य: https://github.com/sgl-project/sglang/pull/18728 में @mickqian द्वारा VAE समानांतर डिकोडिंग में बैच किए गए P2P ऑप्स का उपयोग करें</li>
+<li>[कर्नेल स्लिमिंग] https://github.com/sgl-project/sglang/pull/18543 में @celve द्वारा GPTQ-Marlin रीपैक कर्नेल को JIT में माइग्रेट करें</li>
+<li>https://github.com/sgl-project/sglang/pull/17213 में @dongjiyingdjy द्वारा रिफैक्टर संदर्भ समानांतर स्थिति</li>
+<li>[बगफिक्स] https://github.com/sgl-project/sglang/pull/16067 में @kuafou द्वारा रेडिक्स कैश (#15840) के साथ शेड्यूलिंग विफल होने पर मांबा स्लॉट लीक को ठीक करें</li>
+<li>उन अनुरोधों के लिए डबल-फ्री केवी कैश को ठीक करें जो पहले ही समाप्त हो चुके हैं और https://github.com/sgl-project/sglang/pull/18694 में @JD-ETH द्वारा प्रीएम्प्शन के दौरान मुक्त कर दिए गए हैं।</li>
+<li>https://github.com/sgl-project/sglang/pull/18817 में @Kangyan-Zhou द्वारा post_ci_failures_to_slack.py में अधिसूचित उपयोगकर्ता को अपडेट करें</li>
+<li>[FlashInfer] https://github.com/sgl-project/sglang/pull/18448 में @mmangkad द्वारा 0.6.2 से 0.6.3 तक बंप फ्लैशइंफर संस्करण</li>
+<li>https://github.com/sgl-project/sglang/pull/18824 में @कंगयान-झोउ द्वारा रात्रिकालीन परीक्षणों के लिए प्रदर्शन डैशबोर्ड को अपडेट करें</li>
+<li>[Perf] https://github.com/sgl-project/sglang/pull/17613 में @zminglei द्वारा Qwen3-Next का रिफैक्टर पीसवाइज क्यूडा ग्राफ समर्थन</li>
+<li>उपलब्धि: https://github.com/sgl-project/sglang/pull/18743 में @YazhiGao द्वारा SGLANG_DISTRIBUTED_INIT_METHOD_OVERRIDE env var जोड़ें</li>
+<li>[पीडी-डिसैग] प्रीबिल्ट बैच निरस्त होने पर डबल फ्री को ठीक करें। https://github.com/sgl-project/sglang/pull/18822 में @hnyls2002 द्वारा</li>
+<li>सामान्य/ईगल के लिए टाइमआउट गर्भपात किट जोड़ें। https://github.com/sgl-project/sglang/pull/18815 में @hnyls2002 द्वारा</li>
+<li>[Env] https://github.com/sgl-project/sglang/pull/17204 में @alphabetc1 द्वारा environ.py में hicache vars को केंद्रीकृत करें</li>
+<li>https://github.com/sgl-project/sglang/pull/18705 में @qmzznbxhl द्वारा डिसैग डिकोड प्रीलोक कतार में वापस लिए गए अनुरोधों के लिए हैंडल निरस्त करें</li>
+<li>[प्रसार][मूसा] समाधान: https://github.com/sgl-project/sglang/pull/18456 में @yeahdongcn द्वारा PR #13662 के कारण मूसा प्लेटफॉर्म का टूटना</li>
+<li>https://github.com/sgl-project/sglang/pull/17610 में @JD-ETH द्वारा प्रतीक्षा कतार मिस मेटाडेटा से फिक्स/आंशिक जेन</li>
+<li>[वीएलएम][एलएलएम] https://github.com/sgl-project/sglang/pull/18782 में @yuan-luo द्वारा फ़्यूज्ड_मो ट्राइटन कर्नेल टीएमए को ऑप्टिमाइज़ करें</li>
+<li>[एएमडी] ROCm Docker रिलीज में sgl-मॉडल-गेटवे बिल्ड त्रुटियों को @bingxche द्वारा https://github.com/sgl-project/sglang/pull/18836 में ठीक करें</li>
+<li>कर्नेल: https://github.com/sgl-project/sglang/pull/17554 में @Johnsonms द्वारा फ़्यूज्ड कर्नेल के साथ NSA मल्टी-स्पेक बैकएंड में डिकोडिंग मेटाडेटा को अनुकूलित करें</li>
+<li>https://github.com/sgl-project/sglang/pull/18126 में @whybeyoung द्वारा dsv32 encode_messages को ठीक करें</li>
+<li>https://github.com/sgl-project/sglang/pull/18829 में @ispobock द्वारा रिंग मॉडल के लिए ci परीक्षण जोड़ें</li>
+<li>करतब: https://github.com/sgl-project/sglang/pull/13313 में @raayaandhar द्वारा <code>rope_type: &quot;yarn&quot;</code> के साथ <code>mrope_section</code> का समर्थन करें</li>
+<li>https://github.com/sgl-project/sglang/pull/18719 में @Kangyan-Zhou द्वारा रात्रिकालीन सट्टा डिकोडिंग परीक्षणों के लिए SGLANG_ENABLE_SPEC_V2 सक्षम करें</li>
+<li>[कर्नेल स्लिमिंग] https://github.com/sgl-project/sglang/pull/18475 में @BBuf द्वारा fast_hadamard_transform को जिट_कर्नेल पर ले जाएं</li>
+<li>[डिफ्यूजन] https://github.com/sgl-project/sglang/pull/18540 में @BBuf द्वारा <code>channels_last_3d</code> के साथ ऑप्ट vae डिकोड</li>
+<li>https://github.com/sgl-project/sglang/pull/18847 में @mmangkad द्वारा CI अनुमतियाँ जोड़ें</li>
+<li>https://github.com/sgl-project/sglang/pull/16907 में @bingps द्वारा DeepSeek-V3.2-AWQ के लिए मॉडल लोडिंग ठीक करें</li>
+<li>[डॉक्टर] सट्टा डिकोडिंग नोटबुक को https://github.com/sgl-project/sglang/pull/18395 में @alphabetc1 द्वारा मार्कडो में बदलें</li>
+<li>मॉडल: https://github.com/sgl-project/sglang/pull/18040 में @blazingbhaneek द्वारा IBM ग्रेनाइट (डेंस/माम्बा + MoE) को सपोर्ट करें</li>
+<li>[ठीक करें] पुराने ड्राइवर मेटाडेटा के साथ नए जीपीयू पर सही जेआईटी कर्नेल संकलन। https://github.com/sgl-project/sglang/pull/18496 में @muse-coder द्वारा</li>
+<li>[AMD] https://github.com/sgl-project/sglang/pull/18753 में @andyluo7 द्वारा फिक्स/qwen3 5 amd रोप कटेडएसएल फ़ॉलबैक</li>
+<li>[परफ] https://github.com/sgl-project/sglang/pull/18851 में @zhendonghua द्वारा H100 GPU पर MiniMax M2 फ़्यूज्ड मो कर्नेल को ट्यून करें</li>
+<li>पूर्ण: https://github.com/sgl-project/sglang/pull/18833 में @zhangxiaolei123456 द्वारा h20 के लिए मिनीमैक्स-2.5 फ़्यूज्ड_मो ट्यूनिंग कॉन्फ़िगरेशन जोड़ें</li>
+<li>[प्रसार]: https://github.com/sgl-project/sglang/pull/18840 में @Ratish1 द्वारा UlyssesAttention के लिए torch.compile सक्षम करें</li>
+<li>https://github.com/sgl-project/sglang/pull/18604 में @haowen-han द्वारा dp2 tp4 होने पर kimi2.5 पर बग ठीक करें</li>
+<li>https://github.com/sgl-project/sglang/pull/18857 में @fzyzcjy द्वारा एक्सट्रेक्ट डम्पर और प्रीफिल डिलेयर परीक्षण आम उपयोगिताएँ</li>
+<li>https://github.com/sgl-project/sglang/pull/18859 में @fzyzcjy द्वारा गुम डम्पर परीक्षण जोड़ें</li>
+<li>[एएमडी] https://github.com/sgl-project/sglang/pull/18761 में @michaelzhang-ai द्वारा रात्रिकालीन 1-जीपीयू परीक्षण विफलताओं और बेंच_सर्विंग रिग्रेशन को ठीक करें</li>
+<li>[प्रसार] मात्रा: https://github.com/sgl-project/sglang/pull/18549 में @mickqian द्वारा svdquant और nunchaku के लिए समर्थन जोड़ें</li>
+<li>npu.dockerफ़ाइल को @chenxu214 द्वारा https://github.com/sgl-project/sglang/pull/18835 में बदलें</li>
+<li>[प्रसार]: https://github.com/sgl-project/sglang/pull/18611 में @Ratish1 द्वारा लेयरवाइज ऑफलोड बफर पुन: उपयोग और साझा-स्टोरेज हैंडलिंग में सुधार करें</li>
+<li>सुविधा: https://github.com/sgl-project/sglang/pull/18853 में @dougyster द्वारा sgl कर्नेल वर्कफ़्लो में बिल्ड कमिट जोड़ना</li>
+<li>https://github.com/sgl-project/sglang/pull/18823 में @alisonshao द्वारा कोल्ड-कैश टाइमआउट को रोकने के लिए CI में डीपजेम फास्ट वार्मअप सक्षम करें</li>
+<li>https://github.com/sgl-project/sglang/pull/18860 में @SoluMilken द्वारा प्री-कमिट कॉन्फ़िगरेशन अपडेट करें</li>
+<li>ठीक करें: https://github.com/sgl-project/sglang/pull/18751 में @blake-snc द्वारा SM12x को शामिल करने के लिए ब्लैकवेल लॉग/त्रुटि संदेशों को अपडेट करें</li>
+<li>ठीक करें: https://github.com/sgl-project/sglang/pull/18787 में @WiwilZ द्वारा ब्लैकवेल क्षमता जांच में SM110 (जेटसन AGX थोर) जोड़ें</li>
+<li>परीक्षण: https://github.com/sgl-project/sglang/pull/18463 में @zack041 द्वारा SM90 पर मॉडलॉप्ट FP8 के लिए परीक्षण जोड़ें</li>
+<li>https://github.com/sgl-project/sglang/pull/18459 में @tom-zju द्वारा फिक्स_गेट_क्वांट_मेथड_इन_फ्यूज्ड_मो_कंडीशन</li>
+<li>https://github.com/sgl-project/sglang/pull/18009 में @chanh द्वारा get_free_port() के माध्यम से अल्पकालिक एनसीसीएल पोर्ट का उपयोग करें</li>
+<li>उपलब्धि: https://github.com/sgl-project/sglang/pull/17972 में @bledden द्वारा Python राउटर CLI तर्कों में लगातार_हैशिंग नीति को उजागर करें</li>
+<li>https://github.com/sgl-project/sglang/pull/16991 में @akhilg-nv द्वारा बेंच_सर्विंग के लिए प्रोफाइलर विकल्पों में सुधार करें</li>
+<li>https://github.com/sgl-project/sglang/pull/15355 में @QiuMike द्वारा libnuma.so को ठीक नहीं किया जा रहा है, इसे ठीक करें</li>
+<li>फिक्स (एसजीएल-कर्नेल): https://github.com/sgl-project/sglang/pull/18747 में @blake-snc द्वारा DGX स्पार्क के लिए CUDA 13 रनटाइम प्रीलोडिंग का समर्थन करें</li>
+<li>फिक्स (एसजीएल-कर्नेल): https://github.com/sgl-project/sglang/pull/18750 में @blake-snc द्वारा SM12x CUDA कर्नेल प्रेषण के लिए &gt;= 120 का उपयोग करें</li>
+<li>https://github.com/sgl-project/sglang/pull/18864 में @chenxu214 द्वारा आरोही_npu_qwen3_5_examples.md बनाएं</li>
+<li>https://github.com/sgl-project/sglang/pull/18868 में @chenxu214 द्वारा आरोही_npu_support.rst को अपडेट करें</li>
+<li>https://github.com/sgl-project/sglang/pull/18855 में @BBuf द्वारा sgl-कर्नेल और जिट-कर्नेल के लिए क्लाउड कौशल जोड़ें</li>
+<li>https://github.com/sgl-project/sglang/pull/18389 में @rainj-me द्वारा डीपसीक v3.2 NVFP4 के साथ Nsa trtllm mla विरल fp8 समर्थन</li>
+<li>ठीक करें: https://github.com/sgl-project/sglang/pull/18873 में @dougyster द्वारा रात्रिकालीन WHL देव दिनांक प्रत्यय</li>
+<li>[वीएलएम] https://github.com/sgl-project/sglang/pull/18856 में @yuan-luo द्वारा फ्यूज्ड ट्राइटन कर्नेल के साथ एर्नी4.5-वीएल रोटरी एम्बेडिंग को अनुकूलित करें</li>
+<li>[प्रसार] फिक्स: https://github.com/sgl-project/sglang/pull/18867 में @mickqian द्वारा वार्मअप अनुरोधों के लिए आउटपुट सहेजने से बचें</li>
+<li>[प्रसार] रिफैक्टर: रिफैक्टर सर्वर_आर्ग्स https://github.com/sgl-project/sglang/pull/18863 में @mickqian द्वारा तर्कों को समायोजित और मान्य करता है</li>
+<li>[अंतर]: https://github.com/sgl-project/sglang/pull/18454 में @Johnsonms द्वारा प्रोफाइलर लॉग निर्देशिका के लिए SGLANG_TORCH_PROFILER_DIR पर्यावरण चर का समर्थन करें</li>
+<li>[AMD] https://github.com/sgl-project/sglang/pull/18437 में @Duyi-Wang द्वारा MORI-EP इंटर कर्नेल प्रकार स्विच</li>
+<li>डिफ़ॉल्ट रूप से अक्षम करने के लिए डम्पर को पलटें और https://github.com/sgl-project/sglang/pull/18878 में @fzyzcjy द्वारा रिफैक्टर पर्यावरण हैंडलिंग करें</li>
+<li>https://github.com/sgl-project/sglang/pull/18879 में @fzyzcjy द्वारा मूल्य और मेटाडेटा के साथ डंप आउटपुट प्रारूप को बदलें</li>
+<li>https://github.com/sgl-project/sglang/pull/18880 में @fzyzcjy द्वारा आउटपुट डंप करने के लिए ऊपरी स्तर का मेटाडेटा एकत्र करें</li>
+<li>https://github.com/sgl-project/sglang/pull/18881 में @fzyzcjy द्वारा डंपिंग ग्रेडिएंट्स, पैरामीटर्स, आलसी मानों का समर्थन करें</li>
+<li>फिक्स: https://github.com/sgl-project/sglang/pull/18814 में @dougyster द्वारा docker इमेज बिल्ड पाइपलाइन को एकीकृत करना</li>
+<li>फिक्स: https://github.com/sgl-project/sglang/pull/18023 में @dougyster द्वारा रात्रिकालीन प्रसार के लिए प्रदर्शन लॉगिंग जोड़ना</li>
+<li>test_lora_qwen3 की रात्रिकालीन विफलता को ठीक करें: https://github.com/sgl-project/sglang/pull/18884 में @alisonshao द्वारा एडाप्टर को add_tokens से बदलें</li>
+<li>https://github.com/sgl-project/sglang/pull/18888 में @realray808 द्वारा आरोही_npu_qwen3_5_examples.md को अपडेट करें</li>
+<li>[डिफ्यूजन] https://github.com/sgl-project/sglang/pull/18883 में @ChangyiYang द्वारा अनमर्ज में LoRA वेट स्नैपशॉट अलियासिंग को ठीक करें</li>
+<li>https://github.com/sgl-project/sglang/pull/18885 में @alisonshao द्वारा glm_ocr अनुपलब्ध होने पर GLM-4V प्रोसेसर पंजीकरण को ठीक करें</li>
+<li>[जेआईटी कर्नेल] एचडी=512,1024 जेआईटी क्यूके मानक में (सीटीए आधारित) @vincentzed द्वारा https://github.com/sgl-project/sglang/pull/17515 में</li>
+<li>[प्रसार] लॉगिंग: https://github.com/sgl-project/sglang/pull/18865 में @mickqian द्वारा पीक वीआरएएम लॉगिंग में सुधार करें</li>
+<li>https://github.com/sgl-project/sglang/pull/18866 में @mickqian द्वारा &quot;[प्रसार]: परतवार ऑफलोड बफर पुन: उपयोग और साझा-भंडारण हैंडलिंग में सुधार करें&quot; को वापस लाएं</li>
+<li>[मॉडल] Qwen3ForRewardModel जोड़ें और https://github.com/sgl-project/sglang/pull/17992 में @shvmjndl द्वारा Qwen3ForSequenceClassification को ठीक करें</li>
+<li>[Perf] https://github.com/sgl-project/sglang/pull/18858 में @mmangkad द्वारा ~9.5 गुना तेज ब्लैकवेल MXFP4 MoE वजन लोडिंग</li>
+<li>[प्रसार] [वान]: https://github.com/sgl-project/sglang/pull/17596 में @Ratish1 द्वारा क्रॉस-अटेंशन पर लागू किए जा रहे विरल ध्यान बैकएंड को ठीक करें</li>
+<li>रिफैक्टर FAKE ट्रांसफर बैकएंड और https://github.com/sgl-project/sglang/pull/18345 में @Estrella-xx द्वारा --disaggregation-decode-enable-fake-auto पैरामीटर हटाएं</li>
+<li>[2/एन] क्वांटाइजेशन रिफैक्टर: https://github.com/sgl-project/sglang/pull/17503 में @TamirBaydasov द्वारा संपीड़ित टेंसर MoE योजनाएं</li>
+<li>https://github.com/sgl-project/sglang/pull/18447 में @danielafrimi द्वारा मॉडेलॉप्ट FP8 को ठीक करें, वजन बनाएं</li>
+<li>https://github.com/sgl-project/sglang/pull/18804 में @FrankMinions द्वारा साझा विशेषज्ञ GLM-5 को ठीक करें</li>
+<li>[प्रसार]: https://github.com/sgl-project/sglang/pull/17890 में @Ratish1 द्वारा अप्रत्याशित फ्रेम गणना के साथ ZMQ संदेशों पर शेड्यूलर क्रैश को ठीक करें</li>
+<li>ट्रांसफार्मर के लिए Qwen2Model._update_causal_mask को अनुकूलित करें==https://github.com/sgl-project/sglang/pull/18774 में @pansicheng द्वारा 4.57.1</li>
+<li>[प्रसार] ऑपरेटर: https://github.com/sgl-project/sglang/pull/18164 में @triple-mu द्वारा रोटरी एम्बेडिंग इम्प्लीमेंट को एकीकृत करें</li>
+<li>[विविध] https://github.com/sgl-project/sglang/pull/18821 में @happierpig द्वारा UpdateWeightFromDiskReqInput में मेटाडेटा फ़ील्ड जोड़ना</li>
+<li>https://github.com/sgl-project/sglang/pull/18889 में @alisonshao द्वारा मिस्ट्रल के लिए परतदार test_tool_choice_required_non_streaming छोड़ें</li>
+<li>[एएमडी] https://github.com/sgl-project/sglang/pull/18903 में @michaelzhang-ai द्वारा AMD/ROCm (#17934 से प्रतिगमन) पर रोटरी एंबेडिंग क्रैश को ठीक करें</li>
+<li>[TBO] https://github.com/sgl-project/sglang/pull/18320 में @billishyahao द्वारा क्यूडा ग्राफ़ को ठीक करना रुक-रुक कर अक्षम बग बन जाता है</li>
+<li>[डिफ्यूजन] [एनपीयू] [डॉक्टर] https://github.com/sgl-project/sglang/pull/18894 में @Makcum888e द्वारा स्लैंग-डिफ्यूजन के लिए एनपीयू दस्तावेज जोड़ें</li>
+<li>https://github.com/sgl-project/sglang/pull/18922 में @HaiShaw द्वारा &quot;[AMD] AMD/ROCm पर रोटरी एंबेडिंग क्रैश को ठीक करें (#17934 से प्रतिगमन)&quot; को वापस लाएं</li>
+<li>[प्रसार]: https://github.com/sgl-project/sglang/pull/18900 में @Ratish1 द्वारा क्रॉस-अटेंशन पर लागू किए जा रहे विरल वीडियो जेन 2 बैकएंड को ठीक करें</li>
+<li>[प्रसार] https://github.com/sgl-project/sglang/pull/18918 में @Makcum888e द्वारा मॉडल स्थानीय पथ &quot;/&quot; के साथ समाप्त होने पर मॉडल नाम प्राप्त करने को ठीक करें</li>
+<li>ROCm https://github.com/sgl-project/sglang/pull/18920 में @HaiShaw द्वारा sgl-कर्नेल से रोटरी_एम्बेडिंग का उपयोग करता है</li>
+<li>[डिफ्यूजन] [एनपीयू] https://github.com/sgl-project/sglang/pull/18921 में @Makcum888e द्वारा संचालित सीआई को ठीक करें</li>
+<li>https://github.com/sgl-project/sglang/pull/18929 में @mickqian द्वारा &quot;[प्रसार] ऑपरेटर: एकीकृत रोटरी एम्बेडिंग impl&quot; को वापस लाएं</li>
+<li>[पीसीजी] https://github.com/sgl-project/sglang/pull/18849 में @zminglei द्वारा किमी-रेखीय मॉडल के लिए टुकड़े-टुकड़े क्यूडा ग्राफ का समर्थन करें</li>
+<li>[प्रसार]: MOVA मशाल.संकलन https://github.com/sgl-project/sglang/pull/18914 में @triple-mu द्वारा चुना गया</li>
+<li>[gRPC] https://github.com/sgl-project/sglang/pull/18933 में @slin1237 द्वारा संदर्भ समानांतर रिफैक्टर द्वारा टूटे हुए शेड्यूलर स्टार्टअप को ठीक करें</li>
+<li>[प्रसार] https://github.com/sgl-project/sglang/pull/18495 में @ping1jing2 द्वारा कोड स्वामी को अपडेट करें</li>
+<li>[3/एन] क्वांटाइजेशन रिफैक्टर: https://github.com/sgl-project/sglang/pull/17993 में @TamirBaydasov द्वारा मॉडलस्लिम MoE योजनाएं</li>
+<li>फिक्स (जीएलएम-इमेज): सिंगल-जीपीयू टी5 कॉन्फिगरेशन + 4डी लेटेंट्स के लिए एसपी सपोर्ट (#18...https://github.com/sgl-project/sglang/pull/18739 में @Nickcp39 द्वारा)</li>
+<li>https://github.com/sgl-project/sglang/pull/18769 में @Qiaolin-Yu द्वारा जेनरेटेड-शेयर्ड-प्रीफिक्स बेंच_सर्विंग को ठीक करें</li>
+<li>https://github.com/sgl-project/sglang/pull/18940 में @satyamk7054 द्वारा बेंचमार्क_sglang_used_moe_triton.py को ठीक करें</li>
+<li>https://github.com/sgl-project/sglang/pull/18778 में @Ratish1 द्वारा डीपी-एटीएन मेट्रिक्स को ठीक करने के लिए क्लीनअप प्रीफिल मेट्रिक्स लॉगिंग</li>
+<li>करतब: https://github.com/sgl-project/sglang/pull/18909 में @hnyls2002 द्वारा क्यूडा कोर डंप सीआई वॉरपर जोड़ें</li>
+<li>रिफैक्टर सैंपलर: नियतात्मक नमूने के लिए बेहतर हैश फ़ंक्शन का उपयोग करें और https://github.com/sgl-project/sglang/pull/18915 में @merrymercy द्वारा प्रोब्स/लॉगप्रोब्स/लॉगिट्स सैंपलिंग पथों के लिए स्पष्ट प्रेषण का उपयोग करें।</li>
+<li>https://github.com/sgl-project/sglang/pull/18886 में @alisonshao द्वारा सर्वर लॉन्च विफलताओं को कैप्चर नहीं करने वाले eval परीक्षणों को ठीक करें</li>
+<li>https://github.com/sgl-project/sglang/pull/18944 में @PeaBrane द्वारा इंजन.जेनरेट() और इंजन.एसिंक_जेनरेट() में प्राथमिकता पैरामीटर को उजागर करें</li>
+<li>करतब: [Qwen3.5] https://github.com/sgl-project/sglang/pull/18926 में @zju-stu-lizheng द्वारा ब्लॉक-वार FP8 परिमाणीकरण और मॉडल अनुकूलन का समर्थन करें</li>
+<li>https://github.com/sgl-project/sglang/pull/18956 में @hnyls2002 द्वारा &quot;जनित-साझा-उपसर्ग बेंच_सर्विंग को ठीक करें&quot; को वापस लाएं</li>
+<li>करतब: https://github.com/sgl-project/sglang/pull/18939 में @nealvaidya द्वारा nixl के साथ nsa और swa disagg समर्थन जोड़ें</li>
+<li>[करतब] https://github.com/sgl-project/sglang/pull/18508 में @Aphoh द्वारा जेनरेट के साथ समानता के लिए async_generate में return_routed_experts पैरामीटर जोड़ें</li>
+<li>[रिफैक्टर] https://github.com/sgl-project/sglang/pull/18555 में @DarkSharpness द्वारा परीक्षण को ठीक करें और हिचकी कोड को साफ़ करें</li>
+<li>[प्रसार] रिफैक्टर: सैम्पलिंगपैराम्स निर्माण को एकीकृत करें और https://github.com/sgl-project/sglang/pull/18928 में @mickqian द्वारा डिफजेनरेटर रिटर्न प्रकारों में सुधार करें</li>
+<li>रीज़निंग मॉडल https://github.com/sgl-project/sglang/pull/18963 में @HaiShaw द्वारा डॉक्स को ठीक करते हैं</li>
+<li>https://github.com/sgl-project/sglang/pull/18927 में @BBuf द्वारा अप्रयुक्त फास्ट-हैडमार्ड-ट्रांसफॉर्म PyTorch एक्सटेंशन स्रोतों को हटा दें</li>
+<li>[छोटा समाधान] https://github.com/sgl-project/sglang/pull/18964 में @BBuf द्वारा अति सूक्ष्म सुधार mul_add naive forward bug</li>
+<li>https://github.com/sgl-project/sglang/pull/18756 में @Qiaolin-Yu द्वारा संगत झंडे के साथ संकलित करके fa3 PDL को सक्षम करें</li>
+<li>[AMD] ROCm7.2: https://github.com/sgl-project/sglang/pull/18972 में @HaiShaw द्वारा PYTHONPATH में /sgl-workspace/aiter जोड़ें</li>
+<li>[बग] https://github.com/sgl-project/sglang/pull/18948 में @zijiexia द्वारा मल्टीमॉडल जेनरेशन के लिए बेंचमार्क फ़ंक्शन में रिफैक्टर कार्य रिज़ॉल्यूशन तर्क</li>
+<li>https://github.com/sgl-project/sglang/pull/18689 में @yhyang201 द्वारा किमी K2.5 के लिए DP ViT समर्थन जोड़ें</li>
+<li>[ठीक करें] https://github.com/sgl-project/sglang/pull/18634 में @yushengsu-thu द्वारा लोरा टाईड एलएम हेड सपोर्ट (क्यूवेन2.5, जेम्मा, आदि मॉडल की आवश्यकता के लिए) जोड़ें</li>
+<li>[4/एन] क्वांटाइजेशन रिफैक्टर: क्वार्क एमओई योजनाएं @TamirBaydasov द्वारा https://github.com/sgl-project/sglang/pull/18252 में</li>
+<li>[फ़ीचर] SGLang-D के लिए update_weights_from_disk लागू करें (https://github.com/sgl-project/sglang/pull/18306 में @dreamyang-liu द्वारा डिफ्यूजन ...</li>
+<li>[डॉक्टर] https://github.com/sgl-project/sglang/pull/18982 में @mmangkad द्वारा <code>flashinfer_deepgemm</code> को <code>--fp8-gemm-backend</code> में जोड़ें</li>
+<li>https://github.com/sgl-project/sglang/pull/18910 में @alisonshao द्वारा मांबा स्लॉट रिलीज को वापस लाकर परतदार Qwen3-Next KL विचलन परीक्षणों को ठीक करें</li>
+<li>[एएमडी] https://github.com/sgl-project/sglang/pull/18978 में @bingxche द्वारा रात्रि में mi35x dsv32 mtp को ठीक करें</li>
+<li>https://github.com/sgl-project/sglang/pull/18850 में @hxieustc द्वारा NIXL बैकएंड में बैच की गई शून्य प्रतिलिपि जोड़ें</li>
+<li>[Qwen3.5] https://github.com/sgl-project/sglang/pull/18937 में @hlu1 द्वारा nvfp4 चेकपॉइंट सक्षम करें</li>
+<li>https://github.com/sgl-project/sglang/pull/17739 में @Oasis-Git द्वारा PCG MoE त्रुटि को ठीक करें</li>
+<li>https://github.com/sgl-project/sglang/pull/18070 में @shaharmor98 द्वारा फाई सेलेक्टिव स्टेट अपडेट कर्नेल कॉल को फीचर/जोड़ें</li>
+<li>[रेडिक्सट्री][4/एन रिफैक्टर]: https://github.com/sgl-project/sglang/pull/17852 में @pansicheng द्वारा उपलब्ध_और_एविकटेबल_str को अलग-अलग रेडिक्स कैश क्लास में ले जाएं</li>
+<li>[डिफ्यूजन] https://github.com/sgl-project/sglang/pull/18966 में @BBuf द्वारा रिफैक्टर डिफ्यूजन ट्राइटन कर्नेल</li>
+<li>[ठीक करें] https://github.com/sgl-project/sglang/pull/18975 में @Prozac614 द्वारा Enable_cfg_parallel गलत होने पर समानांतर निष्पादक में प्रयुक्त रैंक को ठीक करें</li>
+<li>[प्रसार] [एनपीयू] https://github.com/sgl-project/sglang/pull/17807 में @Makcum888e द्वारा एनपीयू पर प्रोफाइलर सक्षम करें</li>
+<li>https://github.com/sgl-project/sglang/pull/18962 में @satyamk7054 द्वारा सर्वर से लोरा अनुरोध सत्यापन को टोकननाइज़र_मैनेजर पर ले जाएं</li>
+<li>[प्रसार] कार्य: https://github.com/sgl-project/sglang/pull/18997 में @mickqian द्वारा उपभोक्ता-स्तर के GPU पर मेमोरी उपयोग में सुधार करें</li>
+<li>[प्रसार] सीआई: https://github.com/sgl-project/sglang/pull/19010 में @mickqian द्वारा डिफ़ॉल्ट रूप से वार्मअप सक्षम करें</li>
+<li>https://github.com/sgl-project/sglang/pull/18318 में @chengshuang18 द्वारा SDAR मॉडल समर्थन जोड़ें</li>
+<li>[स्पेक वी2]https://github.com/sgl-project/sglang/pull/18958 में @hnyls2002 द्वारा भविष्य के सूचकांकों की टॉर्च जीसी को ठीक करें</li>
+<li>https://github.com/sgl-project/sglang/pull/19032 में @ch-wan द्वारा &quot;एसडीएआर मॉडल समर्थन जोड़ें&quot; को वापस लाएं</li>
+<li>https://github.com/sgl-project/sglang/pull/18643 में @nvcastet द्वारा क्वेन के लिए सममित मेमोरी के साथ टेंसर पंजीकृत करें</li>
+<li>https://github.com/sgl-project/sglang/pull/18250 में @ch-wan द्वारा ट्राइटन टेंसर सीमा से अधिक होने पर टॉर्च देशी API पर वापस आकर लंबे समय तक त्वरित केवी आवंटन को ठीक करें</li>
+<li>https://github.com/sgl-project/sglang/pull/19004 में केवल @ch-wan द्वारा run_once() को रैप करने के लिए फ्लैशइनफर ऑटोट्यून को ठीक करें</li>
+<li>https://github.com/sgl-project/sglang/pull/19013 में @fzyzcjy द्वारा डम्पर में पिछले डंप की सफाई का समर्थन करें</li>
+<li>https://github.com/sgl-project/sglang/pull/19014 में @fzyzcjy द्वारा डम्पर में आंशिक रैंक के साथ इसे गलत तरीके से निष्पादित करने पर उपयोगकर्ताओं को संकेत दें</li>
+<li>https://github.com/sgl-project/sglang/pull/19017 में @fzyzcjy द्वारा डम्पर में कैप्चर किए गए डंप आउटपुट और कंसोल आउटपुट नियंत्रण का समर्थन करें</li>
+<li>https://github.com/sgl-project/sglang/pull/19018 में @fzyzcjy द्वारा डम्पर में फ़िल्टरिंग लेबल का समर्थन करें</li>
+<li>https://github.com/sgl-project/sglang/pull/19034 में @fzyzcjy द्वारा डम्पर में कॉन्फिगर और एनवी पार्सिंग को बढ़ाएं</li>
+<li>https://github.com/sgl-project/sglang/pull/19046 में @fzyzcjy द्वारा डम्पर के लिए HTTP एंडपॉइंट को रीसेट करने और बढ़ाने का समर्थन करें</li>
+<li>https://github.com/sgl-project/sglang/pull/19038 में @fzyzcjy द्वारा डम्पर में SGLang पोर्ट का उपयोग करने का समर्थन
+*https://github.com/sgl-project/sglang/pull/19044 में @chengshuang18 द्वारा फ़ीचर/एसडीएआर समर्थन</li>
+<li>[फिक्स] [Qwen3.5] https://github.com/sgl-project/sglang/pull/19002 में @YAMY1234 द्वारा डिसएग्रीगेशन डिकोड पथ में मांबा पूल में max_mamba_cache_size पास करें</li>
+<li>[एएमडी] https://github.com/sgl-project/sglang/pull/19007 में @Duyi-Wang द्वारा MORI-IO में msgpack को msgspec से बदलें</li>
+<li>https://github.com/sgl-project/sglang/pull/19052 में @ch-wan द्वारा मुख्य पर लिंट ठीक करें</li>
+<li>सुविधा: https://github.com/sgl-project/sglang/pull/19025 में @dougyster द्वारा docker पैच वर्कफ़्लो</li>
+<li>https://github.com/sgl-project/sglang/pull/19054 में @fzyzcjy द्वारा मुख्य पर लिंट ठीक करें</li>
+<li>[प्रसार] लॉगिंग: जब प्रत्येक चरण https://github.com/sgl-project/sglang/pull/18998 में @mickqian द्वारा डिबग स्तर पर शुरू होता है तो उपलब्ध मेम लॉग करें</li>
+<li>[जिट कर्नेल] https://github.com/sgl-project/sglang/pull/18905 में @yuan-luo द्वारा per_token_group_quant_8bit जिट कर्नेल का समर्थन करें</li>
+<li>[प्रसार] उपलब्धि: https://github.com/sgl-project/sglang/pull/18959 में @mickqian द्वारा Z-इमेज-टर्बो और फ्लक्स.1 (int4) के लिए ननचाकू का समर्थन करें</li>
+<li>https://github.com/sgl-project/sglang/pull/18931 में @mmangkad द्वारा दोनों-trtllm MHA वन-शॉट के लिए NSA FP8 KV कैश पथ को ठीक करें</li>
+<li>[ठीक करें] https://github.com/sgl-project/sglang/pull/19020 में @DarkSharpness द्वारा dllm के लिए save_kv_cache को न छोड़ें</li>
+<li>[ठीक करें] https://github.com/sgl-project/sglang/pull/18987 में @nvcastet द्वारा NCCL 2.29+ संगतता के लिए गैर-डिफ़ॉल्ट स्ट्रीम पर फ़्लैशइन्फर ऑटोट्यून चलाएं</li>
+<li>https://github.com/sgl-project/sglang/pull/19051 में @ch-wan द्वारा एडजस्ट_नम_टोकन_नॉन_पैडेड_फॉर_एटीएन_टीपी रिटर्निंग सीपीयू टेंसर को ठीक करें</li>
+<li>[एएमडी] https://github.com/sgl-project/sglang/pull/17953 में @billishyahao द्वारा मोरी ईपी के लिए दो बैच ओवरलैपिंग का समर्थन करता है</li>
+<li>[करतब] उपलब्धि: https://github.com/sgl-project/sglang/pull/18970 में @LuYanFCP द्वारा trtllm_mha में SWA का समर्थन करें</li>
+<li>https://github.com/sgl-project/sglang/pull/18986 में @Qiaolin-Yu द्वारा बेंच_वन_बैच में जेनरेट-साझा-उपसर्ग डेटासेट जोड़ें</li>
+<li>[GPT-OSS] https://github.com/sgl-project/sglang/pull/18988 में @zminglei द्वारा gpt-oss bf16 के लिए fp8 ऑनलाइन परिमाणीकरण का समर्थन करता है</li>
+<li>https://github.com/sgl-project/sglang/pull/18991 में @ch-wan द्वारा रिफैक्टर ग्राफ इनपुट बफ़र्स</li>
+<li>[DSv32] https://github.com/sgl-project/sglang/pull/19062 में @vladnosiv द्वारा एमटीपी और सीपी संगतता को ठीक करें</li>
+<li>https://github.com/sgl-project/sglang/pull/19082 में @nvcastet द्वारा सिम मेम प्री-आवंटन डिफ़ॉल्ट में बग को ठीक करें</li>
+<li>https://github.com/sgl-project/sglang/pull/19105 में @zhaochenyang20 द्वारा basic_useage में त्रुटि dllm और प्रसार दस्तावेज़ को हटाएं</li>
+<li>[क्वांटाइजेशन] config.json क्वांटाइजेशन_कॉन्फिग फॉर्मेट को सपोर्ट करता है, एक्सक्लूसिव_मॉड्यूल मैचिंग को ठीक करता है, और https://github.com/sgl-project/sglang/pull/18546 में @danielafrimi द्वारा नेमोट्रॉन के लिए KV कैश स्केल लोडिंग को ठीक करता है।</li>
+<li>[प्रसार] रिफैक्टर: अतिरेक को कम करें और https://github.com/sgl-project/sglang/pull/19060 में @mickqian द्वारा चरण api में सुधार करें</li>
+<li>[फीट] https://github.com/sgl-project/sglang/pull/18630 में @JustinTong0323 द्वारा एंथ्रोपिक संगत API एंडपॉइंट जोड़ें</li>
+<li>[प्रसार] उपलब्धि: https://github.com/sgl-project/sglang/pull/19108 में @mickqian द्वारा सर्वर आर्ग्स के माध्यम से घटक पथ को पारित करने का समर्थन</li>
+<li>[फ़ीचर] रस्सी कर्नेल को फिर से लिखें; https://github.com/sgl-project/sglang/pull/18844 में @DarkSharpness द्वारा फ़्लैशइनफ़र निर्भरताएँ हटाएँ</li>
+<li>[डिफ्यूजन] https://github.com/sgl-project/sglang/pull/19064 में @BBuf द्वारा डिफ्यूजन रोटरी एम्बेडिंग को पुनर्गठित और साफ करें</li>
+<li>https://github.com/sgl-project/sglang/pull/18996 में @JustinTong0323 द्वारा OpenAIServingChat में टूल हैंडलिंग को ठीक करें</li>
+<li>https://github.com/sgl-project/sglang/pull/19120 में @JustinTong0323 द्वारा re.DOTALL के साथ KimiK2डिटेक्टर रेगेक्स पैटर्न को ठीक करें</li>
+<li>[sgl] दृश्य मेमोरी को बहुत लंबे समय तक रोक सकता है और @bixue2010 द्वारा https://github.com/sgl-project/sglang/pull/19109 में बड़ी मेमोरी पेश की गई है</li>
+<li>[फ्लैशइंफर] https://github.com/sgl-project/sglang/pull/18341 में @mmangkad द्वारा फ्लैशइंफर ऑलरिड्यूस फ्यूजन को एकीकृत API पर स्विच करें</li>
+<li>[रिफैक्टर] बेंचमार्क चरण 1: https://github.com/sgl-project/sglang/pull/19077 में @Ratish1 द्वारा बेंच_सर्विंग से बर्तन और डेटासेट निकालें</li>
+<li>[बेंचमार्क] https://github.com/sgl-project/sglang/pull/19130 में @hnyls2002 द्वारा बेंच_सर्विंग.पीई से पुनः निर्यात हटाएं</li>
+<li>https://github.com/sgl-project/sglang/pull/19131 में @hnyls2002 द्वारा &quot;[जिट कर्नेल] सपोर्ट per_token_group_quant_8bit जिट कर्नेल&quot; को वापस लाएं</li>
+<li>https://github.com/sgl-project/sglang/pull/18947 में @Kangyan-Zhou द्वारा docker सिस्टम प्रून जोड़कर ARM64 cu13 पर देव Docker बिल्ड OOM को ठीक करें</li>
+<li>[ठीक करें] https://github.com/sgl-project/sglang/pull/19076 में @YAMY1234 द्वारा मूनकेक के सेंड_kvcache_slice में int32 ओवरफ़्लो के लिए त्वरित समाधान</li>
+<li>[प्रसार] https://github.com/sgl-project/sglang/pull/17023 में @fy1214 द्वारा FP8 रैखिक को sgld फीचर (रीबेस) में अनुकूलित करें</li>
+<li>[बग] [डीएलएलएम] https://github.com/sgl-project/sglang/pull/18740 में @blazingbhaneek द्वारा max_running_requests मान गुम है</li>
+<li>https://github.com/sgl-project/sglang/pull/19134 में @Qiaolin-Yu द्वारा एनएसए बैकएंड में स्पेक v2+dp ध्यान ठीक करें</li>
+<li>[Qwen3-Next] https://github.com/sgl-project/sglang/pull/18917 में @YAMY1234 द्वारा प्रीफ़िल के लिए फ़्यूज्ड_qkvzba_split_reshape_cat को भी सक्षम करें</li>
+<li>[पीडी] https://github.com/sgl-project/sglang/pull/19141 में @SangmingCai द्वारा बूटस्ट्रैप_रूम मेटाडेटा dtype को int64 से uint64 में बदलें</li>
+<li>रिफैक्टर डम्पर और https://github.com/sgl-project/sglang/pull/19065 में @fzyzcjy द्वारा on_forward_pass_start API बदलें</li>
+<li>https://github.com/sgl-project/sglang/pull/19068 में @fzyzcjy द्वारा डम्पर में गैर-घुसपैठ डंपिंग का समर्थन करें</li>
+<li>https://github.com/sgl-project/sglang/pull/19069 में @fzyzcjy द्वारा डम्पर में आंशिक गैर घुसपैठ वाले डंप को सक्षम करने का समर्थन</li>
+<li>https://github.com/sgl-project/sglang/pull/19071 में @fzyzcjy द्वारा डम्पर में ऑटो एनोटेट संदर्भ</li>
+<li>https://github.com/sgl-project/sglang/pull/19072 में @fzyzcjy द्वारा डम्पर में फ्रेमवर्क प्लगइन्स निकालें</li>
+<li>https://github.com/sgl-project/sglang/pull/19073 में @fzyzcjy द्वारा डम्पर में हुक तंत्र को बढ़ाएं</li>
+<li>https://github.com/sgl-project/sglang/pull/19093 में @fzyzcjy द्वारा मुख्य SGLang लॉजिक में डम्पर को कॉन्फ़िगर और कॉल करें</li>
+<li>https://github.com/sgl-project/sglang/pull/19094 में @fzyzcjy द्वारा मल्टी कोलोकेटेड डम्पर को सपोर्ट करें, जिसका नाम exp क्लीनअप, argparse कॉन्फिगरेशन है।</li>
+<li>https://github.com/sgl-project/sglang/pull/19095 में @fzyzcjy द्वारा डम्पर में रीसेट, स्थिति, http को बेहतर बनाएं</li>
+<li>गलत तरीके से डंप की गई बड़ी फ़ाइल को ठीक करें और https://github.com/sgl-project/sglang/pull/19124 में @fzyzcjy द्वारा डम्पर में नॉन इंट्रसिव हुक रीसेट को संभालें</li>
+<li>[DSv32] [GLM5] https://github.com/sgl-project/sglang/pull/19041 में @zianglih द्वारा <code>weights_proj</code> में FP32 परिशुद्धता हानि से बचकर मॉडल गुणवत्ता में सुधार करें</li>
+<li>https://github.com/sgl-project/sglang/pull/19138 में @fzyzcjy द्वारा डम्पर में क्वार्ग और मेगाट्रॉन कोर टेंसर पार्सिंग का समर्थन करें</li>
+<li>[प्रसार] कार्य: https://github.com/sgl-project/sglang/pull/19123 में @mickqian द्वारा मामूली सफ़ाई</li>
+<li>[प्रसार] सीआई: https://github.com/sgl-project/sglang/pull/19154 में @mickqian द्वारा पूर्ण जांच सीमा को आराम दें</li>
+<li>https://github.com/sgl-project/sglang/pull/19011 में @talorabr द्वारा समवर्ती लेखन के कारण दूषित JSONL मेट्रिक्स फ़ाइल को ठीक करें</li>
+<li>[प्रसार] रिफैक्टर: https://github.com/sgl-project/sglang/pull/19142 में @mickqian द्वारा परिमाणित मॉडल पथ सर्वर तर्क का नाम बदलें</li>
+<li>https://github.com/sgl-project/sglang/pull/19161 में @Fridge003 द्वारा &quot;[AMD] मोरी ईपी #17953 के लिए दो बैच ओवरलैपिंग का समर्थन करता है&quot; को वापस लाएं</li>
+<li>फिक्स (प्रसार): https://github.com/sgl-project/sglang/pull/14825 में @Ratish1 द्वारा T2V के लिए सख्त इनपुट_रेफरेंस सत्यापन लागू करें</li>
+<li>https://github.com/sgl-project/sglang/pull/19173 में @Fridge003 द्वारा &quot;रिफैक्टर ग्राफ़ इनपुट बफ़र्स (#18991)&quot; को वापस लाएं</li>
+<li>https://github.com/sgl-project/sglang/pull/19091 में @clintg6 द्वारा क्विकरिड्यूस इनिशियलाइज़ेशन के लिए amdsmi इंस्टॉल करने के लिए rocm7.2 Dockerफ़ाइल को अपडेट करें</li>
+<li>https://github.com/sgl-project/sglang/pull/19175 में @Qiaolin-Yu द्वारा प्रिंट स्टेटमेंट को स्थानांतरित करके बेंच_वन_बैच_सर्वर को ठीक करें</li>
+<li>[AMD] https://github.com/sgl-project/sglang/pull/19176 में @HaiShaw द्वारा ENV फ़्लैग्स की ट्यूनिंग और सफ़ाई</li>
+<li>[प्रसार] https://github.com/sgl-project/sglang/pull/19170 में @ChangyiYang द्वारा कंपोनेंट_पाथ से फ्लक्स2 कस्टम VAE पथ का पता लगाएं</li>
+<li>[आरओसीएम] https://github.com/sgl-project/sglang/pull/19162 में @zyzshishui द्वारा CUDA ग्राफ़ कैप्चर के दौरान कस्टम ऑल-रिड्यूस के लिए अनरेग पथ का उपयोग करें</li>
+<li>https://github.com/sgl-project/sglang/pull/16945 में @ocss884 द्वारा कोड को साफ़ करने और तार्किक विशेषज्ञों को उजागर करने के लिए टॉपके तर्क को पुनर्गठित करें</li>
+<li>https://github.com/sgl-project/sglang/pull/18985 में @Qiaolin-Yu द्वारा डिकोडिंग प्रदर्शन को अनुकूलित करने के लिए FA में लघु q_len के लिए एकल एमएमए ताना समूह का उपयोग करें</li>
+<li>[एनपीयू] https://github.com/sgl-project/sglang/pull/19178 में @iforgetmyname द्वारा sgl-कर्नेल-एनपीयू को 2026.02.01.post2 तक बढ़ाएं</li>
+<li>[रिफैक्टर] https://github.com/sgl-project/sglang/pull/19144 में @BBuf द्वारा रोटरी_एम्बेडिंग.py को मॉड्यूलर पैकेज में विभाजित करें</li>
+<li>[डिफ्यूजन] https://github.com/sgl-project/sglang/pull/19179 में @BBuf द्वारा रोटरी_एम्बेडिंग मॉड्यूल नाम शैली का मिलान करें</li>
+<li>[कर्नेल स्लिमिंग] https://github.com/sgl-project/sglang/pull/18949 में @celve द्वारा AWQ मार्लिन रीपैक कर्नेल को JIT में माइग्रेट करें</li>
+<li>[पीडी-डिसैग] बूटस्ट्रैप सर्वर से क्वेरी डीपी रैंक का समर्थन करें। https://github.com/sgl-project/sglang/pull/19168 में @hnyls2002 द्वारा
+*https://github.com/sgl-project/sglang/pull/19133 में @narutolhy द्वारा नया सीआई उपयोगकर्ता जोड़ें</li>
+</ul>
+<h2>नए योगदानकर्ता</h2>
+<ul>
+<li>@00fish0 ने https://github.com/sgl-project/sglang/pull/17265 में अपना पहला योगदान दिया</li>
+<li>@1195343015 ने https://github.com/sgl-project/sglang/pull/18535 में अपना पहला योगदान दिया</li>
+<li>@1am9trash ने https://github.com/sgl-project/sglang/pull/18488 में अपना पहला योगदान दिया</li>
+<li>@22dimensions ने https://github.com/sgl-project/sglang/pull/18017 में अपना पहला योगदान दिया</li>
+<li>@2JooYeon ने https://github.com/sgl-project/sglang/pull/18552 में अपना पहला योगदान दिया</li>
+<li>@Aphoh ने https://github.com/sgl-project/sglang/pull/18508 में अपना पहला योगदान दिया</li>
+<li>@BJWang-ant ने https://github.com/sgl-project/sglang/pull/16043 में अपना पहला योगदान दिया</li>
+<li>@BourneSun0527 ने https://github.com/sgl-project/sglang/pull/18553 में अपना पहला योगदान दिया</li>
+<li>@Ch3ngY1 ने https://github.com/sgl-project/sglang/pull/18163 में अपना पहला योगदान दिया</li>
+<li>@ChangyiYang ने https://github.com/sgl-project/sglang/pull/18883 में अपना पहला योगदान दिया</li>
+<li>@CloudRipple ने https://github.com/sgl-project/sglang/pull/17704 में अपना पहला योगदान दिया</li>
+<li>@DiweiSun ने https://github.com/sgl-project/sglang/pull/11712 में अपना पहला योगदान दिया</li>
+<li>@DotSlash-A ने https://github.com/sgl-project/sglang/pull/16969 में अपना पहला योगदान दिया</li>
+<li>@Duyi-Wang ने https://github.com/sgl-project/sglang/pull/18437 में अपना पहला योगदान दिया</li>
+<li>@EduardDurech ने https://github.com/sgl-project/sglang/pull/15682 में अपना पहला योगदान दिया</li>
+<li>@एस्ट्रेला-xx ने https://github.com/sgl-project/sglang/pull/17811 में अपना पहला योगदान दिया</li>
+<li>@Evrard-Nil ने https://github.com/sgl-project/sglang/pull/17813 में अपना पहला योगदान दिया</li>
+<li>@FrankMinions ने https://github.com/sgl-project/sglang/pull/18804 में अपना पहला योगदान दिया</li>
+<li>@HaiShaw ने https://github.com/sgl-project/sglang/pull/18101 में अपना पहला योगदान दिया</li>
+<li>@HanHan009527 ने https://github.com/sgl-project/sglang/pull/18091 में अपना पहला योगदान दिया</li>
+<li>@HandH1998 ने https://github.com/sgl-project/sglang/pull/16892 में अपना पहला योगदान दिया</li>
+<li>@Hide-on-bushsh ने https://github.com/sgl-project/sglang/pull/17922 में अपना पहला योगदान दिया</li>
+<li>@JD-ETH ने https://github.com/sgl-project/sglang/pull/18694 में अपना पहला योगदान दिया</li>
+<li>@JiaruiChang5268 ने https://github.com/sgl-project/sglang/pull/17007 में अपना पहला योगदान दिया</li>
+<li>@Lollipop ने https://github.com/sgl-project/sglang/pull/18024 में अपना पहला योगदान दिया</li>
+<li>@LuYanFCP ने https://github.com/sgl-project/sglang/pull/18970 में अपना पहला योगदान दिया</li>
+<li>@Lzy17 ने https://github.com/sgl-project/sglang/pull/17183 में अपना पहला योगदान दिया</li>
+<li>@महदी-सीवी ने https://github.com/sgl-project/sglang/pull/17040 में अपना पहला योगदान दिया</li>
+<li>@Makcum888e ने https://github.com/sgl-project/sglang/pull/17584 में अपना पहला योगदान दिया</li>
+<li>@McZyWu ने https://github.com/sgl-project/sglang/pull/16866 में अपना पहला योगदान दिया</li>
+<li>@MikkoParkkola ने https://github.com/sgl-project/sglang/pull/17816 में अपना पहला योगदान दिया</li>
+<li>@Nickcp39 ने https://github.com/sgl-project/sglang/pull/18739 में अपना पहला योगदान दिया</li>
+<li>@PeaBrane ने https://github.com/sgl-project/sglang/pull/18944 में अपना पहला योगदान दिया</li>
+<li>@RangerCD ने https://github.com/sgl-project/sglang/pull/17929 में अपना पहला योगदान दिया</li>
+<li>@RubiaCx ने https://github.com/sgl-project/sglang/pull/18026 में अपना पहला योगदान दिया</li>
+<li>@RunningLeon ने https://github.com/sgl-project/sglang/pull/17939 में अपना पहला योगदान दिया</li>
+<li>@साइमन-ली ने https://github.com/sgl-project/sglang/pull/17430 में अपना पहला योगदान दिया</li>
+<li>@SoluMilken ने https://github.com/sgl-project/sglang/pull/18860 में अपना पहला योगदान दिया</li>
+<li>@Sugar920 ने https://github.com/sgl-project/sglang/pull/17952 में अपना पहला योगदान दिया</li>
+<li>@TTThanos ने https://github.com/sgl-project/sglang/pull/17866 में अपना पहला योगदान दिया</li>
+<li>@TamirBaydasov ने https://github.com/sgl-project/sglang/pull/17503 में अपना पहला योगदान दिया</li>
+<li>@WiwilZ ने https://github.com/sgl-project/sglang/pull/18787 में अपना पहला योगदान दिया</li>
+<li>@YazhiGao ने https://github.com/sgl-project/sglang/pull/18743 में अपना पहला योगदान दिया</li>
+<li>@ZhenshengWu ने https://github.com/sgl-project/sglang/pull/17540 में अपना पहला योगदान दिया</li>
+<li>@ZiguanWang ने https://github.com/sgl-project/sglang/pull/16225 में अपना पहला योगदान दिया</li>
+<li>@aanandychen ने https://github.com/sgl-project/sglang/pull/16781 में अपना पहला योगदान दिया</li>
+<li>@airMeng ने https://github.com/sgl-project/sglang/pull/13561 में अपना पहला योगदान दिया</li>
+<li>@ajpqs ने https://github.com/sgl-project/sglang/pull/14765 में अपना पहला योगदान दिया</li>
+<li>@akao-amd ने https://github.com/sgl-project/sglang/pull/18698 में अपना पहला योगदान दिया</li>
+<li>@akhilg-nv ने https://github.com/sgl-project/sglang/pull/16758 में अपना पहला योगदान दिया</li>
+<li>@amote-i ने https://github.com/sgl-project/sglang/pull/17573 में अपना पहला योगदान दिया</li>
+<li>@andyluo7 ने https://github.com/sgl-project/sglang/pull/18753 में अपना पहला योगदान दिया</li>
+<li>@ant-yy ने https://github.com/sgl-project/sglang/pull/18598 में अपना पहला योगदान दिया</li>
+<li>@aurickq ने https://github.com/sgl-project/sglang/pull/18152 में अपना पहला योगदान दिया</li>
+<li>@billishyahao ने https://github.com/sgl-project/sglang/pull/18320 में अपना पहला योगदान दिया</li>
+<li>@bingps ने https://github.com/sgl-project/sglang/pull/16907 में अपना पहला योगदान दिया</li>
+<li>@bixue2010 ने https://github.com/sgl-project/sglang/pull/17781 में अपना पहला योगदान दिया</li>
+<li>@blake-snc ने https://github.com/sgl-project/sglang/pull/18751 में अपना पहला योगदान दिया</li>
+<li>@blazingbhaneek ने https://github.com/sgl-project/sglang/pull/18687 में अपना पहला योगदान दिया</li>
+<li>@bledden ने https://github.com/sgl-project/sglang/pull/17972 में अपना पहला योगदान दिया</li>
+<li>@cctry ने https://github.com/sgl-project/sglang/pull/17850 में अपना पहला योगदान दिया</li>
+<li>@celve ने https://github.com/sgl-project/sglang/pull/17889 में अपना पहला योगदान दिया</li>
+<li>@chanh ने https://github.com/sgl-project/sglang/pull/18009 में अपना पहला योगदान दिया</li>
+<li>@chengshuang18 ने https://github.com/sgl-project/sglang/pull/18318 में अपना पहला योगदान दिया</li>
+<li>@chenxu214 ने https://github.com/sgl-project/sglang/pull/17511 में अपना पहला योगदान दिया</li>
+<li>@cicirori ने https://github.com/sgl-project/sglang/pull/18064 में अपना पहला योगदान दिया</li>
+<li>@clintg6 ने https://github.com/sgl-project/sglang/pull/19091 में अपना पहला योगदान दिया</li>
+<li>@cswuyg ने https://github.com/sgl-project/sglang/pull/17974 में अपना पहला योगदान दिया</li>
+<li>@debo3 ने https://github.com/sgl-project/sglang/pull/18396 में अपना पहला योगदान दिया</li>
+<li>@dongjiyingdjy ने https://github.com/sgl-project/sglang/pull/17213 में अपना पहला योगदान दिया</li>
+<li>@dreamyang-liu ने https://github.com/sgl-project/sglang/pull/18306 में अपना पहला योगदान दिया</li>
+<li>@dutsc ने https://github.com/sgl-project/sglang/pull/17301 में अपना पहला योगदान दिया</li>
+<li>@edwardzjl ने https://github.com/sgl-project/sglang/pull/18171 में अपना पहला योगदान दिया</li>
+<li>@fsygd ने https://github.com/sgl-project/sglang/pull/17751 में अपना पहला योगदान दिया</li>
+<li>@fy1214 ने https://github.com/sgl-project/sglang/pull/17023 में अपना पहला योगदान दिया</li>
+<li>@gaopengff ने https://github.com/sgl-project/sglang/pull/14592 में अपना पहला योगदान दिया</li>
+<li>@gingerXue ने https://github.com/sgl-project/sglang/pull/17499 में अपना पहला योगदान दिया</li>
+<li>@glenliu21 ने https://github.com/sgl-project/sglang/pull/17464 में अपना पहला योगदान दिया</li>
+<li>@gongyisheng ने https://github.com/sgl-project/sglang/pull/17690 में अपना पहला योगदान दिया</li>
+<li>@hammersam ने https://github.com/sgl-project/sglang/pull/17747 में अपना पहला योगदान दिया</li>
+<li>@haojin2 ने https://github.com/sgl-project/sglang/pull/18045 में अपना पहला योगदान दिया</li>
+<li>@haowen-han ने https://github.com/sgl-project/sglang/pull/18604 में अपना पहला योगदान दिया</li>
+<li>@happierpig ने https://github.com/sgl-project/sglang/pull/18821 में अपना पहला योगदान दिया</li>
+<li>@hschifeng ने https://github.com/sgl-project/sglang/pull/17744 में अपना पहला योगदान दिया</li>
+<li>@hxieustc ने https://github.com/sgl-project/sglang/pull/18850 में अपना पहला योगदान दिया</li>
+<li>@jhinpan ने https://github.com/sgl-project/sglang/pull/17863 में अपना पहला योगदान दिया</li>
+<li>@jianyingzhu ने https://github.com/sgl-project/sglang/pull/14717 में अपना पहला योगदान दिया</li>
+<li>@jiashaokun-1 ने https://github.com/sgl-project/sglang/pull/17025 में अपना पहला योगदान दिया</li>
+<li>@joearedmond ने https://github.com/sgl-project/sglang/pull/17786 में अपना पहला योगदान दिया</li>
+<li>@kaixih ने https://github.com/sgl-project/sglang/pull/18025 में अपना पहला योगदान दिया</li>
+<li>@kartikx ने https://github.com/sgl-project/sglang/pull/17273 में अपना पहला योगदान दिया</li>
+<li>@klhhhh ने https://github.com/sgl-project/sglang/pull/18131 में अपना पहला योगदान दिया</li>
+<li>@klshuster ने https://github.com/sgl-project/sglang/pull/18273 में अपना पहला योगदान दिया</li>
+<li>@koush ने https://github.com/sgl-project/sglang/pull/18011 में अपना पहला योगदान दिया</li>
+<li>@kuafou ने https://github.com/sgl-project/sglang/pull/18207 में अपना पहला योगदान दिया</li>
+<li>@laixinn ने https://github.com/sgl-project/sglang/pull/17065 में अपना पहला योगदान दिया</li>
+<li>@lawtherWu ने https://github.com/sgl-project/sglang/pull/15381 में अपना पहला योगदान दिया</li>
+<li>@lingebeng ने https://github.com/sgl-project/sglang/pull/17699 में अपना पहला योगदान दिया</li>
+<li>@luke396 ने https://github.com/sgl-project/sglang/pull/17118 में अपना पहला योगदान दिया</li>
+<li>@maning00 ने https://github.com/sgl-project/sglang/pull/14626 में अपना पहला योगदान दिया</li>
+<li>@mansoor-s ने https://github.com/sgl-project/sglang/pull/17434 में अपना पहला योगदान दिया</li>
+<li>@maocheng23 ने https://github.com/sgl-project/sglang/pull/18512 में अपना पहला योगदान दिया</li>
+<li>@mattteochen ने https://github.com/sgl-project/sglang/pull/18000 में अपना पहला योगदान दिया</li>
+<li>@mengchengTang ने https://github.com/sgl-project/sglang/pull/17545 में अपना पहला योगदान दिया</li>
+<li>@michaelzhang-ai ने https://github.com/sgl-project/sglang/pull/17523 में अपना पहला योगदान दिया</li>
+<li>@mmangkad ने https://github.com/sgl-project/sglang/pull/17662 में अपना पहला योगदान दिया</li>
+<li>@muse-coder ने https://github.com/sgl-project/sglang/pull/18496 में अपना पहला योगदान दिया</li>
+<li>@nanjiangwill ने https://github.com/sgl-project/sglang/pull/17286 में अपना पहला योगदान दिया</li>
+<li>@नोनो-संग ने https://github.com/sgl-project/sglang/pull/17140 में अपना पहला योगदान दिया</li>
+<li>@nvcastet ने https://github.com/sgl-project/sglang/pull/17089 में अपना पहला योगदान दिया</li>
+<li>@ovidiusm ने https://github.com/sgl-project/sglang/pull/17654 में अपना पहला योगदान दिया</li>
+<li>@pansicheng ने https://github.com/sgl-project/sglang/pull/18155 में अपना पहला योगदान दिया</li>
+<li>@ping1jing2 ने https://github.com/sgl-project/sglang/pull/18495 में अपना पहला योगदान दिया</li>
+<li>@pokymono ने https://github.com/sgl-project/sglang/pull/17888 में अपना पहला योगदान दिया</li>
+<li>@polisettyvarma ने https://github.com/sgl-project/sglang/pull/10021 में अपना पहला योगदान दिया</li>
+<li>@qianyue76 ने https://github.com/sgl-project/sglang/pull/18095 में अपना पहला योगदान दिया</li>
+<li>@qmzznbxhl ने https://github.com/sgl-project/sglang/pull/18705 में अपना पहला योगदान दिया</li>
+<li>@raayaandhar ने https://github.com/sgl-project/sglang/pull/13313 में अपना पहला योगदान दिया</li>
+<li>@realray808 ने https://github.com/sgl-project/sglang/pull/18888 में अपना पहला योगदान दिया</li>
+<li>@rootonchair ने https://github.com/sgl-project/sglang/pull/18560 में अपना पहला योगदान दिया</li>
+<li>@shaharmor98 ने https://github.com/sgl-project/sglang/pull/17700 में अपना पहला योगदान दिया</li>
+<li>@shvmjndl ने https://github.com/sgl-project/sglang/pull/17806 में अपना पहला योगदान दिया</li>
+<li>@sleepcoo ने https://github.com/sgl-project/sglang/pull/14607 में अपना पहला योगदान दिया</li>
+<li>@sogalin ने https://github.com/sgl-project/sglang/pull/17656 में अपना पहला योगदान दिया</li>
+<li>@strgrb ने https://github.com/sgl-project/sglang/pull/17508 में अपना पहला योगदान दिया</li>
+<li>@talorabr ने https://github.com/sgl-project/sglang/pull/19011 में अपना पहला योगदान दिया</li>
+<li>@tc-mb ने https://github.com/sgl-project/sglang/pull/9610 में अपना पहला योगदान दिया</li>
+<li>@tianchongchong ने https://github.com/sgl-project/sglang/pull/17858 में अपना पहला योगदान दिया</li>
+<li>@tie-pilot-qxw ने https://github.com/sgl-project/sglang/pull/17507 में अपना पहला योगदान दिया</li>
+<li>@tom-zju ने https://github.com/sgl-project/sglang/pull/18459 में अपना पहला योगदान दिया</li>
+<li>@triple-mu ने https://github.com/sgl-project/sglang/pull/17834 में अपना पहला योगदान दिया</li>
+<li>@tugot17 ने https://github.com/sgl-project/sglang/pull/17777 में अपना पहला योगदान दिया</li>
+<li>@venantjh2 ने https://github.com/sgl-project/sglang/pull/17780 में अपना पहला योगदान दिया</li>
+<li>@wangfakang ने https://github.com/sgl-project/sglang/pull/17756 में अपना पहला योगदान दिया</li>
+<li>@wenchen76 ने https://github.com/sgl-project/sglang/pull/7839 में अपना पहला योगदान दिया</li>
+<li>@xiaobaicxy ने https://github.com/sgl-project/sglang/pull/18657 में अपना पहला योगदान दिया</li>
+<li>@xiaoweiw-nv ने https://github.com/sgl-project/sglang/pull/17198 में अपना पहला योगदान दिया</li>
+<li>@xiaoyewww ने https://github.com/sgl-project/sglang/pull/18317 में अपना पहला योगदान दिया</li>
+<li>@xu-yfei ने https://github.com/sgl-project/sglang/pull/17076 में अपना पहला योगदान दिया</li>
+<li>@xvyaward ने https://github.com/sgl-project/sglang/pull/16294 में अपना पहला योगदान दिया</li>
+<li>@xyjixyjixyji ने https://github.com/sgl-project/sglang/pull/17347 में अपना पहला योगदान दिया</li>
+<li>@ycchen-tw ने https://github.com/sgl-project/sglang/pull/16521 में अपना पहला योगदान दिया</li>
+<li>@yefei12 ने https://github.com/sgl-project/sglang/pull/15119 में अपना पहला योगदान दिया</li>
+<li>@yingluosanqian ने https://github.com/sgl-project/sglang/pull/18038 में अपना पहला योगदान दिया</li>
+<li>@yunkchen ने https://github.com/sgl-project/sglang/pull/17129 में अपना पहला योगदान दिया</li>
+<li>@zack041 ने https://github.com/sgl-project/sglang/pull/18240 में अपना पहला योगदान दिया</li>
+<li>@zackyoray ने https://github.com/sgl-project/sglang/pull/17146 में अपना पहला योगदान दिया</li>
+<li>@zhangxiaolei123456 ने https://github.com/sgl-project/sglang/pull/18833 में अपना पहला योगदान दिया</li>
+<li>@zhangxin81 ने https://github.com/sgl-project/sglang/pull/16725 में अपना पहला योगदान दिया</li>
+<li>@zhaochenyang20 ने https://github.com/sgl-project/sglang/pull/18390 में अपना पहला योगदान दिया</li>
+<li>@zhaohaidao ने https://github.com/sgl-project/sglang/pull/18096 में अपना पहला योगदान दिया</li>
+<li>@zhendonghua ने https://github.com/sgl-project/sglang/pull/17891 में अपना पहला योगदान दिया</li>
+<li>@zianglih ने https://github.com/sgl-project/sglang/pull/17688 में अपना पहला योगदान दिया</li>
+<li>@zijiexia ने https://github.com/sgl-project/sglang/pull/17663 में अपना पहला योगदान दिया</li>
+<li>@zju-stu-lizheng ने https://github.com/sgl-project/sglang/pull/17624 में अपना पहला योगदान दिया</li>
+<li>@zwang86 ने https://github.com/sgl-project/sglang/pull/18225 में अपना पहला योगदान दिया</li>
+<li>@zzhbrr ने https://github.com/sgl-project/sglang/pull/10707 में अपना पहला योगदान दिया</li>
+<li>@zzzzzzxh ने https://github.com/sgl-project/sglang/pull/15363 में अपना पहला योगदान दिया
+<strong>पूर्ण Changelog</strong>: https://github.com/sgl-project/sglang/compare/v0.5.8...v0.5.9</li>
+</ul>
+<hr />
+<blockquote>
+<p><strong>स्रोत</strong> <a href="https://github.com/sgl-project/sglang">sgl-project/sglang</a> · <code>v0.5.9</code> · 2026-02-24 · <a href="https://github.com/sgl-project/sglang/releases/tag/v0.5.9">अपस्ट्रीम रिलीज</a>
+<em>अनुक्रमण के लिए शब्दशः प्रतिबिंबित। सभी अधिकार अपस्ट्रीम प्रोजेक्ट के हैं।</em></p>
+</blockquote></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release note अपस्ट्रीम प्रोजेक्ट से आते हैं और नीचे पूरी तरह रखे जाते हैं। इस पृष्ठ पर अपग्रेड निर्णय, आरेख और विश्लेषण STAGS द्वारा लिखे गए हैं। कॉपीराइट अपस्ट्रीम लेखकों के पास रहता है। </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/sglang/0.5.10"> <span class="k">← अगला</span> <span class="t">v0.5.10</span> </a> <a href="/releases/sglang/0.5.8"> <span class="k">पहले का →</span> <span class="t">v0.5.8</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/sgl-project/sglang/releases/tag/v0.5.9" target="_blank" rel="noopener"> <span>GitHub पर मूल</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/sgl-project/sglang" target="_blank" rel="noopener"> <span>sgl-project/sglang</span> <span class="d">↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">इस पेज पर</summary> <nav> <a href="#" class>नए मॉडल का समर्थन</a><a href="#" class>एसजीलैंग-डिफ्यूजन</a><a href="#" class>प्रदर्शन</a><a href="#" class>प्रीफ़िल-डिकोड पृथक्करण</a><a href="#" class>डिफ्यूजन एलएलएम (डीएलएलएम)</a><a href="#" class>सट्टा डिकोडिंग</a><a href="#" class>निर्भरता</a><a href="#" class>एएमडी हार्डवेयर</a><a href="#" class>एनपीयू/आरोही</a><a href="#" class>सीपीयू बैकएंड</a><a href="#" class>कर्नेल स्लिमिंग</a><a href="#" class>दस्तावेज़ीकरण</a><a href="#" class>नए योगदानकर्ता</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">संस्करण इतिहास</summary> <ul class="rail-list"> <li> <a href="/releases/sglang/0.5.23"> <span class="v">v0.5.23</span> <span class="d">26-11-02</span> </a> </li><li> <a href="/releases/sglang/0.5.22"> <span class="v">v0.5.22</span> <span class="d">26-10-19</span> </a> </li><li> <a href="/releases/sglang/0.5.21"> <span class="v">v0.5.21</span> <span class="d">26-10-02</span> </a> </li><li> <a href="/releases/sglang/0.5.20"> <span class="v">v0.5.20</span> <span class="d">26-09-18</span> </a> </li><li> <a href="/releases/sglang/0.5.19"> <span class="v">v0.5.19</span> <span class="d">26-09-05</span> </a> </li><li> <a href="/releases/sglang/0.5.18"> <span class="v">v0.5.18</span> <span class="d">26-08-22</span> </a> </li><li> <a href="/releases/sglang/0.5.17"> <span class="v">v0.5.17</span> <span class="d">26-08-08</span> </a> </li><li> <a href="/releases/sglang/0.5.16"> <span class="v">v0.5.16</span> <span class="d">26-07-25</span> </a> </li> </ul> <a href="/hi/releases/sglang" class="mono rail-all"> सभी 20 देखें →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/hi/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>ओपन-सोर्स रिलीज़ इंटेलिजेंस, दैनिक प्रकाशित।</p> </div> <div class="footer-col"> <h3>रास्ता</h3> <ul> <li><a href="/hi/releases">विज्ञप्ति</a></li> <li><a href="/hi/projects">परियोजनाओं</a></li> <li><a href="/hi/releases.xml">आरएसएस फीड</a></li> </ul> </div> <div class="footer-col"> <h3>पुरालेख</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">चीनी पुरालेख</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">तकनीकी नोट्स</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>मेटा</h3> <ul> <li><a href="/privacy">गोपनीयता नीति</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release notes उनकी अपस्ट्रीम परियोजनाओं से संबंधित हैं।</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="खोज विज्ञप्ति"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="रिलीज़, प्रोजेक्ट, संस्करण खोजें..." autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

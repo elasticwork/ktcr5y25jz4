@@ -1,0 +1,425 @@
+<!DOCTYPE html><html lang="hi" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>LocalAI v4.8.0 — STAGS NextStack</title><meta name="description" content="Twenty-two days, 386 pull requests, and three new modalities. This release introduces vllm.cpp, a C++20 engine maintained by the LocalAI team, which began as a vLLM port and now carries its own featureset, shipping as…"><meta name="keywords" content="ओपन सोर्स release notes, रिलीज ट्रैकर, changelog एग्रीगेटर, ब्रेकिंग चेंजेस, डेप्रिकेशन ट्रैकर, काफ्का रिलीज, Spring Boot रिलीज, Kubernetes रिलीज"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/hi/releases/localai/4.8.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/hi/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="LocalAI v4.8.0 — STAGS NextStack"><meta property="og:description" content="Twenty-two days, 386 pull requests, and three new modalities. This release introduces vllm.cpp, a C++20 engine maintained by the LocalAI team, which began as a vLLM port and now carries its own featureset, shipping as…"><meta property="og:url" content="https://www.stags.cn/hi/releases/localai/4.8.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="hi"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"hi","description":"STAGS बुनियादी ढांचे और AI परियोजनाओं से release note को अनुक्रमित करता है - परिवर्तन, बहिष्करण और माइग्रेशन को तोड़कर - एक अंग्रेजी-प्रथम फ़ीड में।","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/hi/releases/localai/4.8.0/#article","headline":"LocalAI v4.8.0 release notes","datePublished":"2026-08-05","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/mudler/LocalAI"},"opinion":"要新引擎或模态的可升并核端点认证；生产可等稳定版"}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">सामग्री पर जाएं</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/hi/" class="brand" aria-label="STAGS NextStack — ओपन-सोर्स रिलीज़ इंटेलिजेंस"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/hi/releases">विज्ञप्ति</a><a href="/hi/projects">परियोजनाओं</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/hi/releases" class="navmenu-item">विज्ञप्ति</a><a href="/hi/projects" class="navmenu-item">परियोजनाओं</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="खोज विज्ञप्ति"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Search</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="भाषा"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">HI</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="भाषा"> <p class="langmenu-head">भाषा</p> <a class="langmenu-item" href="/releases/localai/4.8.0/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/LocalAI/LocalAI_v4.8.0" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/localai/4.8.0/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/localai/4.8.0/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/localai/4.8.0/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/localai/4.8.0/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/localai/4.8.0/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/localai/4.8.0/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/localai/4.8.0/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/localai/4.8.0/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/localai/4.8.0/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/localai/4.8.0/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/localai/4.8.0/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/localai/4.8.0/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/localai/4.8.0/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/localai/4.8.0/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/localai/4.8.0/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/localai/4.8.0/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/localai/4.8.0/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/localai/4.8.0/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/localai/4.8.0/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/localai/4.8.0/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/localai/4.8.0/" hreflang="hi" lang="hi" aria-current="true" data-on="true"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/localai/4.8.0/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/localai/4.8.0/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/localai/4.8.0/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/localai/4.8.0/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/localai/4.8.0/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/localai/4.8.0/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/localai/4.8.0/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/localai/4.8.0/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/localai/4.8.0/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/localai/4.8.0/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/localai/4.8.0/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/localai/4.8.0/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/hi/">घर</a> <span class="sep">/</span> <a href="/hi/releases">विज्ञप्ति</a> <span class="sep">/</span> <a href="/hi/releases/localai">LocalAI</a> </nav> <h1 class="detail-title"> <span class="p">LocalAI</span> v4.8.0 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">संपादकीय</span>  <span class="sep" aria-hidden="true"></span> <span>9505 शब्द · 44 मिनट पढ़ा</span>  <span class="by-mode mode-analysis">STAGS विश्लेषण</span> </div> <div class="detail-meta"> <span class="chip chip--minor">नाबालिग</span> <span><span class="k">प्रकाशित</span>Aug 5, 2026</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/mudler/LocalAI" target="_blank" rel="noopener"> <span class="k">स्रोत</span>mudler/LocalAI </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/localai/4.8.0/"> अंग्रेजी मूल </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/hi/releases/localai/4.8.0/">लिंक की प्रतिलिपि करें</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">यह पृष्ठ मशीनी अनुवादित है। अंग्रेज़ी मूल पाठ ही प्रामाणिक है।</p>  <section aria-labelledby="verdict-h" data-strength="strong" class="verdict surface-raised"> <p class="verdict-eyebrow">स्टैग्स विश्लेषण</p> <div class="verdict-hd"> <h2 id="verdict-h">अपग्रेड का फैसला</h2> <span class="verdict-level level-schedule">सुविधाजनक होने पर शेड्यूल करें</span> </div> <p class="verdict-text">要新引擎或模态的可升并核端点认证；生产可等稳定版</p> <div class="verdict-row"> <span class="verdict-k">किसे परवाह करनी चाहिए</span> <span class="verdict-tags"> <span class="tag">vllm.cpp</span><span class="tag">3D</span><span class="tag">audio.cpp</span> </span> </div> <div class="verdict-row verdict-risk"> <span class="verdict-k">जोखिम नोट</span> <span>内联 GRPO 默认拒绝、trace API 改形态，升级前核对端点与认证</span> </div>  </section>    <section data-strength="strong" class="prose analysis-body"><h1>लोकलएआई v4.8.0</h1>
+<h2>हाइलाइट्स</h2>
+<ul>
+<li><strong>vllm.cpp एक अल्फा बैकएंड (<code>vllm-cpp</code>) के रूप में आता है</strong> - A C++20 सर्विंग इंजन (Apache-2.0, अपने स्वयं के रेपो में बनाए रखा गया) vLLM के V1 आर्किटेक्चर को लागू करता है - पृष्ठांकित KV कैश, निरंतर बैचिंग, प्रीफ़िक्स कैशिंग, शेड्यूलर - बिना किसी Python, PyTorch, या ggml के। यह सेफटेंसर और जीजीयूएफ को लोड करता है, इंजन में संरचित आउटपुट (JSON स्कीमा/रेगेक्स/चॉइस/जीबीएनएफ) को लागू करता है, और सीपीयू, सीयूडीए, वल्कन और मेटल (विक्रेता एमएलएक्स जीईएमएम, 1.5-2.2x एम4 पर) पर चलता है। यह Qwen3.6-27B (1.045x, टोकन-फॉर-टोकन समान) पर वीएलएलएम को समवर्ती 1 पर किनारे करता है, लेकिन इसे MoE/MLA वर्कलोड पर पीछे छोड़ देता है - और यह केवल अल्फा डेवलपमेंट बिल्ड में है। बेंचमार्क के लिए सुरक्षित, पर निर्भर रहने के लिए सुरक्षित नहीं; परियोजना का नाम बदलने की भी योजना है।</li>
+<li><strong>एक नया 3डी मोडेलिटी और एक एकीकृत ऑडियो बैकएंड</strong> - 3डी पीढ़ी शुरू से अंत तक जुड़ी हुई है: <code>POST /v1/3d/generations</code>, <code>Generate3D</code> RPC, <code>FLAG_3D</code>, और <code>trellis2cpp</code> इमेज-टू-3डी बैकएंड। Audio.cpp छह ऑडियो एंडपॉइंट्स (भाषण, प्रतिलेखन, VAD, डायराइजेशन, स्रोत पृथक्करण, ध्वनि उत्पादन) को एक प्रक्रिया में संक्षिप्त कर देता है, जिसमें मॉडल परिवार GGUF की अपनी <code>audiocpp.model_spec.family</code> कुंजी से पढ़ा जाता है - इसलिए प्रबंधित करने के लिए कोई प्रति-मॉडल बैकएंड फ़्लैग नहीं हैं। नए कॉन्फ़िगरेशन बोझ के बिना नई API सतह; बस सत्यापित करें कि आपका हार्डवेयर समर्थित है (सीपीयू/सीयूडीए/वल्कन/मेटल)।</li>
+<li><strong>सुरक्षा: इनलाइन GRPPO इनाम कोड अब बंद कर दिया गया है</strong> - जब तक ऑपरेटर <code>LOCALAI_TRL_ALLOW_INLINE_REWARD=true</code> सेट नहीं करता, <code>POST /api/fine-tuning/jobs</code> इनलाइन इनाम कोड को अस्वीकार कर देता है; पिछली अंतर्निहित अनुमति सूची एक ऐसे समापन बिंदु पर मनमाने ढंग से कोड निष्पादन से बच सकती थी जो डिफ़ॉल्ट रूप से अप्रमाणित है। यदि आप कस्टम रिवार्ड फ़ंक्शंस पर भरोसा करते हैं तो यह आपके ऑप्ट-इन करने तक टूट जाता है - वेरिएबल को जानबूझकर सेट करें और उस एंडपॉइंट के सामने ऑथ डालें। CVE-2026-54290 के लिए hono 4.12.25 भी उठाता है।</li>
+<li><strong>गैलरी वेरिएंट और एचएफ विरूपण साक्ष्य सामग्रीकरण</strong> - एक गैलरी प्रविष्टि <code>variants:</code> घोषित कर सकती है, और इंस्टॉल-टाइम चयन सबसे बड़ा बिल्ड चुनता है जिसे होस्ट वास्तव में चला सकता है (संगतता, वीआरएएम, सीग्रुप-अवेयर रैम), <code>POST /models/apply</code>, <code>local-ai models install --variant</code>, MCP <code>install_model</code> टूल, या यूआई पर <code>variant</code> के माध्यम से ओवरराइड करने योग्य; पुराने clients कुंजी को अनदेखा करें और पहले की तरह इंस्टॉल करें। हगिंग फेस डाउनलोड अब प्रमाणित, प्रगति-रिपोर्टिंग पुल और स्टेज कलाकृतियों के साथ अपरिवर्तनीय स्नैपशॉट को हल करता है, जिससे दूरस्थ कर्मचारी जुड़ सकते हैं, Python बैकएंड गो डाउनलोड पथ का पुन: उपयोग कर रहा है। व्यावहारिक परिवर्तन: इंस्टॉल हार्डवेयर-जागरूक हो जाते हैं, इसलिए एक ही मॉडल अलग-अलग होस्ट पर अलग-अलग बायनेरिज़ को हल कर सकता है।</li>
+<li><strong>VRAM बजट और वितरित विश्वसनीयता</strong> - <code>LOCALAI_VRAM_BUDGET=80%</code> या <code>12GB</code> (<code>--vram-budget</code> भी) एक कठिन प्रति-प्रक्रिया कैप स्टैंडअलोन और वितरित मोड में एक शेड्यूलर प्लेसमेंट सीलिंग है, जिसमें <code>PUT</code>/<code>DELETE /api/nodes/:id/vram-budget</code> और एक MCP <code>set_node_vram_budget</code> टूल पर एडमिन ओवरराइड होता है; अनसेट का अर्थ है सभी ज्ञात वीआरएएम। वितरित मोड reaping व्यस्त बैकएंड को भी रोकता है - श्रमिकों से एक नए <code>models.running</code> विषय पर पूछताछ की जाती है और पोर्ट-प्रोब फ़ॉलबैक के लिए एक कर्मचारी को चला गया घोषित करने से पहले लगातार तीन मिस की आवश्यकता होती है - साथ ही <code>in_flight</code> लीक और फैंटम प्रतिकृतियों की सफाई। ये उत्पादन घटनाओं के लिए प्रत्यक्ष समाधान हैं, इसलिए यदि आप रीपर को ट्यून करते हैं तो नई समय सीमा/जांच शब्दार्थ पर ध्यान दें।</li>
+<li><strong>हल्का HTTP स्टैक, लेकिन ट्रेस API ने आकार बदल दिया</strong> - gzip मिडलवेयर (नए <code>--disable-http-compression</code> और <code>--http-compression-min-length</code> झंडे, स्ट्रीमिंग पथ को छोड़कर) और हैशेड संपत्तियों की अपरिवर्तनीय कैशिंग ने रिएक्ट बंडल को ~2.8 MB से ~808 KB और बैकएंड-ट्रेस पोल को ~21 MB से ~7 KB तक काट दिया। <code>/api/traces</code> और <code>/api/backend-traces</code> अब <code>limit</code>/<code>offset</code>/<code>full</code> को स्वीकार करते हैं और पूर्ण रिकॉर्ड के लिए <code>GET /api/traces/{id}</code> के साथ डिफ़ॉल्ट रूप से सारांश लौटाते हैं - cliZents जिन्होंने पूर्ण पेलोड मान लिया है उन्हें <code>full</code> पास करना होगा या नए समापन बिंदु पर कॉल करना होगा।</li>
+</ul>
+<h1>🎉 LocalAI 4.8.0 रिलीज! 🚀</h1>
+&lt;h1 संरेखित करें = &quot;केंद्र&quot;&gt;
+  &lt;br&gt;
+  &lt;img ऊंचाई='300' src='https://raw.githubusercontent.com/mudler/LocalAI/refs/heads/master/core/http/static/logo.png'&gt;
+  &lt;br&gt;
+  &lt;br&gt;
+&lt;/h1&gt;
+LocalAI 4.8.0 आ गया है!
+बाईस दिन, 386 पुल अनुरोध, और तीन नए तौर-तरीके। यह रिलीज़ **vllm.cpp** प्रस्तुत करता है, जो LocalAI टीम द्वारा अनुरक्षित एक C++20 इंजन है, जो एक vLLM पोर्ट के रूप में शुरू हुआ और अब **अल्फा डेवलपमेंट बिल्ड** में `vllm-cpp` बैकएंड के रूप में शिपिंग करते हुए अपना स्वयं का फीचरसेट पेश करता है। इसके चारों ओर: एक नए तौर-तरीके के रूप में **3डी पीढ़ी**, एक बहु-परिवार **ऑडियो.सीपीपी** इंजन, गैलरी प्रविष्टियाँ जो उस बिल्ड को स्थापित करती हैं जिसे आपका हार्डवेयर वास्तव में चला सकता है, और उत्पादन घटनाओं द्वारा संचालित वितरित मोड पर एक गहरी विश्वसनीयता पास होती है।
+**मुख्य बातें:**
+- 🚀 **vllm.cpp (अल्फा)** - LocalAI टीम द्वारा अनुरक्षित एक C++20 इंजन, जो एक vLLM पोर्ट के रूप में शुरू हुआ और vLLM को अपने संदर्भ कार्यान्वयन के रूप में रखता है: V1 सर्विंग आर्किटेक्चर (पृष्ठांकित KV कैश, निरंतर बैचिंग, उपसर्ग कैशिंग, शेड्यूलर, सैंपलर) जिसमें कोई Python, PyTorch या ggml नहीं है। टोकन-फॉर-टोकन समान आउटपुट के साथ, समवर्ती 1 पर Qwen3.6-27B NVFP4 पर 1.045x vLLM पर मापा गया। सेफटेंसर और जीजीयूएफ लोड करता है, इंजन में संरचित आउटपुट लागू करता है, और सीपीयू, सीयूडीए, मेटल और वल्कन पर चलता है। Apple सिलिकॉन बिल्ड MLX GEMM प्रदाता को शिप करता है, जो M4 पर 1.5x से 2.2x तक मापा जाता है। अल्फा डेवलपमेंट के अनुसार शिपिंग: इसे आज़माएं, इस पर निर्भर न रहें।
+- 🧊 **3डी जेनरेशन** - शुरू से अंत तक एक नया तरीका: `Generate3D` RPC, `FLAG_3D` क्षमता, `POST /v1/3d/generations`, `trellis2cpp` इमेज-टू-3डी बैकएंड, और एक देशी GLB व्यूअर और प्रिंट रीमेशिंग के साथ एक यूआई पेज।
+- 🔊 **audio.cpp** - कई मॉडल परिवारों में छह ऑडियो एंडपॉइंट की सेवा देने वाली एक बैकएंड प्रक्रिया, जीजीयूएफ के स्वयं के मेटाडेटा से चुनी गई: भाषण, प्रतिलेखन, वीएडी, डायराइजेशन, स्रोत पृथक्करण और ध्वनि उत्पादन।
+- 🎛️ **एक मॉडल, कई बिल्ड** - एक गैलरी प्रविष्टि `variants:` घोषित कर सकती है, और LocalAI सबसे बड़ा बिल्ड स्थापित करता है जिसे आपका होस्ट वास्तव में चला सकता है। सही परिमाणीकरण के लिए गैलरी में अब और खोजबीन नहीं करनी पड़ेगी।
+- ⚡ **एक बहुत हल्का वेब यूआई** - तार पर जीज़िप, हैश की गई संपत्तियों के लिए अपरिवर्तनीय कैशिंग, और पेजिनेटेड ट्रेस एंडपॉइंट: रिएक्ट बंडल 3.48x छोटा है और ट्रेस पोल 21 एमबी से घटकर 7 केबी हो गया है।
+- 📊 **एक गतिविधि पृष्ठ** - स्टैक्ड ऑपरेशंस बार एक पंक्ति में सिमट जाता है, और एक नया व्यवस्थापक गतिविधि पृष्ठ जो इंस्टॉल किया गया, विफल हुआ या रद्द किया गया उसका रिकॉर्ड रखता है, बजाय इसके कि इसे समाप्त होते ही हटा दिया जाए।
+- 📦 **हगिंग फेस आर्टिफैक्ट भौतिकीकरण** - अपरिवर्तनीय स्नैपशॉट रिज़ॉल्यूशन, वास्तविक प्रगति के साथ प्रमाणित डाउनलोड, और चरणबद्ध कलाकृतियां जिनसे दूरस्थ कर्मचारी जुड़ सकते हैं।
+- 🎚️ **वीआरएएम बजट** - लोकलएआई प्रति नोड, प्रतिशत (`80%`) या पूर्ण राशि (`12GB`) के रूप में कितना कार्ड उपयोग कर सकता है, इसकी सीमा तय करें।
+- 🗣️ **दो नए टीटीएस इंजन** - `magpie-tts-cpp` (NVIDIA मैगपाई बहुभाषी, 5 आवाजें, 9+ भाषाएं) और `moss-tts-cpp` (संदर्भ-ऑडियो वॉयस क्लोनिंग के साथ 48 kHz स्टीरियो)।
+- 🌳 **सब-2-बिट मॉडल** - एक नया `bonsai` बैकएंड Qwen3 और Qwen3.6-27B के 1-बिट और टर्नरी बोनसाई क्वांटिज़ेशन प्रदान करता है।
+- 🖧 **डिस्ट्रीब्यूटेड मोड हार्डनिंग** - रीपर अब बैकएंड के लिए पंक्तियों को नहीं हटाता है जो सक्रिय और व्यस्त हैं, फैंटम प्रतिकृतियां साफ हो जाती हैं, और `in_flight` काउंटर लीक करना बंद कर देते हैं।
+साथ ही एक वाल्की वेक्टर स्टोर, सिस्टमडी सॉकेट सक्रियण, लगातार ट्रेस इतिहास, दो सुरक्षा सुधार, ऑनबोर्डिंग के उद्देश्य से एक दस्तावेज़ीकरण ओवरहाल, और एक नया localai.io।
+&lt;पी संरेखण='केंद्र'&gt;
+  &lt;img src='https://raw.githubusercontent.com/mudler/LocalAI/master/website/static/media/v4-8-0-ui-home.png' alt='लोकलएआई होम पेज' चौड़ाई='900'&gt;
+&lt;/p&gt;
+---
+## 📊 यह रिलीज़ संख्या में
+| | |
+|---|---|
+| पुल अनुरोध मर्ज हो गए | **386** |
+| प्रतिबद्ध | 392 |
+| फ़ाइलें बदली गईं | 1,204 (**+152,918** / -42,012) |
+| विकास विंडो | 22 दिन (2026-07-14 से 2026-08-05) |
+| योगदानकर्ता | 25, जिनमें से **11 पहली बार** |
+| नए बैकएंड | **7** (`vllm-cpp`, `audio-cpp`, `trellis2cpp`, `valkey-store`, `bonsai`, `magpie-tts-cpp`, `moss-tts-cpp`) |
+| गैलरी प्रविष्टियाँ | 1,221 से **1,515** (+294) |
+काम कहां पहुंचा:
+| क्षेत्र | परिवर्तन |
+|---|---|
+| `core/` | 546 फ़ाइलों में +54,974 / -8,291 |
+| `gallery/` | +39,193 / -29,119 (वेरिएंट लैडर अधिकांश सूचकांक को फिर से लिखते हैं) |
+| `backend/` | 256 फाइलों में +25,668/-1,305 |
+| `pkg/` | +9,678/-385 |
+| `.github/` | +7,526/-61 |
+| `docs/` | +4,285 / -2,461 (डिज़ाइन के अनुसार लगभग-सपाट: डिडअप पास जितना जोड़ा गया उतना हटा दिया गया) |
+| `website/` | +4,479 (नया प्रोजेक्ट साइट) |
+| `scripts/` | +3,373/-175 |
+---
+## 📌 टीएल;डॉ
+| क्षेत्र | सारांश |
+|------|---------|
+| 🚀 **vllm.cpp** (अल्फा) | एक अपाचे-2.0 C++20 इंजन को LocalAI टीम द्वारा बनाए रखा गया है और अपने स्वयं के भंडार में विकसित किया गया है, जो एक vLLM पोर्ट के रूप में शुरू हुआ, जो इसके स्थिर C ABI v5 पर `vllm-cpp` बैकएंड के **अल्फा डेवलपमेंट बिल्ड** के रूप में शिपिंग करता है। यह अपने संदर्भ कार्यान्वयन और बेंचमार्क के रूप में वीएलएलएम का उपयोग करता है, और वीएलएलएम के वी1 आर्किटेक्चर (पृष्ठांकित केवी कैश, निरंतर बैचिंग, उपसर्ग कैशिंग, शेड्यूलर, सैंपलर) को बिना किसी Python, PyTorch या ggml के लागू करता है। सेफटेंसर + जीजीयूएफ, इन-इंजन संरचित आउटपुट (JSON स्कीमा / रेगेक्स / चॉइस / जीबीएनएफ)। चैट और टूल कॉलिंग llama.cpp ऑटोपार्सर पथ की सवारी करते हैं: पूर्ण मिंजा टेम्प्लेट, एक आलसी संरचनात्मक-टैग बाधा के रूप में `tool_choice: auto`, 30 टूल बोलियाँ और 7 तर्क पार्सर, स्ट्रीम किए गए `ChatDelta`/`ToolCallDelta`। CPU amd64/arm64, CUDA 12/13 (ब्लैकवेल), L4T, वल्कन और डार्विन मेटल, MLX GEMM प्रदाता के साथ अंतिम (M4 पर 1.5x से 2.2x तक) बेचा गया। |
+| 🧊 **3डी पीढ़ी** | एक नया तरीका, अंत से अंत तक वायर्ड: `Generate3D` RPC, `FLAG_3D` क्षमता, `POST /v1/3d/generations`, TRELLIS.2 पर `trellis2cpp` इमेज-टू-3D बैकएंड, और एक देशी GLB व्यूअर, IndexedDB इतिहास और पूर्वावलोकन योग्य प्रिंट रीमेशिंग के साथ एक UI पेज। |
+| 🔊 **ऑडियो.सीपीपी** | [audio.cpp](https://github.com/0xShug0/audio.cpp), एक बहु-परिवार ggml ऑडियो इंजन पर नया देशी C++ बैकएंड: एक प्रक्रिया `/v1/audio/speech` (सुपरटोनिक, चैटरबॉक्स, इरोडोरी-वॉइसडिजाइन), `/v1/audio/transcriptions` (सिट्रीनेट, नेमोट्रॉन, फोर्स्ड-एलाइनर), `/v1/audio/vad`, `/v1/audio/diarize` (सॉर्टफॉर्मर), `/audio/transform` परोसती है। (htdemucs 4-स्टेम सेपरेशन, वॉयस कन्वर्जन, स्पीच-टू-स्पीच) और `/v1/sound-generation`। परिवार GGUF की अपनी `audiocpp.model_spec.family` कुंजी से आता है, इसलिए कोई प्रति-मॉडल बैकएंड विकल्प नहीं है। 13 गैलरी प्रविष्टियाँ। सीपीयू, सीयूडीए 12/13, वल्कन, मेटल। |
+| 📊 **गतिविधि पृष्ठ** | स्टैक्ड ऑपरेशन बार एक स्थायी एक-पंक्ति पट्टी बन जाती है (`✕` अब रद्द होने के बजाय छिप जाती है), एक नए व्यवस्थापक `/app/activity` पृष्ठ के साथ: प्रति-नोड ब्रेकडाउन के साथ प्रगति विवरण, रद्द और पुनः प्रयास के साथ &quot;ध्यान देने की आवश्यकता&quot; लेन, और जो समाप्त हुआ उसका एक सीमित 50-प्रविष्टि रिकॉर्ड। |
+| 🗄️ **वैल्की वेक्टर स्टोर** | नया `valkey-store` बैकएंड वैकी सर्च को वेक्टर स्टोर विकल्प के रूप में जोड़ रहा है। |
+| 🌐 **नया localai.io** | साइट रूट पर एक प्रोजेक्ट साइट में विभाजित हो जाती है और `/docs/` के अंतर्गत डॉक्स हो जाती है, जिसमें 214 जेनरेटेड रीडायरेक्ट स्टब्स होते हैं ताकि प्रत्येक प्रकाशित यूआरएल काम करता रहे। YAML द्वारा संचालित एक इंजन पेज, एक ब्लॉग, एक इकोसिस्टम बैंड और `ADOPTERS.md` जोड़ता है। |
+| 🎛️ **गैलरी वेरिएंट** | एक प्रविष्टि अन्य प्रविष्टियों को संदर्भित करते हुए `variants:` घोषित कर सकती है। इंस्टॉल-टाइम चयन ड्रॉप्स बनाता है कि होस्ट नहीं चल सकता (`IsBackendCompatible`) या फिट नहीं हो सकता (VRAM, या सीपीयू होस्ट पर सीग्रुप-अवेयर रैम), फिर जो सबसे बड़ा फिट बैठता है उसे चुनता है। `POST /models/apply`, `local-ai models install --variant`, `install_model` MCP टूल या UI स्प्लिट-बटन पर `variant` के साथ ओवरराइड करें। `GET /api/models?has_variants=true` सूची को संक्षिप्त करता है। पुराने clients कुंजी को अनदेखा करते हैं और पहले की तरह प्रविष्टि स्थापित करते हैं। |
+| 📦 **एचएफ कलाकृतियां** | अपरिवर्तनीय स्नैपशॉट रिज़ॉल्यूशन, प्रगति के साथ प्रमाणित डाउनलोड, गैलरी इंस्टॉल और प्रीलोड सामग्रीकरण, चरणबद्ध कलाकृतियों के लिए रनटाइम बाइंडिंग और यूआई प्रगति रिपोर्टिंग। Python बैकएंड गो डाउनलोड पथ का पुन: उपयोग करता है। |
+| ⚡ **HTTP प्रदर्शन** | gzip मिडलवेयर (`--disable-http-compression`, `--http-compression-min-length`), स्ट्रीमिंग पथ स्पष्ट रूप से छोड़ दिए गए हैं। `/assets/*` ने `immutable`, `index.html` `no-cache` परोसा। `/api/traces` और `/api/backend-traces` `limit`/`offset`/`full` स्वीकार करते हैं और पूर्ण रिकॉर्ड के लिए `GET /api/traces/{id}` के साथ डिफ़ॉल्ट रूप से सारांशित करते हैं। रिएक्ट बंडल 2,815,513 बी से 807,918 बी; बैकएंड-ट्रेस पोल 21,131,097 बी से 7,201 बी |
+| 🎚️ **वीआरएएम बजट** | `LOCALAI_VRAM_BUDGET=80%` या `=12GB` (`--vram-budget` भी), `local-ai` और `local-ai worker` पर। स्टैंडअलोन यह संदर्भ-फिट, जीजीयूएफ चेतावनियों और वॉचडॉग द्वारा विरासत में मिली एक कठिन प्रति-प्रक्रिया सीमा है; वितरित यह एक प्लेसमेंट सीमा है जिसका शेड्यूलर सम्मान करता है। व्यवस्थापक `PUT`/`DELETE /api/nodes/:id/vram-budget` और `set_node_vram_budget` MCP टूल के माध्यम से ओवरराइड करता है। अनसेट का अर्थ है सभी ज्ञात वीआरएएम। |
+| 🗣️ **मैगपाई-टीटीएस-सीपीपी** | [magpie-tts.cpp](https://github.com/mudler/magpie-tts.cpp) पर नया Go/purego बैकएंड, NanoCodec एंबेडेड के साथ NVIDIA मैगपाई TTS बहुभाषी 357M का एक ggml पोर्ट। 5 आवाजें, 9+ भाषाएं, 22.05 kHz मोनो, एक स्व-निहित GGUF। |
+| 🗣️ **मॉस-टीटीएस-सीपीपी** | MOSS-TTS-लोकल v1.5 के लिए [moss-tts.cpp](https://github.com/mudler/moss-tts.cpp) पर नया गो/प्योरगो बैकएंड। 48 kHz स्टीरियो, वैकल्पिक संदर्भ-ऑडियो वॉयस क्लोनिंग, अनुमान के अनुसार कोई Python नहीं। |
+| 🌳 **बोन्साई** | [PrismML llama.cpp fork](https://github.com/PrismML-Eng/llama.cpp) पर नया बैकएंड, जो Q1_0 और Q2_0 क्वांट प्रारूपों के लिए एकमात्र डिकोडर है। बोनसाई 8बी/27बी और टर्नरी-बोन्साई 8बी/27बी में आठ गैलरी प्रविष्टियाँ, ~1.15 जीबी से। |
+| 🖧 **वितरित विश्वसनीयता** | व्यस्त बैकएंड का अब लाभ नहीं उठाया जाता है: कार्यकर्ता से सीधे एक नए `models.running` विषय पर पूछा जाता है, और पोर्ट-प्रोब फ़ॉलबैक `DeadlineExceeded` (व्यस्त) को `Unavailable` (चला गया) से अलग करता है, जिसके लिए लगातार तीन चूक की आवश्यकता होती है। जब कोई स्वस्थ प्रतिकृति नहीं बचती है तो फ्रंटएंड मॉडल स्टब्स हटा दिए जाते हैं, `in_flight` लीक बंद हो जाते हैं, और चेकपॉइंट आकार के साथ मॉडल-लोड की समय सीमा बढ़ जाती है। |
+| 🛡️ **सुरक्षा** | `POST /api/fine-tuning/jobs` में इनलाइन GRPPO इनाम कोड तब तक अस्वीकार कर दिया जाता है जब तक ऑपरेटर `LOCALAI_TRL_ALLOW_INLINE_REWARD=true` सेट नहीं करता है; पिछली अंतर्निहित अनुमति सूची एक ऐसे समापन बिंदु पर मनमाने ढंग से कोड निष्पादन से बच सकती थी जो डिफ़ॉल्ट रूप से अप्रमाणित है। CVE-2026-54290 के लिए hono 4.12.25 भी उठाता है। |
+| 🧠 **मॉडल** | MiniMax-M3, Gemma 4 llama.cpp MTP वैरिएंट, Qwen3.5-4B DFlash, MOSS-TTS-लोकल v1.5, वैरिएंट लैडर के रूप में APEX परिवार और बोनसाई परिवार। डुप्लिकेट प्रविष्टियाँ हटा दी गईं और पुनरावर्ती के विरुद्ध लिंट की गईं। |
+| 📖 **दस्तावेज़** | ऑनबोर्डिंग ओवरहाल: एक मॉडल को पहले API कॉल में इंस्टॉल के माध्यम से ले जाया गया, एक नया &quot;अपना पहला एजेंट बनाएं&quot; वॉकथ्रू, शाब्दिक त्रुटि स्ट्रिंग्स पर कुंजीबद्ध एक रनटाइम-त्रुटि संदर्भ, एक एजेंट एक्शन कैटलॉग और एक नया ऑपरेशंस अनुभाग। |
+---
+## 🚀 नई सुविधाएँ और प्रमुख संवर्द्धन
+### 🚀 परिचय vllm.cpp (अल्फा)
+&lt;पी संरेखण='केंद्र'&gt;
+  &lt;img src='https://raw.githubusercontent.com/mudler/vllm.cpp/master/benchmarks/media/concurrency_race.gif' alt='vllm.cpp और vLLM Qwen3.6-27B पर साथ-साथ जनरेट कर रहे हैं' चौड़ाई='900'&gt;
+  &lt;br&gt;&lt;em&gt;Qwen3.6-27B पर vLLM के विरुद्ध vllm.cpp, प्रत्येक संगामिति पर समान आउटपुट।&lt;/em&gt;
+&lt;/p&gt;
+**[vllm.cpp](https://github.com/mudler/vllm.cpp) Apache-2.0 है, जिसे LocalAI टीम द्वारा बनाए रखा गया है, और यह vLLM के C++20 पोर्ट के रूप में शुरू हुआ है।** हम इसे केवल LocalAI इंजन के बजाय समुदाय-प्रथम चाहते हैं, इसलिए यह अपने स्वयं के डॉक्स, बेंचमार्क रिकॉर्ड और इश्यू ट्रैकर के साथ अपने स्वयं के भंडार में रहता है, और यह तस्वीर में कहीं भी LocalAI के बिना प्रयोग करने योग्य है। यह vLLM के V1 सर्विंग आर्किटेक्चर (पृष्ठांकित KV कैश, निरंतर बैचिंग, प्रीफ़िक्स कैशिंग, शेड्यूलर, सैंपलर) को एक पोर्टेबल टेंसर रनटाइम पर लागू करता है, **कोई Python नहीं, कोई PyTorch नहीं और अनुमान समय पर कोई ggml नहीं**, और इसके संदर्भ कार्यान्वयन के रूप में vLLM का उपयोग करता है: इसके विरुद्ध आउटपुट की तुलना करके शुद्धता की जांच की जाती है, और बेंचमार्क स्कोरबोर्ड को इसके विरुद्ध रखा जाता है।
+तब से इसमें एक ऐसा फीचर सेट विकसित हो गया है जो वीएलएलएम में नहीं है, जो कि पोर्ट के लिए ही था। यह GGUF के साथ-साथ हगिंग फेस सेफ़्टेंसर को लोड करता है, NVIDIA CUDA के साथ CPU, Apple मेटल और वल्कन पर चलता है, सट्टा डिकोडिंग और KV ऑफलोड को शिप करता है, और इंजन में संरचित आउटपुट (JSON स्कीमा, रेगेक्स, चॉइस, GBNF) को लागू करता है। इसका बेंचमार्क पृष्ठ अब llama.cpp, MLX-LM और DwarfStar के साथ-साथ vLLM के विरुद्ध मापता है, क्योंकि ये वे इंजन हैं जिनके साथ यह वास्तव में उस हार्डवेयर पर प्रतिस्पर्धा करता है।
+**परियोजना का नाम बदलने की उम्मीद है**, नया नाम अभी भी तय किया जाना बाकी है। यह वीएलएलएम से इतनी दूर जा रहा है कि इसे पोर्ट कहने से इसकी बिक्री कम हो जाती है और इसे वीएलएलएम.सीपीपी कहने से अंततः गुमराह हो जाएगा।
+### नंबर, प्रोजेक्ट के अपने स्कोरबोर्ड से
+&lt;पी संरेखण='केंद्र'&gt;
+  &lt;img src='https://raw.githubusercontent.com/mudler/LocalAI/master/website/static/media/v4-8-0-vllm-cpp-scoreboard.png' alt='प्रत्येक संदर्भ इंजन के सापेक्ष vllm.cpp का थ्रूपुट' चौड़ाई='900'&gt;
+&lt;/p&gt;
+ये [vllm.cpp के BENCHMARKS.md](https://github.com/mudler/vllm.cpp/blob/master/docs/BENCHMARKS.md) से आते हैं, जो संबंधों को संबंधों के रूप में और नुकसान को नुकसान के रूप में रिपोर्ट करता है। संदर्भ पर थ्रूपुट vllm.cpp है, इसलिए ऊपर 1.0 आगे है।
+| संदर्भ | कार्यभार | परिणाम |
+|---|---|---|
+| वीएलएलएम | Qwen3.6-27B NVFP4, GB10 | समवर्ती 1 पर 1.045x, c2 से c32 पर 1.007x से 1.017x, आउटपुट टोकन-फॉर-टोकन समान |
+| वीएलएलएम | Qwen3.6-35B-A3B NVFP4, GB10 | c16 पर 1.010x और c32 पर 1.013x; c1 से c8 पर पीछे (c1 पर 0.817x) |
+| वीएलएलएम | डीपसीक-वी2-लाइट एमएलए, जीबी10 | 0.86x से 0.95x थ्रूपुट, टीएफटीसी सी4 और सी8 पर आगे |
+| लामा.सीपीपी | Qwen3.5-2B GGUF, CPU aarch64 | प्रीफ़िल 1.18x, डिकोड ए टाई, मेमोरी समता, बाइट-समान आउटपुट |
+| एमएलएक्स-एलएम | Qwen3-0.6B, Apple M4 | गर्म कुल का 97.6%, आगे प्रीफ़िल |
+| ड्वार्फस्टार (डीएस4) | डीपसीक-वी4-फ्लैश IQ2_XXS, एक DGX स्पार्क | 18.69 बनाम 16.33 टोक/एस डिकोड, **1.144x**, समान आउटपुट |
+| वीएलएलएम | लगुना-XS-2.1 NVFP4, GB10 | 44.46 बनाम 43.10 टोक/एस, **1.03x**, समान आउटपुट |
+अपस्ट्रीम पेज अपने स्वयं के शोर बैंड के बारे में सावधान है: 27B ग्रिड पर यह जीत के बजाय c2 से c32 संबंधों को कॉल करता है, क्योंकि रन-टू-रन प्रसार 0.5% है और वे मार्जिन 0.7% और 1.7% के बीच हैं। c1 परिणाम वह है जिसके पीछे वह खड़ा है।
+डीपसीक-वी4-फ्लैश पंक्ति वह है जो दिखाती है कि प्रोजेक्ट वीएलएलएम पोर्ट होने से कितनी दूर चला गया है। यह **सिंगल डीजीएक्स स्पार्क** पर लगभग 2-बिट (IQ2_XXS मिश्रित, लगभग 80 जीबी) पर डीपसीक-वी4-फ्लैश चलाता है, जो ड्वार्फस्टार के 16.33 के मुकाबले 18.69 tok/s पर डिकोड होता है। 300बी+ कुल मापदंडों पर भी एक 4-बिट चेकपॉइंट 156 जीबी या अधिक है, इसलिए 2-बिट जीजीयूएफ वह है जो स्पार्क के 119 जीआईबी एकीकृत पूल के अंदर फिट बैठता है, और जीजीयूएफ पढ़ना वह है जो इसे संभव बनाता है।
+वह आंकड़ा एक सप्ताह में दो बार बढ़ा, और दूसरी चाल एक लीवर से आई। सघन Q8_0 प्रोजेक्शन टॉवर को एकीकृत मेमोरी पर GGUF mmap से पढ़ा जा रहा था, जिसे GB10 डिवाइस मेमोरी की तुलना में प्रति-GEMV लगभग 20% धीमी गति से पढ़ता है। स्टेजिंग कि ~ 6 GiB टॉवर डिवाइस-निवासी एक बार लोड पर, समान बाइट्स और समान कर्नेल, 16.23 से 18.69 तक डिकोड ले लिया, समान टोकन उत्पन्न किया और अधिक पीक मेमोरी का उपयोग नहीं किया। इसी परिवर्तन ने लगुना-XS-2.1 को vLLM के 87% से 1.03x तक आगे ले गया।
+सट्टा डिकोडिंग समान आकार में है: Qwen3.6-27B NVFP4 पर MTP, vLLM के MTP के समान टोकन उत्पन्न करता है और समवर्ती 1 पर लगभग 4% तेजी से चलता है।
+यह यहां **`vllm-cpp`** बैकएंड के रूप में शिप होता है, जो प्योरगो के माध्यम से इंजन के स्थिर C ABI (v5) को धीमा कर देता है। समवर्ती अनुरोध क्रमबद्ध होने के बजाय इंजन के साझा शेड्यूलर के अंदर लगातार बैच होते हैं, इसलिए बैकएंड `SingleThread` के बजाय `base.Base` पर चलता है।
+**टूल कॉलिंग, निर्माण द्वारा, llama.cpp समता पर है**, क्योंकि चैट उसी ऑटोपार्सर पथ का पुन: उपयोग करती है। `use_tokenizer_template` के साथ इंजन मॉडल के स्वयं के चैट टेम्पलेट (GGUF `tokenizer.chat_template` या `tokenizer_config.json`, पूर्ण मिंजा) को प्रस्तुत करता है और बाकी को स्वयं संभालता है:
+- `tool_choice: auto` एक आलसी संरचनात्मक-टैग डिकोड बाधा को कम करता है; `required` और नामित विकल्प परिवार के मूल वाक्यविन्यास को जहां अभिव्यक्त किया जा सकता है वहां मजबूर करते हैं।
+- स्ट्रीमिंग प्रति-बोली पार्सर **30 टूल बोलियाँ और 7 रीजनिंग पार्सर** को कवर करते हैं, टूल पार्सिंग से पहले `&lt;think&gt;` रीजनिंग स्प्लिट के साथ।
+- `ChatDelta`, `ToolCallDelta` और रीज़निंग स्ट्रीम बिल्कुल लामा-सीपीपी बैकएंड की तरह।
+`tool_parser:` और `reasoning_parser:` मॉडल विकल्प हैं, अनसेट होने पर स्वचालित रूप से पता लगाया जाता है।
+आरंभ करना एक सामान्य बैकएंड इंस्टाल है:
+```yaml
+name: qwen3-vllm
+backend: vllm-cpp
+context_size: 8192
+parameters:
+  model: Qwen3-4B      # a safetensors directory or a .gguf file
+options:
+- max_num_seqs:16      # also: block_size:&lt;n&gt;, num_blocks:&lt;n&gt;
+```
+बिल्ड मैट्रिक्स में CPU amd64/arm64, CUDA 12/13 (ब्लैकवेल `120a;121a` सहित), GB10 के लिए L4T आर्म64, वल्कन और डार्विन मेटल, एक गैलरी मेटा प्लस 12 छवि प्रविष्टियों के साथ शामिल है। लामा-सीपीपी जीजीयूएफ और वीएलएलएम सेफटेंसर आयातकों को प्राथमिकता स्वैप प्राप्त हुई, इसलिए बैकएंड को आयात समय पर चुना जा सकता है।
+**Apple सिलिकॉन को MLX GEMM प्रदाता मिलता है।** डार्विन विक्रेताओं vllm.cpp के वैकल्पिक MLX बैकएंड का निर्माण करता है, जो अपस्ट्रीम डिफ़ॉल्ट रूप से इस स्थिति में बंद रहता है कि उसे अपनी ~124 एमबी अर्जित करनी होती है। M4 पर मापा गया (Qwen3-1.7B-bf16, p=512 g=128, हथियार एक बाइनरी पर टॉगल किए गए हैं ताकि कोई बिल्ड-अंतर भ्रम न हो):
+| बैच | एमएलएक्स टोक/एस | देशी टोक/एस | स्पीडअप | एमएलएक्स टीटीएफटी | देशी टीटीएफटी |
+|--:|--:|--:|--:|--:|--:|
+| 1 | 5.79 | 3.08 | **1.88x** | 3.32 एस | 7.68 एस |
+| 4 | 15.75 | 10.24 | **1.54x** | 9.63 एस | 18.77 एस |
+| 16 | 38.65 | 17.69 | **2.19x** | 18.33 एस | 54.48 एस |
+इन्हें बाध्यकारी के बजाय संकेतक के रूप में पढ़ें: 9.4% तक पहुंचने वाले प्रसार के साथ दो प्रतिनिधि, इसलिए गुणक लगभग +/- 10% रखते हैं। अंतर शोर से कहीं अधिक बड़ा है, और समय-से-पहले-टोकन की सीमा लगभग आधी हो जाती है।
+**ये अल्फ़ा डेवलपमेंट बिल्ड हैं, रिलीज़ किया गया बैकएंड नहीं।** vllm.cpp प्रारंभिक है। यह 4.8 में शिप होता है, इसलिए जो लोग इसे आज़माना चाहते हैं, वे इसे आज़मा सकते हैं, इसलिए नहीं कि यह किसी भी चीज़ के लिए तैयार है जिस पर आप निर्भर हैं, और `llama-cpp` वास्तविक उपयोग के लिए डिफ़ॉल्ट रहता है। खुरदुरे किनारों की अपेक्षा करें.
+सीपीयू पथ पूर्ण जिन्कगो सूट के साथ `Qwen3.5-2B-UD-Q8_K_XL.gguf` के खिलाफ एंड-टू-एंड सत्यापित है: बाइट-पैरिटी, लालची नियतिवाद, स्टॉप शब्द, जीबीएनएफ-विवश पीढ़ी, समवर्ती धाराएं, वास्तविक टेम्पलेट रेंडरिंग, तर्क विभाजन, एक `required` टूल कॉल रिटर्निंग स्कीमा-मान्य तर्क, और एक `auto` रन को अवरुद्ध करना और स्ट्रीम करना जहां इंजन स्वयं टूल को संलग्न करता है और स्ट्रीम को पार्स करता है। डेल्टा. GPU छवियाँ निर्मित और शिप की जाती हैं, लेकिन उनका रनटाइम व्यवहार उस गेट के माध्यम से नहीं होता है। अपस्ट्रीम वीएलएलएम के विरुद्ध कोई थ्रूपुट तुलना का दावा नहीं किया गया है। कृपया रिपोर्ट करें कि क्या टूटता है।
+&gt; 🔗 पीआर: #11100, #11137
+### 🧊 3डी पीढ़ी, शुरू से आखिर तक
+&lt;पी संरेखण='केंद्र'&gt;
+  &lt;img src='https://raw.githubusercontent.com/mudler/LocalAI/master/website/static/media/3d-generation.gif' alt=============================================================================
+  &lt;br&gt;&lt;em&gt;ट्रेलिस2-4बी, 2,502,928 शीर्ष, ब्राउज़र में घुमाते हुए।&lt;/em&gt;
+&lt;/p&gt;
+LocalAI को एक नई पद्धति प्राप्त हुई। इमेज-टू-3डी को किसी मौजूदा एंडपॉइंट पर बोल्ट करने के बजाय पूरे स्टैक के माध्यम से वायर्ड किया जाता है: `backend.proto` में एक `Generate3D` RPC, एक `FLAG_3D` क्षमता ताकि लोडर को पता चले कि कौन सा बैकएंड इसकी सेवा कर सकता है, और `POST /v1/3d/generations`।
+इसके पीछे पहला इंजन **`trellis2cpp`** है, जो TRELLIS.2 पर एक देशी इमेज-टू-3डी बैकएंड है। रिएक्ट यूआई को एक देशी जीएलबी व्यूअर, इंडेक्सेडडीबी-समर्थित इतिहास के साथ एक 3डी जेनरेशन पेज मिलता है ताकि आपकी पीढ़ियां पुनः लोड होने से बचे रहें, और जिस आउटपुट को आप वास्तव में प्रिंट करना चाहते हैं उसके लिए पूर्वावलोकन योग्य प्रिंट रीमेशिंग हो।
+&gt; 🔗 पीआर: #10979
+### 🔊 ऑडियो.सीपीपी: एक बैकएंड, छह ऑडियो एंडपॉइंट
+**`audio-cpp`** रैप्स [audio.cpp](https://github.com/0xShug0/audio.cpp), एक बहु-परिवार ggml ऑडियो इंजन। प्रति मॉडल परिवार में एक बैकएंड के बजाय, एक एकल बैकएंड प्रक्रिया एक रनटाइम शब्दावली के माध्यम से कई असंबंधित परिवारों को सेवा प्रदान करती है, और GGUF की अपनी `audiocpp.model_spec.family` मेटाडेटा कुंजी से परिवार को चुनती है, इसलिए एक मॉडल को लोड करने के लिए किसी बैकएंड-विशिष्ट विकल्प की आवश्यकता नहीं होती है।
+| समापन बिंदु | परिवार |
+|---|---|
+| `/v1/audio/speech` (बैच + स्ट्रीमिंग) | सुपरटोनिक, चैटरबॉक्स (वॉयस क्लोनिंग), इरोडोरी-वॉयसडिजाइन (`instructions` के माध्यम से वॉयस डिजाइन) |
+| `/v1/audio/transcriptions` (बैच, स्ट्रीमिंग, लाइव) | सिट्रिनेट, नेमोट्रॉन, फ़ोर्स्ड-एलाइनर |
+| `/v1/audio/vad` | सिलेरो-वाड, मार्बलनेट-वाड |
+| `/v1/audio/diarize` | सॉर्टफॉर्मर |
+| `/audio/transform` | htdemucs (4-स्टेम सेपरेशन), चैटरबॉक्स (आवाज रूपांतरण), सीडवीसी-सिंगिंग, वीवो2 (स्पीच टू स्पीच) |
+| `/v1/sound-generation` | स्थिर-ऑडियो-एसएफएक्स |
+इसके साथ तेरह गैलरी प्रविष्टियाँ भेजी जाती हैं, प्रति कार्य प्रकार का एक प्रतिनिधि मॉडल जिसे इंजन वास्तव में सेवा प्रदान कर सकता है। जहां यह ईमानदारी से एक आरपीसी का समर्थन नहीं कर सकता है, यह एक खाली सफलता के बजाय एक कारण के साथ `UNIMPLEMENTED` लौटाता है, और एक असफल लोड `success: false` के बजाय एक gRPC त्रुटि है, इसलिए लोडर की लालची बैकएंड जांच कभी भी इसे ऐसे मॉडल के लिए चुपचाप नहीं चुनती है जो यह सेवा नहीं दे सकता है।
+दो परिवर्तन बैकएंड से आगे तक पहुंचते हैं। `backend.proto` को `AudioTransformStem` और `AudioTransformResult.stems` का लाभ मिलता है, इसलिए स्रोत पृथक्करण एकल मिक्सडाउन के बजाय पूरे स्टेम सेट को वापस कर सकता है। और `/audio/transform` अब 16 किलोहर्ट्ज़ मोनो फोल्ड को हार्डकोड नहीं करता है: उस फोल्ड ने निर्माण द्वारा 4-स्टेम पृथक्करण को अप्राप्य बना दिया है, इसलिए यह एक प्रति-बैकएंड क्षमता बन गई है, मौजूदा बैकएंड इसे स्पष्ट रूप से रखते हैं और एक अपंजीकृत बैकएंड के लिए डिफ़ॉल्ट रूप से अपलोड को अकेला छोड़ना है।
+प्लेटफ़ॉर्म: सीपीयू (एएमडी64 और आर्म64), सीयूडीए 12, सीयूडीए 13 और लिनक्स पर वल्कन, साथ ही डार्विन-आर्म64 पर मेटल। कोई आरओसीएम नहीं, जो अपस्ट्रीम समर्थित नहीं है।
+&gt; 🔗 पीआर: #11141
+### 📊 एक पंक्ति की पट्टी, और एक गतिविधि पृष्ठ
+&lt;पी संरेखण='केंद्र'&gt;
+  &lt;img src='https://raw.githubusercontent.com/mudler/LocalAI/master/website/static/media/v4-8-0-ui-activity.png' alt='चार इंस्टॉल के साथ गतिविधि पृष्ठ चल रहा है' चौड़ाई='900'&gt;
+  &lt;br&gt;&lt;em&gt;उड़ान में चार बैकएंड इंस्टालेशन, जो पहले ही पूरा हो चुका है उसके रिकॉर्ड के साथ।&lt;/em&gt;
+&lt;/p&gt;
+ऑपरेशंस बार ने प्रत्येक पृष्ठ के ऊपर प्रति इन-फ़्लाइट ऑपरेशन एक पंक्ति प्रदान की। कतार चार मॉडल इंस्टाल और एक बैकएंड और आखिरी वाला समाप्त होने तक, हर रूट पर अधिकांश व्यूपोर्ट ले लिया। दो चीजें मिश्रित थीं: एक वैश्विक &quot;कुछ हो रहा है&quot; संकेत, जिसके लिए एक पंक्ति की आवश्यकता होती है, और जो हो रहा है उसका विवरण, जिसके लिए एक पृष्ठ की आवश्यकता होती है।
+पट्टी अब स्थायी रूप से एक लाइन में ढह जाती है, जो `+N more` गोली के साथ एक ऑपरेशन (पहले विफलता, अन्यथा सबसे कम उन्नत रनिंग वाला) दिखाती है। इसका `✕` **स्ट्रिप को छुपाता है और कभी रद्द नहीं करता**, एक जानबूझकर किया गया बदलाव: उसी ग्लिफ़ ने पहले एक पंक्ति में 17 जीबी डाउनलोड को रद्द कर दिया था और अगली पंक्ति में एक संदेश को खारिज कर दिया था। रद्द करना एक लेबल वाले बटन के पीछे पृष्ठ पर ले जाया गया।
+`/app/activity` पर नया एडमिन-ओनली एक्टिविटी पेज वह विवरण देता है जिसे स्ट्रिप को छोड़ना है (चरण, बाइट्स, व्युत्पन्न समय शेष, और क्लस्टर इंस्टॉल के लिए प्रति-नोड ब्रेकडाउन), रद्द करें और पुनः प्रयास के साथ अनजाने विफलताओं के लिए &quot;ध्यान देने की आवश्यकता है&quot; लेन, और जो समाप्त हुआ उसका रिकॉर्ड। वह रिकॉर्ड एक बंधी हुई 50-एंट्री रिंग है, जो एक वास्तविक अंतर को बंद कर देती है: `/api/operations` ने एक ऑपरेशन को सफल होते ही छोड़ दिया, इसलिए जो उपयोगकर्ता दूर चला गया उसके पास यह जानने का कोई तरीका नहीं था कि इंस्टॉल समाप्त हो गया, विफल हो गया, या कभी शुरू नहीं हुआ।
+रास्ते में कई अव्यक्त यूआई बग को ठीक किया गया: एक असफल निष्कासन को पुनः प्रयास करने से मॉडल को फिर से डाउनलोड किया गया, कतारबद्ध संचालन को एक स्पिनर के साथ &quot;इंस्टॉलिंग&quot; के रूप में प्रस्तुत किया गया, एक लंबा त्रुटि संदेश प्रत्येक पृष्ठ को व्यूपोर्ट से ~ 270px आगे धकेल दिया गया, और जब भी कोई सत्यापन कर रहा था तो प्रत्येक ऑपरेशन के लिए ईटीए खाली हो गया।
+&gt; 🔗 पीआर: #11163
+### 🎛️ एक गैलरी प्रविष्टि, कई बिल्ड
+&lt;पी संरेखण='केंद्र'&gt;
+  &lt;img src='https://raw.githubusercontent.com/mudler/LocalAI/master/website/static/media/v4-8-0-ui-model-variants.png' alt='मॉडल विवरण फलक में प्रत्येक वैरिएंट की सूची है' चौड़ाई='900'&gt;
+  &lt;br&gt;&lt;em&gt;एक प्रविष्टि, चार बिल्ड। LocalAI सबसे बड़े को चुनता है जो फिट बैठता है और उसे स्वतः-चयनित के रूप में चिह्नित करता है।&lt;/em&gt;
+&lt;/p&gt;
+एक गैलरी प्रविष्टि अब `variants:` घोषित कर सकती है, जो अन्य गैलरी प्रविष्टियों के संदर्भों की एक सूची है जो समान भार के वैकल्पिक निर्माण हैं:
+```yaml
+- name: nanbeige4.1-3b-q4      # still a normal, complete, installable entry
+  url: github:mudler/LocalAI/gallery/nanbeige4.1.yaml@master
+  overrides: {parameters: {model: nanbeige4.1-3b-q4_k_m.gguf}}
+  files: [...]
+  variants:
+    - model: nanbeige4.1-3b-q8
+```
+इंस्टॉल समय पर चयन, क्रम में:
+1. ड्रॉप वेरियंट जिनका बैकएंड यहां नहीं चल सकता। Linux पर MLX, Mac पर CUDA गायब हो जाता है। बैकएंड नाम से व्युत्पन्न, इसलिए लेखक कभी भी हार्डवेयर स्थितियाँ नहीं लिखते हैं।
+2. जो फिट नहीं बैठता उसे छोड़ें: जीपीयू होस्ट पर वीआरएएम, सीपीयू होस्ट पर सीग्रुप-अवेयर सिस्टम रैम, इसलिए एक कंटेनर अपनी सीमा देखता है।
+3. जो सबसे बड़ा बचे उसे लें, इस आधार पर कि एक बड़ा पदचिह्न समान वजन का एक बेहतर निर्माण है।
+प्रविष्टि का स्वयं का निर्माण उस रैंकिंग में प्रतिस्पर्धा करता है और उसे कभी भी फ़िल्टर नहीं किया जाता है, इसलिए चयन हमेशा इंस्टॉल करने योग्य किसी चीज़ के साथ समाप्त होता है।
+आकार मौजूदा `pkg/vram` अनुमानक (दूरस्थ GGUF हेडर, HTTP `HEAD`, घोषित `size:`, फिर HF रेपो लिस्टिंग) से आते हैं। निर्णय लेने के लिए कुछ भी डाउनलोड नहीं किया जाता है, और जांच विफलता कभी भी इंस्टॉल को विफल नहीं करती है।
+ऑटो-चयन डिफ़ॉल्ट है और प्रत्येक सतह इसे ओवरराइड कर सकती है: `POST /models/apply` पर `variant` और `POST /api/models/install/:id`, `local-ai models install &lt;name&gt; --variant &lt;variant&gt;`, `install_model` MCP टूल पर `variant` पैरामीटर, और मॉडल तालिका में एक स्प्लिट-बटन मेनू। एक स्पष्ट चयन को तब भी सम्मानित किया जाता है जब वह फिट नहीं होता है, चेतावनी के साथ, क्योंकि यह एक जानबूझकर ऑपरेटर ओवरराइड है।
+मौजूदा इंस्टॉलेशन अप्रभावित हैं: प्रत्येक रिलीज़ किया गया LocalAI `gallery/index.yaml` को लाइव पढ़ता है और उन कुंजियों को अनदेखा करता है जिन्हें वह समझ नहीं पाता है, इसलिए एक पुराना client `variants:` को हटा देता है और प्रविष्टि को पहले की तरह ही इंस्टॉल करता है। इसे सत्य बनाए रखने के लिए एक विशिष्ट विरासत-आकार की संरचना के माध्यम से वास्तविक सूचकांक को फिर से पार्स करता है।
+ज्ञात अंतराल बताने योग्य हैं: वितरित मोड में `InstallModel` मॉडल की सेवा करने वाले कार्यकर्ता के बजाय फ्रंटएंड के विरुद्ध हल करता है, इसलिए छोटे फ्रंटएंड और बड़े श्रमिकों वाला क्लस्टर रूढ़िवादी रूप से चयन करता है। एकल प्रविष्टि के भीतर जांच करना अभी भी सिलसिलेवार और अनकैप्ड है।
+&gt; 🔗 पीआर: #10943, #10983, #10992, #11027, #11139
+### 📦 गले मिलते चेहरे की मॉडल कलाकृतियाँ
+हगिंग फेस से मॉडल कलाकृतियों को अब एक प्रबंधित स्नैपशॉट प्रवाह के रूप में मूर्त रूप दिया गया है: अपरिवर्तनीय स्नैपशॉट रिज़ॉल्यूशन, प्रगति रिपोर्टिंग के साथ प्रमाणित डाउनलोड, गैलरी इंस्टॉल और प्रीलोड पर भौतिकीकरण, चरणबद्ध कलाकृतियों के लिए रनटाइम बाइंडिंग, और यूआई में प्रगति सामने आई है। Python बैकएंड स्वयं लाने के बजाय गो डाउनलोड पथ का पुन: उपयोग करते हैं।
+इसके साथ-साथ फॉलो-अप का एक बड़ा सिलसिला शुरू हुआ: शुरू करने के बजाय बाधित सामग्रीकरण का प्रति-फ़ाइल फिर से शुरू करना, प्रत्येक लेखक अपने स्वयं के आंशिक पेड़ में मंचन करता है, साथी कलाकृतियाँ बनी रहती हैं ताकि दूरस्थ श्रमिकों को `base_model` विकल्प प्राप्त हो, निर्देशिका के बजाय फ़ाइल से लोड किए गए एकल-फ़ाइल एचएफ स्नैपशॉट, बैकएंड द्वारा गेट किए गए अनुमानित भौतिककरण, CIFS `EACCES` को विफलता के बजाय लॉक विवाद के रूप में माना जाता है, और बहु-फ़ाइल इंस्टॉल प्रगति को सत्यापन के दौरान आनुपातिक रखा जाता है।
+&gt; 🔗 पीआर: #10825, #10908, #10909, #10910, #10949, #10986, #10995, #11071, #11075, #11117
+### ⚡ बहुत हल्का वेब यूआई और ट्रेस API
+तीन HTTP-लेयर समस्याएं, सभी को लाइव परिनियोजन पर मापा गया, एक साथ तय किया गया क्योंकि वे सभी तार पर जो कुछ भी होता है उसे आकार देते हैं।
+सर्वर ने `Accept-Encoding` की परवाह किए बिना कोई `Content-Encoding` ही नहीं भेजा। अब gzip मिडलवेयर डिफ़ॉल्ट रूप से चालू है और `--disable-http-compression` / `LOCALAI_DISABLE_HTTP_COMPRESSION` और `--http-compression-min-length` / `LOCALAI_HTTP_COMPRESSION_MIN_LENGTH` (डिफ़ॉल्ट 1024) के साथ नियंत्रित किया जा सकता है। स्ट्रीमिंग प्रतिक्रियाओं को स्पष्ट रूप से छोड़ दिया जाता है, क्योंकि उन्हें gzip लेखक के पीछे बफर करने से वृद्धिशील फ्लशिंग खत्म हो जाती है और एक त्रिशंकु स्ट्रीम के रूप में पढ़ा जाता है: SSE `Accept` हेडर, वेबसॉकेट अपग्रेड, और पूर्णता, रीयलटाइम, भाषण, ट्रांसक्रिप्शन, एजेंट-जॉब और लॉग-टेल पथ उपसर्ग। पहले से संपीड़ित प्रारूपों को भी छोड़ दिया गया है, क्योंकि gzip ने उन्हें थोड़ा बड़ा बना दिया है।
+Vite सामग्री-बंडल फ़ाइल नामों को हैश करती है, इसलिए `/assets/` URL कभी भी सामग्री नहीं बदल सकता है, फिर भी वे बिना `Cache-Control`, `ETag` या `Last-Modified` के साथ भेजे जाते हैं। वे अब `public, max-age=31536000, immutable` रखते हैं, `index.html` स्पष्ट रूप से `no-cache` है, इसलिए तैनाती उठाई जाती है, और अनहैश किए गए लोकेल JSON को 5 मिनट की पॉलिसी मिलती है।
+`/api/traces` एक 21 एमबी अनपेगिनेटेड ब्लॉब लौटा रहा था जिसे यूआई हर 5 सेकंड में पोल ​​करता था। दोनों सूची समापन बिंदु अब `limit` (डिफ़ॉल्ट 50, अधिकतम 1000, सभी के लिए `0`), `offset` और `full` स्वीकार करते हैं, और डिफ़ॉल्ट रूप से सारांशित करते हैं: बॉडी और हेडर हटा दिए जाते हैं, बाइट काउंटर रखे जाते हैं ताकि यूआई अभी भी रिपोर्ट कर सके कि क्या गायब हो गया है। प्रत्येक ट्रेस में एक प्रक्रिया-जीवनकाल `id` होता है, और `GET /api/traces/{id}` विस्तार या निर्यात पर पूरा रिकॉर्ड पेश करता है। पेजिंग मेटाडेटा `X-Total-Count`, `X-Trace-Offset` और `X-Trace-Limit` में चलता है, इसलिए सूची का मुख्य भाग मौजूदा उपभोक्ताओं के लिए एक सादा JSON सरणी बना रहता है।
+| | पहले | के बाद | परिवर्तन |
+|---|---|---|---|
+| तार पर JS + CSS प्रतिक्रिया करें | 2,815,513 बी | 807,918 बी | **3.48x छोटा** |
+| सभी एम्बेडेड संपत्तियां (फ़ॉन्ट सहित) | 3,953,917 बी | 1,559,787 बी | 2.53x छोटा |
+| दोहराएँ नेविगेशन परिसंपत्ति स्थानांतरण | पूर्ण पुनः डाउनलोड | 0 बाइट्स | सफाया |
+| `/api/backend-traces` पोल पेलोड | 21,131,097 बी | 7,201 बी | **~2900 गुना छोटा** |
+&gt; 🔗 पीआर: #11056
+### 🎚️ प्रति-नोड वीआरएएम आवंटन बजट
+ऑपरेटर अब एक नोड पर मॉडल आवंटन के लिए प्रतिशत (`80%`) या पूर्ण राशि (`12GB`) के रूप में कितना VRAM LocalAI उपयोग करते हैं, इसे सीमित कर सकते हैं। हर जगह LocalAI आवंटन निर्णय लेने के लिए VRAM को पढ़ता है, अब यह `min(detected, budget)` का उपयोग करता है, एक कठोर सीमा जो प्रयोग करने योग्य VRAM को कभी भी भौतिक से ऊपर नहीं उठाती है। 100% से अधिक प्रतिशत अस्वीकार कर दिए जाते हैं; भौतिक से ऊपर निरपेक्ष मानों को जकड़ दिया गया है।
+```
+LOCALAI_VRAM_BUDGET=80%
+LOCALAI_VRAM_BUDGET=12GB
+```
+यह `local-ai` और `local-ai worker` (`--vram-budget` भी) दोनों पर लागू होता है, और वितरित नोड यूआई में स्टैंडअलोन सेटिंग्स पेज और प्रति नोड से संपादन योग्य है।
+दोनों रास्ते जानबूझकर असममित हैं:
+- **स्टैंडअलोन**, एक कठिन प्रति-प्रक्रिया सीमा। `xsysinfo` इसे एक प्रक्रिया-वैश्विक डिफ़ॉल्ट के रूप में रखता है, इसलिए हार्डवेयर डिफ़ॉल्ट, संदर्भ ऑटो-फ़िट, GGUF चेतावनियाँ और वॉचडॉग सभी इसे प्राप्त करते हैं।
+- **वितरित**, एक प्लेसमेंट छत। कार्यकर्ता कच्चे वीआरएएम और उसके बजट स्ट्रिंग की रिपोर्ट करता है; रजिस्ट्री इसे हल करती है और पंजीकरण और दिल की धड़कन पर `available_vram` संग्रहीत करती है, इसलिए SQL शेड्यूलर को कोई क्वेरी परिवर्तन की आवश्यकता नहीं होती है। कार्यकर्ता अभी भी अपने संदर्भ-फिट के लिए इसका पूरा कार्ड देखता है।
+एडमिन `PUT`/`DELETE /api/nodes/:id/vram-budget` के माध्यम से ओवरराइड करता है और वर्कर पुनरारंभ होता है, और `set_node_vram_budget` MCP टूल के रूप में सामने आता है।
+डिफ़ॉल्ट अनसेट का अर्थ है सभी ज्ञात वीआरएएम, इसलिए मौजूदा तैनाती अपरिवर्तित हैं।
+&gt; 🔗 पीआर: #10833
+### 🗣️ दो नए टेक्स्ट-टू-स्पीच इंजन
+**magpie-tts-cpp** रैप्स [magpie-tts.cpp](https://github.com/mudler/magpie-tts.cpp), NVIDIA के मैगपाई TTS बहुभाषी 357M का C++17/ggml पोर्ट, इसके नैनोकोडेक वोकोडर के साथ एम्बेडेड: 5 आवाजें (एरिया, जेसन, जॉन, लियो, सोफिया), 9+ भाषाएं, 22.05 kHz मोनो, एक स्व-निहित से अनुमान के अनुसार GGUF में कोई Python या PyTorch नहीं है। GGUFs को [mudler/magpie-tts.cpp-gguf](https://huggingface.co/mudler/magpie-tts.cpp-gguf) पर प्रकाशित किया जाता है। एक लाइव gRPC चेक एक वैध नॉन-साइलेंट WAV लौटाता है जो बिल्कुल ASR के माध्यम से राउंड-ट्रिप करता है, और अपस्ट्रीम इंजन प्रति घटक NeMo के विरुद्ध समता-गेटेड है (शिक्षक-मजबूर रीप्ले अधिकतम पेट अंतर 3.6e-5)।
+**moss-tts-cpp** रैप्स [moss-tts.cpp](https://github.com/mudler/moss-tts.cpp), OpenMOSS MOSS-TTS परिवार का ggml पोर्ट, MOSS-TTS-लोकल v1.5 (MOSS-Audio-Tokenizer-v2 के माध्यम से डिकोड किया गया एक GPT-J स्थानीय ट्रांसफार्मर) की सेवा प्रदान करता है। यह वैकल्पिक संदर्भ-ऑडियो वॉयस क्लोनिंग के साथ 48 kHz स्टीरियो का उत्पादन करता है। GGUFs [मडलर/MOSS-TTS-लोकल-ट्रांसफॉर्मर-v1.5-GGUF](https://huggingface.co/mudler/MOSS-TTS-Local-Transformer-v1.5-GGUF) पर हैं। छवियाँ CPU, CUDA 12/13, Intel SYCL f16/f32, Vulkan, ROCm, NVIDIA L4T और डार्विन मेटल को कवर करती हैं।
+&gt; 🔗 पीआर: #11115, #10860, #10877
+### 🌳 बोन्साई बैकएंड के साथ सब-2-बिट मॉडल
+[बोन्साई मॉडल](https://huggingface.co/prism-ml) 1-बिट (Q1_0) और Qwen3 8B सघन और Qwen3.6-27B हाइब्रिड ध्यान के टर्नरी / 1.58-bit (Q2_0) परिमाण हैं। उनके क्वांट प्रारूप केवल llama.cpp] (https://github.com/PrismML-Eng/llama.cpp के प्रिज्मएमएल फोर्क) द्वारा डिकोड किए जा सकते हैं, क्योंकि स्टॉक llama.cpp में कोई Q1_0/Q2_0 कर्नेल नहीं है, इसलिए उन्हें `ik-llama-cpp` और `turboquant` के समान आकार में एक समर्पित फोर्क बैकएंड की आवश्यकता होती है।
+बैकएंड एक पतले रैपर मेकफ़ाइल के माध्यम से फोर्क के `libllama` के विरुद्ध `backend/cpp/llama-cpp/grpc-server.cpp` का पुन: उपयोग करता है जो केवल `LLAMA_REPO` और `LLAMA_VERSION` को स्वैप करता है, इसलिए इन मॉडलों को स्टॉक `llama-cpp` के रूप में समान OpenAI-संगत API पर परोसा जाता है। पुन: उपयोग किया गया सर्वर शून्य तिरछा पैच के साथ कांटे के विरुद्ध संकलित करता है।
+आठ गैलरी प्रविष्टियाँ इसके साथ भेजी जाती हैं:
+| परिवार | वेरिएंट | नोट्स |
+|---|---|---|
+| `bonsai-8b-1bit` | Q1_0 | Qwen3-8B, ~1.15 जीबी |
+| `ternary-bonsai-8b` | Q2_0, `-q2-g64`, `-pq2` | Qwen3-8B, ~2.18 जीबी |
+| `bonsai-27b-1bit` | Q1_0 | Qwen3.6-27B हाइब्रिड ध्यान, दृष्टि, ~3.9 GB |
+| `ternary-bonsai-27b` | Q2_0, `-pq2`, `-q2-g64` | Qwen3.6-27B हाइब्रिड ध्यान, दृष्टि, ~7.2 GB |
+यदि Q1_0 और Q2_0 मेनलाइन llama.cpp में आते हैं, तो यह बैकएंड स्टॉक `llama-cpp` पर नियमित `LLAMA_VERSION` उछाल के पक्ष में रिटायर हो सकता है।
+&gt; 🔗 पीआर: #10834, #10866
+### 🖧 वितरित मोड विश्वसनीयता
+एक मॉडल की जांच करने पर जो होम पेज पर लोड हुआ दिखा लेकिन क्लस्टर में किसी भी नोड पर दिखाई नहीं दिया, चार अलग-अलग बग सामने आए, सभी को यहां ठीक कर दिया गया।
+रीपर उन बैकएंड के लिए पंक्तियों को हटा रहा था जो सक्रिय थे और काम कर रहे थे। `probeLoadedModels` ने 1 सेकंड की स्वास्थ्य जांच में विफल होने के बाद `node_models` पंक्ति प्राप्त की, और एक व्यस्त बैकएंड इसका उत्तर नहीं दे सकता है: एक एकल-थ्रेडेड Python बैकएंड एक अनुरोध के अंदर मिनटों के लिए ब्लॉक हो जाता है।
+- एक नया `models.running` विषय कार्यकर्ता से सीधे पूछता है, क्योंकि यह प्रोसेस हैंडल रखता है और बैकएंड द्वारा अवरुद्ध नहीं होता है। किसी भी पोर्ट जांच से पहले रिकॉन्सिलर अपनी प्रक्रिया कुंजियों को रजिस्ट्री से अलग करता है।
+- जो कार्यकर्ता उत्तर नहीं देता है उसे छोड़ दिया जाता है, खाली नहीं माना जाता है, इसलिए NATS ब्लिप किसी नोड की पंक्तियों को नहीं हटा सकता है।
+- पोर्ट जांच अब `DeadlineExceeded` (व्यस्त) को `Unavailable` (चला गया) से अलग करती है, और लगातार तीन चूक के बाद केवल बाद वाले को गिना जाता है।
+प्रत्येक रूट किए गए मॉडल ने फ्रंटएंड के `ModelLoader` में एक इन-प्रोसेस स्टब भी छोड़ा, और निष्कासन पथों ने केवल डेटाबेस पंक्ति को हटा दिया, इसलिए स्टब प्रतिकृति से अधिक समय तक जीवित रहा और मॉडल को हमेशा के लिए लोड किया गया बताया गया। प्रतिकृति-हटाया गया हुक एक सूची बन गया, और एक नया स्थानीय-स्टब अमान्यकर्ता उस स्टब को हटा देता है जब कोई स्वस्थ प्रतिकृति क्लस्टर-व्यापी नहीं रह जाती है।
+इनके साथ-साथ: `in_flight` काउंटर उच्च रिसाव कर सकते हैं और निष्कासन के खिलाफ प्रतिकृति के वीआरएएम को पिन कर सकते हैं; मॉडल-लोड की समय सीमा अब दीवार-घड़ी के बजाय चेकपॉइंट आकार और प्रगति के साथ बढ़ती है; सत्यापन का मंचन रुकावट के बजाय प्रगति के रूप में गिना जाता है; बैकएंड डिस्कवरी अब कार्यकर्ता द्वारा स्थापित या केवल जीपीयू बैकएंड को नियंत्रक की फाइल सिस्टम और क्षमता के पीछे नहीं छिपाती है; शेड्यूलर किसी मॉडल को ऐसे नोड पर नहीं रखेगा जो उसे संग्रहीत नहीं कर सकता; और प्रतिकृतियों में खुली प्रतिक्रियाएँ दृश्यमान और रद्द करने योग्य हैं।
+वर्कर-साइड, एक बैकएंड प्रक्रिया जिसकी निर्देशिका को प्रतिस्थापित करने वाली निर्देशिका का कभी भी पुन: उपयोग नहीं किया जाता है, gRPC पोर्ट एलोकेटर सीमित है और मृत बैकएंड के पोर्ट को लीक करना बंद कर देता है, हटाए गए बैकएंड को पुनः प्राप्त किया जाता है, और वर्कर के पास मोड-जागरूक `HEALTHCHECK` के साथ एक वास्तविक स्वास्थ्य समापन बिंदु होता है।
+&gt; 🔗 पीआर: #11142, #11121, #11030, #11029, #11026, #11019, #11000, #10999, #10990, #10970, #10968, #10967, #10966, #10956, #10948, #10947, #10838, #11054, #10551
+### 🧰 जानने लायक छोटी-छोटी विशेषताएं
+- **वैल्की सर्च वेक्टर स्टोर** (#11196): एक नया `valkey-store` बैकएंड मौजूदा स्टोर के साथ-साथ वॉल्की को वेक्टर स्टोर विकल्प के रूप में जोड़ता है।
+- **सिस्टमडी सॉकेट सक्रियण** (#11169): `local-ai` लिनक्स पर सिस्टमडी सॉकेट-सक्रियण प्रोटोकॉल के माध्यम से विरासत में मिले टीसीपी श्रोता का उपभोग करता है, इसलिए यह मांग पर शुरू हो सकता है। सामान्य `--address` / `LOCALAI_ADDRESS` बाइंडिंग अपरिवर्तित होती है जब कोई सक्रियण श्रोता मौजूद नहीं होता है, अस्पष्ट एकाधिक श्रोताओं को खारिज कर दिया जाता है, और सार्वजनिक-बाइंड प्रमाणीकरण सुरक्षा जांच वास्तविक विरासत वाले पते के विरुद्ध चलती है। पॉडमैन डिस्क्रिप्टर-पासिंग आवश्यकता के साथ प्रलेखित।
+- **निरंतर ट्रेस इतिहास** (#11203): API और बैकएंड ट्रेस इतिहास अब कॉन्फ़िगर किए गए डेटा पथ के तहत बने रहते हैं और `traces/api` और `traces/backend` के तहत प्रति-रिकॉर्ड JSON फ़ाइलों के रूप में पुनः आरंभ होते रहते हैं। कोई डेटाबेस निर्भरता नहीं, मौजूदा `tracing_max_items` सीमाएं संरक्षित, टकराव से बचने के लिए उन्नत आईडी पुनर्स्थापित की गईं, स्टार्टअप को अवरुद्ध करने के बजाय भ्रष्ट रिकॉर्ड छोड़ दिए गए।
+- **सहेजे गए चैट संदेशों को संपादित करें** (#11189): सहेजे गए उपयोगकर्ता संकेतों और सहायक प्रतिक्रियाओं पर इनलाइन संपादित / सहेजें / रद्द करें, बिना किसी अनुमान अनुरोध के स्थानीय चैट इतिहास के माध्यम से जारी, संरचित सामग्री ब्लॉक और अनुलग्नक मेटाडेटा को संरक्षित करना।
+- **स्व-निहित इंटेल SYCL बैकएंड** (#10991): Intel llama.cpp बैकएंड अब मिलान वाले oneAPI रनटाइम की आवश्यकता के बजाय किसी भी होस्ट पर चलता है।
+- **`stablediffusion-ggml` के लिए कॉन्फ़िगर करने योग्य VAE टाइलिंग** (#11216), और **कम-शक्ति वाले उपकरणों पर आवाज नियंत्रण** (#10804) क्लासिफायरियर/VAD पथ के माध्यम से।
+- **एंथ्रोपिक प्रॉम्प्ट-कैश ब्रेकप्वाइंट** (#11158): क्लाउड-प्रॉक्सी अनुवाद मोड में वैकल्पिक कैश ब्रेकप्वाइंट।
+- **`/v1/detokenize`** (#9620), और **नियतात्मक, टाइप-फ़िल्टर किए गए बैकएंड ऑटो-डिटेक्शन** (#10286) इसलिए जांच आदेश के आधार पर बैकएंड चयन बंद हो जाता है।
+- **एमएलएक्स टीटीएस रूटिंग** (#11267): एमएलएक्स टीटीएस मॉडल अब सामान्य टेक्स्ट बैकएंड के बजाय `mlx-audio` पर आयात होते हैं।
+### 🛡️ इनलाइन फ़ाइन-ट्यूनिंग रिवार्ड कोड अब ऑप्ट-इन है
+`POST /api/fine-tuning/jobs` `reward_functions[].code` को स्वीकार करता है, एक इनलाइन Python बॉडी जिसे हैंड-रोल्ड बिल्टिन अनुमति सूची के विरुद्ध निष्पादित किया गया था। वह अनुमति सूची कोई सुरक्षा सीमा नहीं थी: मानक CPython आत्मनिरीक्षण वास्तविक `os` मॉड्यूल तक पहुंचता है और होस्ट पर मनमाना कोड निष्पादन उत्पन्न करता है। कार्य प्रारंभ में धूम्रपान परीक्षण के दौरान निष्पादन समकालिक रूप से हुआ, और फ़ाइन-ट्यूनिंग समापन बिंदु डिफ़ॉल्ट रूप से अप्रमाणित है।
+अनुमति सूची को सख्त करने की कोशिश करने के बजाय, इनलाइन इनाम कोड को अब अस्वीकार कर दिया गया है जब तक कि ऑपरेटर स्पष्ट रूप से बैकएंड पर `LOCALAI_TRL_ALLOW_INLINE_REWARD=true` का विकल्प नहीं चुनता। अंतर्निहित इनाम फ़ंक्शन अप्रभावित रहते हैं और बिना किसी कॉन्फ़िगरेशन के काम करते रहते हैं। दस्तावेज़ अब अनुमति सूची को सैंडबॉक्स के रूप में वर्णित नहीं करता है और स्पष्ट रूप से बताता है कि इनलाइन कोड मनमाना निष्पादन है।
+दो और सख्त सुधार एक ही चक्र में उतरे:
+- **निष्कर्षण रूट से निकलने वाले टार हार्डलिंक अस्वीकार कर दिए जाते हैं** (#11266)। `ExtractArchive` ने सदस्यों को पूर्व-स्कैन किया और सिम्लिंक को अस्वीकार कर दिया, लेकिन टार हार्डलिंक प्रविष्टियाँ एक नियमित फ़ाइल मोड रखती हैं और उस चेक को पास कर लेती हैं, और `Header.Linkname` को कभी भी मान्य नहीं किया गया था, इसलिए एक संग्रह गंतव्य निर्देशिका के बाहर पथ के लिए एक लिंक बना सकता है। लिंकनाम को अब सदस्य नामों के समान पथ जांच मिलती है; रूट के अंदर हल करने वाले हार्डलिंक अभी भी निकाले जाते हैं, इसलिए सामान्य अभिलेख अप्रभावित रहते हैं।
+- **JSON-स्कीमा व्याकरण में Cyclic `$ref` को स्टैक-ओवरफ्लो क्रैश में पुनरावृत्ति करने के बजाय अस्वीकार कर दिया गया है** (#11041)।
+यह रिलीज़ CVE-2026-54290 के लिए hono 4.12.25 को भी चुनता है।
+&gt; 🔗 पीआर: #11068, #11266, #11041, #11023
+### 🔍 ट्रेस अनुरोध पहचान प्राप्त करते हैं
+API ट्रेसेस पैनल ने रिकॉर्ड किया कि प्रत्येक अनुरोध किसने जारी किया लेकिन इसे कभी नहीं दिखाया, और कभी भी कॉलर की नेटवर्क पहचान को कैप्चर नहीं किया। तालिका में अब एक क्रमबद्ध उपयोगकर्ता कॉलम है, और विस्तारित पंक्ति में इको के `RealIP()` (trusted प्रॉक्सी के पीछे `X-Forwarded-For` / `X-Real-IP` का सम्मान करते हुए) से उपयोगकर्ता, Client IP और उपयोगकर्ता एजेंट शामिल हैं। फ़ील्ड केवल मौजूद होने पर ही प्रस्तुत होते हैं, इसलिए पुराने बफ़र किए गए निशान और अप्रमाणित स्थानीय अनुरोध साफ़-साफ़ ख़राब हो जाते हैं। समय कॉलम अब तारीख भी दिखाता है।
+&gt; 🔗 पीआर: #10907, #10905
+---
+## 🐛 बग समाधान (पुनरावर्तन)
+- `fix(distributed)`: रीपर रीप्स लाइव बैकएंड, घोस्ट मॉडल स्टब्स, `in_flight` लीक, साइडकार स्टेजिंग रनअवे - #11142
+- `fix(distributed)`: चेकपॉइंट आकार के साथ रिमोट मॉडल-लोड समय सीमा को मापें - #11030
+- `fix(distributed)`: कोल्ड-लोड होल्ड स्केल को प्रगति के साथ बनाएं, दीवार-घड़ी के साथ नहीं - #11019
+- `fix(distributed)`: स्टेजिंग सत्यापन को प्रगति के रूप में गिनें, रुकावट के रूप में नहीं - #11026
+- `fix(distributed)`: बैकएंड पर और शेष तौर-तरीकों पर गलत-मॉडल अनुरोधों को अस्वीकार करें - #10970, #10990
+- `fix(distributed)`: बैकएंड डिस्कवरी ने कार्यकर्ता-स्थापित और जीपीयू-केवल बैकएंड को छुपाया - #10967, #10947
+- `fix(distributed)`: कॉन्फ़िगर करने योग्य रिमोट मॉडल-लोड टाइमआउट, और समय समाप्त होने पर लोड पुनः प्राप्त करें - #10948
+- `fix(distributed)`: प्रति-नोड बैकएंड अपग्रेड को वास्तव में अपग्रेड करें - #10838
+- `fix(nodes)`: कभी भी किसी मॉडल को ऐसे नोड पर शेड्यूल न करें जो उसे संग्रहीत न कर सके - #11054
+- `fix(openresponses)`: प्रतिकृतियों में प्रतिक्रियाओं को दृश्यमान और रद्द करने योग्य बनाएं - #11000
+- `fix(worker)`: कभी भी उस बैकएंड प्रक्रिया का पुन: उपयोग न करें जिसकी निर्देशिका पुनः इंस्टॉल की गई हो - #11029
+- `fix(worker)`: gRPC पोर्ट एलोकेटर को बांधें और डेड बैकएंड पोर्ट को लीक करना बंद करें - #10968
+- `fix(worker)`: हटाए गए बैकएंड को पुनः प्राप्त करें और एक कार्यकर्ता पर रहने वाले मॉडल को रोकें - #10956
+- `fix(worker)`: कार्यकर्ता को एक वास्तविक स्वास्थ्य समापन बिंदु और एक मोड-जागरूक स्वास्थ्य जांच दें - #10999
+- `fix(downloader)`: बायोडाटा अनुरोध जारी करने से पहले आंशिक फ़ाइल को हैश करें - #11099
+- `fix(downloader)`: प्रतिक्रिया हेडर के लिए प्रतीक्षा को बाध्य करें ताकि एक वेज्ड मूल किसी इंस्टाल को लटका न सके - #11053
+- `fix(downloader)`: पढ़ने की विफलता को लिखने की विफलता से अलग करें और क्षणिक विफलताओं को पुनः प्रयास करें - #10985
+- `fix(modelartifacts)`: प्रति-फ़ाइल बाधित भौतिककरण फिर से शुरू करें, स्क्रैच से नहीं - #11071
+- `fix(modelartifacts)`: प्रत्येक लेखक की कलाकृतियों को उसके अपने आंशिक वृक्ष में मंचित करें - #10995
+- `fix(modelartifacts)`: CIFS EACCES को लॉक विवाद के रूप में मानें, विफलता नहीं - #10986
+- `fix(model-artifacts)`: साथी कलाकृतियों को बनाए रखें ताकि दूरदराज के श्रमिकों को `base_model` विकल्प मिले - #11075
+- `fix(model-artifacts)`: फ़ाइल से एकल-फ़ाइल HF स्नैपशॉट लोड करें, निर्देशिका से नहीं - #10909
+- `fix(model-artifacts)`: बैकएंड द्वारा गेट अनुमानित आर्टिफैक्ट भौतिकीकरण - #10910
+- `fix(model-artifacts)`: कंट्रोलर पर लॉन्गकैट-वीडियो को सक्रिय करें, और साथी रिपो का समर्थन करें - #10949
+- `fix(gallery)`: गले मिलते चेहरे की कलाकृतियों की प्रगति - #11117
+- `fix(gallery)`: सत्यापन के दौरान मल्टी-फ़ाइल एचएफ इंस्टॉल प्रगति को आनुपातिक रखें - #10908
+- `fix(galleryop)`: स्वीकृत ऑपरेशन को क्वेरी योग्य बनाएं और असफल ऑपरेशन से बचे रहें - #11044
+- `fix(gpu-libs)`: cuDNN को केवल वहीं बंडल करें जहां इसका उपयोग किया जाता है, और जब इसका उपयोग हो तब इसे पूरा करें - #10946
+- `fix(gpu)`: जब कोई pci.ids डेटाबेस मौजूद न हो तो sysfs के माध्यम से GPU का पता लगाएं - #10966
+- `fix(watchdog)`: लोडर को गतिरोध में डालने के बजाय अटके-व्यस्त बैकएंड को बलपूर्वक मारें - #10578
+- `fix(watchdog)`: डबल क्लोज़ को रोकने के लिए `watchdogMutex` के साथ गार्ड `StopWatchdog` - #10859
+- `fix(config)`: केवल llama.cpp पथ पर llama.cpp सर्विंग विकल्प इंजेक्ट करें - #10822
+- `fix(runtime-settings)`: स्टार्टअप पर निरंतर थ्रेड/context_size/f16 लागू करें - #10853
+- `fix(model)`: बैकएंड शटडाउन मॉडल-स्कोप बनाएं - #10865
+- `fix(model)`: INFO पर केवल तभी लोड की घोषणा करें जब लोड वास्तव में हो - #11017
+- `fix(completions)`: इंडेक्स-आउट-ऑफ-रेंज घबराहट से बचने के लिए स्ट्रीमिंग में खाली `PromptStrings` को अस्वीकार करें - #11028
+- `fix(tts)`: OpenAI `speed` फ़ील्ड को बैकएंड पर अग्रेषित करें - #11120
+- `fix(realtime)`: `output_modalities` के लिए विरासत `modalities` उपनाम स्वीकार करें - #11104
+- `fix(vision)`: पिन किए गए llama.cpp बैकएंड वेरिएंट के लिए मीडिया मार्कर की जांच करें - #10955
+- `fix(audio-transform)`: समवर्ती-लेखन घबराहट से बचने के लिए वेबसॉकेट लेखन को क्रमबद्ध करें - #10857
+- `fix(qwen-asr)`: ISO भाषा कोड को उन नामों से मैप करें जिनकी Qwen3-ASR अपेक्षा करता है - #10959
+- `fix(ollama)`: कैप `num_ctx` ताकि int32 पर डालने पर यह नकारात्मक लपेट न सके - #11032
+- `fix(ollama)`: एम्बेडेड `LLMConfig` के माध्यम से `ContextSize` सेट करें ताकि पैकेज बन जाए - #11049
+- `fix(webui)`: सापेक्ष परिसंपत्ति आधार का उपयोग करें ताकि फ़ॉन्ट और आलसी खंड `X-Forwarded-Prefix` का सम्मान करें - #10904
+- `fix(agent-ui)`: एजेंट चैट में पीढ़ी की सीमाओं पर स्ट्रीम किए गए टेक्स्ट को रीसेट करें - #10664
+- `fix(mcp)`: बाउंड एमसीपी सेशन कनेक्ट ताकि एक पहुंच योग्य सर्वर विजेट को हैंग न कर सके - #10884
+- `fix(http)`: `/readyz` को स्टार्टअप की तैयारी को प्रतिबिंबित करें - #10989
+- `fix(upgrade-check)`: नियंत्रक क्षमता के आधार पर अपग्रेड उम्मीदवारों को फ़िल्टर न करें - #11024
+- `fix(cloud-proxy)`: बैकएंड गैलरी प्रविष्टियाँ प्रकाशित करें - #10858
+- `fix(backend)`: पूरी प्रक्रिया को किसी अमान्य `cutstrings`/`extract_regex` पर क्रैश न करें - #10855
+- `fix(backends)`: प्रोटोबफ़ रनटाइम से प्रोटोक जनरेटर प्राप्त करें - #11057
+- `fix(backend/python)`: `AsyncModelIdentityInterceptor` में सिंक सर्वर व्यवहार की प्रतीक्षा न करें - #10980
+- `fix(sglang)`: बैकएंड-मॉनिटर पोलिंग को अनब्लॉक करने के लिए स्टेटस RPC लागू करें - #10867
+- `fix(vllm)`: प्रोटोबफ़ 6 संगत स्टब्स उत्पन्न करें - #10944
+- `fix(vibevoice)`: git मुख्य के बजाय PyPI से डिफ्यूज़र स्थापित करें - #10972
+- `fix(kokoro)`: एक संगत Intel XPU रनटाइम पिन करें - #10823
+- `fix(ace-step)`: `SoundGeneration` में अस्तित्वहीन `Get*` प्रोटो एक्सेसर्स को हटा दें - #11072
+- `fix(trl)`: इनलाइन GRPPO इनाम कोड को डिफ़ॉल्ट रूप से अक्षम करें (RCE) - #11068
+- `fix(turboquant)`: पुरानी निर्भरता बम्प का स्थान लें - #11064
+- `fix(turboquant,bonsai)`: कांटेदार पेड़ों पर विक्रेता llama.cpp पैच न लगाएं - #10866
+- `fix(llama-cpp)`: GPU बिल्ड में CPU वेरिएंट बनाए रखें - #11255, और टर्बोक्वांट के लिए भी यही - #11276
+- `fix(llama-cpp)`: विकल्प पासथ्रू के दौरान GPU परतों को संरक्षित करें - #11193
+- `fix(utils)`: निष्कर्षण रूट से निकलने वाले टार हार्डलिंक को अस्वीकार करें - #11266
+- `fix(grammars)`: स्टैक-ओवरफ्लो क्रैश को रोकने के लिए JSON-स्कीमा व्याकरण में cyclic `$ref` को अस्वीकार करें - #11041
+- `fix(grammars)`: llama31 व्याकरण स्थिरता में बैकस्लैश escaping पुनर्स्थापित करें - #11242
+- `fix(model)`: नियतात्मक, टाइप-फ़िल्टर किया गया बैकएंड ऑटो-डिटेक्शन - #10286
+- `fix(oci)`: सिम्लिंक के बिना फ़ाइल सिस्टम पर बैकएंड स्थापित करें - #11166
+- `fix(oci)`: हस्ताक्षर सत्यापन अनुरोधों की पहचान करें - #11244
+- `fix(realtime)`: `response.created` और `response.done` पर इको `response.metadata` - #11198
+- `fix(worker)`: GPU मेमोरी के साथ RAM की रिपोर्ट करें - #11167
+- `fix(vllm)`: इंजन आरंभ से पहले `Options[]` इंजन फ़्लैग लगाएं - #11147
+- `fix(mlx-vlm)`: धातु पर टॉर्च निर्भरता स्थापित करें - #11164
+- `fix(kokoro)`: एक सीपीयू बैकएंड फ़ॉलबैक जोड़ें - #11161
+- `fix(chatterbox)`: क्यूबलास12 टॉर्च/ट्रांसफार्मर और सेटअपटूल्स को पिन करें ताकि बैकएंड लोड हो - #11074
+- `fix(gallery)`: सही नैनबीज 4.2 कलाकृतियाँ - #11269
+- वीडियो: WAN 2.1 GGML प्रविष्टियाँ कभी भी `known_usecases` सेट नहीं करतीं, इसलिए उन्होंने वीडियो के बजाय छवि का निर्णय लिया और `/video` ने उन्हें अस्वीकार कर दिया - #11214
+### 🖧 पी2पी क्षेत्र
+- `fix(p2p)`: `p2pCtx`/`p2pCancel` तक पहुंच को क्रमबद्ध करें - #10861
+---
+## 👒 निर्भरता
+121 निर्भरता अद्यतन इस चक्र में आए, अधिकतर रात्रिकालीन इंजन बम्प्स:
+| इंजन | धक्कों |
+|---|---|
+| क्रिस्पस्ट्रोब/क्रिस्पएएसआर | 17 |
+| ikawrakow/ik_llama.cpp | 12 |
+| लीजेट/स्टेबल-डिफ्यूजन.सीपीपी | 10 |
+| ServeurpersoCom/qwentts.cpp | 8 |
+| ggml-org/llama.cpp | 7 |
+| ServeurpersoCom/omnivoice.cpp | 6 |
+| प्रिज्मएमएल-इंजी/llama.cpp | 5 |
+| मडलर/पैराकीट.सीपीपी | 4 |
+| ggml-org/whisper.cpp | 4 |
+| एंटीरेज़/डीएस4 | 3 |
+| 0xShug0/audio.cpp | 2 |
+| मैगपाई-टीटीएस.सीपीपी, लोकेट-एनीथिंग.सीपीपी, डेप्थ-एनीथिंग.सीपीपी, ट्रेलिस2सीपीपी, आरएफ-डीटीआर.सीपीपी, सीईडी.सीपीपी, लामा-सीपीपी-टर्बोक्वांट | 1 प्रत्येक |
+साथ ही Python, JavaScript और GitHub क्रियाओं में 20 डिपेंडाबॉट अपडेट और समवर्ती-`Run` फिक्स के लिए एक `go-processmanager` बम्प।
+नोट: एक `ggml-org/llama.cpp` बम्प (`d2a8182`) को चक्र के भीतर वापस कर दिया गया था और उसे इन नोटों से बाहर रखा गया है।
+---
+## 📖 दस्तावेज़ीकरण
+दस्तावेज़ीकरण को एक ऑनबोर्डिंग-केंद्रित ओवरहाल (#10895) प्राप्त हुआ, जो पृष्ठ तिथियों के बजाय मैप किए गए प्रति-पृष्ठ ऑडिट द्वारा संचालित था, जिसमें प्रत्येक तथ्यात्मक दावे को कोड, बैकएंड, गैलरी और CLI के विरुद्ध सत्यापित किया गया था:
+- **सटीकता**: सीपीयू छवि टैग को `localai/localai:latest` में सुधारा गया (कोई `latest-cpu` नहीं है), रजिस्ट्री एकीकृत, मृत `llama-stable` बैकएंड को उदाहरणों से हटा दिया गया, `mitm-proxy` ध्वज दस्तावेज़ को सही किया गया, एक गैर-मौजूद `/sound` एंडपॉइंट को हटा दिया गया, वॉयस एक्टिविटी डिटेक्शन उदाहरण को चलाने योग्य बनाया गया, और CLI संदर्भ को ताज़ा किया गया `agent`, `mcp-server`, `agent-worker` और `p2p-worker`।
+- **डीडुप्लीकेशन**: डुप्लिकेट और पुराने पृष्ठों को विहित घरों में मोड़ दिया गया है, जिसमें सभी इनबाउंड लिंक दोबारा बताए गए हैं और पुराने यूआरएल को उपनामों के माध्यम से संरक्षित किया गया है।
+- **ऑनबोर्डिंग**: एक ठोस मॉडल (`qwen3-4b`) अब इंस्टॉल, वेब यूआई चैट और API कर्ल के माध्यम से चलता है, साथ ही एक नया **अपना पहला एजेंट बनाएं** वॉकथ्रू जो स्पष्ट रूप से बताता है कि लोकलएजीआई एम्बेडेड है।
+- **त्रुटियाँ**: एक नया **रनटाइम त्रुटियाँ और समस्या निवारण** संदर्भ शाब्दिक त्रुटि स्ट्रिंग्स पर कुंजीबद्ध है जो उपयोगकर्ता देखते हैं, साथ ही एक नया **एजेंट कार्रवाई कैटलॉग** शिप की गई कार्रवाई रजिस्ट्री से लिया गया है।
+- **संरचना**: एक लीनियर इंस्टाल-टू-फर्स्ट-रन स्पाइन के लिए गेटिंग स्टार्टिंग के तहत इंस्टॉलेशन को मर्ज किया गया, ऑपरेटर-फेसिंग पेजों के लिए एक नया **ऑपरेशंस** सेक्शन और यात्रा-आदेशित नेविगेशन।
+- **प्रक्रिया**: पीआर टेम्प्लेट में एक डॉक्स चेकबॉक्स और एजेंट निर्देशों में एक डॉक्स-विद-कोड नियम, इसलिए उपयोगकर्ता-सामना करने वाला कोड उसी परिवर्तन में अपडेट डॉक्स को बदलता है।
+इसके अलावा: `grpc.attempts` टाइमिंग और ट्यूनिंग मार्गदर्शन (#10868), रीयलटाइम के लिए ओपस बैकएंड इंस्टॉलेशन निर्देशों का समाधान (#11018), रिवर्स-प्रॉक्सी और लॉन्ग-इनफरेंस टाइमआउट मार्गदर्शन (#11195, #11065), लगातार कंटेनर स्टोरेज स्पष्ट (#11190), और आरओसीएम 7.x / आरडीएनए 3.5 (स्ट्रीक्स हेलो, gfx1151) को GPU त्वरण गाइड (#9229) में जोड़ा गया।
+### 🌐 एक नया localai.io
+साइट दो भागों में विभाजित है: मूल में प्रोजेक्ट साइट, और दस्तावेज़ीकरण `/docs/` के अंतर्गत ले जाया गया। ह्यूगो डॉक्स साइट हमेशा से localai.io रही है, जिसने यह बताने के लिए कहीं नहीं छोड़ा कि LocalAI क्या है या यह दिखाने के लिए कि टीम क्या बनाती है।
+पहले प्रकाशित प्रत्येक यूआरएल काम करता रहता है। GitHub पेजों में कोई सर्वर-साइड पुनर्लेखन नहीं है, इसलिए एक जनरेटर निर्मित डॉक्स आउटपुट पर चलता है और प्रत्येक पुराने रूट पथ पर एक मेटा रिफ्रेश, एक कैनोनिकल लिंक और एक `noindex` छोड़ता है: **214 रीडायरेक्ट स्टब्स**, नंगे `.html` फ़ाइलों के साथ-साथ निर्देशिका इंडेक्स को कवर करता है, और रूट साइट के स्वामित्व वाले पथ को कभी भी ओवरराइट नहीं करता है।
+नई साइट एक `/engines/` पेज जोड़ती है जो पूरी तरह से YAML डेटा फ़ाइल द्वारा संचालित होता है (इसलिए एक इंजन जोड़ना एक संपादन है, दो स्थानों पर हाथ से लिखा HTML नहीं), एक `/blog/`, एक वास्तविक POSIX `install.sh` और एक Kubernetes मेनिफेस्ट जो वास्तविक `/readyz` और `/healthz` एंडपॉइंट से जुड़ा हुआ है। एक इकोसिस्टम बैंड उन कंपनियों को सूचीबद्ध करता है जिनके इंजीनियरों ने योगदान दिया है, वे परियोजनाएं जो लोकलएआई को एकीकृत करती हैं, और जहां लोकलएआई के बारे में लिखा गया है, प्रत्येक साक्ष्य के एक अलग और घोषित मानक द्वारा समर्थित है, जो भी सूचीबद्ध होना चाहता है उसके लिए स्वयं-सेवा तंत्र के रूप में `ADOPTERS.md` है।
+&gt; 🔗 पीआर: #11243, #11248
+### 🧹 सीआई लागत और शुद्धता
+बिल्ड पाइपलाइन पर एक निरंतर पास, इसका अधिकांश हिस्सा उपयोगकर्ताओं के लिए अदृश्य है लेकिन भूमि कितनी तेजी से बदलती है इसके लिए जिम्मेदार: पूर्ण बैकएंड मैट्रिक्स अब केवल `backend.proto` संपादन (#11192) को तोड़ने पर पुनर्निर्माण करता है, छवि और गो पीआर वर्कफ़्लो उस सामग्री को छोड़ देते हैं जिसे वे नहीं देख सकते हैं (#11218, #11223, #11224), मूल इंजन एक परत में बनाता है जिसे रजिस्ट्री कैश वास्तव में पुनर्स्थापित कर सकता है (#11221), और तीन वर्कफ़्लो जो स्टैक्ड रन हैं प्रत्येक पीआर पुश पर डुप्लिकेट किया गया (#11058)। गो बैकएंड अब लिंक किए गए `pkg/` परिवर्तनों और मैट्रिक्स-एंट्री संपादन (#10988, #10975) पर पुनर्निर्माण करें।
+---
+## 🙌 नए योगदानकर्ता
+इस चक्र में ग्यारह लोगों ने अपना पहला LocalAI योगदान प्राप्त किया:
+- @अंकित-एग्लावे #10930 में
+- @anupamme #11023 में
+- @फ्यूचरहुआ #10879 में
+- @ghshhf #10323 में
+- @जिम्मीकारीली #10991 में
+- @नन्दनदिलीप #10578 में
+- @owezzy #11195 में
+- @ResearchForumOnline #11138 में
+- @wuisabel-gif #11068 में
+- @Zelys-DFKH #11266 में
+- @zjuzhongwen #10960 में
+आप सभी को धन्यवाद, और उन सभी को धन्यवाद जिन्होंने इस चक्र में समस्याएं दर्ज कीं, बिल्ड का परीक्षण किया और प्रतिगमन की सूचना दी।
+---
+**पूर्ण Changelog**: https://github.com/mudler/LocalAI/compare/v4.7.1...v4.8.0
+---
+&gt; **स्रोत** [मडलर/लोकलएआई](https://github.com/mudler/LocalAI) · `v4.8.0` · 2026-08-05 · [अपस्ट्रीम रिलीज](https://github.com/mudler/LocalAI/releases/tag/v4.8.0)
+*अनुक्रमण के लिए शब्दशः प्रतिबिंबित। सभी अधिकार अपस्ट्रीम प्रोजेक्ट के हैं।*</section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release note अपस्ट्रीम प्रोजेक्ट से आते हैं और नीचे पूरी तरह रखे जाते हैं। इस पृष्ठ पर अपग्रेड निर्णय, आरेख और विश्लेषण STAGS द्वारा लिखे गए हैं। कॉपीराइट अपस्ट्रीम लेखकों के पास रहता है। </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/localai/4.8.1"> <span class="k">← अगला</span> <span class="t">v4.8.1</span> </a> <a href="/releases/localai/4.7.1"> <span class="k">पहले का →</span> <span class="t">v4.7.1</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/mudler/LocalAI/releases/tag/v4.8.0" target="_blank" rel="noopener"> <span>GitHub पर मूल</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/mudler/LocalAI" target="_blank" rel="noopener"> <span>mudler/LocalAI</span> <span class="d">↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">इस पेज पर</summary> <nav> <a href="#" class>हाइलाइट्स</a><a href="#" class>📊 यह रिलीज़ संख्या में</a><a href="#" class>📌 टीएल;डॉ</a><a href="#" class>🚀 नई सुविधाएँ और प्रमुख संवर्द्धन</a><a href="#" class="lv3">🚀 परिचय vllm.cpp (अल्फा)</a><a href="#" class="lv3">नंबर, प्रोजेक्ट के अपने स्कोरबोर्ड से</a><a href="#" class="lv3">🧊 3डी पीढ़ी, शुरू से आखिर तक</a><a href="#" class="lv3">🔊 ऑडियो.सीपीपी: एक बैकएंड, छह ऑडियो एंडपॉइंट</a><a href="#" class="lv3">📊 एक पंक्ति की पट्टी, और एक गतिविधि पृष्ठ</a><a href="#" class="lv3">🎛️ एक गैलरी प्रविष्टि, कई बिल्ड</a><a href="#" class="lv3">📦 गले मिलते चेहरे की मॉडल कलाकृतियाँ</a><a href="#" class="lv3">⚡ बहुत हल्का वेब यूआई और ट्रेस API</a><a href="#" class="lv3">🎚️ प्रति-नोड वीआरएएम आवंटन बजट</a><a href="#" class="lv3">🗣️ दो नए टेक्स्ट-टू-स्पीच इंजन</a><a href="#" class="lv3">🌳 बोन्साई बैकएंड के साथ सब-2-बिट मॉडल</a><a href="#" class="lv3">🖧 वितरित मोड विश्वसनीयता</a><a href="#" class="lv3">🧰 जानने लायक छोटी-छोटी विशेषताएं</a><a href="#" class="lv3">🛡️ इनलाइन फ़ाइन-ट्यूनिंग रिवार्ड कोड अब ऑप्ट-इन है</a><a href="#" class="lv3">🔍 ट्रेस अनुरोध पहचान प्राप्त करते हैं</a><a href="#" class>🐛 बग समाधान (पुनरावर्तन)</a><a href="#" class="lv3">🖧 पी2पी क्षेत्र</a><a href="#" class>👒 निर्भरता</a><a href="#" class>📖 दस्तावेज़ीकरण</a><a href="#" class="lv3">🌐 एक नया localai.io</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">संस्करण इतिहास</summary> <ul class="rail-list"> <li> <a href="/releases/localai/4.12.1"> <span class="v">v4.12.1</span> <span class="d">26-10-23</span> </a> </li><li> <a href="/releases/localai/4.12.0"> <span class="v">v4.12.0</span> <span class="d">26-10-22</span> </a> </li><li> <a href="/releases/localai/4.11.0"> <span class="v">v4.11.0</span> <span class="d">26-10-02</span> </a> </li><li> <a href="/releases/localai/4.10.0"> <span class="v">v4.10.0</span> <span class="d">26-09-17</span> </a> </li><li> <a href="/releases/localai/4.9.0"> <span class="v">v4.9.0</span> <span class="d">26-08-20</span> </a> </li><li> <a href="/releases/localai/4.8.2"> <span class="v">v4.8.2</span> <span class="d">26-08-07</span> </a> </li><li> <a href="/releases/localai/4.8.1"> <span class="v">v4.8.1</span> <span class="d">26-08-06</span> </a> </li><li> <a href="/releases/localai/4.8.0" aria-current="true"> <span class="v">v4.8.0</span> <span class="d">26-08-05</span> </a> </li> </ul> <a href="/hi/releases/localai" class="mono rail-all"> सभी 19 देखें →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/hi/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>ओपन-सोर्स रिलीज़ इंटेलिजेंस, दैनिक प्रकाशित।</p> </div> <div class="footer-col"> <h3>रास्ता</h3> <ul> <li><a href="/hi/releases">विज्ञप्ति</a></li> <li><a href="/hi/projects">परियोजनाओं</a></li> <li><a href="/hi/releases.xml">आरएसएस फीड</a></li> </ul> </div> <div class="footer-col"> <h3>पुरालेख</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">चीनी पुरालेख</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">तकनीकी नोट्स</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>मेटा</h3> <ul> <li><a href="/privacy">गोपनीयता नीति</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release notes उनकी अपस्ट्रीम परियोजनाओं से संबंधित हैं।</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="खोज विज्ञप्ति"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="रिलीज़, प्रोजेक्ट, संस्करण खोजें..." autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

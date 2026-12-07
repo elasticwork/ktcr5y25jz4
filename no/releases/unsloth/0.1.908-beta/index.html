@@ -1,0 +1,389 @@
+<!DOCTYPE html><html lang="no" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>unsloth v0.1.908-beta — STAGS NextStack</title><meta name="description" content="Run NVIDIA's new Nemotron 3.5 models and Meta's new Muse Spark Open locally in Unsloth. New: text-diffusion LLMs, DeepSpeed training and better prompt caching for coding agents."><meta name="keywords" content="åpen kildekode release notes, release tracker, changelog aggregator, breaking change, deprecation tracker, Kafka releases, Spring Boot releases, Kubernetes releases"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/no/releases/unsloth/0.1.908-beta/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/no/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="unsloth v0.1.908-beta — STAGS NextStack"><meta property="og:description" content="Run NVIDIA's new Nemotron 3.5 models and Meta's new Muse Spark Open locally in Unsloth. New: text-diffusion LLMs, DeepSpeed training and better prompt caching for coding agents."><meta property="og:url" content="https://www.stags.cn/no/releases/unsloth/0.1.908-beta/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="no"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"no","description":"STAGS indekserer release note-er fra infrastruktur- og AI-prosjekter – brytende endringer, avskrivninger og migreringer – i én engelsk-første feed.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/no/releases/unsloth/0.1.908-beta/#article","headline":"unsloth v0.1.908-beta release notes","datePublished":"2026-10-15","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/unslothai/unsloth"},"opinion":"要新模型或图像生成的可升；beta 其余可等"}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">Gå til innhold</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/no/" class="brand" aria-label="STAGS NextStack — Åpen kildekode utgivelsesinformasjon"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/no/releases">Utgivelser</a><a href="/no/projects">Prosjekter</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/no/releases" class="navmenu-item">Utgivelser</a><a href="/no/projects" class="navmenu-item">Prosjekter</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Søk etter utgivelser"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Search</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Språk"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">NO</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Språk"> <p class="langmenu-head">Språk</p> <a class="langmenu-item" href="/releases/unsloth/0.1.908-beta/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/unsloth/unsloth_v0.1.908-beta" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/unsloth/0.1.908-beta/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/unsloth/0.1.908-beta/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/unsloth/0.1.908-beta/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/unsloth/0.1.908-beta/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/unsloth/0.1.908-beta/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/unsloth/0.1.908-beta/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/unsloth/0.1.908-beta/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/unsloth/0.1.908-beta/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/unsloth/0.1.908-beta/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/unsloth/0.1.908-beta/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/unsloth/0.1.908-beta/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/unsloth/0.1.908-beta/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/unsloth/0.1.908-beta/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/unsloth/0.1.908-beta/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/unsloth/0.1.908-beta/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/unsloth/0.1.908-beta/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/unsloth/0.1.908-beta/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/unsloth/0.1.908-beta/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/unsloth/0.1.908-beta/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/unsloth/0.1.908-beta/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/unsloth/0.1.908-beta/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/unsloth/0.1.908-beta/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/unsloth/0.1.908-beta/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/unsloth/0.1.908-beta/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/unsloth/0.1.908-beta/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/unsloth/0.1.908-beta/" hreflang="no" lang="no" aria-current="true" data-on="true"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/unsloth/0.1.908-beta/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/unsloth/0.1.908-beta/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/unsloth/0.1.908-beta/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/unsloth/0.1.908-beta/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/unsloth/0.1.908-beta/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/unsloth/0.1.908-beta/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/unsloth/0.1.908-beta/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/no/">He</a> <span class="sep">/</span> <a href="/no/releases">Utgivelser</a> <span class="sep">/</span> <a href="/no/releases/unsloth">unsloth</a> </nav> <h1 class="detail-title"> <span class="p">unsloth</span> v0.1.908-beta </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">Redaksjonell</span>  <span class="sep" aria-hidden="true"></span> <span>4851 ord · 23 min lest</span>  <span class="by-mode mode-analysis">STAGS analyse</span> </div> <div class="detail-meta"> <span class="chip chip--pre">forhåndsutgivelse</span> <span><span class="k">Publisert</span>Oct 15, 2026</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/unslothai/unsloth" target="_blank" rel="noopener"> <span class="k">Kilde</span>unslothai/unsloth </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/unsloth/0.1.908-beta/"> Engelsk original </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/no/releases/unsloth/0.1.908-beta/">Kopier lenken</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">Denne siden er maskinoversatt. Den engelske originalteksten er referansen.</p>  <section aria-labelledby="verdict-h" data-strength="strong" class="verdict surface-raised"> <p class="verdict-eyebrow">STAGS ANALYSE</p> <div class="verdict-hd"> <h2 id="verdict-h">Oppgrader dom</h2> <span class="verdict-level level-upgrade">Anbefalt oppgradering</span> </div> <p class="verdict-text">要新模型或图像生成的可升；beta 其余可等</p> <div class="verdict-row"> <span class="verdict-k">Hvem skal bry seg</span> <span class="verdict-tags"> <span class="tag">Nemotron</span><span class="tag">提示缓存</span><span class="tag">图像生成连接</span> </span> </div> <div class="verdict-row verdict-risk"> <span class="verdict-k">Risk note</span> <span>beta 版本</span> </div> <div class="verdict-row verdict-evidence"> <span class="verdict-k">Bevis</span> <span class="verdict-links"> <a href="https://github.com/unslothai/unsloth/pull/13581" target="_blank" rel="noopener">Bevis 1 ↗</a> </span> </div> </section>    <section data-strength="strong" class="prose analysis-body"><h1>unsloth v0.1.908-beta</h1>
+<p>Kjør NVIDIAs nye Nemotron 3.5-modeller og Metas nye Muse Spark Open lokalt i Unsloth. Nytt: LLM-er for tekstdiffusjon, DeepSpeed-trening og bedre hurtigbufring for kodingsagenter.</p>
+<h2>Høydepunkter</h2>
+<ul>
+<li><strong>NVIDIA Nemotron 3.5 Bolt</strong>: Kjører på 24 GB minne. <a href="https://unsloth.ai/docs/models/nemotron-3.5-bolt">Guide</a></li>
+<li><strong>NVIDIA Nemotron 3.5 Super VL</strong>: 120B (12B aktiv) <a href="https://unsloth.ai/docs/models/nemotron-3.5-super-vl">Guide</a></li>
+<li><strong>Meta Muse Spark Open</strong>: 816B (42.7B aktiv) - kjører på 256 GB <a href="https://unsloth.ai/docs/models/muse-spark-open">Guide</a></li>
+<li><strong>Bedre hurtigbufring for kodeagenter</strong>: Claude Code, Codex etc. på lokale GGUF-modeller behandler langt mindre av hver prompt.</li>
+<li><strong>Nettleserbruk</strong>: Tillat alltid korrekt fungerer, markør og separate faner for hver chat.</li>
+<li><strong>Bilder gjennom tilkoblingene dine</strong>: generer med sd-server, Ollama, Lemonade og andre bildeservere.</li>
+<li><strong>Diffusion LLMs</strong>: tren og nettprat med LLaDA, Dream, SDAR og mer, med et live-denoising-lerret.</li>
+</ul></section>  <section aria-labelledby="cl-h" data-strength="weak" class="weak-section"> <h2 id="cl-h">Endre liste</h2> <details class="weak-fold"> <summary>Vis endringsliste (34 elementer)</summary> <div class="prose"><h2>Nemotron 3.5</h2>
+<ul>
+<li>Kjør NVIDIA Nemotron 3.5 Super VL, en 120B modell med 12B aktive parametere og opptil 1M tokens of context, bygget for dokumentforståelse, datamaskinbruk og langvarige agenter. Super VL kjører på omtrent 64 GB minne på 1-bit, eller 128 GB på 4-bit. <a href="https://unsloth.ai/docs/models/nemotron-3.5-super-vl">Veiledning</a> · <a href="https://huggingface.co/unsloth/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-GGUF">GGUF</a></li>
+<li>Kjør NVIDIA Nemotron 3.5 Bolt, en 74B modell med 9B aktive parametere og 128K kontekst, komprimert fra Super VL. Bolt kjører på omtrent 32 GB minne ved 1-bit eller 2-bit. <a href="https://unsloth.ai/docs/models/nemotron-3.5-bolt">Veiledning</a> · <a href="https://huggingface.co/unsloth/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-GGUF">GGUF</a></li>
+<li>Nemotron 3.5 Super VL genererer omtrent 5 ganger raskere enn Inkling Small ved 100K-inngang med lignende intelligens.</li>
+<li>Som standard kjører Unsloth Nemotron 3.5 Bolt med en DSpark drafter (ca. 1 til 2 GB mer minne) og Super VL med sin innebygde MTP for raskere utgang. Begge kan slås av i innstillingene. <a href="https://unsloth.ai/docs/models/mtp">MTP-veiledning</a></li>
+</ul>
+<h2>Muse Spark Open</h2>
+<ul>
+<li>Kjør Metas Muse Spark Open, en 816B MoE-modell med ca. 42,7B aktive parametere og 1M tokens of context, bygget for multimodal resonnement, koding og agentarbeidsflyter. Muse Spark Open kjører på omtrent 256 GB minne ved 2-bit. <a href="https://unsloth.ai/docs/models/muse-spark-open">Veiledning</a> · <a href="https://huggingface.co/unsloth/Muse-Spark-Open-816B-A42B-GGUF">GGUF</a></li>
+<li>Muse Spark Open tar tekst, bilder, video og lyd som input, med tankearbeid fra lav til xhøy.</li>
+<li>Muse Spark Open ble trent på kodingsoppgaver med lang horisont, inkludert generering av hele arkivet, store ende-til-ende-prosjekter og auto-forskning.</li>
+</ul>
+<h2>Trening</h2>
+<ul>
+<li>Tren og chat med LLM-er for tekstdiffusjon i Unsloth-appen, inkludert LLaDA, Dream, SDAR, LLaDA2, Nemotron-Labs-Diffusion og DiffusionGemma. Chat-svar viser et lerret med direkte sverting.</li>
+<li>Tren med DeepSpeed ​​ZeRO-2 og ZeRO-3, inkludert 4-bit QLoRA, full finjustering, DPO og CPU-avlastning. LoRA-trening med DDP og gradient checkpointing krasjer heller ikke lenger.</li>
+<li>GRPO med <code>fast_inference</code> kjører nå på Nemotron 3 Nano og block-FP8 MoE-modeller, og deler vekter med vLLM.</li>
+<li>På togsiden, stopp tidlig når eval-tap slutter å forbedre seg og tren på forhåndstokeniserte datasett. Random Seed setter nå også LoRA-startvektene.</li>
+</ul>
+<h2>Ytelse</h2>
+<ul>
+<li>Når Claude Code, Codex eller OpenCode kjører på en lokal GGUF-modell, behandler oppfølgingen mye mindre av samtalen på nytt, og en ny Claude Code-økts første svar starter opptil 4 ganger tidligere.</li>
+<li>I Python er <code>model.generate</code> med én melding opptil 2,7 ganger raskere ved 32K-kontekst for Llama- og Qwen3-modeller.</li>
+<li>I Python er det opptil 2,8 ganger raskere å generere 2 til 4 meldinger samtidig med en bitsandbyte 4-bits modell på enkelte NVIDIA GPUer.</li>
+<li>GRPO-utrullinger med <code>fast_inference</code> på Nemotron 3 Nano er opptil 30 % raskere som standard.</li>
+</ul>
+<h2>Nettleserbruk</h2>
+<ul>
+<li>Se en markør hvor modellen cli ser og skriver, eller slå den av i Innstillinger &gt; Nettleser &gt; Bruk av nettleser &gt; Vis markør.
+– Forespørsler om nettleserbruk har nå Tillat alltid, som godkjenner den typen handling på et nettsted for resten av chatten. Manus spør fortsatt hver gang.</li>
+<li>Hver chat beholder sine egne nettleserfaner, og i Desktop fortsetter nettleserbruken å fungere i chatter som ikke er på skjermen.</li>
+<li>I nettgrensesnittet husker nettlesersider nettstedpreferanser mellom sider, laster inn data fra deres eget nettsted og spiller av videoer på fullskjerm.</li>
+</ul>
+<h2>Bilder + video</h2>
+<ul>
+<li>Generer bilder på Bilder-siden gjennom en tilkoblet bildeserver, for eksempel sd-server, Ollama, Lemonade, vLLM, llama.cpp eller en egendefinert OpenAI-kompatibel URL.</li>
+<li>Bilde- og videomodeller hopper nå over tekstkoderlag de aldri bruker, og sparer minne ved hver lasting.</li>
+</ul>
+<h2>Chat + skrivebord</h2>
+<ul>
+<li>Velg hvor Unsloth skal installeres på Windows fra Desktops førstegangsskjerm.</li>
+<li>Bygg inn dokumentene dine på nytt etter at du har byttet innbyggingsmodell, uten å laste dem opp igjen.</li>
+<li>Chat med filer kan kollapse til en rad med piller, sitatene åpner en PDF på den siterte siden, og nylig lagt til Word- og HTML-filer beholder listenumrene.</li>
+<li>Komprimer en samtale fra chatthodemenyen, og Rewind ber ikke lenger om bekreftelse når ingen filer endres.</li>
+</ul>
+<h2>Modeller + innstillinger</h2>
+<ul>
+<li>Når Claude Code, OpenCode eller Codex kjører på en skymodell, legg til <code>--auto-route</code> til <code>unsloth start</code> for å sende rutinemessig kodearbeid, som å lese filer, søke og kjøre kommandoer, til din lokale modell.</li>
+<li>Codex kan bruke MCP- og subagentverktøyene sine med lokale modeller, og Claude Code, Codex og OpenCode kan kjøre på en modell fra Innstillinger &gt; Forbindelser med <code>unsloth start --model</code>.</li>
+<li>Gi en modell et navn én gang i Innstillinger &gt; API &gt; Modellaliaser, slik at apper som bruker Unsloth API fortsetter å fungere når modellen bak aliaset endres.</li>
+<li>vLLM-tilkoblinger og Unsloths egen vLLM-motor støtter tankeinnsatsnivåer og bevar tenkning, og motoren komprimerer nå lange chatter automatisk. vLLM- og SGLang-laster kan også angi en FP8 KV-cache, en GPU-minnegrense og et frø.</li>
+<li>Velg 2-bit, 4-bit, 6-bit eller 8-bit fra MLX-repos som publiserer flere presisjoner, slik du velger GGUF-kvanter. Xing4.0 og MiniCPM-V 4.7 kjører og trener nå med MLX.</li>
+</ul>
+<h2>Maskinvarekompatibilitet</h2>
+<ul>
+<li>Windows-PCer med NVIDIA-drivere eldre enn CUDA 12 installerer Vulkan eller CPU llama.cpp build i stedet for å mislykkes.</li>
+<li>AMD GPUer som ROCm ikke støtter, slik som RDNA 1 og Polaris, får nå Vulkan llama.cpp-bygget selv når ROCm er installert eller en annen AMD GPU støtter det.</li>
+<li>GGUF-bildegenerering kjører på Vulkan for AMD og Intel Arc GPUer når PyTorch kun er CPU.</li>
+<li>Windows-installasjoner på PyTorch 2.10 og 2.11 får forhåndsbygd flash-attn, causal-conv1d og mamba-ssm.</li>
+<li>Multi-GPU-maskiner som blander GPU-generasjoner velger nå oppmerksomhetsbackend for hver GPU, og Hopper GPUer med conda-forge xformers krasjer ikke lenger.</li>
+</ul>
+<h2>Last ned Unsloth Desktop</h2>
+<p>Unsloth Desktop er <strong>gratis og åpen kildekode</strong>. Last den ned for:
+&lt;tabell&gt;</p>
+  &lt;tr&gt;
+    &lt;td&gt;&lt;b&gt;Plattform&lt;/b&gt;&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;Link&lt;/b&gt;&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td&gt;&lt;b&gt;Windows&lt;/b&gt;&lt;/td&gt;
+    &lt;td&gt;&lt;a href='https://github.com/unslothai/unsloth/releases/latest/download/Unsloth-Desktop-Windows.exe'&gt;Last ned&lt;/a&gt;&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td&gt;&lt;b&gt;macOS&lt;/b&gt;&lt;/td&gt;
+    &lt;td&gt;&lt;a href='https://github.com/unslothai/unsloth/releases/latest/download/Unsloth-Desktop-MacOS.dmg'&gt;Last ned&lt;/a&gt;&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td&gt;&lt;b&gt;Linux x64 / Ubuntu (deb)&lt;/b&gt;&lt;/td&gt;
+    &lt;td&gt;&lt;a href='https://github.com/unslothai/unsloth/releases/latest/download/Unsloth-Desktop-Ubuntu.deb'&gt;Last ned&lt;/a&gt;&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+&lt;td&gt;&lt;b&gt;Linux ARM64 / Ubuntu 24.04+ (deb)&lt;/b&gt;&lt;/td&gt;
+    &lt;td&gt;&lt;a href='https://github.com/unslothai/unsloth/releases/latest/download/Unsloth-Desktop-Ubuntu-ARM64.deb'&gt;Last ned&lt;/a&gt;&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td&gt;&lt;b&gt;Linux x64 (AppImage)&lt;/b&gt;&lt;/td&gt;
+    &lt;td&gt;&lt;a href='https://github.com/unslothai/unsloth/releases/latest/download/Unsloth-Desktop-Linux.AppImage'&gt;Last ned&lt;/a&gt;&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td&gt;&lt;b&gt;Windows ARM64&lt;/b&gt;&lt;/td&gt;
+    &lt;td&gt;&lt;a href='https://github.com/unslothai/unsloth/releases/latest/Unsloth-Desktop-Windows-ARM64.exe'&gt;Last ned&lt;/a&gt;&lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/table&gt;
+## Hva er endret
+* fix: oppdater Codex client-versjonen for å gjenopprette modelloppdagelse av @Imagineer99 i https://github.com/unslothai/unsloth/pull/13581
+* Studio: endring av tenkeinnstillingen tilbakestiller også Utvid tenkning av @shimmyshimmer i https://github.com/unslothai/unsloth/pull/13625
+* Bump install.sh / install.ps1 pins til unsloth&gt;=2026.10.5 av @danielhanchen i https://github.com/unslothai/unsloth/pull/13627
+* Studio MCP: Kjør aldri verktøy på serversiden fra chat-verktøyet av @danielhanchen i https://github.com/unslothai/unsloth/pull/13605
+* Nemotron-H fast_inference via vLLM vektdeling (tilbakeslag på eldre unsloth_zoo); slipp kun vLLM kwargs på fallback av @danielhanchen i https://github.com/unslothai/unsloth/pull/13440
+* Diffusion LM-trening: kompilert chunked tap med 0 grafbrudd, pluss pr-familie samplere av @danielhanchen i https://github.com/unslothai/unsloth/pull/13341
+* Studio: tilbyr presisjonsmappene til en MLX-repo som GGUF quants av @danielhanchen i https://github.com/unslothai/unsloth/pull/13565
+* Studio: hake av for Word-skjemaer i Chat with files by @NilayYadav i https://github.com/unslothai/unsloth/pull/13485
+* tester: click den innebygde sletteknappen #13615 satt tilbake på handlingslinjen av @danielhanchen i https://github.com/unslothai/unsloth/pull/13634
+* Studio: hold tvungen aligner mot en mappesletting; match sammensatte audio.cpp-størrelseskoper i rekkefølge av @danielhanchen i https://github.com/unslothai/unsloth/pull/13633
+* Studio: vLLM-tenkeinnsatsnivåer, bevar tenkning og autokompakt av @danielhanchen i https://github.com/unslothai/unsloth/pull/13571
+* Studio: slutt å slippe sideteksten etter en meny uten avsluttende tag av @NilayYadav i https://github.com/unslothai/unsloth/pull/13489
+* Mål Studio-oppstartsbudsjettet på nytt etter at lydvelgeren og tenkningen smelter sammen av @danielhanchen i https://github.com/unslothai/unsloth/pull/13640
+* Studio: la Python-verktøyet åpne en SQLite-fil av @NilayYadav i https://github.com/unslothai/unsloth/pull/13487
+* FP8 LoRA: avkvantiser down_proj i baklengs som port og opp av @danielhanchen i https://github.com/unslothai/unsloth/pull/13270
+* FP8 på ROCm: bruk dekvantbanen på buer uten e4m3fn Triton-støtte av @danielhanchen i https://github.com/unslothai/unsloth/pull/13331
+* Frys setup-time-haugen under Trainer.train(); legg til CV-paritet og minneflate GPU-tester av @danielhanchen i https://github.com/unslothai/unsloth/pull/13332
+* Studio: tren og chat med hver tekstdiffusjons LM-familie av @danielhanchen i https://github.com/unslothai/unsloth/pull/13342
+* Studio: forhindre at den lokale Claude-agenten stopper på et lite kontekstvindu av @NilayYadav i https://github.com/unslothai/unsloth/pull/13477
+* Studio: kjør Laya på GPU som standard og frigjør den ved utlasting av @NilayYadav i https://github.com/unslothai/unsloth/pull/13479
+* Studio: send Codex MCP og subagent-verktøy til modellen på /v1/responses by @NilayYadav i https://github.com/unslothai/unsloth/pull/13483
+* DDP LoRA: default find_unused_parameters=False så gradientkontrollpunkt krasjer ikke av @danielhanchen i https://github.com/unslothai/unsloth/pull/13267
+* Studio: KV-cache dtype, GPU-minnegrense og seed for vLLM- og SGLang-laster av @danielhanchen i https://github.com/unslothai/unsloth/pull/13596
+* Diffusjons-LM-er: rask inferens, live denoising-rammer og in-loop-kansellering av @danielhanchen i https://github.com/unslothai/unsloth/pull/13592
+* fast_cross_entropy_loss: helmaskede etiketter gir tap 0 i stedet for NaN av @danielhanchen i https://github.com/unslothai/unsloth/pull/13325
+* Studio: last en Clef på nytt så snart treningsrunden som lastet den av, avsluttes av @NilayYadav i https://github.com/unslothai/unsloth/pull/13482
+* Studio: send rutinemessig kodingsarbeid til den lokale modellen med usloth start --auto-rute av @NilayYadav i https://github.com/unslothai/unsloth/pull/13478
+* tester: godta en posisjonell koding på Path.read_text / write_text av @danielhanchen i https://github.com/unslothai/unsloth/pull/13646
+* QAT: fall tilbake til modulen fremover for torchao NVFP4 / MX lineære i smeltet LoRA av @danielhanchen i https://github.com/unslothai/unsloth/pull/13280
+* Tester: hold dyrehagen num_proc-ankertestene meningsfulle når dyrehagen tar i bruk redigeringen av @danielhanchen i https://github.com/unslothai/unsloth/pull/13269
+* Studio: pek utløs start på riktig modell når flere er lastet av @NilayYadav i https://github.com/unslothai/unsloth/pull/13480
+* Studio: live denoising lerret for transformatorer diffusjon LMs av @danielhanchen i https://github.com/unslothai/unsloth/pull/13593
+* FP8 MoE + fast_inference: nekt sjekkpunkter som ikke støttes før vLLM lastes, med et hint som fungerer av @danielhanchen i https://github.com/unslothai/unsloth/pull/13277
+* Lagre hvert unsloth tog som kjøres i sin egen mappe av @NilayYadav i https://github.com/unslothai/unsloth/pull/13484
+* Studio: hold dataoppskriftsfrøinspeksjon inne i en administrert kontos arbeidsområde av @danielhanchen i https://github.com/unslothai/unsloth/pull/13611
+* GRPO DDP-gradientsynkronisering: kopier hver gjennomsnittlig bøtte tilbake med én _foreach_copy_ av @danielhanchen i https://github.com/unslothai/unsloth/pull/13268
+* Native decode: les GQA KV-hoder på plass i stedet for å kopiere dem per spørringshode av @danielhanchen i https://github.com/unslothai/unsloth/pull/13271
+* Studio: tast inn i2v-tilgjengelighetsbufferen på diffusormodulen, ikke IDen av @danielhanchen i https://github.com/unslothai/unsloth/pull/13667
+* Studio CI: click komponisten selv i dismiss_on_composer-sonden av @danielhanchen i https://github.com/unslothai/unsloth/pull/13670
+* Studio UI-test: vent på at chat-skallet ordner seg, ikke bare komponisten av @danielhanchen i https://github.com/unslothai/unsloth/pull/13672
+* Avslutt siste gpt-oss treningsvending med &lt;|return|&gt;, ikke &lt;|end|&gt; av @NilayYadav i https://github.com/unslothai/unsloth/pull/13657
+* Studio: LTX-2.5 standarder følger ComfyUI (vert for INT8-ConvRot DiT, opt-in int8 tekstkoder) av @danielhanchen i https://github.com/unslothai/unsloth/pull/13618
+* Studio: Wan2.2-TI2V-5B LoRA-trening av @danielhanchen i https://github.com/unslothai/unsloth/pull/13654
+* Studio: erklær at hubens /api/motorer prøver på nytt i loggbudsjettet av @danielhanchen i https://github.com/unslothai/unsloth/pull/13682
+* Studio: Collapse thinking's chevron peker opp av @shimmyshimmer i https://github.com/unslothai/unsloth/pull/13669
+* Studio: størrelse komponisten til meldingskolonnen ved hver bredde og zoom, og stopp cli å tenke tekst av @shimmyshimmer i https://github.com/unslothai/unsloth/pull/13675
+* Studio: gjør ventegrensen for første token konfigurerbar av @Imagineer99 i https://github.com/unslothai/unsloth/pull/13390
+* Model-config UI-test: behandle en /validate som aldri rapporterer slutten som en tapt hendelse av @danielhanchen i https://github.com/unslothai/unsloth/pull/13689
+* Studio: Windows fakkel 2.11 kjerner fra våre forhåndsbygde hjul av @danielhanchen i https://github.com/unslothai/unsloth/pull/13564
+* Studio: Søkeraden Chat med filer viser dokumentene, som åpnes i vedleggsvisningen av @shimmyshimmer i https://github.com/unslothai/unsloth/pull/13681
+* Studio: én rullende vedleggsrad i en chat, til og med avstand over inngangen fra @shimmyshimmer i https://github.com/unslothai/unsloth/pull/13678
+* Studio: tren opp strukturerte oppskriftskolonner som JSON, ikke som Python dikterer av @NilayYadav i https://github.com/unslothai/unsloth/pull/13635
+* Studio: Skills-pillen forblir med alle ferdigheter uavmerket; dens X eller +-menyen slår av ferdigheter av @shimmyshimmer i https://github.com/unslothai/unsloth/pull/13687
+* Behold fakkelens medfølgende blits på Blackwell for korte dokumenter under UNSLOTH_FLASH_ATTENTION_IMPL=auto av @danielhanchen i https://github.com/unslothai/unsloth/pull/13631
+* Erklærte meningsmålinger: teller kun forespørsler dette studioet serveres av @danielhanchen i https://github.com/unslothai/unsloth/pull/13690
+* Studio: skjul Chat med filer til en rad med piller, med Vis alt av @shimmyshimmer i https://github.com/unslothai/unsloth/pull/13686
+* Studio: slipp skillelinjen over et verktøys rad med opprettede filer av @shimmyshimmer i https://github.com/unslothai/unsloth/pull/13692
+* Studio: enklere spol tilbake bekreftelse, hoppet over for kun samtale tilbakespoling av @shimmyshimmer i https://github.com/unslothai/unsloth/pull/13676
+* Studio: fjerning av et komponistvedlegg laster ikke lenger de andre på nytt av @shimmyshimmer i https://github.com/unslothai/unsloth/pull/13677
+* Studio: tekst #0f1114 i lysmodus og #fcfcfc i mørkt, tenker tekst lettere å lese av @shimmyshimmer i https://github.com/unslothai/unsloth/pull/13693
+* Studio: chat med filer sitatbrikker åpne en PDF på den siterte siden av @shimmyshimmer i https://github.com/unslothai/unsloth/pull/13691
+* Studio: la høytlesning gå forbi 2048 tokens og advar når avbrutt av @NilayYadav i https://github.com/unslothai/unsloth/pull/13648
+* Studio: behold SSE MCP-servere som SSE når du importerer en dataoppskrift av @NilayYadav i https://github.com/unslothai/unsloth/pull/13659
+* Studio: omorganiser chatten +-menyen, med dyp research og nettleserbruk av @shimmyshimmer i https://github.com/unslothai/unsloth/pull/13679
+* Studio: la JSON-svar API-forespørsler fortsatt kalle verktøyene deres på MLX-modeller av @NilayYadav i https://github.com/unslothai/unsloth/pull/13658
+* Studio: rullegardinmenyene for innstillinger lyser i rutefargen i mørk modus av @shimmyshimmer i https://github.com/unslothai/unsloth/pull/13703
+* Pakk Qwen3.5 tekst SFT med prosessoren, og fiks eval_loss på pakket tekst som kjøres av @danielhanchen i https://github.com/unslothai/unsloth/pull/13624
+* Rett opp hoved-CI: spole tilbake og Skills-strenger, token count sele, dyp forskningskontrakt, zoo 2026.10.5 skanningsgrunnlinje av @danielhanchen i https://github.com/unslothai/unsloth/pull/13701
+* CI: slå sammen hoved-push-kjøringer per arbeidsflyt, så sammenslåingsutbrudd slutter å løpe ut av runner-poolen av @danielhanchen i https://github.com/unslothai/unsloth/pull/13705
+* Studio: legg til tidlig stoppende tålmodighet på eval tap av @danielhanchen i https://github.com/unslothai/unsloth/pull/13626
+* CI: bundet CodeQL overlay-base cache churn, unstarve cache vaktmesteren av @danielhanchen i https://github.com/unslothai/unsloth/pull/13704
+* Unsloth Studio: redigere legitimasjonen etter et autorisasjonsskjema i forskningsspørsmål av @LeoBorcherding i https://github.com/unslothai/unsloth/pull/13499
+* Fiks DPO på modeller delt over GPUer med TRL 1.15s smeltede LM-hode av @danielhanchen i https://github.com/unslothai/unsloth/pull/13641
+* Behold pute-innbyggingsraden når tokenizeren sender ut pad-tokenet av @danielhanchen i https://github.com/unslothai/unsloth/pull/13628
+* Fiks Voxtral-prosessorsparing og Voxtral sanntidsopplæring av @YashwanthNomula i https://github.com/unslothai/unsloth/pull/12647
+* Hopp over xformers FA3 på H100 når bygget ikke har noen sm_90a-kjerner av @shimmyshimmer i https://github.com/unslothai/unsloth/pull/13619
+* Hopp over RoPE-strømsynkroniseringen per lag med mindre modellen spenner over flere enheter av @danielhanchen i https://github.com/unslothai/unsloth/pull/13609
+* Tren med DeepSpeed ZeRO-2 og ZeRO-3 av @danielhanchen i https://github.com/unslothai/unsloth/pull/13587
+* CI: kanseller en pull-forespørsels gjenværende kø og kjører når den lukkes av @danielhanchen i https://github.com/unslothai/unsloth/pull/13709
+* CI: overlapp nettleserinstallasjoner og hurtigbuffergjenoppretting med Install Unsloth i brukergrensesnittet røykjobber av @danielhanchen i https://github.com/unslothai/unsloth/pull/13707
+* CI: kjør lokontroller parallelt og overlapp uavhengig oppsett i Windows smoke og Backend CI av @danielhanchen i https://github.com/unslothai/unsloth/pull/13710
+* Chat UI-test: lukk den foreldede siden i nettleseren i stedet for å vente på gjengivelsen av @danielhanchen i https://github.com/unslothai/unsloth/pull/13708
+* Studio: bruk nettleseren Tillat alltid regler under komponist Full tilgang av @wasimysaid i https://github.com/unslothai/unsloth/pull/13700
+* Studio Desktop: hold et maksimert vindu over Windows-oppgavelinjen av @danielhanchen i https://github.com/unslothai/unsloth/pull/13647
+* CI: la staging-repos lagre avhengighetscacher på oppstrøms-main av @danielhanchen i https://github.com/unslothai/unsloth/pull/13711
+* CI: vent på hendelser i stedet for faste søvner i Playwright-røyker, backend-tester og Stop Unsloth-trinn av @danielhanchen i https://github.com/unslothai/unsloth/pull/13712
+* fix(studio): forankre relative PATH-oppføringer under oppsett av @sahacha i https://github.com/unslothai/unsloth/pull/13606
+* Studio-frontend: Øk oppstartspakkebudsjettet med den målte veksten siden forrige økning av @danielhanchen i https://github.com/unslothai/unsloth/pull/13718
+* Studio: behold hurtigbufferen for API clients og kodingsagenter av @danielhanchen i https://github.com/unslothai/unsloth/pull/13645
+* Studio: behold nettlesersidebakgrunnen når du utvider panelet av @shimmyshimmer i https://github.com/unslothai/unsloth/pull/13723
+* CI: kjør de 34 hånte GPU-utvalgstestene, fjern valget av død zoo, skriv ut hopp over grunner av @danielhanchen i https://github.com/unslothai/unsloth/pull/13706
+* Studio Hub: Nyeste og nylig oppdaterte liste over Unsloth-modeller under Anbefalt av @danielhanchen i https://github.com/unslothai/unsloth/pull/13632
+* Flytt Unsloth Studio MLX-pinnene til mlx-vlm 0.7.8 av @Lyxot i https://github.com/unslothai/unsloth/pull/13699
+* Feat: legg til kompakt samtale til chat-menyen av @Lyxot i https://github.com/unslothai/unsloth/pull/13579
+* Studio: hold komponistutkastet på tvers av chatter, sider og faner av @shimmyshimmer i https://github.com/unslothai/unsloth/pull/13722
+* Lint CI: skann forpliktede filer, ikke treet bakgrunnsfeltene skriver inn i av @danielhanchen i https://github.com/unslothai/unsloth/pull/13728
+* Studio: slutte å utvide tankegangen fra å restylere hele sporet av @oobabooga i https://github.com/unslothai/unsloth/pull/13665
+* Studio: vis ikonets verktøytips når du flytter mellom tilstøtende ikoner av @danielhanchen i https://github.com/unslothai/unsloth/pull/13735
+* Forhåndsbygde CUDA-hjul: lommelykt 2.10 for Windows x64 av @danielhanchen i https://github.com/unslothai/unsloth/pull/13740
+* Studioinstallasjonsprogram (AMD, Linux): Vulkan llama.cpp for RDNA 1 og Polaris når ROCm er installert av @danielhanchen i https://github.com/unslothai/unsloth/pull/13694
+* Studio (macOS): les metallbearbeidingssettet fra lommelykten når MLX mangler av @danielhanchen i https://github.com/unslothai/unsloth/pull/13695
+* Lint CI: hopp over .baner i heltreet-skanningen av @danielhanchen i https://github.com/unslothai/unsloth/pull/13736
+* Tilbakestill &quot;Studio Hub: Nyeste og nylig oppdaterte liste over Unsloth-modeller under anbefalt&quot; av @shimmyshimmer i https://github.com/unslothai/unsloth/pull/13744
+* Studio: søk og last inn store MCP-verktøykataloger på forespørsel av @danielhanchen i https://github.com/unslothai/unsloth/pull/13601
+* Studio: standard eksportlast til offload_layers=auto av @indrajeetapache i https://github.com/unslothai/unsloth/pull/13720
+* MLX: Clef Omni i Unsloth Studio, med lyd i Decision API og beslutningstrening av @Lyxot i https://github.com/unslothai/unsloth/pull/13538
+* Komponistnettlesersimuleringer: logg nettleserprosessen på nytt forsøk av @danielhanchen i https://github.com/unslothai/unsloth/pull/13745
+* Hybridpakking: hold varlen fremover i arbeid etter accelerates unwrap_model (Qwen3.5 / 3.6 GRPO) av @danielhanchen i https://github.com/unslothai/unsloth/pull/13721
+* Velg oppmerksomhetsbackend per enhet på blandet generasjons multi-GPU-verter av @danielhanchen i https://github.com/unslothai/unsloth/pull/13698
+* Studio: kjør native bildegenerering på Vulkan når lommelykten kun er CPU på en AMD eller Arc GPU av @danielhanchen i https://github.com/unslothai/unsloth/pull/13697
+* Nudge-rery cancel test: bundet hengingen, ikke løperens hastighet av @danielhanchen i https://github.com/unslothai/unsloth/pull/13750
+* Beregn RMSNorm vektgradient når normvekten kan trenes av @danielhanchen i https://github.com/unslothai/unsloth/pull/13594
+* Studio: send Gemini bildet som nettopp er vedlagt i en chat full av bilder av @NilayYadav i https://github.com/unslothai/unsloth/pull/13636
+* Studio: hindre verktøytips fra skjulte kjøreinnstillinger av @wasimysaid i https://github.com/unslothai/unsloth/pull/13614
+* Studio: si hvorfor Sandbox High ikke er tilgjengelig når det ikke er noe å installere av @danielhanchen i https://github.com/unslothai/unsloth/pull/13732
+* Dekod små 4-bits batcher med NF4 GEMV i stedet for å avkvantisere hvert token av @danielhanchen i https://github.com/unslothai/unsloth/pull/13642
+* Studio: la en Claude-økt jobbe etter et bilde på GGUF-er kun tekst av @NilayYadav i https://github.com/unslothai/unsloth/pull/13652
+* Studio: søk etter llama.cpp og andre filnavn i adressefeltet av @NilayYadav i https://github.com/unslothai/unsloth/pull/13661
+* Studio: åpne arbeidsflytene for bilder og lyd fra den kollapsede sidebjelken av @danielhanchen i https://github.com/unslothai/unsloth/pull/13731
+* Hold resten i Gemma og Gemma2 float32 rask dekode av @vineethsaivs i https://github.com/unslothai/unsloth/pull/13643
+* Behold Docker-notatbøkene og modellene de lagrer etter docker rm by @NilayYadav i https://github.com/unslothai/unsloth/pull/13660
+* Studio: hold Start Export av for en Hub-push til repoen er navngitt av @NilayYadav i https://github.com/unslothai/unsloth/pull/13651
+* Studio: hold antropiske systemmeldinger midt i samtalen på plass slik at nye økter gjenbruker hurtigbufferen av @danielhanchen i https://github.com/unslothai/unsloth/pull/13727
+* Studio: legg til et Audio API-kort i Innstillinger og åpne det fra Audio-sider av @Etherll i https://github.com/unslothai/unsloth/pull/12821
+* Studio: flytt RAG-embedderen til CPU når GPU-llama-serveren fortsetter å krasje av @danielhanchen i https://github.com/unslothai/unsloth/pull/13739
+* Studio: glem slettede lydmodeller når Hub-bufferoppføringen oppdateres av @Etherll i https://github.com/unslothai/unsloth/pull/13630
+* Studio: rapporter hurtigbuffertreff på meldingene og svarene API, og be vLLM og SGLang om dem av @danielhanchen i https://github.com/unslothai/unsloth/pull/13741
+* Fiks installatørvarslingsfarger på lyse bakgrunner av @Imagineer99 i https://github.com/unslothai/unsloth/pull/13572
+* Studio: hold en trådløs samtale mellom forespørslene slik at hurtigbufferen gjenbrukes av @danielhanchen i https://github.com/unslothai/unsloth/pull/13743
+* Studio: gi en drept lama-server tid til å avslutte før en omlasting mislykkes av @danielhanchen i https://github.com/unslothai/unsloth/pull/13622
+* Studio: la nettleserpanelsider kalle sin egen sides API av @oobabooga i https://github.com/unslothai/unsloth/pull/13664
+* Fiks Gemma2 skyvevindusgrenser på tvers av oppmerksomhetsbackends ved å @taking-liggende-flat i https://github.com/unslothai/unsloth/pull/13730
+* Studio: spør før en skrivebordsoppdatering stopper nedlastinger som pågår av @NilayYadav i https://github.com/unslothai/unsloth/pull/13650
+* Studio-frontend: Øk oppstartspakkebudsjettet med den målte veksten siden forrige økning av @danielhanchen i https://github.com/unslothai/unsloth/pull/13752
+* Studio: sees LoRA init med Random Seed-innstillingen av @NilayYadav i https://github.com/unslothai/unsloth/pull/13637
+* Studio: hold starten på en vedlagt fil større enn kontekstvinduet av @danielhanchen i https://github.com/unslothai/unsloth/pull/13620
+* Studio: gjengi tall pakket inn i dollartegn som matematikk, ikke priser av @NilayYadav i https://github.com/unslothai/unsloth/pull/13649
+* Studio: sletting av en GGUF-rad sletter ikke lenger andre bygg med samme kvant av @alkinun i https://github.com/unslothai/unsloth/pull/13368
+* Studio: Legg inn dokumenter på nytt etter bytte av innebyggingsmodell av @Lyxot i https://github.com/unslothai/unsloth/pull/13702
+* Formater studio/backend/routes/inference.py tilbake til krokens faste punkt av @danielhanchen i https://github.com/unslothai/unsloth/pull/13765
+* fix(studio): bevar valg av chatteverktøy på tvers av modellutlastinger av @Sneakr i https://github.com/unslothai/unsloth/pull/13621
+* Studio: installer den nyeste audio.cpp-utgivelsen og tilbyr den i oppdateringer av @Etherll i https://github.com/unslothai/unsloth/pull/13589
+* Studio passthrough: les backends identitet gjennom getattr i cut scope av @danielhanchen i https://github.com/unslothai/unsloth/pull/13769
+* Studio: øk oppstartspakkebudsjettet med #13589s målte vekst av @danielhanchen i https://github.com/unslothai/unsloth/pull/13789
+* Studio: hold skrivebordsnettleseren live når den åpnes som en dialogboks av @danielhanchen i https://github.com/unslothai/unsloth/pull/13734
+* Studio: cache redigeringsmodus for tekstkoding etter referansebildeinnhold av @kevin9327 i https://github.com/unslothai/unsloth/pull/13683
+* Studio: Windows fakkel 2.10 kjerner fra våre forhåndsbygde hjul av @danielhanchen i https://github.com/unslothai/unsloth/pull/13742
+* Mål CV-glyfens sentrering i viewBox-enheter, ikke malte rettninger av @danielhanchen i https://github.com/unslothai/unsloth/pull/13799
+* Studio: navngi Windows-oppdateringen som legger til MXCs innebygde container av @danielhanchen i https://github.com/unslothai/unsloth/pull/13798
+* Forhåndsbygde CUDA-hjul: lommelykt 2.12 for Windows x64 av @danielhanchen i https://github.com/unslothai/unsloth/pull/13807
+* Gi datainnstillingene sjåførens kalde første last de samme 120-tallet som monteringsventingen av @danielhanchen i https://github.com/unslothai/unsloth/pull/13809
+* Studio: stopper en modelllasting etterlater ingen Startmodellstatus av @shimmyshimmer i https://github.com/unslothai/unsloth/pull/13803
+* Studio: last av en modell under ID-en API viser for den av @danielhanchen i https://github.com/unslothai/unsloth/pull/13810
+* Unsloth Studio / Desktop (AMD, Windows): installer Vulkan llama.cpp forhåndsbygd når enhet 0 ikke har noen HIP-pakke av @LeoBorcherding i https://github.com/unslothai/unsloth/pull/13680
+* Pin skadedyr: 1.9.0 svikter backend gulv lo på gyldig 3.5 syntaks av @danielhanchen i https://github.com/unslothai/unsloth/pull/13818
+* Studio: la YuE2-sanger løpe til sin egen slutt i stedet for 1,5x lengden av @danielhanchen i https://github.com/unslothai/unsloth/pull/13371
+* unsloth start opencode: pass aldri --modell på en bare lansering; OpenCode 2 avviser det av @YogeshSeeni i https://github.com/unslothai/unsloth/pull/13783
+* Studio: les koden bak en GitHub-fillenke i nettsøk av @NilayYadav i https://github.com/unslothai/unsloth/pull/13754
+* Studio: hver chat beholder sine egne nettleserfaner, og nettleseragenten fungerer i chatter utenfor skjermen av @danielhanchen i https://github.com/unslothai/unsloth/pull/13800
+* Studio: hold en Connections tankegang mellom verktøyanrop i samme svar av @oobabooga i https://github.com/unslothai/unsloth/pull/13785
+* Studio: installer Vulkan eller CPU llama.cpp-pakken på Windows NVIDIA-drivere eldre enn CUDA 12 av @oobabooga i https://github.com/unslothai/unsloth/pull/13671
+* Studio: tettere svevepille på chat-modellvelgeren av @shimmyshimmer i https://github.com/unslothai/unsloth/pull/13817
+* Studio: la videoer i nettleserpanelet gå fullskjerm av @NilayYadav i https://github.com/unslothai/unsloth/pull/13759
+* Studio: fortsett å transkribere forbi en skadet lydramme av @NilayYadav i https://github.com/unslothai/unsloth/pull/13757
+* Score en 16-bits finjustering med unsloth eval i 16-bit, ikke i 4-bit av @NilayYadav i https://github.com/unslothai/unsloth/pull/13758
+* Studio: fortell modellen når et nettsteds botbeskyttelse blokkerer en sidehenting av @NilayYadav i https://github.com/unslothai/unsloth/pull/13760
+* Studio: trener ShareGPT-verktøyet kaller innfødt prosessorlastede modeller av @danielhanchen i https://github.com/unslothai/unsloth/pull/13824
+* Studio: bruk native Linux-nettleserfaner med GTK-overleggsstørrelse av @wasimysaid i https://github.com/unslothai/unsloth/pull/13717
+* Studio: legg til Tillat alltid til nettleseragentforespørsler fra @NilayYadav i https://github.com/unslothai/unsloth/pull/13777
+* Studio: la verktøyresultater bruke vinduet når automatisk komprimering er av @danielhanchen i https://github.com/unslothai/unsloth/pull/13811
+* Studio: hold listenumre i Word og HTML kunnskapsbasefiler av @NilayYadav i https://github.com/unslothai/unsloth/pull/13755
+* Studio: vis nettleseragentmarkøren hvor den clicks og skriver, med en innstillingsveksling av @shimmyshimmer i https://github.com/unslothai/unsloth/pull/13729
+* Studio: begrenset MPS-minnekapsel og sd.cpp --mmap på macOS av @danielhanchen i https://github.com/unslothai/unsloth/pull/13763
+* Studio Hub: slipp den kompakte listevisningen, gjør rutenett og delte visninger responsive av @shimmyshimmer i https://github.com/unslothai/unsloth/pull/13822
+* Studio: la Linux-verktøyets sandkasse bruke bobleplast på NixOS og i FHS-startere av @oobabooga i https://github.com/unslothai/unsloth/pull/13768
+* Returner vekt- og skjevhetsgradienter fra den raske LayerNorm, og støtte bias=False av @danielhanchen i https://github.com/unslothai/unsloth/pull/13801
+* Studio: undersøk den regionale diffusjonskompileringen på ROCm i stedet for å nekte den av @danielhanchen i https://github.com/unslothai/unsloth/pull/13774
+* Studio: slutt å spørre om et ferdig verktøysvar som merker resultatene trinnvis av @oobabooga i https://github.com/unslothai/unsloth/pull/13653
+* Studio: generisk tekst-encoder dead-tail trunkering for diffusjon og video av @danielhanchen i https://github.com/unslothai/unsloth/pull/13767
+* Studio: hold sd.cpp direkte konv. av på Vulkan og ROCm av @danielhanchen i https://github.com/unslothai/unsloth/pull/13773
+* Studio NVFP4: én-pass aktiveringskvantisering for torchaos to_nvfp4 av @danielhanchen i https://github.com/unslothai/unsloth/pull/13804
+* Studiodiffusjon: lærte aktiveringstopper, OOM-forsøk på nytt i gruppeavlastningsoppsett, festede GGUF-vertskopier, bundne vektgrupper av @danielhanchen i https://github.com/unslothai/unsloth/pull/13724
+* Studio: legg til en valgfri innstillingsbryter for å skjule modeller som ikke passer av @danielhanchen i https://github.com/unslothai/unsloth/pull/13814
+* Studio: si når en nettleserpanelside trenger systemnettleseren av @NilayYadav i https://github.com/unslothai/unsloth/pull/13761
+* Les Tauri-kommandolisten i den gated invoke_handler-lukkingen av @danielhanchen i https://github.com/unslothai/unsloth/pull/13836
+* Studio: behold nettstedinnstillingene på tvers av sidene i nettleserpanelet av @NilayYadav i https://github.com/unslothai/unsloth/pull/13762
+* Studio: start audio.cpp-alternativer ved hver modells anbefalte verdier av @Etherll i https://github.com/unslothai/unsloth/pull/13764
+* Tillat normlag i FastLanguageModel modules_to_save av @danielhanchen i https://github.com/unslothai/unsloth/pull/13805
+* Studio: generer bilder gjennom en ekstern tilkobling av @NilayYadav i https://github.com/unslothai/unsloth/pull/13756
+* Studio: Hub Run nekter lydmodeller som verken Audio eller Chat kan kjøre av @danielhanchen i https://github.com/unslothai/unsloth/pull/13812
+* Studio: godta Parkett-filer som lokale dataoppskriftsfrø av @danielhanchen i https://github.com/unslothai/unsloth/pull/13839
+* Studio Desktop: velg hvor Unsloth installeres på Windows av @danielhanchen i https://github.com/unslothai/unsloth/pull/13446
+* Studio Hub: ett filter popover for muligheter, størrelse, kontekst og opplaster, menyer i komponiststil av @shimmyshimmer i https://github.com/unslothai/unsloth/pull/13749
+* Trim kommentarer i tester av @danielhanchen i https://github.com/unslothai/unsloth/pull/13844
+* AsyncGRPOTrainer: valgfri SAO-stil viktig prøvetakingsmaske av @danielhanchen i https://github.com/unslothai/unsloth/pull/13820
+* Studio: stopp lama-server som krasjer på macOS på Ctrl+C av @NilayYadav i https://github.com/unslothai/unsloth/pull/13782
+* Studio: tren på forhåndstokeniserte datasett (input_ids / attention_mask / labels) av @danielhanchen i https://github.com/unslothai/unsloth/pull/13816
+* Studio: hold chat-malen til Mac LoRA-er trent på multimodale basismodeller av @danielhanchen i https://github.com/unslothai/unsloth/pull/13826
+* Fiks bfd_split truncating overflow før pakking ved å @taking-liggende-flat i https://github.com/unslothai/unsloth/pull/13770
+* Studio: modellaliaser for den OpenAI-kompatible API av @danielhanchen i https://github.com/unslothai/unsloth/pull/13361
+* Studio: int8-transformator-kvant på Apple Silicon gjennom Metal int8-kjernen av @danielhanchen i https://github.com/unslothai/unsloth/pull/13344
+* Studio: slutt å liste opp en GGUFs lånte tekstkoder og VAE som modell i velgeren av @LeoBorcherding i https://github.com/unslothai/unsloth/pull/13778
+* Studio: kjør kodeagenter på en tilkoblingsmodell av @NilayYadav i https://github.com/unslothai/unsloth/pull/13481
+* Studiooppskrifter: hold en ferdig løpspumpe unna neste kjøring av @danielhanchen i https://github.com/unslothai/unsloth/pull/13845
+* unsloth run: legg til --engine-parallelism og --gpus for multi-GPU-servering av @danielhanchen i https://github.com/unslothai/unsloth/pull/13838
+* Kjør Linux frontend-nettlesersjekker i to parallelle grupper av @heychaeyin i https://github.com/unslothai/unsloth/pull/13813
+* Studio: send audio.cpp-forespørselsfelt i skjemaet hver modell leser av @Etherll i https://github.com/unslothai/unsloth/pull/13791
+* Rett oppbevaring av DiffusionGemma samplet prefiksbuffer ved å @taking-liggende-flat i https://github.com/unslothai/unsloth/pull/13780
+* Studio: godta sk-unsloth API-nøkler i x-api-nøkkeloverskriften av @danielhanchen i https://github.com/unslothai/unsloth/pull/13842
+* Studio: la Orpheus TTS velge en av de innebygde stemmene av @danielhanchen i https://github.com/unslothai/unsloth/pull/13853
+* Send layers_pattern fra FastLanguageModel.get_peft_model til LoraConfig av @vineethsaivs i https://github.com/unslothai/unsloth/pull/13751
+* Last ned zoo Hub-nedlastingshjelpere uten unsloth_zoos pakke init av @danielhanchen i https://github.com/unslothai/unsloth/pull/13849
+* Fiks SDAR-tommaske-resampling for å matche referansen ved å @taking-liggende-flat i https://github.com/unslothai/unsloth/pull/13771
+* Legg til dtype-alternativet til save_pretrained_merged for float32-sammenslåinger av @danielhanchen i https://github.com/unslothai/unsloth/pull/13823
+* fast_inference: Gemma 4 Unified, Muse Glimmer, tett Gemma 4; 4-bits fallback når ingen -bnb-4bit repo av @danielhanchen i https://github.com/unslothai/unsloth/pull/13825
+* Behold fp32-tensorer (MoE router bias) i fp32 på 16-bits lagring av ikke-PEFT-modeller av @danielhanchen i https://github.com/unslothai/unsloth/pull/13819
+* MLX-stub: svar på dyrehagens fused_verify_attention av @danielhanchen i https://github.com/unslothai/unsloth/pull/13863
+* Studio Desktop: åpne OS-mappedialogen for å legge til en modellmappe av @danielhanchen i https://github.com/unslothai/unsloth/pull/13843
+* Studio: server /v1/fullføringer fra MLX-modeller av @Lyxot i https://github.com/unslothai/unsloth/pull/13796
+* Forhåndsbygde CUDA-hjul: komprimer fatbingene (flash-attn 1.49 GB -&gt; ~285 MB) av @danielhanchen i https://github.com/unslothai/unsloth/pull/13854
+* Kjerner: request enable_fp_fusion=Sann eksplisitt, foran Triton 3.9s falske standard av @danielhanchen i https://github.com/unslothai/unsloth/pull/13828
+* Desktop: forklar Windows Long Paths før UAC-forespørselen fra @danielhanchen i https://github.com/unslothai/unsloth/pull/13523
+* Studio: installer causal-conv1d og mamba-ssm bare når en modell trenger dem av @danielhanchen i https://github.com/unslothai/unsloth/pull/13861
+* Legg til UnlimitedOcrTextModel til det smeltede MoE-konverteringsbildet av @danielhanchen i https://github.com/unslothai/unsloth/pull/13867
+* Finjuster og eksporter innfødte MTP-hoder og DSpark-tegnere av @danielhanchen i https://github.com/unslothai/unsloth/pull/13719
+* fix(studio): vis en nedlastingsstart i det øyeblikket den blir bedt om, og ke... av @Sneakr i https://github.com/unslothai/unsloth/pull/13738
+* fast_inference: bytt Gemma 4 til Unsloth-inferens på GPUer under sm80 av @danielhanchen i https://github.com/unslothai/unsloth/pull/13864
+* Studio: infostempel på bildenedlastinger, oppskrift i alle formater, last inn innstillinger fra et bilde av @danielhanchen i https://github.com/unslothai/unsloth/pull/13444
+* Kompiler hver transformatorblokk som én region for hver FastModel-modell (LoRA og QLoRA) av @TarzanZhao i https://github.com/unslothai/unsloth/pull/10744
+* Formater tests/test_triton_fp_fusion.py tilbake til krokens faste punkt av @danielhanchen i https://github.com/unslothai/unsloth/pull/13887
+* Studio: stream /v1/svar fra MLX og andre prosessmodeller av @Lyxot i https://github.com/unslothai/unsloth/pull/13794
+* Studio Hub: Anbefalte lister med sikkerhetsrepos kun etter 30 liker, alltid åpen på Discover by @shimmyshimmer i https://github.com/unslothai/unsloth/pull/13886
+* Docker ROCm Studiobilde: kjør GGUF-chat på GPU-en gjennom Vulkan av @danielhanchen i https://github.com/unslothai/unsloth/pull/13852
+* NF4 GEMV: slipp K-masker på jevn K og samle NF4-bordet fra registre av @danielhanchen i https://github.com/unslothai/unsloth/pull/13829
+* FP8 radvis GEMV: int64 rad forskyves forbi 2^31 elementer, og hopp over det på Blackwell med Triton 3.3 av @danielhanchen i https://github.com/unslothai/unsloth/pull/13830
+* Strøm de chunked cross entropy forward logits med evict_first av @danielhanchen i https://github.com/unslothai/unsloth/pull/13893
+* Studio: server /v1/meldinger og count_tokens fra MLX og andre prosessmodeller av @Lyxot i https://github.com/unslothai/unsloth/pull/13795
+* MoE gruppert GEMM: tl.range for dX expert loop, drop the dead dW FLATTEN av @danielhanchen i https://github.com/unslothai/unsloth/pull/13831
+* Lanser ivrige RMSNorm- og LayerNorm-kjerner gjennom triton_launch av @danielhanchen i https://github.com/unslothai/unsloth/pull/13889
+* Studio Hub: vis Meta-logoen på hver Unsloth Muse-opplasting av @shimmyshimmer i https://github.com/unslothai/unsloth/pull/13896
+* Fiks FastLanguageModel smeltet CE-tap under FSDP2 med et ubundet lm_head av @danielhanchen i https://github.com/unslothai/unsloth/pull/13827
+* Studio: Windows fakkel 2.12 kjerner fra våre forhåndsbygde hjul av @danielhanchen i https://github.com/unslothai/unsloth/pull/13808
+* Studio: tren en spekulativ dekodingstegner med finjusteringer og eksporter den for llama.cpp og vLLM av @danielhanchen i https://github.com/unslothai/unsloth/pull/13806
+* Frontend CI: hold grupperte nettleserlogger gjennom et andre kanselleringssignal av @danielhanchen i https://github.com/unslothai/unsloth/pull/13894
+* Studio: støtte NVIDIA Nemotron 3.5 Bolt og Super GGUFs av @danielhanchen i https://github.com/unslothai/unsloth/pull/13899
+* MoE LoRA: hold innfødte per-ekspert Linears for en eksplisitt target_modules-liste på transformatorer 4.x av @danielhanchen i https://github.com/unslothai/unsloth/pull/13851
+* Studio: la Run-innstillingene laste inn en Hugging Face-modell i 16-bit av @danielhanchen i https://github.com/unslothai/unsloth/pull/13841
+* Studio: støtte Muse Spark Open GGUFs av @danielhanchen i https://github.com/unslothai/unsloth/pull/13903
+* Fiks mains røde Backend CI, repo og plukkerkontrakt-tester etter #13724, #13749 og #13828 av @danielhanchen i https://github.com/unslothai/unsloth/pull/13846
+* Fiks mains røde CI etter #13806, #13899 og nylig formaterdrift av @danielhanchen i https://github.com/unslothai/unsloth/pull/13909
+## Nye bidragsytere
+* @YashwanthNomula ga sitt første bidrag i https://github.com/unslothai/unsloth/pull/12647
+* @sahacha ga sitt første bidrag i https://github.com/unslothai/unsloth/pull/13606
+* @YogeshSeeni ga sitt første bidrag i https://github.com/unslothai/unsloth/pull/13783
+* @heychaeyin ga sitt første bidrag i https://github.com/unslothai/unsloth/pull/13813
+**Full Changelog**: https://github.com/unslothai/unsloth/compare/v0.1.907-beta...v0.1.908-beta
+---
+&gt; **Kilde** [unslothai/unsloth](https://github.com/unslothai/unsloth) · `v0.1.908-beta` · 2026-10-15 · [oppstrømsutgivelse](https://github.com/unslothai/unsloth/releases/tag/v0.1.908-beta)
+*Speilet ordrett for indeksering. Alle rettigheter tilhører oppstrømsprosjektet.*</div> </details> </section>   </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release note-er kommer fra oppstrømsprosjektet og holdes i sin helhet nedenfor. Oppgraderingsdommen, diagrammet og analysen på denne siden er skrevet av STAGS. Opphavsretten forblir hos oppstrømsforfatterne. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/unsloth/0.1.909-beta"> <span class="k">← Neste</span> <span class="t">v0.1.909-beta</span> </a> <a href="/releases/unsloth/0.1.907-beta"> <span class="k">Tidligere →</span> <span class="t">v0.1.907-beta</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/unslothai/unsloth/releases/tag/v0.1.908-beta" target="_blank" rel="noopener"> <span>Original på GitHub</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/unslothai/unsloth" target="_blank" rel="noopener"> <span>unslothai/unsloth</span> <span class="d">↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">På denne siden</summary> <nav> <a href="#" class>Høydepunkter</a><a href="#" class>Nemotron 3.5</a><a href="#" class>Muse Spark Open</a><a href="#" class>Trening</a><a href="#" class>Ytelse</a><a href="#" class>Nettleserbruk</a><a href="#" class>Bilder + video</a><a href="#" class>Chat + skrivebord</a><a href="#" class>Modeller + innstillinger</a><a href="#" class>Maskinvarekompatibilitet</a><a href="#" class>Last ned Unsloth Desktop</a><a href="#" class>Hva er endret</a><a href="#" class>Nye bidragsytere</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">Versjonshistorikk</summary> <ul class="rail-list"> <li> <a href="/releases/unsloth/0.1.917-beta"> <span class="v">v0.1.917-beta</span> <span class="d">26-11-11</span> </a> </li><li> <a href="/releases/unsloth/0.1.916-beta"> <span class="v">v0.1.916-beta</span> <span class="d">26-11-06</span> </a> </li><li> <a href="/releases/unsloth/0.1.915-beta"> <span class="v">v0.1.915-beta</span> <span class="d">26-11-04</span> </a> </li><li> <a href="/releases/unsloth/0.1.914-beta"> <span class="v">v0.1.914-beta</span> <span class="d">26-11-03</span> </a> </li><li> <a href="/releases/unsloth/0.1.913-beta"> <span class="v">v0.1.913-beta</span> <span class="d">26-10-30</span> </a> </li><li> <a href="/releases/unsloth/0.1.912-beta"> <span class="v">v0.1.912-beta</span> <span class="d">26-10-28</span> </a> </li><li> <a href="/releases/unsloth/0.1.911-beta"> <span class="v">v0.1.911-beta</span> <span class="d">26-10-26</span> </a> </li><li> <a href="/releases/unsloth/0.1.910-beta"> <span class="v">v0.1.910-beta</span> <span class="d">26-10-23</span> </a> </li> </ul> <a href="/no/releases/unsloth" class="mono rail-all"> Vis alle 11 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/no/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Åpen kildekode utgivelsesinformasjon, publisert daglig.</p> </div> <div class="footer-col"> <h3>Spor</h3> <ul> <li><a href="/no/releases">Utgivelser</a></li> <li><a href="/no/projects">Prosjekter</a></li> <li><a href="/no/releases.xml">RSS-feed</a></li> </ul> </div> <div class="footer-col"> <h3>Arkiv</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">Kinesisk arkiv</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">Tekniske merknader</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>Meta</h3> <ul> <li><a href="/privacy">Personvernerklæring</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release notes tilhører deres oppstrømsprosjekter.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Søk etter utgivelser"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Søk etter utgivelser, prosjekter, versjoner..." autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>
